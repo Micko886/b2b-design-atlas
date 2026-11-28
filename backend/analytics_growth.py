@@ -250,8 +250,8 @@ def report(days,db,channel="all",now=None):
     start=end-timedelta(days=days-1)
     cutoff=start.isoformat()
     if channel not in CHANNELS:channel="all"
-    args=(cutoff,) if channel=="all" else (cutoff,channel)
-    where="day>=?" + ("" if channel=="all" else " AND channel=?")
+    args=(cutoff,end.isoformat()) if channel=="all" else (cutoff,end.isoformat(),channel)
+    where="day>=? AND day<=?" + ("" if channel=="all" else " AND channel=?")
     rows=db.all("SELECT * FROM atlas_growth_daily WHERE "+where,args)
     # Each DB row is a session-day, never an individual user's identity.
     sessions={r["sid"] for r in rows}
@@ -298,8 +298,8 @@ def report(days,db,channel="all",now=None):
     content=db.all("""SELECT path,SUM(views) AS views,
         SUM(previews) AS previews,SUM(external_clicks) AS external_clicks,
         SUM(content_clicks) AS content_clicks
-        FROM atlas_growth_content WHERE day>=?
-        GROUP BY path ORDER BY views DESC,external_clicks DESC LIMIT 100""",(cutoff,))
+        FROM atlas_growth_content WHERE day>=? AND day<=?
+        GROUP BY path ORDER BY views DESC,external_clicks DESC LIMIT 100""",(cutoff,end.isoformat()))
     valid_content=[]
     for item in content:
         if not normalize_path(item["path"]):continue
@@ -316,8 +316,8 @@ def report(days,db,channel="all",now=None):
             "referrers":[r for r in aggregates("referrer",20) if r["key"]!="unknown"],
             "devices":aggregates("device",5),"landing_pages":aggregates("landing",12),
             "scroll_depth":[{"depth":d,"sessions":n} for d,n in depths.items()],
-            "content":valid_content[:20],
-            "note":"注册和首次收藏仅统计可归因至有效匿名会话的服务端成功操作；无法归因的操作不分配渠道。"}
+            "content":valid_content[:20],"content_scope":"all_channels",
+            "note":"注册和首次收藏仅统计可归因至有效匿名会话的服务端成功操作；无法归因的操作不分配渠道。内容排行榜按全渠道汇总，不随渠道筛选变化。"}
 
 def register_growth_routes(app:FastAPI):
     @app.post("/api/analytics/growth",include_in_schema=False,status_code=204)
