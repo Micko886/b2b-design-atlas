@@ -177,6 +177,34 @@
       "status": "capture_pending",
       "screenshot": null,
       "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+    },
+    {
+      "id": "molex",
+      "name": "Molex",
+      "url": "https://www.molex.com/en-us/products/industrial-solutions",
+      "sector": "Industrial components",
+      "pages": [
+        {
+          "url": "https://www.molex.com/en-us/products/industrial-solutions",
+          "task": "补采现有网站案例的原始截图"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null
+    },
+    {
+      "id": "festo",
+      "name": "Festo",
+      "url": "https://www.festo.com/us/en/full-category-overview",
+      "sector": "Industrial components",
+      "pages": [
+        {
+          "url": "https://www.festo.com/us/en/full-category-overview",
+          "task": "补采现有网站案例的原始截图"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null
     }
   ]
 }
