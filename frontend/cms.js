@@ -791,6 +791,17 @@ function formField(spec,values,editable){
  if(name==='sector'&&state.kind==='site'&&type==='text'){
    input='<input '+attr+disabled+' list="cms-site-sector-options" type="text" value="'+h(value)+'"'+(required?' required':'')+' placeholder="例如 工业制造">';
  }
+ else if(name==='cover_site'&&state.kind==='article'&&state.siteChoices.length){
+   const options=state.siteChoices;
+   input='<select '+attr+disabled+'><option value="">不关联网站（使用独立封面）</option>'
+     +(!options.some(x=>x.id===value)&&value?'<option value="'+h(value)+'" selected>'+h(value)+'（现有案例）</option>':'')
+     +options.map(x=>'<option value="'+h(x.id)+'"'+(value===x.id?' selected':'')+'>'+h(x.name||x.id)+'</option>').join('')+'</select>';
+ }
+ else if((name==='category'&&state.kind==='module'||name==='family'&&state.kind==='pattern')&&type==='text'){
+   const options=Array.from(new Set((state.taxonomy[state.kind]||[]).filter(x=>typeof x==='string'&&x.trim()))).sort();
+   input='<input '+attr+disabled+' list="cms-existing-'+name+'" type="text" value="'+h(value)+'"'+(required?' required':'')+' placeholder="选择已有分类或输入新分类">'
+     +'<datalist id="cms-existing-'+name+'">'+options.map(x=>'<option value="'+h(x)+'"></option>').join('')+'</datalist>';
+ }
  else if(name==='site_id'&&state.kind==='module'&&state.siteChoices.length){
    const options=state.siteChoices;
    input='<select '+attr+disabled+' required><option value="">选择关联的网站案例</option>'
@@ -921,7 +932,7 @@ function simpleEditorForm(kind,values,editable){
    basic=[['title','模式名称','text',true],['family','所属类别','text',true],
      ['question','解决什么问题','long',true],['principle','核心设计原则','long',true]];
    extra=[['when','适用场景','long'],['compare','可以比较什么','long'],
-     ['modules','关联模块标识（每行一个）','lines']];
+     ['modules','关联页面模块（每行一个标识）','lines']];
    aside='<aside class="cms-easy-visual cms-pattern-preview"><strong>即时预览</strong>'
     +'<div class="cms-pattern-preview-card"><small id="cms-preview-category">'+h(values.family||'设计模式')+'</small>'
     +'<h3 id="cms-preview-title">'+h(values.title||'设计模式名称')+'</h3>'
@@ -932,7 +943,7 @@ function simpleEditorForm(kind,values,editable){
    title='基本信息';description='先填写标题、摘要和分类，再在下方逐章编辑文章正文。';
    basic=[['title','文章标题','text',true],['subtitle','文章摘要','long',true],
      ['category','文章分类','text',true],['author','作者','text',true]];
-   extra=[['cover_site','关联网站标识','text'],['published_at','发布日期','text'],
+   extra=[['cover_site','关联网站案例','text'],['published_at','发布日期','text'],
      ['reading_minutes','阅读时长（分钟）','number'],['featured','设为精选文章','bool']];
    aside=easyImagePreview('cover_image',values,editable,'这张封面用于文章列表和详情页展示。');
  }
