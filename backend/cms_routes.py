@@ -660,6 +660,21 @@ def cms_item(kind,slug,session):
         "history":history,"schedule":schedule
     }
 
+def public_catalog_response(payload,if_none_match=""):
+    """V89: revalidate only the published JSON representation, never private data."""
+    headers={"Cache-Control":"no-cache","X-Atlas-Catalog":"published",
+             "X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin",
+             "X-Frame-Options":"DENY"}
+    response=JSONResponse(payload,headers=headers)
+    tag='"'+hashlib.sha256(response.body).hexdigest()+'"'
+    response.headers["ETag"]=tag
+    # GET If-None-Match uses weak comparison; unchanged content returns no body.
+    supplied={part.strip().removeprefix("W/") for part in if_none_match.split(",")}
+    if tag in supplied or "*" in supplied:
+        return Response(status_code=304,headers={**headers,"ETag":tag})
+    return response
+
+
 def register_cms_routes(app: FastAPI):
     @app.middleware("http")
     async def published_catalog_overlay(request:Request,call_next):
@@ -672,12 +687,8 @@ def register_cms_routes(app: FastAPI):
         }
         if request.method=="GET" and path in routes:
             # Keep readonly public catalog accessible if no DB is configured.
-            return JSONResponse(public_payload(routes[path]),headers={
-                "Cache-Control":"no-cache","X-Atlas-Catalog":"published",
-                "X-Content-Type-Options":"nosniff",
-                "Referrer-Policy":"strict-origin-when-cross-origin",
-                "X-Frame-Options":"DENY"
-            })
+            return public_catalog_response(public_payload(routes[path]),
+                                           request.headers.get("if-none-match",""))
         return await call_next(request)
 
     @app.get("/api/admin/tags",include_in_schema=False)
