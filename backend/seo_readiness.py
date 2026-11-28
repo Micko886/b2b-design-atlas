@@ -71,6 +71,20 @@ def source_link_health(path=SOURCE_REPORT,now=None):
         if (type(total)!=int or total<1 or len(rows)!=total or
             any(type(v)!=int or v<0 for v in count) or sum(count)!=total):
             return pending
+        # V81: a structurally valid summary alone cannot prove actual link health.
+        # Reconcile every row, rejecting duplicate URLs and unknown result states.
+        seen=set()
+        actual=Counter()
+        for row in rows:
+            if not isinstance(row,dict):return pending
+            url=row.get("url")
+            status=row.get("status")
+            if (not isinstance(url,str) or not url.startswith(("https://","http://"))
+                or url in seen or not isinstance(status,str) or status not in keys):
+                return pending
+            seen.add(url)
+            actual[status]+=1
+        if any(actual[key]!=data[key] for key in keys):return pending
         when=report.get("checked_at")
         if not isinstance(when,str):return pending
         checked=datetime.fromisoformat(when.replace("Z","+00:00"))
@@ -81,14 +95,22 @@ def source_link_health(path=SOURCE_REPORT,now=None):
               +str(count[0])+" 个有响应、"+str(count[1])+" 个访问受限、"
               +str(count[2])+" 个待人工确认、"+str(count[3])+" 个无法判断。"
               +"不包括 CMS 已发布覆盖数据，也不证明内容未变化或被搜索引擎收录。")
-        examples=[]
-        for row in rows:
-            if isinstance(row,dict) and row.get("status")=="needs_review":
+        # Keep the existing CMS view; surface every unresolved status category.
+        # Put confirmed review candidates first, then restricted and unknown.
+        for state,heading in (("needs_review","待复查"),("restricted","访问受限"),
+                              ("unknown","无法判断")):
+            examples=[]
+            for row in rows:
+                if row["status"]!=state:continue
                 ref=row.get("records")
-                if isinstance(ref,list):
-                    examples.extend(str(x)[:70] for x in ref[:1] if isinstance(x,str))
-            if len(examples)>=3:break
-        if examples:label+=" 待复查："+", ".join(examples[:3])+"。"
+                names=[x[:70] for x in ref if isinstance(x,str) and x] if isinstance(ref,list) else []
+                examples.append(names[0] if names else row["url"][:120])
+                if len(examples)>=3:break
+            if examples:
+                label+=" "+heading+"："+", ".join(examples)
+                if actual[state]>len(examples):
+                    label+=" 等 "+str(actual[state])+" 个来源"
+                label+="。"
         action=("详情见 reports/source-links-v80.json。403/429、验证码、超时"
                 "不代表网站失效；404/410 需要人工确认，不自动删链接。")
         if age>30:return "pending",label+" 已超过 30 天，建议重检。",action
