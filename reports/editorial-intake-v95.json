@@ -1,0 +1,182 @@
+{
+  "schema": "atlas-editorial-intake-v95",
+  "reviewed_on": "2026-11-29",
+  "scope": "Deduplicated against V80's 85 base site domains; CMS overlays not inspected.",
+  "publication": "Private repository intake only. Do not copy into public catalog until actual source capture and editorial verification.",
+  "capture_requirements": {
+    "desktop_width_min": 1440,
+    "desktop_height_min": 900,
+    "format": "WebP from actual browser capture, no upscaling or generated substitution",
+    "metadata": [
+      "actual source URL",
+      "capture timestamp",
+      "viewport dimensions",
+      "image dimensions",
+      "module crop bounds",
+      "alt text",
+      "editorial observation"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "neura-robotics",
+      "name": "NEURA Robotics",
+      "sector": "Robotics",
+      "url": "https://neura-robotics.com/",
+      "pages": [
+        {
+          "url": "https://neura-robotics.com/",
+          "task": "品牌定位、产品家族入口"
+        },
+        {
+          "url": "https://neura-robotics.com/products/maira/",
+          "task": "机器人详情、能力叙述与规格路径"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+    },
+    {
+      "id": "agility-robotics",
+      "name": "Agility Robotics",
+      "sector": "Robotics",
+      "url": "https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale",
+      "pages": [
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale",
+          "task": "产品发布叙事与硬件功能证据"
+        },
+        {
+          "url": "https://www.agilityrobotics.com/content/mercado-libre-and-agility-robotics-announce-commercial-agreement",
+          "task": "企业合作及部署案例的信息层次"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+    },
+    {
+      "id": "instrumental",
+      "name": "Instrumental",
+      "sector": "Manufacturing software",
+      "url": "https://instrumental.com/",
+      "pages": [
+        {
+          "url": "https://instrumental.com/",
+          "task": "制造软件价值定位与产品展示"
+        },
+        {
+          "url": "https://instrumental.com/case-studies",
+          "task": "案例目录、客户成果来源与过滤"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+    },
+    {
+      "id": "sendcutsend",
+      "name": "SendCutSend",
+      "sector": "Manufacturing",
+      "url": "https://sendcutsend.com/",
+      "pages": [
+        {
+          "url": "https://sendcutsend.com/",
+          "task": "加工服务入口与上传设计文件路径"
+        },
+        {
+          "url": "https://sendcutsend.com/pricing/",
+          "task": "价格解释与正式询价路径"
+        },
+        {
+          "url": "https://sendcutsend.com/services/sheet-cutting/",
+          "task": "加工能力、工艺边界与行动入口"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+    },
+    {
+      "id": "relativity-space",
+      "name": "Relativity Space",
+      "sector": "Aerospace",
+      "url": "https://www.relativityspace.com/",
+      "pages": [
+        {
+          "url": "https://www.relativityspace.com/",
+          "task": "航天品牌叙事与技术定位"
+        },
+        {
+          "url": "https://www.relativityspace.com/terran-r/",
+          "task": "复杂工程产品介绍与技术信息层次"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+    },
+    {
+      "id": "carbon-robotics",
+      "name": "Carbon Robotics",
+      "sector": "Agricultural machinery",
+      "url": "https://carbonrobotics.com/laserweeder",
+      "pages": [
+        {
+          "url": "https://carbonrobotics.com/laserweeder",
+          "task": "农业设备产品入口及工作场景"
+        },
+        {
+          "url": "https://carbonrobotics.com/laserweeder-g2",
+          "task": "设备系列与具体型号路径"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+    },
+    {
+      "id": "desktop-metal",
+      "name": "Desktop Metal",
+      "sector": "Additive manufacturing",
+      "url": "https://www.desktopmetal.com/metal-family/",
+      "pages": [
+        {
+          "url": "https://www.desktopmetal.com/metal-family/",
+          "task": "金属增材制造设备家族分类"
+        },
+        {
+          "url": "https://www.desktopmetal.com/products/studio/",
+          "task": "设备产品页与流程解释"
+        },
+        {
+          "url": "https://www.desktopmetal.com/materials",
+          "task": "材料目录与适用条件"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+    },
+    {
+      "id": "robotiq",
+      "name": "Robotiq",
+      "sector": "Industrial automation",
+      "url": "https://robotiq.com/resource-center",
+      "pages": [
+        {
+          "url": "https://robotiq.com/resource-center",
+          "task": "资料中心、多维筛选与技术内容发现"
+        },
+        {
+          "url": "https://robotiq.com/resource-center?type_of_resources=Case+Studies",
+          "task": "案例分类与资料检索路径"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+    }
+  ]
+}
