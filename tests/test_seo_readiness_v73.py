@@ -89,6 +89,20 @@ class LaunchPreflightV73(unittest.TestCase):
         self.assertEqual(next(x for x in report["checks"] if x["code"]=="verify_google")["status"],"fail")
         self.assertIn("pending",report["counts"])
 
+    def test_v85_indexable_pages_must_expose_a_readable_body(self):
+        original=seo_routes.public_prerender
+        def render(path,record,collection):
+            if path=="/websites/factory":
+                return '<div>正在加载设计资源…</div>'
+            return original(path,record,collection)
+        with patch.object(seo_routes,"public_prerender",side_effect=render):
+            report=seo_readiness.build_report(self.collection)
+        self.assertFalse(report["technical_passed"])
+        self.assertEqual(report["launch_status"],"blocked")
+        self.assertEqual(next(x for x in report["checks"] if x["code"]=="public_body")["status"],"fail")
+        self.assertTrue(any(x["code"]=="missing_public_body" and x["path"]=="/websites/factory"
+                            for x in report["examples"]))
+
     def test_duplicate_and_unpublished_urls_are_reported(self):
         entries=list(seo_routes.sitemap_items(self.collection))
         with patch.object(seo_routes,"sitemap_items",
