@@ -55,6 +55,17 @@ class MobileExperienceV60(unittest.TestCase):
         self.assertIn("function researchTopic(topic)",self.js)
         self.assertIn("topic.related.includes(a.id)",self.js)
 
+    def test_global_search_exposes_all_matches_and_restores_dialog_focus(self):
+        for needle in ("function overlayFocusable()",
+                       "function handleOverlayTab(ev)",
+                       "overlayOpener?.isConnected",
+                       "closeOverlay(false);go(destination)",
+                       "found.slice(5).map(globalMatchLink)",
+                       "img(entityImage(x))"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle,self.js)
+        self.assertIn(".global-more summary",self.css)
+
     def test_public_internal_link_targets_resolve_to_indexable_pages(self):
         catalog=seo_routes.base_catalog()
         for route,key in (("websites","sites"),("sections","modules"),
