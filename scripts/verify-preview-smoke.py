@@ -106,6 +106,8 @@ def main():
         "/api/admin/content?kind=site",
         "/api/admin/media",
         "/api/admin/tags",
+        "/api/admin/seo/readiness",
+        "/api/admin/seo/final-audit",
     ):
         status, _, _ = fetch(path)
         check(status == 401, f"anonymous {path.split('?')[0]} denies private data (401)")
@@ -118,6 +120,76 @@ def main():
         check(status == 200 and expected_type in headers.get("Content-Type", "").lower()
               and len(body) > 100,
               f"CMS {path.rsplit('.', 1)[-1].upper()} resource loads with correct content type")
+
+    # V78: real public HTTP read-only acceptance; no browser/Playwright.
+    # Ensure the deployed SEO content is not just client-side placeholders.
+    for path, expected in (
+        ("/websites/vast", b"Vast"),
+        ("/sections/fictiv-process-stages", b"Fictiv"),
+        ("/insights/industrial-rfq-journey", b"RFQ"),
+    ):
+        status, headers, body = fetch(path)
+        html = body.decode("utf-8", "replace")
+        check(status == 200 and expected.lower() in body.lower()
+              and 'rel="canonical"' in html and "application/ld+json" in html,
+              f"public {path} has crawlable canonical and JSON-LD HTML")
+        check("text/html" in headers.get("Content-Type", "").lower(),
+              f"public {path} serves HTML content type")
+
+    status, headers, body = fetch("/api/source-library")
+    sources = as_json(body)
+    check(status == 200 and len(sources.get("sites", [])) >= 80
+          and any(row.get("id") == "vast" for row in sources.get("sites", [])),
+          "published website catalog includes real source records")
+    status, headers, body = fetch("/api/module-library")
+    modules = as_json(body)
+    check(status == 200 and len(modules.get("modules", [])) >= 170
+          and any(row.get("id") == "fictiv-process-stages"
+                  for row in modules.get("modules", [])),
+          "published section catalog includes real source modules")
+
+    import xml.etree.ElementTree as ET
+    status, _, body = fetch("/sitemap.xml")
+    try:
+        root = ET.fromstring(body)
+        locs = {n.text for n in root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        sitemap_ok = bool(root.tag.endswith("urlset"))
+    except ET.ParseError:
+        sitemap_ok, locs = False, set()
+    check(status == 200 and sitemap_ok and
+          ORIGIN + "/websites/vast" in locs and
+          ORIGIN + "/insights/industrial-rfq-journey" in locs,
+          "public sitemap contains indexable case and research URLs")
+
+    status, _, body = fetch("/robots.txt")
+    check(status == 200 and ("Sitemap: " + ORIGIN + "/sitemap.xml").encode() in body
+          and b"Disallow: /admin" in body,
+          "robots.txt provides canonical sitemap and admin exclusion")
+    status, _, body = fetch("/llms.txt")
+    check(status == 200 and b"/sitemap.xml" in body
+          and b"/websites/" in body,
+          "AI discovery file exposes real public references")
+    status, _, body = fetch("/feed.xml")
+    try:
+        channel = ET.fromstring(body).find("channel")
+        rss_ok = channel is not None and len(channel.findall("item")) > 0
+    except ET.ParseError:
+        rss_ok = False
+    check(status == 200 and rss_ok,
+          "research RSS is valid XML with published items")
+
+    # The four V77 cards are genuine, exact-pixel WebP files; read only
+    # the response signature here, with geometry verified in Docker tests.
+    for sid in ("vast", "figure-robotics", "fictiv", "skydio"):
+        path = f"/screenshots/featured/{sid}-800.webp"
+        status, headers, data = fetch(path)
+        check(status == 200 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+              and "image/webp" in headers.get("Content-Type", "").lower(),
+              f"Retina card {sid} is deployed as a genuine WebP")
+
+    status, _, body = fetch("/assets/app.js?v=retina-v77-1")
+    check(status == 200 and b"function featuredCardImage(s)" in body,
+          "active frontend contains retina image routing")
 
     failures = sum(not ok for ok, _ in RESULTS)
     print(f"Live smoke: {len(RESULTS)-failures}/{len(RESULTS)} checks passed.")

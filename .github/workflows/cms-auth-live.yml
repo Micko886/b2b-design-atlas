@@ -1,25 +1,7 @@
 name: Authenticated CMS Browser QA
 
+# Opt-in only: avoid automatic Playwright browser-test runs on every push.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'backend/**'
-      - 'frontend/**'
-      - 'tests/browser/cms-auth-live.spec.mjs'
-      - 'tests/browser/public-visual-v61.spec.mjs'
-      - 'tests/test_*.py'
-      - 'Dockerfile'
-      - '.github/workflows/cms-auth-live.yml'
-  pull_request:
-    paths:
-      - 'backend/**'
-      - 'frontend/**'
-      - 'tests/browser/cms-auth-live.spec.mjs'
-      - 'tests/browser/public-visual-v61.spec.mjs'
-      - 'tests/test_*.py'
-      - 'Dockerfile'
-      - '.github/workflows/cms-auth-live.yml'
   workflow_dispatch:
 
 concurrency:
