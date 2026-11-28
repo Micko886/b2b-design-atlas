@@ -14,7 +14,8 @@ const styleRules={'Minimal':/minimal|restrained|simple|clean/,'Cinematic':/cinem
 const AUDIENCE_TERMS=[['Engineering · 工程','engineering'],['Procurement · 采购','procurement'],['Manufacturing · 制造','manufacturing'],['Operations · 运营','operations'],['Government · 政府','government'],['Research · 研究','research'],['Commercial · 商业','commercial']];
 const STRUCTURE_TERMS=[['Hero / Opening · 首屏', 'hero|opening'],['Product · 产品', 'product'],['Proof · 信任证据', 'proof|trust|customer'],['Use Case · 应用场景', 'use case|application'],['Platform · 平台', 'platform'],['Contact / Inquiry · 转化入口','contact|inquiry|rfq']];
 const curated=['vast','figure-robotics','fictiv','skydio','lumafield','helion','saronic','cfs-energy'];
-let currentScreens=[], currentScreen=0, toastTimer=0, searchTimer=0, noteTimer=0;
+let currentScreens=[], currentScreen=0, toastTimer=0, searchTimer=0;
+const noteTimers=new Map(),noteRequests=new Map();
 function read(k,v){try{let r=JSON.parse(localStorage.getItem(k));return r===null?v:r}catch{return v}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function h(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -208,7 +209,7 @@ function listView(type){
   ${discoveryAdvancedControls(type)}
   <div class="category-nav" role="navigation" aria-label="${isSite?'行业分类':'模块类型'}">${tabs.map(([name,value])=>`<button type="button" data-action="category" data-value="${h(value)}" class="${choice===value?'active':''}">${h(name)}</button>`).join('')}</div>
   ${spotlight?`<div class="section-spotlight"><a href="${pathModule(spotlight)}" data-link="${pathModule(spotlight)}" class="spotlight-image"><img src="${img(spotlight.screenshot_url)}" alt="${h(spotlight.title)} 模块预览"></a><div><span class="eyebrow">FEATURED SECTION</span><h2>${h(spotlight.title)}</h2><p>${h(spotlight.lesson||spotlight.summary||'从真实页面结构中学习如何突出关键信息。')}</p><a href="${pathModule(spotlight)}" data-link="${pathModule(spotlight)}" class="dark-button">研究这个模块 ↗</a></div></div>`:''}
-  <div class="listing-summary"><div><h2>${isSite?'精选网页':'页面模块参考'}</h2><p>${isSite?'不同风格、不同业务，从视觉出发自由探索。':'从真实 B2B 网站中拆解可借鉴的设计。'}</p></div></div><div id="library-results"></div><div id="compare-tray-root"></div>
+  <div class="listing-summary"><div><h2>${isSite?'精选网页':'页面模块参考'}</h2><p>${isSite?'不同风格、不同业务，从视觉出发自由探索。':'从真实 B2B 网站中拆解可借鉴的设计。'}</p></div></div><div id="library-results" aria-live="polite" aria-atomic="false"></div><div id="compare-tray-root"></div>
  </div>`;
 }
 function renderResults(){
@@ -491,7 +492,7 @@ function detailView(s,m){
  const name=m?m.title:s.name,desc=m?`${s.name} · ${m.category}`:s.focus;
  const k=key(m||s),reviewed=!!(p&&!m);
  const related=state.modules.filter(x=>x.site_id===s.id&&x.id!==m?.id).slice(0,8);
- const relatedPatterns=state.patterns.filter(x=>(x.modules||[]).some(id=>state.modules.some(y=>y.site_id===s.id&&y.id===id))).slice(0,4);
+ const relatedPatterns=state.patterns.filter(x=>(x.modules||[]).some(id=>m?id===m.id:state.modules.some(y=>y.site_id===s.id&&y.id===id))).slice(0,4);
  const breakdown=detailBreakdown(s,m,p);
  const target=m?'/sections':'/websites';
  const specs=[['企业',s.name],['所属行业',s.sector],['业务方向',s.focus],['网站类型',m?'页面模块':p?.type||'企业网站'],['所在地区',p?.country],['目标客户',p?.audience]].filter(x=>x[1]);
@@ -627,7 +628,7 @@ function accountView(){
  const legacyCount=(state.legacySaved?.length||0)+(state.legacyBoard?.length||0);
  const joined=u.created_at?u.created_at.slice(0,10):'';
  return '<div class="shell account-page"><div class="account-head"><div><span class="eyebrow">MY ACCOUNT / USER CENTER</span><h1>个人中心</h1><p>管理个人资料、收藏和设计研究板。</p></div><div class="account-head-actions"><button class="quiet-button" data-action="export-personal">导出数据 ↓</button><button class="quiet-button" data-action="logout">退出登录 ↗</button></div></div>'
- +'<div class="account-overview"><div class="account-person"><div class="account-avatar">'+h((u.display_name||'A').slice(0,1).toUpperCase())+'</div><div><strong>'+h(u.display_name)+'</strong><span>'+h(u.email)+'</span><small>加入于 '+h(joined)+'</small></div></div><div class="account-metrics"><div><strong>'+savedCount+'</strong><span>已收藏</span></div><div><strong>'+boardCount+'</strong><span>研究板案例</span></div></div></div>'
+ +'<div class="account-overview"><div class="account-person"><div class="account-avatar">'+h((u.display_name||'A').slice(0,1).toUpperCase())+'</div><div><strong>'+h(u.display_name)+'</strong><span>'+h(u.email)+'</span><small>加入于 '+h(joined)+'</small></div></div><div class="account-metrics"><div><strong>'+savedCount+'</strong><span>已收藏</span></div><div><strong>'+boardCount+'</strong><span>研究板案例</span></div><div><strong>'+state.folders.length+'</strong><span>收藏夹</span></div><div><strong>'+state.comparisons.length+'</strong><span>网站对比</span></div></div></div>'
  +(legacyCount?'<div class="account-import"><div><b>发现此浏览器的旧版本地收藏</b><p>有 '+legacyCount+' 条旧数据。仅在你确认后导入当前账号，避免把共用设备的资料误关联到你。</p></div><button data-action="import-legacy" class="quiet-button">导入到当前账号 ↗</button></div>':'')
  +'<div class="account-layout"><section class="account-library"><div class="account-library-head"><div><span class="eyebrow">YOUR REFERENCE LIBRARY</span><h2>我的资料库</h2></div><a href="/websites" data-link="/websites">发现更多 ↗</a></div><nav class="account-tabs" aria-label="个人资料分类"><a href="/account?tab=saved" data-link="/account?tab=saved" class="'+(tab!=='board'?'active':'')+'">我的收藏 <small>'+savedCount+'</small></a><a href="/account?tab=board" data-link="/account?tab=board" class="'+(tab==='board'?'active':'')+'">研究板 <small>'+boardCount+'</small></a><a href="/collections" data-link="/collections">我的收藏夹 <small>'+state.folders.length+'</small></a></nav>'
  +(items.length?'<div class="account-gallery">'+items.map(x=>savedDetailCard(key(x))).join('')+'</div>':'<div class="account-empty"><span>♡</span><h3>'+(tab==='board'?'研究板还没有内容':'还没有收藏的参考')+'</h3><p>在网站或 Section 上点击收藏，即可把优质案例保存到你的账号。</p><a href="/websites" data-link="/websites" class="primary-button">探索 Websites ↗</a></div>')+'</section>'
@@ -799,11 +800,32 @@ function exportComparison(){
  const lines=['# B2B Atlas · 网站横向对比','',...items.map((s,i)=>{const p=state.profiles[s.id];return `## ${i+1}. ${s.name}\n\n- 官网：${s.url}\n- 行业：${s.sector||'未记录'}\n- 业务方向：${s.focus||'未记录'}\n- 视觉风格：${s.visual_style||'未记录'}\n- 深度研究：${p?.checked||'暂无完整研究档案'}\n\n### 视觉特点\n${(s.design_strengths||[]).map(x=>'- '+x).join('\n')||'- 未记录'}\n\n### 结构与转化\n${(p?.breakdown||[]).map(x=>`- ${x[0]}：${x[1]}`).join('\n')||'- 尚无完整研究资料'}`})];
  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/markdown;charset=utf-8'}));a.href=u;a.download='b2b-atlas-website-comparison.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);notify('对比报告已导出');
 }
+function queueBoardNote(key,value){
+ const owner=state.auth.user?.id;
+ if(!owner)return;
+ state.notesByKey[key]=value;
+ const slot=owner+':'+key;
+ const status=text=>{if(state.auth.user?.id!==owner)return;for(const el of document.querySelectorAll('[data-note-status]'))if(el.dataset.noteStatus===key)el.textContent=text};
+ clearTimeout(noteTimers.get(slot));status('等待保存…');
+ noteTimers.set(slot,setTimeout(()=>{
+  noteTimers.delete(slot);
+  const prior=noteRequests.get(slot)||Promise.resolve();
+  const next=prior.catch(()=>{}).then(async()=>{
+   if(!loggedIn()||state.auth.user?.id!==owner)return;
+   status('正在保存…');
+   try{
+    await api('/api/me/library/note',{method:'PATCH',body:JSON.stringify({key,note:value})});
+    if(state.notesByKey[key]===value)status('已保存');
+   }catch(e){if(state.auth.user?.id===owner&&state.notesByKey[key]===value){status('保存失败，请再次编辑重试');notify('笔记未保存：'+e.message)}}
+  });
+  noteRequests.set(slot,next);next.finally(()=>{if(noteRequests.get(slot)===next)noteRequests.delete(slot)});
+ },650));
+}
 function boardView(){
  if(!loggedIn())return accountPrompt('研究板是账户专属空间。登录后可以整理案例、填写笔记并导出。');
  const items=state.board.map(byKey).filter(Boolean),comparisons=state.comparisons||[];
  const savedComparisons=comparisons.length?`<section class="board-comparisons"><div class="section-heading"><div><span class="eyebrow">SAVED COMPARISONS</span><h2>已保存的网站对比</h2><p>重新打开、调整网站组合，或导出对比报告。</p></div><span>${comparisons.length} 组</span></div><div class="board-comparison-list">${comparisons.map(c=>`<article><a href="/compare?saved=${encodeURIComponent(c.id)}" data-link="/compare?saved=${encodeURIComponent(c.id)}"><strong>${h(c.name)}</strong><span>${(c.site_ids||[]).map(id=>h(site(id)?.name||id)).join(' × ')}</span><small>${(c.site_ids||[]).length} 个网站 · 更新于 ${h((c.updated_at||'').slice(0,10))}</small></a><button data-action="comparison-delete" data-id="${h(c.id)}" aria-label="删除对比记录">×</button></article>`).join('')}</div></section>`:`<section class="board-comparisons board-comparisons-empty"><div><span class="eyebrow">SAVED COMPARISONS</span><h2>网站对比记录</h2><p>在 Websites 选择 2–4 个网站，比较后即可保存到这里。</p><a href="/websites" data-link="/websites">选择网站开始对比 ↗</a></div></section>`;
- return `<div class="shell utility-page">${topHeading('WORKSPACE','我的研究板','将设计参考整理为项目研究资料，笔记会保存到你的账号。')}${savedComparisons}<div class="board-tools"><span>${items.length} 个研究参考</span><button data-action="export-board" class="primary-button" ${!items.length?'disabled':''}>导出 Markdown ↗</button></div>${items.length?`<div class="board-grid">${items.map(x=>`<article class="board-item"><div class="board-image"><a href="${cardInfo(x).url}" data-link="${cardInfo(x).url}"><img loading="lazy" src="${img(entityImage(x))}" alt="${h(cardInfo(x).name)}"></a></div><div class="board-heading"><a href="${cardInfo(x).url}" data-link="${cardInfo(x).url}">${h(cardInfo(x).name)}</a><button data-action="board" data-key="${h(key(x))}" aria-label="从研究板移除">×</button></div><p>${h(cardInfo(x).sub)}</p><label>研究笔记<textarea data-note="${h(key(x))}" placeholder="这条参考对项目有什么价值？">${h(state.notesByKey[key(x)]||'')}</textarea></label></article>`).join('')}</div>`:`<div class="account-empty"><h2>研究板还是空的</h2><p>打开案例详情，选择“研究工作台”即可加入。</p><a href="/websites" data-link="/websites" class="primary-button">探索网站 ↗</a></div>`}</div>`;
+ return `<div class="shell utility-page">${topHeading('WORKSPACE','我的研究板','将设计参考整理为项目研究资料，笔记会保存到你的账号。')}${savedComparisons}<div class="board-tools"><span>${items.length} 个研究参考</span><button data-action="export-board" class="primary-button" ${!items.length?'disabled':''}>导出 Markdown ↗</button></div>${items.length?`<div class="board-grid">${items.map(x=>`<article class="board-item"><div class="board-image"><a href="${cardInfo(x).url}" data-link="${cardInfo(x).url}"><img loading="lazy" src="${img(entityImage(x))}" alt="${h(cardInfo(x).name)}"></a></div><div class="board-heading"><a href="${cardInfo(x).url}" data-link="${cardInfo(x).url}">${h(cardInfo(x).name)}</a><button data-action="board" data-key="${h(key(x))}" aria-label="从研究板移除">×</button></div><p>${h(cardInfo(x).sub)}</p><label>研究笔记<textarea data-note="${h(key(x))}" maxlength="2000" placeholder="这条参考对项目有什么价值？">${h(state.notesByKey[key(x)]||'')}</textarea><small class="board-note-status" data-note-status="${h(key(x))}" role="status">编辑后自动保存</small></label></article>`).join('')}</div>`:`<div class="account-empty"><h2>研究板还是空的</h2><p>打开案例详情，选择“研究工作台”即可加入。</p><a href="/websites" data-link="/websites" class="primary-button">探索网站 ↗</a></div>`}</div>`;
 }
 
 function notFound(){
@@ -894,8 +916,30 @@ function showOverlay(markup){overlay.hidden=false;overlay.innerHTML='<div class=
 function closeOverlay(){overlay.hidden=true;overlay.innerHTML='';document.body.classList.remove('modal-open')}
 function quickPreview(k){let x=byKey(k);if(!x)return;let info=cardInfo(x);showOverlay('<div class="preview-modal"><img src="'+img(x.screenshot_url)+'" alt="'+h(info.name)+'"><div><span class="eyebrow">QUICK REFERENCE</span><h2>'+h(info.name)+'</h2><p>'+h(info.sub)+'</p><p>'+h(x.summary||x.lesson||x.focus||'')+'</p><a class="primary-button" href="'+info.url+'" data-link="'+info.url+'">Open research profile ↗</a></div></div>')}
 function expandImage(){let x=currentScreens[currentScreen];if(!x)return;showOverlay('<div class="image-modal"><img src="'+img(x.url)+'" alt="'+h(x.label)+' screenshot"><div><strong>'+h(x.label)+'</strong><span>'+(currentScreen+1)+' / '+currentScreens.length+'</span><a href="'+h(x.source)+'" target="_blank" rel="noopener noreferrer">Original source ↗</a></div></div>')}
-function globalSearch(){showOverlay('<div class="search-modal"><h2>Search the library</h2><input id="global-search" type="search" placeholder="Company, industry, pattern, section…" aria-label="Search all references" autofocus><div id="global-matches"></div></div>');setTimeout(()=>$('#global-search')?.focus(),50)}
-function renderGlobalMatches(q){const target=$('#global-matches');if(!target)return;q=(q||'').toLowerCase().trim();if(!q){target.innerHTML='<p>Try “aerospace”, “manufacturing” or “product hero”.</p>';return}let a=state.sites.filter(s=>[s.name,s.sector,s.focus,s.summary].join(' ').toLowerCase().includes(q)).slice(0,5).map(s=>({label:s.name,sub:s.sector,url:pathSite(s)}));let b=state.modules.filter(m=>[m.title,m.category,m.lesson].join(' ').toLowerCase().includes(q)).slice(0,3).map(m=>({label:m.title,sub:'Section',url:pathModule(m)}));let c=state.patterns.filter(p=>[p.title,p.family,p.question].join(' ').toLowerCase().includes(q)).slice(0,3).map(p=>({label:p.title,sub:'Pattern',url:'/patterns/'+p.id}));let d=state.articles.filter(a=>[a.title,a.subtitle,...a.tags].join(' ').toLowerCase().includes(q)).slice(0,3).map(a=>({label:a.title,sub:'资讯文章',url:articleLink(a)}));target.innerHTML=[...a,...b,...c,...d].map(x=>'<a href="'+x.url+'" data-link="'+x.url+'"><strong>'+h(x.label)+'</strong><small>'+h(x.sub)+'</small></a>').join('')||'<p>No matches. Try another keyword.</p>'}
+function globalSearch(value=''){showOverlay('<div class="search-modal"><h2>搜索全部设计资源</h2><input id="global-search" type="search" placeholder="公司、行业、设计模式、研究文章…" aria-label="搜索全部资源" value="'+h(value)+'" autofocus><div id="global-matches" aria-live="polite"></div></div>');renderGlobalMatches(value);setTimeout(()=>$('#global-search')?.focus(),50)}
+function searchText(value){return String(value??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim()}
+function searchRank(q,label,fields){
+ const terms=searchText(q).split(' ').filter(Boolean);
+ if(!terms.length)return 0;
+ const title=searchText(label),hay=searchText([label,...fields].filter(Boolean).join(' '));
+ if(!terms.every(t=>hay.includes(t)))return 0;
+ return 1+terms.reduce((n,t)=>n+(title.includes(t)?3:0),0)+(title===searchText(q)?12:title.startsWith(searchText(q))?6:0);
+}
+function renderGlobalMatches(q){
+ const target=$('#global-matches');if(!target)return;
+ if(!searchText(q)){target.innerHTML='<p>试试“工业制造”、“RFQ”或“产品选型”。</p>';return}
+ const groups=[
+  ['网站案例',state.sites.map(s=>({label:s.name,sub:s.sector,url:pathSite(s),fields:[s.sector,s.focus,s.summary,s.visual_style,s.takeaway]}))],
+  ['页面模块',state.modules.map(m=>({label:m.title,sub:site(m.site_id)?.name||m.category,url:pathModule(m),fields:[m.category,m.lesson,m.summary,site(m.site_id)?.name]}))],
+  ['设计模式',state.patterns.map(p=>({label:p.title,sub:p.family,url:'/patterns/'+encodeURIComponent(p.id),fields:[p.family,p.question,p.principle,p.when]}))],
+  ['研究文章',state.articles.map(a=>({label:a.title,sub:articleCat(a.category)?.name||a.category,url:articleLink(a),fields:[a.subtitle,...(a.tags||[]),...(a.takeaways||[])]}))]
+ ];
+ target.innerHTML=groups.map(([label,items])=>{
+  const found=items.map(x=>({...x,rank:searchRank(q,x.label,x.fields)})).filter(x=>x.rank>0).sort((a,b)=>b.rank-a.rank||a.label.localeCompare(b.label));
+  return found.length?'<section class="global-result-group"><h3>'+h(label)+' <small>'+found.length+'</small></h3>'+found.slice(0,5).map(x=>'<a href="'+h(x.url)+'" data-link="'+h(x.url)+'"><strong>'+h(x.label)+'</strong><small>'+h(x.sub)+'</small></a>').join('')+'</section>':'';
+ }).join('')||'<p>没有匹配资源，请尝试其他关键词。</p>';
+}
+
 async function toggleIn(k,collection){
  if(!loggedIn()){
   state.pendingFavorite={key:k,collection};
@@ -915,7 +959,7 @@ async function toggleIn(k,collection){
   else notify(e.message);
  }
 }
-function exportBoard(){if(!state.board.length)return;let lines=['# B2B Atlas — Project reference brief','','Generated from your local design board.','','## References',''];state.board.forEach((k,i)=>{let x=byKey(k);if(!x)return;lines.push('### '+(i+1)+'. '+cardInfo(x).name,'','- Source: '+(x.url||cardInfo(x).url),'- Reference: '+cardInfo(x).sub,'- Observation: '+(x.lesson||x.takeaway||site(x.site_id)?.takeaway||''),'- Project note: '+(state.notesByKey[k]||''),'')});let a=document.createElement('a'),u=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown'}));a.href=u;a.download='b2b-atlas-research.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);notify('Research brief exported')}
+function exportBoard(){if(!state.board.length)return;let lines=['# B2B Atlas — Project reference brief','','Generated from your account research board.','','## References',''];state.board.forEach((k,i)=>{let x=byKey(k);if(!x)return;lines.push('### '+(i+1)+'. '+cardInfo(x).name,'','- Source: '+(x.url||cardInfo(x).url),'- Reference: '+cardInfo(x).sub,'- Observation: '+(x.lesson||x.takeaway||site(x.site_id)?.takeaway||''),'- Project note: '+(state.notesByKey[k]||''),'')});let a=document.createElement('a'),u=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown'}));a.href=u;a.download='b2b-atlas-research.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);notify('Research brief exported')}
 document.addEventListener('click',ev=>{
  const external=ev.target.closest('a[href]');
  if(external&&/^\/(websites|sections|patterns|insights)(\/|$)/.test(location.pathname)){
@@ -940,11 +984,11 @@ document.addEventListener('error',ev=>{
  visual.setAttribute('data-image-status','图片预览暂不可用');
 },true);
 document.addEventListener('change',ev=>{let t=ev.target;if(t.dataset.field)updateListing(t.dataset.field,t.value);if(t.dataset.folderAdd)folderAssign(t.value,t.dataset.folderAdd);if(t.id==='insights-sort'){setQuery('sort',t.value==='latest'?'':t.value);renderInsightResults()}});
-document.addEventListener('input',ev=>{let t=ev.target;if(t.id==='library-search'){clearTimeout(searchTimer);searchTimer=setTimeout(()=>updateListing('q',t.value),120);analyticsSearch(t.value)}else if(t.id==='global-search'){renderGlobalMatches(t.value);analyticsSearch(t.value)}else if(t.id==='insights-search'){setQuery('q',t.value);renderInsightResults();analyticsSearch(t.value)}else if(t.dataset.note){state.notesByKey[t.dataset.note]=t.value;clearTimeout(noteTimer);noteTimer=setTimeout(async()=>{if(!loggedIn())return;try{await api('/api/me/library/note',{method:'PATCH',body:JSON.stringify({key:t.dataset.note,note:t.value})})}catch(e){notify('笔记未保存：'+e.message)}},650)}});
-document.addEventListener('submit',ev=>{if(ev.target.id==='home-search'){ev.preventDefault();analyticsSearch(ev.target.elements.q.value.trim());go('/websites?q='+encodeURIComponent(ev.target.elements.q.value.trim()))}else if(ev.target.id==='auth-form'){ev.preventDefault();submitAuth(ev.target)}else if(ev.target.id==='password-request-form'||ev.target.id==='password-reset-form'){ev.preventDefault();submitRecovery(ev.target)}else if(ev.target.id==='profile-form'){ev.preventDefault();submitProfile(ev.target)}else if(ev.target.id==='password-form'){ev.preventDefault();submitPassword(ev.target)}else if(ev.target.id==='folder-create-form'){ev.preventDefault();saveFolder(ev.target)}else if(ev.target.id==='folder-edit-form'){ev.preventDefault();saveFolder(ev.target,true)}else if(ev.target.classList.contains('library-annotation-form')){ev.preventDefault();annotationSave(ev.target)}});
+document.addEventListener('input',ev=>{let t=ev.target;if(t.id==='library-search'){clearTimeout(searchTimer);searchTimer=setTimeout(()=>updateListing('q',t.value),120);analyticsSearch(t.value)}else if(t.id==='global-search'){renderGlobalMatches(t.value);analyticsSearch(t.value)}else if(t.id==='insights-search'){setQuery('q',t.value);renderInsightResults();analyticsSearch(t.value)}else if(t.dataset.note){queueBoardNote(t.dataset.note,t.value)}});
+document.addEventListener('submit',ev=>{if(ev.target.id==='home-search'){ev.preventDefault();analyticsSearch(ev.target.elements.q.value.trim());globalSearch(ev.target.elements.q.value.trim())}else if(ev.target.id==='auth-form'){ev.preventDefault();submitAuth(ev.target)}else if(ev.target.id==='password-request-form'||ev.target.id==='password-reset-form'){ev.preventDefault();submitRecovery(ev.target)}else if(ev.target.id==='profile-form'){ev.preventDefault();submitProfile(ev.target)}else if(ev.target.id==='password-form'){ev.preventDefault();submitPassword(ev.target)}else if(ev.target.id==='folder-create-form'){ev.preventDefault();saveFolder(ev.target)}else if(ev.target.id==='folder-edit-form'){ev.preventDefault();saveFolder(ev.target,true)}else if(ev.target.classList.contains('library-annotation-form')){ev.preventDefault();annotationSave(ev.target)}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){closeOverlay();$('#mobile-menu').hidden=true;$('.mobile-menu-button')?.setAttribute('aria-expanded','false')}else if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();globalSearch()}else if(ev.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&$('#library-search')){ev.preventDefault();$('#library-search').focus()}});
 window.addEventListener('popstate',()=>{render();analyticsPage();if(location.hash)requestAnimationFrame(scrollToCurrentHash);else window.scrollTo(0,0)});
 window.addEventListener('scroll',growthScroll,{passive:true});
-async function load(){try{let urls=['/api/source-library','/api/module-library','/assets/research.json','/assets/patterns.json','/assets/screenshot-palettes.json','/assets/articles.json?v=60'];let results=await Promise.all(urls.map(async(u,i)=>{let r=await fetch(u);if(!r.ok&&i<4)throw Error(u+' returned '+r.status);return r.ok?r.json():{}}));state.sites=results[0].sites||[];state.notes=results[0].notes||[];state.modules=results[1].modules||[];state.profiles=results[2]||{};state.patterns=results[3]||[];state.palettes=results[4]||{};state.articles=results[5]?.articles||[];state.articleCategories=results[5]?.categories||[];state.articleEditorialNotice=results[5]?.editorial_notice||'';await syncAuth();render();analyticsPage();if(location.hash)requestAnimationFrame(scrollToCurrentHash)}catch(err){console.error('B2B Atlas bootstrap',err);app.innerHTML='<div class="shell empty standalone"><h1>Library unavailable</h1><p>Unable to load the curated data right now. Refresh to retry.</p><button class="primary-button" onclick="location.reload()">Try again</button></div>'}}
+async function load(){try{let urls=['/api/source-library','/api/module-library','/assets/research.json','/assets/patterns.json','/assets/screenshot-palettes.json','/assets/articles.json'];let authTask=syncAuth();let results=await Promise.all(urls.map(async(u,i)=>{try{let r=await fetch(u);if(!r.ok)throw Error(u+' returned '+r.status);return await r.json()}catch(err){if(i===0||i===1||i===3||i===5)throw err;return {}}}));state.sites=results[0].sites||[];state.notes=results[0].notes||[];state.modules=results[1].modules||[];state.profiles=results[2]||{};state.patterns=results[3]||[];state.palettes=results[4]||{};state.articles=results[5]?.articles||[];state.articleCategories=results[5]?.categories||[];state.articleEditorialNotice=results[5]?.editorial_notice||'';await authTask;render();analyticsPage();if(location.hash)requestAnimationFrame(scrollToCurrentHash)}catch(err){console.error('B2B Atlas bootstrap',err);app.innerHTML='<div class="shell empty standalone"><h1>Library unavailable</h1><p>Unable to load the curated data right now. Refresh to retry.</p><button class="primary-button" onclick="location.reload()">Try again</button></div>'}}
 load();
 })();
