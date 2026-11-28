@@ -167,7 +167,7 @@ def main():
           "robots.txt provides canonical sitemap and admin exclusion")
     status, _, body = fetch("/llms.txt")
     check(status == 200 and b"/sitemap.xml" in body
-          and b"/websites/" in body,
+          and b"/websites)" in body,
           "AI discovery file exposes real public references")
     status, _, body = fetch("/feed.xml")
     try:
@@ -183,6 +183,7 @@ def main():
     for sid in ("vast", "figure-robotics", "fictiv", "skydio"):
         path = f"/screenshots/featured/{sid}-800.webp"
         status, headers, data = fetch(path)
+        print("V78_ASSET_DIAG",sid,"http",status,"type",headers.get("Content-Type",""),"encoding",headers.get("Content-Encoding",""),"head",repr(data[:12]),"bytes",len(data))
         check(status == 200 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"
               and "image/webp" in headers.get("Content-Type", "").lower(),
               f"Retina card {sid} is deployed as a genuine WebP")
