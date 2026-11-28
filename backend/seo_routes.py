@@ -307,6 +307,22 @@ def _linked_research(kind, entries, title, limit=8):
     return '<section><h2>'+safe(title,100)+'</h2><ul>'+''.join(links)+'</ul></section>'
 
 
+def citing_articles(collection,kind,slug,limit=6):
+    """V83: reverse links from explicit, public editorial references only."""
+    from app import seo_topics
+    result=[]
+    articles=collection.get("articles",{})
+    for aid,article in articles.items() if isinstance(articles,dict) else []:
+        if not isinstance(aid,str) or not _SLUG.fullmatch(aid) or not isinstance(article,dict):
+            continue
+        if kind=="article" and aid==slug:continue
+        refs=seo_topics.references(collection,article)
+        if any(k==kind and sid==slug for k,sid,_ in refs):
+            result.append((aid,article))
+    result.sort(key=lambda row:(str(row[1].get("published_at") or ""),row[0]),reverse=True)
+    return result[:limit]
+
+
 def public_prerender(path, record, collection):
     """Serve meaningful, escaped body text without relying on JavaScript execution.
 
@@ -434,6 +450,10 @@ def public_prerender(path, record, collection):
             out.append('<section aria-label="研究来源"><h2>参考资料与原始来源</h2>'
                        +'<p>资料链接供读者核对公开信息；案例观察不等于第三方性能验证。</p>'
                        +'<ul>'+''.join(links)+'</ul></section>')
+    reference_kind={"websites":"website","sections":"module","patterns":"pattern","insights":"article"}[kind]
+    if kind!="insights":
+        out.append(_linked_research("insights",citing_articles(collection,reference_kind,parts[1]),
+                                    "引用此资料的研究文章",limit=6))
     if kind=="insights":
         out.append('<p class="research-methodology-link"><a href="/methodology">研究方法与引用说明</a></p>')
     out.append('</article>'+nav+'</div>')
