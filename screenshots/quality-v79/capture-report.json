@@ -1,17 +1,17 @@
 {
-  "method": "Original official-site browser capture at 2x DPR; no generated images",
+  "method": "Original public company-domain browser capture at 2x DPR; may use an explicitly reported official homepage if the catalog page blocks access; no generated images",
   "results": [
     {
       "site": "molex",
       "url": "https://www.molex.com/en-us/products/industrial-solutions",
       "status": "not-captured",
-      "reason": "Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.molex.com/en-us/products/industrial-solutions\nCall log:\n  - navigating to \"https://www.molex.com/en-us/products/industrial-solutions\", waiting until \"domcontentloaded\"\n"
+      "reason": "https://www.molex.com/en-us/products/industrial-solutions: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.molex.com/en-us/products/industrial-solutions\", waiting until ; https://www.molex.com/en-us/: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.molex.com/en-us/\", waiting until \"domcontentloaded\"\n; https://www.molex.com/: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.molex.com/\", waiting until \"domcontentloaded\"\n"
     },
     {
       "site": "festo",
       "url": "https://www.festo.com/us/en/full-category-overview",
       "status": "not-captured",
-      "reason": "HTTP 403"
+      "reason": "https://www.festo.com/us/en/full-category-overview: HTTP 403; https://www.festo.com/us/en/: HTTP 403; https://www.festo.com/: HTTP 403"
     }
   ]
 }
