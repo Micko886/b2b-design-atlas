@@ -1,15 +1,1372 @@
 {
   "schema": "b2b-atlas-source-links-v80",
-  "checked_at": null,
-  "scope": "Original publicly curated links only; pending first real HTTP run",
-  "method": "No check has yet completed",
+  "checked_at": "2026-11-28T18:41:30.902539+00:00",
+  "scope": "Original publicly curated site/module URLs and explicit article links; excludes CMS overlay revisions",
+  "method": "One bounded unauthenticated HTTPS GET per URL (Range 0-4095), no browser or credentials",
   "summary": {
-    "total": 0,
-    "reachable": 0,
-    "restricted": 0,
+    "total": 120,
+    "reachable": 116,
+    "restricted": 3,
     "needs_review": 0,
-    "unknown": 0
+    "unknown": 1
   },
-  "results": [],
-  "note": "Pending GitHub Actions V80 check. Do not infer link availability from this bootstrap."
+  "results": [
+    {
+      "url": "https://azahner.com/",
+      "records": [
+        "module:zahner-detail",
+        "module:zahner-hero",
+        "site:zahner"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://biomason.com/",
+      "records": [
+        "module:biomason-detail",
+        "module:biomason-hero",
+        "site:biomason"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://bostondynamics.com/",
+      "records": [
+        "module:boston-dynamics-detail",
+        "module:boston-dynamics-hero",
+        "site:boston-dynamics"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://cly-del.com/",
+      "records": [
+        "module:cly-del-detail",
+        "module:cly-del-hero",
+        "site:cly-del"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://design1st.com/",
+      "records": [
+        "module:design1st-detail",
+        "module:design1st-hero",
+        "site:design1st"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://fathommfg.com/",
+      "records": [
+        "module:fathom-detail",
+        "module:fathom-hero",
+        "site:fathom"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://flex.com/",
+      "records": [
+        "module:flex-manufacturing-detail",
+        "module:flex-manufacturing-hero",
+        "site:flex-manufacturing"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://fluenceenergy.com/",
+      "records": [
+        "module:fluence-energy-detail",
+        "module:fluence-energy-hero",
+        "site:fluence-energy"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://formlabs.com/",
+      "records": [
+        "site:formlabs"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://formlabs.com/3d-printers/form-4/",
+      "records": [
+        "module:formlabs-form4-product"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://formlabs.com/applications/",
+      "records": [
+        "module:formlabs-application-story",
+        "module:formlabs-applications-hero"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://formlabs.com/industries/",
+      "records": [
+        "module:formlabs-industry-usecases"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://hexagon.com/company/divisions/manufacturing-intelligence",
+      "records": [
+        "site:hexagon"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://hexagon.com/company/divisions/manufacturing-intelligence/what-we-do",
+      "records": [
+        "module:hexagon-capability"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://kovohaken.cz/",
+      "records": [
+        "module:kovo-haken-detail",
+        "module:kovo-haken-hero",
+        "site:kovo-haken"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://layerdesign.com/",
+      "records": [
+        "module:layer-design-detail",
+        "module:layer-design-hero",
+        "site:layer-design"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://machinalabs.ai/",
+      "records": [
+        "module:machina-labs-detail",
+        "module:machina-labs-hero",
+        "site:machina-labs"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://magonsistemi.it/",
+      "records": [
+        "module:magon-sistemi-detail",
+        "module:magon-sistemi-hero",
+        "site:magon-sistemi"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://mercury.com/",
+      "records": [
+        "module:mercury-detail",
+        "module:mercury-hero",
+        "site:mercury"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://novantaphotonics.com/",
+      "records": [
+        "module:novanta-photonics-detail",
+        "module:novanta-photonics-hero",
+        "site:novanta-photonics"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": true,
+      "reason": "HTTP response succeeded (not content verified)",
+      "final_url": "https://novanta.com/precision-manufacturing/"
+    },
+    {
+      "url": "https://oneprom.ru/",
+      "records": [
+        "module:oneprom-detail",
+        "module:oneprom-hero",
+        "site:oneprom"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://quickparts.com/",
+      "records": [
+        "module:quickparts-detail",
+        "module:quickparts-hero",
+        "site:quickparts"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://ramp.com/",
+      "records": [
+        "module:ramp-detail",
+        "module:ramp-hero",
+        "site:ramp"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://retool.com/",
+      "records": [
+        "module:retool-detail",
+        "module:retool-hero",
+        "site:retool"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://terminal-industries.com/",
+      "records": [
+        "module:terminal-industries-detail",
+        "module:terminal-industries-hero",
+        "site:terminal-industries"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://vention.com/",
+      "records": [
+        "module:vention-detail",
+        "module:vention-hero",
+        "site:vention"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://vention.com/applications",
+      "records": [
+        "article:industry-automation-web-experience"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://vention.com/software/machine-builder",
+      "records": [
+        "article:industry-automation-web-experience"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://vention.com/software/manufacturing-automation-platform",
+      "records": [
+        "article:industry-automation-web-experience"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.3dsystems.com/",
+      "records": [
+        "module:3dsystems-detail",
+        "module:3dsystems-hero",
+        "site:3dsystems"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.aixtron.com/en",
+      "records": [
+        "module:aixtron-detail",
+        "module:aixtron-hero",
+        "site:aixtron"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.aixtron.com/en/products",
+      "records": [
+        "module:aixtron-deposition-products"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.arburg.com/en/product-world/",
+      "records": [
+        "module:arburg-product-family",
+        "site:arburg"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.beckhoff.com/en-us/",
+      "records": [
+        "module:beckhoff-detail",
+        "module:beckhoff-hero",
+        "site:beckhoff"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.beckhoff.com/en-us/products/automation/",
+      "records": [
+        "article:industry-automation-web-experience"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.caracol-am.com/",
+      "records": [
+        "module:caracol-am-detail",
+        "module:caracol-am-hero",
+        "site:caracol-am"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.carbon3d.com/",
+      "records": [
+        "module:carbon3d-detail",
+        "module:carbon3d-hero",
+        "site:carbon3d"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.celonis.com/",
+      "records": [
+        "module:celonis-detail",
+        "module:celonis-hero",
+        "site:celonis"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.cfs.energy/",
+      "records": [
+        "module:cfs-energy-detail",
+        "module:cfs-energy-hero",
+        "site:cfs-energy"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.cfs.energy/technology/",
+      "records": [
+        "module:cfs-energy-fusion-system"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.danfoss.com/en/",
+      "records": [
+        "module:danfoss-detail",
+        "module:danfoss-hero",
+        "site:danfoss"
+      ],
+      "status": "restricted",
+      "http_status": 403,
+      "redirected": false,
+      "reason": "External website rejected automated request"
+    },
+    {
+      "url": "https://www.datadoghq.com/",
+      "records": [
+        "module:datadog-detail",
+        "module:datadog-hero",
+        "site:datadog"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.eastman.com/en",
+      "records": [
+        "module:eastman-detail",
+        "module:eastman-hero",
+        "site:eastman"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.festo.com/us/en/full-category-overview",
+      "records": [
+        "site:festo"
+      ],
+      "status": "restricted",
+      "http_status": 403,
+      "redirected": false,
+      "reason": "External website rejected automated request"
+    },
+    {
+      "url": "https://www.fictiv.com/",
+      "records": [
+        "site:fictiv"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.fictiv.com/capabilities",
+      "records": [
+        "article:industry-manufacturing-web-experience",
+        "module:fictiv-capability-hero"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.fictiv.com/help/getting-a-quote/what-happens-after-i-request-an-exact-cnc-quote",
+      "records": [
+        "article:industry-manufacturing-web-experience"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.fictiv.com/help/getting-started/how-to-get-started-with-fictiv",
+      "records": [
+        "article:industry-manufacturing-web-experience"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.fictiv.com/why-choose-fictiv/how-it-works",
+      "records": [
+        "module:fictiv-process-intro",
+        "module:fictiv-process-stages"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.figure.ai/",
+      "records": [
+        "module:figure-robotics-detail",
+        "module:figure-robotics-hero",
+        "site:figure-robotics"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.figure.ai/figure",
+      "records": [
+        "article:industry-robotics-web-experience",
+        "module:figure-robotics-figure-03"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.figure.ai/news/f-03-at-bmw",
+      "records": [
+        "article:industry-robotics-web-experience"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.figure.ai/news/introducing-figure-03?id=Figure03",
+      "records": [
+        "article:industry-robotics-web-experience"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.flexport.com/",
+      "records": [
+        "module:flexport-detail",
+        "module:flexport-hero",
+        "site:flexport"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.fourkites.ai/",
+      "records": [
+        "module:fourkites-detail",
+        "module:fourkites-hero",
+        "site:fourkites"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.freightos.com/",
+      "records": [
+        "module:freightos-detail",
+        "module:freightos-hero",
+        "site:freightos"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.gehealthcare.com/",
+      "records": [
+        "module:ge-healthcare-detail",
+        "module:ge-healthcare-hero",
+        "site:ge-healthcare"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": true,
+      "reason": "HTTP response succeeded (not content verified)",
+      "final_url": "https://www.gehealthcare.com/en-us"
+    },
+    {
+      "url": "https://www.gensler.com/",
+      "records": [
+        "site:gensler"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.gensler.com/projects",
+      "records": [
+        "module:gensler-project-gallery"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.gevernova.com/",
+      "records": [
+        "module:ge-vernova-detail",
+        "module:ge-vernova-hero",
+        "site:ge-vernova"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.hadrian.co/",
+      "records": [
+        "module:hadrian-detail",
+        "module:hadrian-hero",
+        "site:hadrian"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.hatch.com/",
+      "records": [
+        "module:hatch-detail",
+        "module:hatch-hero",
+        "site:hatch"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.helionenergy.com/",
+      "records": [
+        "module:helion-detail",
+        "module:helion-hero",
+        "site:helion"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.helionenergy.com/technology",
+      "records": [
+        "module:helion-fusion-technology"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.hilti.com/",
+      "records": [
+        "module:hilti-detail",
+        "module:hilti-hero",
+        "site:hilti"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.hitachienergy.com/",
+      "records": [
+        "module:hitachi-energy-detail",
+        "module:hitachi-energy-hero",
+        "site:hitachi-energy"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.ideo.com/",
+      "records": [
+        "module:ideo-detail",
+        "module:ideo-hero",
+        "site:ideo"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.ifm.com/us/en",
+      "records": [
+        "module:ifm-detail",
+        "module:ifm-hero",
+        "site:ifm"
+      ],
+      "status": "restricted",
+      "http_status": 403,
+      "redirected": false,
+      "reason": "External website rejected automated request"
+    },
+    {
+      "url": "https://www.igus.com/",
+      "records": [
+        "site:igus"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.igus.com/company/all-products",
+      "records": [
+        "module:igus-product-family"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.intrepidautomation.com/",
+      "records": [
+        "module:intrepid-automation-detail",
+        "module:intrepid-automation-hero",
+        "site:intrepid-automation"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.jabil.com/",
+      "records": [
+        "module:jabil-detail",
+        "module:jabil-hero",
+        "site:jabil"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.keyence.com/",
+      "records": [
+        "module:keyence-detail",
+        "module:keyence-hero",
+        "site:keyence"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.kuka.com/en-us/products",
+      "records": [
+        "site:kuka"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/",
+      "records": [
+        "module:kuka-robot-hero"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.kvadrat.dk/en/",
+      "records": [
+        "module:kvadrat-detail",
+        "module:kvadrat-hero",
+        "site:kvadrat"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.kvadrat.dk/en/products",
+      "records": [
+        "module:kvadrat-textile-products"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.lumafield.com/",
+      "records": [
+        "module:lumafield-detail",
+        "module:lumafield-hero",
+        "site:lumafield"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.materialise.com/en",
+      "records": [
+        "module:materialise-detail",
+        "module:materialise-hero",
+        "site:materialise"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.mcmaster.com/",
+      "records": [
+        "module:mcmaster-carr-hero",
+        "site:mcmaster-carr"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.medtronic.com/us-en/index.html",
+      "records": [
+        "module:medtronic-detail",
+        "module:medtronic-hero",
+        "site:medtronic"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.molex.com/en-us/products/industrial-solutions",
+      "records": [
+        "site:molex"
+      ],
+      "status": "unknown",
+      "http_status": null,
+      "redirected": false,
+      "reason": "TimeoutError: The read operation timed out"
+    },
+    {
+      "url": "https://www.onshape.com/en/",
+      "records": [
+        "module:onshape-detail",
+        "module:onshape-hero",
+        "site:onshape"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.oshcut.com/",
+      "records": [
+        "module:oshcut-detail",
+        "module:oshcut-hero",
+        "site:oshcut"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.primapower.com/en",
+      "records": [
+        "module:prima-power-detail",
+        "module:prima-power-hero",
+        "site:prima-power"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.primapower.com/en/technologies/automation-and-robotics",
+      "records": [
+        "module:prima-power-automation-robotics"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.primapower.com/en/technologies/systems/automated-manufacturing-lines",
+      "records": [
+        "module:prima-power-production-lines"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.project44.com/",
+      "records": [
+        "module:project44-detail",
+        "module:project44-hero",
+        "site:project44"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.protolabs.com/",
+      "records": [
+        "site:protolabs"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.protolabs.com/services/",
+      "records": [
+        "module:protolabs-service-grid",
+        "module:protolabs-service-intro"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.ptc.com/en",
+      "records": [
+        "module:ptc-detail",
+        "module:ptc-hero",
+        "site:ptc"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.rosler.com/en",
+      "records": [
+        "site:rosler"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.rosler.com/en/",
+      "records": [
+        "module:rosler-hero"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": true,
+      "reason": "HTTP response succeeded (not content verified)",
+      "final_url": "https://www.rosler.com/en"
+    },
+    {
+      "url": "https://www.rosler.com/en/products/mass-finishing",
+      "records": [
+        "module:rosler-mass-finishing"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.sandvik.coromant.com/",
+      "records": [
+        "module:sandvik-product-launch",
+        "site:sandvik-coromant"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.saronic.com/",
+      "records": [
+        "module:saronic-detail",
+        "module:saronic-hero",
+        "site:saronic"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.saronic.com/vessels",
+      "records": [
+        "module:saronic-autonomous-vessels"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.se.com/us/en/",
+      "records": [
+        "module:schneider-electric-detail",
+        "module:schneider-electric-hero",
+        "site:schneider-electric"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.sgwdesignworks.com/",
+      "records": [
+        "module:sgw-designworks-detail",
+        "module:sgw-designworks-hero",
+        "site:sgw-designworks"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.shipbob.com/",
+      "records": [
+        "module:shipbob-detail",
+        "module:shipbob-hero",
+        "site:shipbob"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.sick.com/us/en/",
+      "records": [
+        "module:sick-detail",
+        "module:sick-hero",
+        "site:sick"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": true,
+      "reason": "HTTP response succeeded (not content verified)",
+      "final_url": "https://www.sick.com/us/en"
+    },
+    {
+      "url": "https://www.siemens-healthineers.com/",
+      "records": [
+        "module:siemens-healthineers-detail",
+        "module:siemens-healthineers-hero",
+        "site:siemens-healthineers"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.skydio.com/",
+      "records": [
+        "module:skydio-detail",
+        "module:skydio-hero",
+        "site:skydio"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.skydio.com/products",
+      "records": [
+        "article:industry-robotics-web-experience",
+        "module:skydio-drone-products"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.skydio.com/skydio-autonomy",
+      "records": [
+        "article:industry-robotics-web-experience"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.snohetta.com/",
+      "records": [
+        "module:snohetta-detail",
+        "module:snohetta-hero",
+        "site:snohetta"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.snohetta.com/disciplines/architecture",
+      "records": [
+        "module:snohetta-architecture-discipline"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.snohetta.com/projects/",
+      "records": [
+        "module:snohetta-architecture-projects"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.sopous.com/",
+      "records": [
+        "module:sopo-detail",
+        "module:sopo-hero",
+        "site:sopo"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.stratasys.com/en/",
+      "records": [
+        "module:stratasys-detail",
+        "module:stratasys-hero",
+        "site:stratasys"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.studiored.com/",
+      "records": [
+        "module:studiored-detail",
+        "module:studiored-hero",
+        "site:studiored"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.tekna.it/en/home",
+      "records": [
+        "module:tekna-machines-detail",
+        "module:tekna-machines-hero",
+        "site:tekna-machines"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.tekna.it/en/products-range",
+      "records": [
+        "module:tekna-machines-cnc-range"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.universal-robots.com/",
+      "records": [
+        "module:universal-robots-detail",
+        "module:universal-robots-hero",
+        "site:universal-robots"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.vastspace.com/",
+      "records": [
+        "module:vast-detail",
+        "module:vast-hero",
+        "site:vast"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.vestas.com/en",
+      "records": [
+        "module:vestas-detail",
+        "module:vestas-hero",
+        "site:vestas"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.weerg.com/",
+      "records": [
+        "module:weerg-detail",
+        "module:weerg-hero",
+        "site:weerg"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.xometry.com/capabilities/",
+      "records": [
+        "module:xometry-capabilities",
+        "site:xometry"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.xometry.com/capabilities/3d-printing-service/",
+      "records": [
+        "module:xometry-3d-printing-service"
+      ],
+      "status": "reachable",
+      "http_status": 200,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    },
+    {
+      "url": "https://www.xometry.com/capabilities/cnc-machining-service/",
+      "records": [
+        "module:xometry-rfq-first"
+      ],
+      "status": "reachable",
+      "http_status": 206,
+      "redirected": false,
+      "reason": "HTTP response succeeded (not content verified)"
+    }
+  ],
+  "note": "403/429/CAPTCHA indicate restricted automated access, not a dead website. 404/410 are candidates for manual review, not automatic URL deletion. A 2xx response does not prove source facts or search-engine indexing."
 }
