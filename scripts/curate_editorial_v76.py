@@ -88,6 +88,99 @@ MODULES_EDIT={
   "产品系列应承担粗筛，具体规格与配置需到对应设备页面核实，不应从系列示意图推断能力。")
 }
 
+MODULE_TRANSLATIONS_EN={
+  "skydio-drone-products": {
+    "title": "Autonomous drone portfolio",
+    "summary": "Skydio's official product list is a useful study in autonomous drone model navigation. Distinguish hardware models, business applications, supporting software and specific technical documentation. Check whether product cards help visitors narrow their choices rather than treating every model as interchangeable.",
+    "lesson": "Follow model links to applications and technical documentation. Images alone cannot establish flight performance or deployment scope."
+  },
+  "figure-robotics-figure-03": {
+    "title": "Figure humanoid hardware",
+    "summary": "Figure's humanoid robot product information provides a hardware presentation study. Examine product form, capability descriptions, demonstrations and verifiable technical information separately; distinguish visible hardware from operational capabilities requiring further evidence.",
+    "lesson": "Close-ups explain form and components; autonomy, speed and deployment outcomes require explicit official technical documentation."
+  },
+  "tekna-machines-cnc-range": {
+    "title": "CNC machining range comparison",
+    "summary": "Tekna's CNC equipment range is a study in model discoverability. Compare product-family categorization, process guidance and routes to detailed specifications, recording which facts require visiting individual model pages.",
+    "lesson": "Help visitors identify suitable families before model specifications; images cannot establish machining accuracy or production capacity."
+  },
+  "aixtron-deposition-products": {
+    "title": "Semiconductor deposition portfolio",
+    "summary": "AIXTRON's product catalogue organizes semiconductor deposition equipment by technology family. Buyers can identify categories before reviewing applicable processes, system scope and detailed official product information.",
+    "lesson": "Separate technology category, equipment family and further documentation; do not replace selection evidence with unverified performance figures."
+  },
+  "formlabs-form4-product": {
+    "title": "High-end 3D printer product detail",
+    "summary": "The Formlabs Form 4 page is a study in equipment landing pages that connect product form, applications, material options and technical documentation into a continuous reading path. Distinguish visual presentation from official specifications.",
+    "lesson": "Label the overview, applicable materials, equipment specifications and inquiry channels separately; do not repeat precision or speed figures without sources."
+  },
+  "saronic-autonomous-vessels": {
+    "title": "Autonomous vessel families",
+    "summary": "Saronic's autonomous vessel range illustrates how large hardware products can be organized into comparable families. Examine use cases, configuration differences and links to details rather than judging visual impact alone.",
+    "lesson": "Clarify dimensions of difference before comparing products. Images cannot verify range, autonomy levels or delivery history."
+  },
+  "prima-power-automation-robotics": {
+    "title": "Sheet metal automation solutions",
+    "summary": "Prima Power's automation and robotics content offers an entry point to study equipment, production lines and related processes. Observe how individual machines, handling and automation stages form an understandable workflow.",
+    "lesson": "Explain solutions through process and system relationships. Verify capacity, materials and equipment compatibility against official specifications."
+  },
+  "helion-fusion-technology": {
+    "title": "Fusion technology explanation",
+    "summary": "Helion's fusion technology page is a study in explaining complex scientific topics. Examine the sequence of diagrams, concepts, technical processes and research progress, separating principles from R&D results that require external evidence.",
+    "lesson": "Distinguish scientific illustrations from verified results. Aspirations and illustrations do not establish commercial deployment."
+  },
+  "kvadrat-textile-products": {
+    "title": "Commercial textile material library",
+    "summary": "Kvadrat's textile catalogue illustrates different discovery needs. Distinguish visual exploration of texture and color, collection categorization, and links to material specifications and project applications.",
+    "lesson": "Use imagery to communicate material qualities, while selection relies on model, intended use and official technical information."
+  },
+  "snohetta-architecture-projects": {
+    "title": "Architecture project directory",
+    "summary": "Snøhetta's architecture directory is a study in project-led navigation. Compare how thumbnails, names, categories and detail links work together, rather than grouping distinct projects solely by visual style.",
+    "lesson": "Project imagery supports discovery; professional research should also examine context, design constraints and published project information."
+  },
+  "xometry-3d-printing-service": {
+    "title": "Instant quoting with process proof",
+    "summary": "Xometry's 3D printing service page is useful for studying the relationship between process explanations and quotation entry. Identify available processes, materials and design constraints before examining when quotation appears and which files visitors should prepare.",
+    "lesson": "Explain manufacturing inputs in the conversion path. A quotation entry does not establish that an immediate or fixed quote is available."
+  },
+  "rosler-mass-finishing": {
+    "title": "Surface finishing machine catalog",
+    "summary": "Rösler's surface-finishing equipment catalogue illustrates industrial equipment categorization. Visitors need to navigate from a finishing task to equipment categories, process suitability and machine documentation; imagery provides identification cues only.",
+    "lesson": "Organize product families by manufacturing needs and link verifiable parameters instead of making vague claims about results."
+  },
+  "cfs-energy-fusion-system": {
+    "title": "Fusion tokamak systems",
+    "summary": "Commonwealth Fusion Systems' fusion technology page is a study in explaining complex engineering systems. Compare equipment and magnet imagery, explanations of system components and the presentation of technical progress.",
+    "lesson": "Separate engineering form, principles and milestones. Large equipment imagery cannot substitute for experimental verification."
+  },
+  "prima-power-production-lines": {
+    "title": "Automated manufacturing line journey",
+    "summary": "Prima Power's automated production-line content supports research into the narrative from equipment to complete production processes. Examine whether process stages, material handling and integration points have a comprehensible sequence.",
+    "lesson": "Use stages to explain dependencies and system components rather than filling the page with unsourced cycle-time or output figures."
+  },
+  "fictiv-process-stages": {
+    "title": "Four-stage production flow",
+    "summary": "Fictiv's staged production explanation presents digital manufacturing from initial technical documentation to factory execution, with several confirmation points. This module studies how a complex service is divided into understandable steps.",
+    "lesson": "Check each stage's inputs, collaborative responsibilities and next action. Limit conclusions to the captured portion and do not infer unshown workflow details."
+  },
+  "xometry-rfq-first": {
+    "title": "Quote-first service hero",
+    "summary": "Xometry's CNC manufacturing service page offers a study in presenting quotation entry alongside process information. Observe how visitors can submit project requirements while reviewing capabilities, and where material and specification requirements are explained.",
+    "lesson": "Place the action and technical conditions in the same decision context; a quotation entry is not a promise of quotation results."
+  },
+  "hexagon-capability": {
+    "title": "Engineering capabilities",
+    "summary": "Hexagon's manufacturing intelligence capabilities page illustrates a portfolio spanning software and hardware. Trace relationships between product development, manufacturing and quality rather than relying on company-level capability slogans.",
+    "lesson": "Organize technical modules around manufacturing workflows and buyer tasks. Connect each capability to specific products or official explanations."
+  },
+  "arburg-product-family": {
+    "title": "Machine range introduction",
+    "summary": "ARBURG's product world presents machines, robots and related manufacturing technologies. Start with equipment families, then compare model entry points, applicable tasks, detailed parameters and support information.",
+    "lesson": "Use product families for initial filtering; verify specifications and configurations on individual equipment pages, not family illustrations."
+  }
+}
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 def write(path,data):
@@ -112,6 +205,10 @@ def main():
         assert summary.strip()!=title.strip(),mid
         row["summary"]=summary
         row["lesson"]=lesson
+        translation=MODULE_TRANSLATIONS_EN[mid]
+        assert translation["title"]==title
+        row["source_locale"]="zh"
+        row["translations"]={"en":translation}
         if mid in notes:
             assert notes[mid]["site_id"]==sid,mid
             notes[mid]["summary"]=summary
