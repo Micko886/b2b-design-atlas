@@ -1730,7 +1730,142 @@
       "published_at": "2026-11-29",
       "updated_at": "2026-11-29",
       "author": "B2B Atlas 编辑部",
-      "featured": false
+      "featured": false,
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Designing technical resource and download centers for industrial B2B websites",
+          "subtitle": "Help engineers locate the right documents, from download entry points to traceable versions.",
+          "seo_title": "Industrial B2B technical resource centers: model selection, versions and navigation",
+          "seo_description": "A design framework for organizing technical documents by model, purpose, language and version, connecting product pages with downloads and validating resource-center tasks.",
+          "tags": [
+            "Technical documentation",
+            "Download center",
+            "Industrial websites",
+            "Document navigation"
+          ],
+          "takeaways": [
+            "Organize resources around selection tasks, not internal folders",
+            "Show model, language, version, format and applicability before download",
+            "Connect product pages and resources in both directions; identify obsolete files"
+          ],
+          "sections": [
+            {
+              "title": "1. A technical resource center is more than a PDF repository",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Engineers usually seek documents with specific goals: confirming installation dimensions, selecting compatible components, preparing technical reviews or checking maintenance requirements. An undifferentiated PDF list transfers categorization work to visitors. Start with product or task, then narrow by document type."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The collected Prima Power automation and robotics and automated production-line modules, together with the Beckhoff case, offer entry points for studying complex product categorization and document context. These are reusable design recommendations; not all current download functions or document versions on those websites have been verified."
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Prima Power automation and robotics",
+                  "url": "https://www.primapower.com/en/technologies/automation-and-robotics"
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Beckhoff website",
+                  "url": "https://www.beckhoff.com/en-us/"
+                }
+              ]
+            },
+            {
+              "title": "2. Establish a searchable document information model",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Give each public resource a stable identifier linked to a family or specific model. Avoid names consisting solely of internal file numbers; explain what question a document answers before download. Distinguish selection catalogues, datasheets, installation guides, operating manuals and maintenance resources instead of conflating marketing brochures and technical constraints."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Information field",
+                      "Question it answers"
+                    ],
+                    [
+                      "Document name and type",
+                      "Is this the specification sheet or installation guide I need?"
+                    ],
+                    [
+                      "Product family and applicable model",
+                      "Does the document apply to this equipment?"
+                    ],
+                    [
+                      "Language, format and file size",
+                      "Can I read, open and share it?"
+                    ],
+                    [
+                      "Version, release date and status",
+                      "Is it still applicable to the current version?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "3. Place downloads within product evaluation paths",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A global resource center suits visitors who know a filename or model; a product page supports people still evaluating solutions. Offer model-specific documents after key specifications, link download results back to the product and retain the selected model as a filter."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Public selection resources should be directly accessible. For genuinely restricted maintenance documents, customer project files or licensed materials, explain permissions and application steps. Do not force every otherwise public basic specification behind a lead-generation form."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Product page: show documents relevant to the current model",
+                    "Resource center: filter by model, type and language",
+                    "Document detail: show purpose, applicability, version and download action"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "4. Handle version changes and unconfirmed documents",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Document maintainers should confirm version numbers, actual publication dates and product applicability. For replaced documents, prioritize a link to the current version. If older versions remain relevant to installed equipment, label them as historical and state their applicability instead of silently replacing files. Mark unknown dates as unconfirmed; do not equate upload dates with release dates."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "For public indexable resources, use concise HTML descriptions with readable purposes and product links, not duplicate pages containing only download buttons. Retain access controls for protected files; robots.txt is not a security mechanism."
+                }
+              ]
+            },
+            {
+              "title": "5. Validate resource centers with three tasks",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Review using actual models rather than blank demo data. Record the starting point, when version or applicability becomes apparent, and whether visitors can return to the product page. These are proposed acceptance tasks, not claims that reference websites have been tested."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Find a specification sheet in an appropriate language for a known model and confirm its version",
+                    "Locate installation documents from a product page and identify applicable models before download",
+                    "Find a superseded document and identify its replacement or historical applicability"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Resource centers reduce uncertainty in selection and communication. Improvements in inquiry or support efficiency should be assessed using actual task completion and business data after launch."
+                }
+              ]
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "industrial-product-model-comparison",
@@ -1912,7 +2047,151 @@
       "published_at": "2026-11-29",
       "updated_at": "2026-11-29",
       "author": "B2B Atlas 编辑部",
-      "featured": false
+      "featured": false,
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Designing industrial product model comparisons: from specification tables to selection decisions",
+          "subtitle": "Help procurement and engineering teams understand model differences, not merely display specifications side by side.",
+          "seo_title": "Industrial product comparison design: specifications, applicability and B2B selection",
+          "seo_description": "A reusable model-comparison framework covering equipment families, units, meaningful differences, applicability, mobile design and acceptance tasks using ARBURG and Tekna references.",
+          "tags": [
+            "Product comparison",
+            "Industrial selection",
+            "Specification tables",
+            "B2B product pages"
+          ],
+          "takeaways": [
+            "Confirm models are comparable before organizing common technical dimensions",
+            "Separate mandatory constraints, meaningful differences and unknown information",
+            "Connect comparison results to model details, documents and technical consultation"
+          ],
+          "sections": [
+            {
+              "title": "1. Distinguish product families before comparing models",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Industrial buyers need to compare suitability for a task, not simply identify the largest numbers. Differences in equipment type, workpiece, installation environment or system compatibility may make two products unsuitable for a common table. Offer comparison within a family or an explicitly comparable set."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The collected ARBURG product-family and Tekna CNC range modules are references for establishing classification before model selection. The following recommendations do not claim these websites implement the described comparison features."
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · ARBURG product world",
+                  "url": "https://www.arburg.com/en/product-world/"
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Tekna product range",
+                  "url": "https://www.tekna.it/en/products-range"
+                }
+              ]
+            },
+            {
+              "title": "2. Establish interpretable comparison criteria",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A comparison table is not a mechanical listing of all fields. Align parameter definitions, test conditions and units, then order information around the procurement decision. Equipment selection may start with processing scope and installation constraints before capacity, interfaces, maintenance and documentation. These illustrative fields do not contain actual company product specifications."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Comparison dimension",
+                      "Evidence to display"
+                    ],
+                    [
+                      "Basic fit",
+                      "Applicable materials, tasks or process scope"
+                    ],
+                    [
+                      "Technical constraints",
+                      "Dimensions, environment, interfaces and prerequisites"
+                    ],
+                    [
+                      "Capability differences",
+                      "Parameters using common definitions, units and test conditions"
+                    ],
+                    [
+                      "Implementation and support",
+                      "Installation requirements, accessories and documentation"
+                    ],
+                    [
+                      "Next action",
+                      "Model detail, technical consultation or RFQ entry"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Distinguish unavailable, unconfirmed and inapplicable values. Do not replace missing values with zero or rank numbers measured under different test conditions directly."
+                }
+              ]
+            },
+            {
+              "title": "3. Highlight meaningful differences, not winners",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Let users browse all parameters and optionally show only differences. For mandatory constraints such as space, compatibility and materials, allow buyers to record their requirements; do not claim automated matching determines final selection until rules and data have been validated."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Identical rows may be collapsed, but critical constraints should remain visible. Color cues need text or icons; difference highlighting must not obscure units, notes or source links."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Standardize field names and measurement units",
+                    "Label inapplicable and unverified information",
+                    "Provide footnotes or original documentation for conditional performance figures"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "4. Design usable desktop and mobile comparisons",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "On desktop, pinned parameter columns and model headings preserve context during horizontal browsing. On mobile, reduce the number of simultaneous models and use clear groups or horizontal scrolling, always retaining the model associated with each value. Avoid fragmented cards that obscure relationships."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Allow users to remove models, return to filtered results or share public comparison conditions. Shared links must not expose private project requirements, contact information or signed-in research records. Personal comparisons remain account-protected."
+                }
+              ]
+            },
+            {
+              "title": "5. Connect comparison results to next actions",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "When a model appears suitable, provide direct routes to its detail page, technical documents or consultation. If differences depend on actual operating conditions, explain the inputs required for consultation rather than showing only a generic contact button."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Select two models in a family and check field, unit and note alignment",
+                    "Verify model names and constraints remain identifiable on mobile",
+                    "Follow a key difference to model details and the relevant documentation",
+                    "Simulate unknown or inapplicable parameters and check for misleading recommendations"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "These are design acceptance tasks, not actual equipment selection, and do not replace confirmation of technical conditions by suppliers and engineering teams."
+                }
+              ]
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "industrial-quote-price-transparency",
