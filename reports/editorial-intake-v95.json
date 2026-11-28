@@ -33,7 +33,7 @@
           "task": "机器人详情、能力叙述与规格路径"
         }
       ],
-      "status": "capture_pending",
+      "status": "consent_overlay_review_required",
       "screenshot": null,
       "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
     },
@@ -71,9 +71,33 @@
           "task": "案例目录、客户成果来源与过滤"
         }
       ],
-      "status": "capture_pending",
-      "screenshot": null,
-      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+      "status": "page_reviewed",
+      "screenshot": "/screenshots/sites/instrumental.webp",
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked",
+      "capture": {
+        "actual_url": "https://instrumental.com/",
+        "captured_at": "2026-11-28T20:28:52.886436+00:00",
+        "viewport": {
+          "width": 1600,
+          "height": 1000,
+          "device_pixel_ratio": 1
+        },
+        "image": {
+          "width": 1600,
+          "height": 1000,
+          "format": "WEBP",
+          "sha256": "83dfdc5e4611facadfa0a5f7e5c2b9e2716264cfcfa396aa14ad0ed1127b0712",
+          "git_blob": "a93d93486c4fb64ebffd022173d648f168dc5756"
+        },
+        "alt_text": "Instrumental 首页：深灰背景、左侧制造软件价值主张、绿色专家咨询按钮和右侧线框图形",
+        "crop_px": [
+          0,
+          80,
+          1584,
+          928
+        ],
+        "workflow_run": 46186556296
+      }
     },
     {
       "id": "sendcutsend",
@@ -121,7 +145,15 @@
           "bottom": 940
         },
         "workflow_run": 46186192252
-      }
+      },
+      "reviewed_additional_pages": [
+        {
+          "url": "https://sendcutsend.com/services/sheet-cutting/",
+          "path": "/screenshots/research/sendcutsend-sheet-cutting.webp",
+          "sha256": "b43dc31968f1cc135338c43d24676fc2bc7ac952081a670a90d20e8dcdc81432",
+          "workflow_run": 46186556296
+        }
+      ]
     },
     {
       "id": "relativity-space",
@@ -199,9 +231,33 @@
           "task": "案例分类与资料检索路径"
         }
       ],
-      "status": "capture_pending",
-      "screenshot": null,
-      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+      "status": "page_reviewed",
+      "screenshot": "/screenshots/sites/robotiq.webp",
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked",
+      "capture": {
+        "actual_url": "https://robotiq.com/resource-center",
+        "captured_at": "2026-11-28T20:29:39.288263+00:00",
+        "viewport": {
+          "width": 1600,
+          "height": 1000,
+          "device_pixel_ratio": 1
+        },
+        "image": {
+          "width": 1600,
+          "height": 1000,
+          "format": "WEBP",
+          "sha256": "40b898fef569d24b76838b4bc5b3e28660afd511c381f0e3b560399287225a90",
+          "git_blob": "710bf437ae4ab49dda5c5844bc374aecca01b422"
+        },
+        "alt_text": "Robotiq 资源中心：真空抓取设备场景、案例与电子书入口以及蓝色栏目条",
+        "crop_px": [
+          0,
+          118,
+          1584,
+          727
+        ],
+        "workflow_run": 46186556296
+      }
     }
   ]
 }

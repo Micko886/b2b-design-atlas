@@ -48,6 +48,11 @@ def encode_capture(raw,width,height):
         image.convert("RGB").save(output,format="WEBP",quality=90,method=6)
         return output.getvalue(),image.size
 
+def is_browser_error(title,body):
+    if not title.strip() or re.search(r"access denied|just a moment|captcha|verify you are human|403 forbidden|404 not found",title,re.I):
+        return True
+    return bool(re.search(r"ERR_[A-Z0-9_]+|This site can.t be reached|This webpage is not available",body[:1500],re.I))
+
 def capture(candidate,index,destination):
     from selenium import webdriver
     from selenium.webdriver.chrome.service import Service
@@ -86,7 +91,7 @@ def capture(candidate,index,destination):
             if host(final)!=host(page["url"]):
                 raise ValueError("Redirect left the reviewed domain")
             title=driver.title
-            if not title.strip() or re.search(r"access denied|just a moment|captcha|verify you are human|403 forbidden|404 not found",title,re.I):
+            if is_browser_error(title,driver.execute_script("return document.body?.innerText || ''")):
                 raise ValueError("Possible blocked or error page; no capture accepted")
             viewport=driver.execute_script("return [innerWidth,innerHeight,devicePixelRatio]")
             if viewport[0]<1440 or viewport[1]<900:

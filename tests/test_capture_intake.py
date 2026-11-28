@@ -7,7 +7,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
-from capture_intake import INTAKE, candidate_page, encode_capture, host
+from capture_intake import INTAKE, candidate_page, encode_capture, host, is_browser_error
 
 class CaptureIntakeTests(unittest.TestCase):
     def test_all_intake_pages_are_reviewed_same_domain(self):
@@ -26,6 +26,11 @@ class CaptureIntakeTests(unittest.TestCase):
         for value in ("http://example.com","https://user@example.com","file:///tmp/image","https://"):
             with self.subTest(value=value):
                 self.assertRaises(ValueError,host,value)
+
+    def test_browser_error_with_domain_title_is_rejected(self):
+        self.assertTrue(is_browser_error("www.molex.com","This site can’t be reached\nERR_HTTP2_PROTOCOL_ERROR"))
+        self.assertTrue(is_browser_error("Access denied",""))
+        self.assertFalse(is_browser_error("Instrumental | Manufacturing Acceleration Platform","Manufacturing acceleration for complex electronics"))
 
     @staticmethod
     def png(width,height):

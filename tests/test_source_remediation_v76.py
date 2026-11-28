@@ -62,8 +62,8 @@ class EditorialSourcesV76(unittest.TestCase):
                 self.assertEqual(self.notes[mid]["lesson"],lesson)
 
     def test_existing_catalog_counts_and_relationships_stay_intact(self):
-        self.assertGreaterEqual(len(self.sites),86)
-        self.assertGreaterEqual(len(self.modules),176)
+        self.assertGreaterEqual(len(self.sites),88)
+        self.assertGreaterEqual(len(self.modules),179)
         self.assertGreaterEqual(len(self.public["patterns"]),22)
         self.assertGreaterEqual(len(self.public["articles"]),13)
         self.assertEqual(len(self.by_id),len(self.modules))
@@ -122,6 +122,33 @@ class EditorialSourcesV76(unittest.TestCase):
             body=seo_routes.public_prerender(path,record,self.public)
             self.assertIn(row["screenshot_url"],body)
             self.assertIn("/insights/industrial-quote-price-transparency",body)
+
+    def test_v96_reviewed_batch_assets_and_public_routes(self):
+        import hashlib
+        from PIL import Image
+        from app import cms_routes
+        batch=json.loads((curate.BASE/"reports"/"reviewed-captures-v96.json").read_text(encoding="utf-8"))
+        for asset in batch["assets"]:
+            original=curate.BASE/asset["path"]
+            self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(),asset["sha256"])
+            with Image.open(original) as picture:
+                self.assertEqual(picture.size,(1600,1000))
+        for kind,items,route in (("site",batch["sites"],"websites"),("module",batch["modules"],"sections")):
+            for item in items:
+                row=self.public["sites" if kind=="site" else "modules"][item["id"]]
+                path="/"+route+"/"+row["id"]
+                self.assertEqual(cms_routes.cleaned(kind,row["id"],row)["id"],row["id"])
+                record=seo_routes.seo_record(path,self.public)
+                self.assertTrue(record["indexed"])
+                self.assertIn(path,dict(seo_routes.sitemap_items(self.public)))
+                self.assertIn(row["screenshot_url"],seo_routes.public_prerender(path,record,self.public))
+                with Image.open(curate.BASE/row["screenshot_url"].lstrip("/")) as picture:
+                    if kind=="module":
+                        a,b,c,d=row["crop_px"]
+                        self.assertEqual(picture.size,(c-a,d-b))
+                    else:
+                        self.assertEqual(picture.size,(1600,1000))
+        self.assertNotIn("neura-robotics",self.public["sites"])
 
     def test_all_selected_captured_images_remain_real_files(self):
         images=curate.BASE/"screenshots"/"modules"

@@ -483,7 +483,7 @@ function screenshots(s,mod,p){
    return [...ordered,...legacy.filter(x=>!ordered.some(y=>y.url===x.url))];
  }
  if(p&&p.captures&&p.captures.length)return legacy;
- return [{label:'Homepage',url:s.screenshot_url,source:s.url},...legacy];
+ return [{label:s.capture_label||'Homepage',url:s.screenshot_url,source:s.url},...legacy];
 }
 function attrRow(k,v){return v?'<div><dt>'+h(k)+'</dt><dd>'+h(v)+'</dd></div>':''}
 function fullPalette(s,mod,p){let colors=(p&&!mod&&p.colors&&p.colors.length)?p.colors:pal(mod||s).map(x=>[x,'Screenshot color']);return '<div class="palette-grid">'+colors.map(([c,n])=>'<button class="palette-sample" data-action="copy" data-value="'+safeHex(c)+'" title="Copy '+safeHex(c)+'"><span style="background:'+safeHex(c)+'"></span><strong>'+safeHex(c)+'</strong><small>'+h(n)+'</small></button>').join('')+'</div><p class="source-note">'+(p&&!mod?'Observed source-page CSS colors; not an official brand guide.':'Extracted from screenshot imagery; not verified brand tokens.')+'</p>'}

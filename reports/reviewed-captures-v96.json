@@ -1,0 +1,192 @@
+{
+  "schema": "atlas-reviewed-captures-v96",
+  "workflow_run": 46186556296,
+  "assets": [
+    {
+      "id": "instrumental",
+      "path": "screenshots/sites/instrumental.webp",
+      "sha256": "83dfdc5e4611facadfa0a5f7e5c2b9e2716264cfcfa396aa14ad0ed1127b0712",
+      "git_blob": "a93d93486c4fb64ebffd022173d648f168dc5756",
+      "source_url": "https://instrumental.com/",
+      "captured_at": "2026-11-28T20:28:52.886436+00:00",
+      "page_title": "Instrumental | Manufacturing Acceleration Platform",
+      "width": 1600,
+      "height": 1000,
+      "alt_text": "Instrumental 首页：深灰背景、左侧制造软件价值主张、绿色专家咨询按钮和右侧线框图形",
+      "crop_px": [
+        0,
+        80,
+        1584,
+        928
+      ],
+      "status": "visually_reviewed"
+    },
+    {
+      "id": "robotiq",
+      "path": "screenshots/sites/robotiq.webp",
+      "sha256": "40b898fef569d24b76838b4bc5b3e28660afd511c381f0e3b560399287225a90",
+      "git_blob": "710bf437ae4ab49dda5c5844bc374aecca01b422",
+      "source_url": "https://robotiq.com/resource-center",
+      "captured_at": "2026-11-28T20:29:39.288263+00:00",
+      "page_title": "Resource Center | Robotiq",
+      "width": 1600,
+      "height": 1000,
+      "alt_text": "Robotiq 资源中心：真空抓取设备场景、案例与电子书入口以及蓝色栏目条",
+      "crop_px": [
+        0,
+        118,
+        1584,
+        727
+      ],
+      "status": "visually_reviewed"
+    },
+    {
+      "id": "sendcutsend-sheet-cutting",
+      "path": "screenshots/research/sendcutsend-sheet-cutting.webp",
+      "sha256": "b43dc31968f1cc135338c43d24676fc2bc7ac952081a670a90d20e8dcdc81432",
+      "git_blob": "2821f8137907ef21234a377fb85dec8b5ce46d00",
+      "source_url": "https://sendcutsend.com/services/sheet-cutting/",
+      "captured_at": "2026-11-28T20:29:25.178592+00:00",
+      "page_title": "Online Sheet Cutting Services | SendCutSend",
+      "width": 1600,
+      "height": 1000,
+      "alt_text": "SendCutSend 板材切割服务页：激光加工画面、工艺说明、材料与生产时间提示、红色报价按钮",
+      "crop_px": [
+        0,
+        75,
+        1584,
+        800
+      ],
+      "status": "visually_reviewed"
+    }
+  ],
+  "sites": [
+    {
+      "id": "instrumental",
+      "name": "Instrumental",
+      "url": "https://instrumental.com/",
+      "domain": "instrumental.com",
+      "sector": "Manufacturing",
+      "focus": "电子产品制造数据与制造加速软件",
+      "model": "面向制造团队的企业软件平台",
+      "summary": "真实首页截图呈现深灰色背景、左侧大字号白色价值主张、绿色专家咨询按钮及右侧彩色线框图形。顶部导航围绕 Product、Outcomes、Resources、Company 展开。该案例研究制造软件如何用简明的信息层级连接产品说明、业务结果和专家咨询，截图并不构成对实际生产良率或效率的独立验证。",
+      "takeaway": "把目标用户和核心业务任务写进首屏标题，通过结果、产品和资源入口帮助不同采购阶段的访客继续探索。",
+      "visual_style": "深色极简、白字排版、绿色行动按钮、几何线框",
+      "design_strengths": [
+        "大字号价值主张",
+        "专家咨询行动层次",
+        "产品、成果与资源入口分组"
+      ],
+      "capture_label": "首页",
+      "seo_title": "Instrumental 官网设计案例：制造软件与专家咨询",
+      "seo_description": "基于真实首页截图，分析 Instrumental 制造软件网站的深色视觉、价值主张、专家咨询 CTA、产品成果与资源导航。",
+      "featured": false,
+      "curation_batch": "v96-reviewed",
+      "screenshot_url": "/screenshots/sites/instrumental.webp",
+      "seo_keywords": "Instrumental,B2B 网站设计,工业设计研究"
+    },
+    {
+      "id": "robotiq",
+      "name": "Robotiq",
+      "url": "https://robotiq.com/resource-center",
+      "domain": "robotiq.com",
+      "sector": "Robotics",
+      "focus": "工业机器人应用与自动化资源",
+      "model": "工业自动化产品与应用资料",
+      "summary": "本次采集的是 Robotiq 官方资源中心，而非网站首页。页面采用实际抓取设备与纸箱的场景照片，叠加半透明标题区域，并在下方显示蓝色栏目条、电子书和案例类型筛选以及资料卡片。研究重点是工业设备供应商如何把应用场景、案例与资料检索连接起来，截图不代表对设备性能的独立验证。",
+      "takeaway": "技术资源中心应同时具备清晰的栏目定位、可辨认的应用场景和资料分类，让工程访客能从案例与电子书继续深入研究。",
+      "visual_style": "实景设备摄影、蓝色栏目色、橙色询价按钮",
+      "design_strengths": [
+        "工业场景摄影",
+        "资源类别筛选",
+        "资料卡片与询价入口分层"
+      ],
+      "capture_label": "官方资源中心",
+      "seo_title": "Robotiq 资源中心设计案例：工业机器人与技术资料",
+      "seo_description": "基于 Robotiq 官方资源中心真实截图，研究工业自动化网站的应用场景摄影、案例和电子书分类、资料卡片与询价入口。",
+      "featured": false,
+      "curation_batch": "v96-reviewed",
+      "screenshot_url": "/screenshots/sites/robotiq.webp",
+      "seo_keywords": "Robotiq,B2B 网站设计,工业设计研究"
+    }
+  ],
+  "modules": [
+    {
+      "id": "instrumental-hero",
+      "site_id": "instrumental",
+      "title": "Instrumental · 制造软件价值主张",
+      "category": "Hero",
+      "type": "Hero",
+      "summary": "首页主视觉以深灰背景和左侧白色大标题突出面向复杂电子产品的制造加速定位，绿色专家咨询按钮形成明确行动层级，右侧线框图形起到视觉平衡作用。并非实际软件界面截图。",
+      "lesson": "复杂制造软件可先说明用户与业务问题，再用明确行动引导深入咨询；抽象图形不应被当作真实产品操作界面。",
+      "url": "https://instrumental.com/",
+      "image_file": "instrumental-hero.webp",
+      "screenshot_url": "/screenshots/modules/instrumental-hero.webp",
+      "source_capture": "/screenshots/sites/instrumental.webp",
+      "crop_px": [
+        0,
+        80,
+        1584,
+        928
+      ],
+      "seo_title": "Instrumental · 制造软件价值主张 · 页面模块设计研究",
+      "seo_description": "首页主视觉以深灰背景和左侧白色大标题突出面向复杂电子产品的制造加速定位，绿色专家咨询按钮形成明确行动层级，右侧线框图形起到视觉平衡作用。并非实际软件界面截图。"
+    },
+    {
+      "id": "robotiq-resource-hero",
+      "site_id": "robotiq",
+      "title": "Robotiq · 技术资源中心首屏",
+      "category": "Hero",
+      "type": "Hero",
+      "summary": "资源中心以工业抓取装置与纸箱的真实场景作为背景，半透明白色标题区解释案例与电子书栏目用途，蓝色栏目条划分进入资料列表的层次。此裁切不包含完整下方筛选列表。",
+      "lesson": "资源中心的首屏应明确资料用途并与真实应用场景建立联系，保持从栏目介绍到资料列表的连续视觉层级。",
+      "url": "https://robotiq.com/resource-center",
+      "image_file": "robotiq-resource-hero.webp",
+      "screenshot_url": "/screenshots/modules/robotiq-resource-hero.webp",
+      "source_capture": "/screenshots/sites/robotiq.webp",
+      "crop_px": [
+        0,
+        118,
+        1584,
+        727
+      ],
+      "seo_title": "Robotiq · 技术资源中心首屏 · 页面模块设计研究",
+      "seo_description": "资源中心以工业抓取装置与纸箱的真实场景作为背景，半透明白色标题区解释案例与电子书栏目用途，蓝色栏目条划分进入资料列表的层次。此裁切不包含完整下方筛选列表。"
+    },
+    {
+      "id": "sendcutsend-sheet-cutting",
+      "site_id": "sendcutsend",
+      "title": "SendCutSend · 板材切割服务与报价入口",
+      "category": "Hero",
+      "type": "Hero",
+      "summary": "真实板材切割服务首屏把加工设备和激光火花作为背景，左侧列出服务名称、文件上传说明、材料和生产时间提示，再以红色主要报价按钮与次级指南入口承接不同需求。数值仅为页面展示的供应商信息，未独立核验。",
+      "lesson": "让服务名称、工艺输入条件、关键约束与报价入口处于同一视觉上下文，并给仍需了解加工要求的用户提供指南。",
+      "url": "https://sendcutsend.com/services/sheet-cutting/",
+      "image_file": "sendcutsend-sheet-cutting.webp",
+      "screenshot_url": "/screenshots/modules/sendcutsend-sheet-cutting.webp",
+      "source_capture": "/screenshots/research/sendcutsend-sheet-cutting.webp",
+      "crop_px": [
+        0,
+        75,
+        1584,
+        800
+      ],
+      "seo_title": "SendCutSend · 板材切割服务与报价入口 · 页面模块设计研究",
+      "seo_description": "真实板材切割服务首屏把加工设备和激光火花作为背景，左侧列出服务名称、文件上传说明、材料和生产时间提示，再以红色主要报价按钮与次级指南入口承接不同需求。数值仅为页面展示的供应商信息，未独立核验。"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "festo",
+      "reason": "capture program rejected possible blocked or error page"
+    },
+    {
+      "id": "molex",
+      "reason": "visual review revealed ERR_HTTP2_PROTOCOL_ERROR browser error page"
+    },
+    {
+      "id": "neura-robotics",
+      "reason": "cookie consent dialog obscures the main content; no capture accepted for publication"
+    }
+  ]
+}

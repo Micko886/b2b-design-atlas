@@ -2094,6 +2094,10 @@
         [
           "module",
           "sendcutsend-hero"
+        ],
+        [
+          "module",
+          "sendcutsend-sheet-cutting"
         ]
       ],
       "reading_minutes": 4,
