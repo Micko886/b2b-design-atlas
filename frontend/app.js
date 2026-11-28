@@ -3,6 +3,12 @@
 (function(){
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
 const app=$('#app'), overlay=$('#overlay'), toast=$('#toast');
+const locale=window.AtlasLocale;
+const logicalPath=()=>locale.split(location.pathname).path;
+const t=value=>locale.text(value);
+const localize=root=>{locale.apply(root);locale.sync()};
+const en=()=>locale.current()==='en';
+locale.apply(document.body);locale.sync();
 const pageSeoOverrides=(()=>{try{return JSON.parse(document.getElementById('atlas-page-seo-data')?.textContent||'{}')}catch{return {}}})();
 const publicOrigin=(()=>{try{
   return new URL(document.querySelector('link[rel="canonical"]')?.href||location.origin).origin;
@@ -63,7 +69,7 @@ function cardInfo(x){
 function saved(k){return state.saved.includes(k)}
 function bookmarkIcon(on){return '<svg class="bookmark-svg" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.5 4.5h11v15l-5.5-3.7-5.5 3.7z"/></svg>'}
 function inBoard(k){return state.board.includes(k)}
-function notify(t){clearTimeout(toastTimer);toast.textContent=t;toast.hidden=false;toastTimer=setTimeout(()=>toast.hidden=true,2300)}
+function notify(t){clearTimeout(toastTimer);toast.textContent=locale.text(t);toast.hidden=false;toastTimer=setTimeout(()=>toast.hidden=true,2300)}
 function titleCase(x){return String(x||'').replace(/(^|-)\w/g,s=>s.toUpperCase())}
 // Anonymous aggregated operations analytics. No cookies, IP or identity in payload.
 let lastAnalyticsPath='',lastAnalyticsAt=0,searchAnalyticsTimer=0;
@@ -111,7 +117,7 @@ function growthSend(event,path=location.pathname,target='',depth=0){
    body:JSON.stringify({event,session,path,target,depth,device,...attribution})}).catch(()=>{});
 }
 function growthScroll(){
- const path=location.pathname;
+ const path=logicalPath();
  if(!/^\/(websites|sections|patterns|insights)(\/[a-z0-9-]+)?$/.test(path))return;
  if(path!==scrollPath){scrollPath=path;scrollSent=new Set()}
  const doc=document.documentElement,scrollable=Math.max(1,doc.scrollHeight-innerHeight);
@@ -121,7 +127,7 @@ function growthScroll(){
  }
 }
 function analyticsPage(){
- const path=location.pathname,now=Date.now();
+ const path=logicalPath(),now=Date.now();
  if(path===lastAnalyticsPath&&now-lastAnalyticsAt<8000)return;
  lastAnalyticsPath=path;lastAnalyticsAt=now;
  if(path==='/'||/^\/(websites|sections|patterns|insights)(\/[a-z0-9-]+)?$/.test(path))
@@ -130,7 +136,7 @@ function analyticsPage(){
 function analyticsSearch(value){
  clearTimeout(searchAnalyticsTimer);
  const query=String(value||'').trim();
- const searchPath=location.pathname.startsWith('/insights')?'/insights':location.pathname.startsWith('/sections')?'/sections':'/websites';
+ const searchPath=logicalPath().startsWith('/insights')?'/insights':logicalPath().startsWith('/sections')?'/sections':'/websites';
  if(query.length<2||query.length>60)return;
  searchAnalyticsTimer=setTimeout(()=>{
    const cleaned=query.toLowerCase().replace(/\s+/g,' ');
@@ -139,7 +145,7 @@ function analyticsSearch(value){
    analyticsEvent('search',cleaned,searchPath);growthSend('search',searchPath);
  },1200);
 }
-function go(to){let next=new URL(to,location.origin);if(next.origin!==location.origin){location.href=to;return}history.pushState({},'',next.pathname+next.search+next.hash);render();analyticsPage();if(next.hash)requestAnimationFrame(scrollToCurrentHash);else window.scrollTo(0,0)}
+function go(to){let next=new URL(locale.href(to,locale.current()),location.origin);if(next.origin!==location.origin){location.href=to;return}history.pushState({},'',next.pathname+next.search+next.hash);render();analyticsPage();if(next.hash)requestAnimationFrame(scrollToCurrentHash);else window.scrollTo(0,0)}
 function setQuery(k,v){const u=new URL(location.href);if(v)u.searchParams.set(k,v);else u.searchParams.delete(k);history.replaceState({},'',u.pathname+u.search)}
 function decodeFilters(){let u=new URLSearchParams(location.search);state.q=u.get('q')||'';state.sector=u.get('sector')||'';state.category=u.get('category')||'';state.style=u.get('style')||'';state.color=u.get('color')||'';state.sort=u.get('sort')||'curated';state.density=u.get('density')||'standard';for(const k of ['siteType','audienceTerm','structureTerm','styleTag','researchOnly'])state[k]=u.get(k)||''}
 function colorFamily(c){if(!/^#[0-9a-fA-F]{6}$/.test(c||''))return '';let [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;if(max<50)return 'Black';if(min>218)return 'White';if(d<29)return 'Gray';let a=(max===r?(g-b)/d:max===g?2+(b-r)/d:4+(r-g)/d)*60;if(a<0)a+=360;return a<15||a>=345?'Red':a<48?'Orange':a<70?'Yellow':a<165?'Green':a<250?'Blue':a<300?'Purple':'Pink'}
@@ -219,7 +225,7 @@ function renderResults(){
  const filters=activeDiscoveryFilters(type);
  const chips=filters.length?`<div class="discovery-active"><span>当前筛选 · ${filters.length}</span>${filters.map(([k,label,v])=>`<button type="button" data-action="filter-remove" data-field="${h(k)}" title="移除${h(label)}筛选"><span>${h(label)}</span>${h(v)} <b aria-hidden="true">×</b></button>`).join('')}<button type="button" class="discovery-clear" data-action="reset-filters">全部清除</button></div>`:'';
  div.innerHTML=chips+`${countTop(items.length,type==='websites'?'个网站案例':'个页面模块')}${items.length?`<div class="masonry ${state.density==='compact'?'masonry-compact':''}">${items.map((x,i)=>card(x,i,type)).join('')}</div>`:`<div class="empty"><h2>没有找到匹配的资源</h2><p>试试其他关键词，或者清除筛选。</p><button class="primary-button" data-action="reset-filters">清除筛选</button></div>`}`;
- renderCompareTray();
+ renderCompareTray();localize(div);
 }
 
 function featuredSites(){let x=curated.map(site).filter(Boolean);return x.concat(state.sites.filter(s=>!x.includes(s)).slice(0,Math.max(0,8-x.length)))}
@@ -335,6 +341,7 @@ function renderInsightResults(){
  $('#insights-result-label').textContent=baseline?'更多精选文章':topic?topic.label+'专题研究':category?articleCat(category)?.name||'分类文章':'搜索结果';
  $('#insights-result-count').textContent=(baseline?state.articles.length-1:rows.length)+' 篇';
  target.innerHTML=rows.length?`<div class="insights-grid">${rows.map((a,i)=>articleCard(a,i)).join('')}</div>`:`<div class="insights-empty"><h3>没有找到相关内容</h3><p>换个关键词，或浏览其他分类。</p><a href="/insights" data-link="/insights" class="quiet-button">查看全部文章 ↗</a></div>`;
+ localize(target);localize($('#insights-result-label')?.parentElement);
 }
 function insightReference(r){
  if(r[0]==='website'){let s=site(r[1]);if(!s)return '';return `<a class="insight-reference" href="${pathSite(s)}" data-link="${pathSite(s)}"><img src="${img(s.screenshot_url)}" loading="lazy" alt="${h(s.name)} 网站"><span><small>WEBSITE STUDY</small><strong>${h(s.name)}</strong><em>${h(s.sector)} · 查看案例 ↗</em></span></a>`}
@@ -576,7 +583,7 @@ async function syncAuth(){
  }finally{state.authReady=true}
 }
 function accountPrompt(message='登录后即可收藏与建立研究板。'){
- const path=location.pathname;
+ const path=logicalPath();
  const isBoard=path==='/board';
  const isSaved=path==='/collections'||path==='/discover';
  const heading=isBoard?'让每一个好想法，<br>都有继续生长的地方。':isSaved?'喜欢的设计，<br>不该只看过一次。':'为你的设计灵感，<br>留一个专属空间。';
@@ -760,8 +767,8 @@ async function personalExport(){
 }
 function compareSelection(){const p=new URLSearchParams(location.search),savedId=p.get('saved');if(savedId){const item=state.comparisons.find(x=>x.id===savedId);return item?(item.site_ids||[]).filter(id=>site(id)).slice(0,4):[]}const raw=p.get('sites'),ids=raw?raw.split(','):state.compare;return Array.from(new Set((ids||[]).filter(id=>/^[a-z0-9][a-z0-9-]{0,110}$/.test(id)&&site(id)))).slice(0,4)}
 function compareHref(ids){return '/compare?sites='+ids.map(encodeURIComponent).join(',')}
-function toggleCompare(id){if(!site(id))return;const current=location.pathname==='/compare'?compareSelection():state.compare.filter(x=>site(x));let next=current.slice();if(next.includes(id))next=next.filter(x=>x!==id);else if(next.length>=4){notify('一次最多对比 4 个网站');return}else next.push(id);state.compare=next;store('atlas-compare',next);if(location.pathname==='/compare')go(compareHref(next));else render()}
-function clearCompare(){state.compare=[];store('atlas-compare',[]);if(location.pathname==='/compare')go('/websites');else render()}
+function toggleCompare(id){if(!site(id))return;const current=logicalPath()==='/compare'?compareSelection():state.compare.filter(x=>site(x));let next=current.slice();if(next.includes(id))next=next.filter(x=>x!==id);else if(next.length>=4){notify('一次最多对比 4 个网站');return}else next.push(id);state.compare=next;store('atlas-compare',next);if(logicalPath()==='/compare')go(compareHref(next));else render()}
+function clearCompare(){state.compare=[];store('atlas-compare',[]);if(logicalPath()==='/compare')go('/websites');else render()}
 function renderCompareTray(){const root=$('#compare-tray-root');if(!root)return;const ids=(state.compare||[]).filter(id=>site(id)).slice(0,4);root.innerHTML=ids.length?`<aside class="compare-tray" aria-label="网站对比清单"><div><strong>网站对比</strong><span>${ids.length} / 4 已选择 · ${ids.map(id=>h(site(id).name)).join('、')}</span></div><button data-action="compare-clear" class="compare-tray-clear">清空</button><a class="compare-tray-go" href="${compareHref(ids)}" data-link="${compareHref(ids)}" ${ids.length<2?'aria-disabled="true"':''}>${ids.length<2?'再选 1 个':'开始对比'} ↗</a></aside>`:'';const link=root.querySelector('.compare-tray-go');if(link&&ids.length<2){link.removeAttribute('data-link');link.href='#';link.addEventListener('click',ev=>{ev.preventDefault();notify('至少选择 2 个网站，最多 4 个')})}}
 function compareCellText(value){return value?`<p>${h(value)}</p>`:'<span class="compare-unrecorded">尚未记录</span>'}
 function compareList(items){return items&&items.length?`<ul class="compare-bullets">${items.map(x=>`<li>${h(x)}</li>`).join('')}</ul>`:'<span class="compare-unrecorded">尚未记录</span>'}
@@ -861,6 +868,7 @@ function notFound(){
 }
 function refreshSeo(section,parts,isMissing){
  const labels={home:['B2B Atlas · B2B 视觉设计研究库','工业、科技与企业产品的网站、页面模块和设计模式研究库。'],websites:['Websites · B2B 网站灵感库','探索真实的工业、科技与企业官网，研究配色、布局与 B2B 转化设计。'],sections:['Sections · 页面模块参考','发现优秀 B2B 官网首屏、产品、案例和信任模块，研究页面设计细节。'],patterns:['Patterns · 设计模式研究','从真实案例中探索可复用的 B2B 设计问题、原则和页面模式。'],insights:['Insights · 资讯与研究','阅读 B2B 网站案例分析、设计方法、视觉系统和内容策略原创文章。']};
+ if(en())Object.assign(labels,{home:['B2B Atlas · B2B Design Research Library','Explore real industrial, technology and enterprise websites, interface sections and design patterns.'],websites:['Websites · B2B Design References','Explore real B2B websites, visual styles and conversion design.'],sections:['Sections · Interface Design References','Study real B2B website sections, product presentations, cases and trust signals.'],patterns:['Patterns · Design Research','Explore reusable design problems, principles and patterns from real cases.'],insights:['Insights · Design Research','Read original research on B2B websites, visual systems and content strategy.']});
  const id=parts[1],item=section==='websites'&&id?site(id):section==='sections'&&id?moduleBy(id):section==='patterns'&&id?pattern(id):section==='insights'&&id?articleBy(id):null;
  const safeImage=value=>typeof value==='string'&&(/^\/api\/media\/[0-9a-f-]{36}$/.test(value)||/^\/screenshots\/(?:sites|modules)\/[a-z0-9][a-z0-9/_-]*\.(?:webp|png|jpe?g)$/i.test(value))?value:null;
  const fallbackImage='/assets/visual-placeholder.svg';
@@ -868,8 +876,8 @@ function refreshSeo(section,parts,isMissing){
  let image=fallbackImage;
  if(!parts[1]&&labels[section]){
    const approved=pageSeoOverrides[section]||{};
-   title=approved.seo_title||title;
-   description=approved.seo_description||description;
+   title=(!en()||!/[\u3400-\u9fff]/.test(approved.seo_title||''))&&approved.seo_title||title;
+   description=(!en()||!/[\u3400-\u9fff]/.test(approved.seo_description||''))&&approved.seo_description||description;
    if(typeof approved.seo_image==='string')image=safeImage(approved.seo_image)||fallbackImage;
  }
  if(isMissing){title='404 · 页面未找到';description='该页面不存在或已经移动。返回 B2B Atlas 探索设计参考。'}
@@ -877,22 +885,24 @@ function refreshSeo(section,parts,isMissing){
  else if(section==='sections'&&item){title=item.seo_title||item.title+' · 页面模块研究';description=item.seo_description||item.lesson||item.summary||description;image=safeImage(item.seo_image)||safeImage(item.screenshot_url)||fallbackImage}
  else if(section==='patterns'&&item){title=item.seo_title||item.title+' · 设计模式';description=item.seo_description||item.question||item.principle||description;image=safeImage(item.seo_image)||(item.modules||[]).map(moduleBy).filter(Boolean).map(x=>safeImage(x.screenshot_url)).find(Boolean)||fallbackImage}
  else if(section==='insights'&&item){title=item.seo_title||item.title;description=item.seo_description||item.subtitle||description;image=safeImage(item.seo_image)||safeImage(item.cover_image)||safeImage(site(item.cover_site)?.screenshot_url)||fallbackImage}
+ if(en()&&isMissing){title='404 · Page not found';description='This page is unavailable. Explore the B2B Atlas design library.'}else if(en()&&!id&&!labels[section]){title=({account:'Account',board:'Research board',collections:'Saved references',discover:'Saved references',login:'Sign in',register:'Create account','forgot-password':'Recover password','reset-password':'Reset password',compare:'Compare websites'})[section]||title;description='Manage your B2B Atlas research account and references.'}
  document.title=title.startsWith('B2B Atlas')?title:title+' · B2B Atlas';
  const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=description;
  const isPrivate=isMissing||['account','board','collections','discover','login','register','forgot-password','reset-password','compare'].includes(section);
- let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=isPrivate?'noindex, follow':'index, follow';
+ let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}const duplicate=locale.current()==='zh';robots.content=isPrivate||duplicate?'noindex, follow':'index, follow';
  let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}
- canonical.href=publicOrigin+(location.pathname.replace(/\/+$/,'')||'/');
- const og=[['og:title',document.title],['og:description',description],['og:url',canonical.href],['og:image',publicOrigin+image],['og:type',section==='insights'&&id?'article':'website']];
+ canonical.href=publicOrigin+(logicalPath().replace(/\/+$/,'')||'/');if(isPrivate)canonical.remove();
+ const og=[['og:title',document.title],['og:description',description],['og:url',canonical.href],['og:image',publicOrigin+image],['og:type',section==='insights'&&id?'article':'website'],['og:locale',id&&/[\u3400-\u9fff]/.test(title+' '+description)?'zh_CN':en()?'en_US':'zh_CN']];
  for(const [property,value] of og){
   let meta=document.querySelector('meta[property="'+property+'"]');if(!meta){meta=document.createElement('meta');meta.setAttribute('property',property);document.head.appendChild(meta)}meta.content=value;
  }
  let twitter=document.querySelector('meta[name="twitter:image"]');if(!twitter){twitter=document.createElement('meta');twitter.name='twitter:image';document.head.appendChild(twitter)}twitter.content=publicOrigin+image;
  let schema=document.getElementById('atlas-seo-schema');if(schema)schema.remove();
- if(isPrivate)return;
+ if(isPrivate||duplicate)return;
+ const contentLanguage=id?(/[\u3400-\u9fff]/.test([title,description,item?.summary,item?.lesson,item?.question,item?.subtitle].join(' '))?'zh-CN':'en'):'en';
  const data={'@context':'https://schema.org'},current=canonical.href;
- if(section==='home'){Object.assign(data,{'@type':'WebSite',name:'B2B Atlas',url:publicOrigin+'/',description,inLanguage:'zh-CN'})}
- else if(!id){Object.assign(data,{'@type':'CollectionPage',name:title,url:current,description,inLanguage:'zh-CN'})}
+ if(section==='home'){Object.assign(data,{'@type':'WebSite',name:'B2B Atlas',url:publicOrigin+'/',description,inLanguage:contentLanguage})}
+ else if(!id){Object.assign(data,{'@type':'CollectionPage',name:title,url:current,description,inLanguage:contentLanguage})}
  else if(item){
   const categories={websites:'Websites · B2B 网站灵感库',sections:'Sections · 页面模块参考',patterns:'Patterns · 设计模式研究',insights:'Insights · 资讯与研究'};
   const breadcrumb={'@type':'BreadcrumbList',itemListElement:[
@@ -901,7 +911,7 @@ function refreshSeo(section,parts,isMissing){
    {'@type':'ListItem',position:3,name:title,item:current}]};
   const keywords=item.seo_keywords||((section==='insights'&&Array.isArray(item.tags))?item.tags.join(', '):'');
   if(section==='insights'){
-   const article={'@type':'Article',headline:title,description,inLanguage:'zh-CN',
+   const article={'@type':'Article',headline:title,description,inLanguage:contentLanguage,
     author:{'@type':'Organization',name:item.author||'B2B Atlas 编辑部'},
     publisher:{'@type':'Organization',name:'B2B Atlas'},
     mainEntityOfPage:current,image:publicOrigin+image};
@@ -910,7 +920,7 @@ function refreshSeo(section,parts,isMissing){
    data['@graph']=[article,breadcrumb];
   }else {
    const webpage={'@type':'WebPage',name:title,url:current,description,
-    inLanguage:'zh-CN',primaryImageOfPage:publicOrigin+image,breadcrumb};
+    inLanguage:contentLanguage,primaryImageOfPage:publicOrigin+image,breadcrumb};
    if(keywords)webpage.keywords=keywords;
    data['@graph']=[webpage,breadcrumb];
   }
@@ -920,14 +930,14 @@ function refreshSeo(section,parts,isMissing){
  schema.textContent=JSON.stringify(data).replace(/</g,'\\u003c');
  document.head.appendChild(schema);
 }
-function render(){decodeFilters();const parts=location.pathname.split('/').filter(Boolean),section=parts[0]||'home';let html;if(section==='home')html=homeView();else if(section==='websites'&&!parts[1])html=listView('websites');else if(section==='sections'&&!parts[1])html=listView('sections');else if(section==='patterns'&&!parts[1])html=patternsView();else if(section==='insights'&&!parts[1])html=insightsIndex();else if(section==='insights'&&parts.length===2){let a=articleBy(parts[1]);html=a?insightArticle(a):notFound();}else if(section==='websites'&&parts.length===2){let s=site(parts[1]);html=s?detailView(s):notFound()}else if(section==='sections'&&parts.length===2){let m=moduleBy(parts[1]);html=m&&site(m.site_id)?detailView(site(m.site_id),m):notFound()}else if(section==='patterns'&&parts.length===2){let p=pattern(parts[1]);html=p?patternDetail(p):notFound()}else if(section==='compare'&&parts.length===1)html=compareView();else if(section==='forgot-password'&&parts.length===1)html=recoveryView(false);else if(section==='reset-password'&&parts.length===1)html=recoveryView(true);else if(section==='account'&&parts.length===1)html=accountView();else if(section==='login'&&parts.length===1)html=authView(false);else if(section==='register'&&parts.length===1)html=authView(true);else if(section==='board'&&parts.length===1)html=boardView();else if((section==='collections'||section==='discover')&&parts.length===1)html=collectionsView();else html=notFound();const isMissing=html.includes('class="missing-landing"');app.innerHTML=html;document.title=isMissing?'404 · 页面未找到 · B2B Atlas':section==='account'?'个人中心 · B2B Atlas':section==='login'?'登录 · B2B Atlas':section==='register'?'注册 · B2B Atlas':section==='insights'&&parts[1]?(articleBy(parts[1])?.title||'文章')+' · B2B Atlas':(section==='insights'?'资讯与研究':section==='home'?'Discover':titleCase(section))+' · B2B Atlas';let robots=$('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=isMissing?'noindex, follow':'index, follow';const desc=$('meta[name="description"]');if(desc)desc.content=isMissing?'页面不存在或已被移动。继续探索 B2B Atlas 的 B2B Websites、Sections、Patterns 和 Insights。':section==='insights'&&parts[1]?(articleBy(parts[1])?.subtitle||'B2B Atlas 设计研究'):section==='insights'?'B2B Atlas 资讯与研究：B2B 网站案例、设计方法、视觉系统与转化策略。':'A visual research library of B2B websites, sections and design patterns.';refreshSeo(section,parts,isMissing);$$('.desktop-nav a').forEach(x=>x.classList.toggle('active',x.dataset.nav===section));$('#saved-count').hidden=!loggedIn()||!state.saved.length;$('#saved-count').textContent=state.saved.length;const acc=$('.account-nav');if(acc){acc.classList.toggle('is-logged-in',loggedIn());acc.title=loggedIn()?'个人中心 · '+state.auth.user.display_name:'登录 / 注册';}$('#mobile-menu').hidden=true;$('.mobile-menu-button')?.setAttribute('aria-expanded','false');if(section==='websites'&&!parts[1]||section==='sections'&&!parts[1])renderResults();if(section==='insights'&&!parts[1])renderInsightResults()}
+function render(){decodeFilters();const parts=logicalPath().split('/').filter(Boolean),section=parts[0]||'home';let html;if(section==='home')html=homeView();else if(section==='websites'&&!parts[1])html=listView('websites');else if(section==='sections'&&!parts[1])html=listView('sections');else if(section==='patterns'&&!parts[1])html=patternsView();else if(section==='insights'&&!parts[1])html=insightsIndex();else if(section==='insights'&&parts.length===2){let a=articleBy(parts[1]);html=a?insightArticle(a):notFound();}else if(section==='websites'&&parts.length===2){let s=site(parts[1]);html=s?detailView(s):notFound()}else if(section==='sections'&&parts.length===2){let m=moduleBy(parts[1]);html=m&&site(m.site_id)?detailView(site(m.site_id),m):notFound()}else if(section==='patterns'&&parts.length===2){let p=pattern(parts[1]);html=p?patternDetail(p):notFound()}else if(section==='compare'&&parts.length===1)html=compareView();else if(section==='forgot-password'&&parts.length===1)html=recoveryView(false);else if(section==='reset-password'&&parts.length===1)html=recoveryView(true);else if(section==='account'&&parts.length===1)html=accountView();else if(section==='login'&&parts.length===1)html=authView(false);else if(section==='register'&&parts.length===1)html=authView(true);else if(section==='board'&&parts.length===1)html=boardView();else if((section==='collections'||section==='discover')&&parts.length===1)html=collectionsView();else html=notFound();const isMissing=html.includes('class="missing-landing"');app.innerHTML=html;document.title=isMissing?'404 · 页面未找到 · B2B Atlas':section==='account'?'个人中心 · B2B Atlas':section==='login'?'登录 · B2B Atlas':section==='register'?'注册 · B2B Atlas':section==='insights'&&parts[1]?(articleBy(parts[1])?.title||'文章')+' · B2B Atlas':(section==='insights'?'资讯与研究':section==='home'?'Discover':titleCase(section))+' · B2B Atlas';let robots=$('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=isMissing?'noindex, follow':'index, follow';const desc=$('meta[name="description"]');if(desc)desc.content=isMissing?'页面不存在或已被移动。继续探索 B2B Atlas 的 B2B Websites、Sections、Patterns 和 Insights。':section==='insights'&&parts[1]?(articleBy(parts[1])?.subtitle||'B2B Atlas 设计研究'):section==='insights'?'B2B Atlas 资讯与研究：B2B 网站案例、设计方法、视觉系统与转化策略。':'A visual research library of B2B websites, sections and design patterns.';refreshSeo(section,parts,isMissing);$$('.desktop-nav a').forEach(x=>x.classList.toggle('active',x.dataset.nav===section));$('#saved-count').hidden=!loggedIn()||!state.saved.length;$('#saved-count').textContent=state.saved.length;const acc=$('.account-nav');if(acc){acc.classList.toggle('is-logged-in',loggedIn());acc.title=loggedIn()?'个人中心 · '+state.auth.user.display_name:'登录 / 注册';}$('#mobile-menu').hidden=true;$('.mobile-menu-button')?.setAttribute('aria-expanded','false');if(section==='websites'&&!parts[1]||section==='sections'&&!parts[1])renderResults();if(section==='insights'&&!parts[1])renderInsightResults();localize(app);if(en()&&parts[1]&&['websites','sections','patterns','insights'].includes(section)){const notice=document.createElement('p');notice.className='locale-original-notice';notice.textContent='Editorial content may be shown in its original language while translations are being prepared.';app.prepend(notice)}}
 function updateListing(k,v){if(k==='q'){state.q=v;setQuery('q',v)}else{state[k]=v;setQuery(k,v)}if(k==='category'||k==='sector'){const target=k==='category'?'category':'sector';$$('.category-nav [data-action="category"]').forEach(x=>x.classList.toggle('active',x.dataset.value===v));let sel=$('.listing-controls [data-field="'+target+'"]');if(sel)sel.value=v}if(k==='density')$$('[data-action=density]').forEach(b=>b.classList.toggle('active',b.dataset.value===v));renderResults()}
 let overlayOpener=null;
 function overlayFocusable(){return Array.from(overlay.querySelectorAll('.overlay-body a[href],.overlay-body button:not([disabled]),.overlay-body input:not([disabled]),.overlay-body summary')).filter(el=>el.getClientRects().length)}
 function showOverlay(markup){
  if(overlay.hidden)overlayOpener=document.activeElement;
  overlay.hidden=false;overlay.innerHTML='<div class="overlay-backdrop" data-action="close-overlay"></div><div class="overlay-body" role="dialog" aria-modal="true" aria-label="设计资料预览与搜索" tabindex="-1">'+markup+'<button class="modal-close" data-action="close-overlay" aria-label="关闭弹窗">×</button></div>';
- document.body.classList.add('modal-open');
+ document.body.classList.add('modal-open');localize(overlay);
  (overlay.querySelector('[autofocus]')||overlay.querySelector('.modal-close')||overlay.querySelector('.overlay-body'))?.focus();
 }
 function closeOverlay(restore=true){
@@ -956,7 +966,7 @@ function searchRank(q,label,fields){
 function globalMatchLink(x){return '<a href="'+h(x.url)+'" data-link="'+h(x.url)+'"><strong>'+h(x.label)+'</strong><small>'+h(x.sub)+'</small></a>'}
 function renderGlobalMatches(q){
  const target=$('#global-matches');if(!target)return;
- if(!searchText(q)){target.innerHTML='<p>试试“工业制造”、“RFQ”或“产品选型”。</p>';return}
+ if(!searchText(q)){target.innerHTML='<p>试试“工业制造”、“RFQ”或“产品选型”。</p>';localize(target);return}
  const groups=[
   ['网站案例',state.sites.map(s=>({label:s.name,sub:s.sector,url:pathSite(s),fields:[s.sector,s.focus,s.summary,s.visual_style,s.takeaway,...(s.design_strengths||[]),state.profiles[s.id]?.type,state.profiles[s.id]?.audience]}))],
   ['页面模块',state.modules.map(m=>({label:m.title,sub:site(m.site_id)?.name||m.category,url:pathModule(m),fields:[m.category,m.lesson,m.summary,site(m.site_id)?.name]}))],
@@ -966,7 +976,7 @@ function renderGlobalMatches(q){
  target.innerHTML=groups.map(([label,items])=>{
   const found=items.map(x=>({...x,rank:searchRank(q,x.label,x.fields)})).filter(x=>x.rank>0).sort((a,b)=>b.rank-a.rank||a.label.localeCompare(b.label));
   return found.length?'<section class="global-result-group"><h3>'+h(label)+' <small>'+found.length+'</small></h3>'+found.slice(0,5).map(globalMatchLink).join('')+(found.length>5?'<details class="global-more"><summary>查看其余 '+(found.length-5)+' 条结果</summary>'+found.slice(5).map(globalMatchLink).join('')+'</details>':'')+'</section>':'';
- }).join('')||'<p>没有匹配资源，请尝试其他关键词。</p>';
+ }).join('')||'<p>没有匹配资源，请尝试其他关键词。</p>';localize(target);
 }
 
 async function toggleIn(k,collection){
@@ -991,18 +1001,19 @@ async function toggleIn(k,collection){
 function exportBoard(){if(!state.board.length)return;let lines=['# B2B Atlas — Project reference brief','','Generated from your account research board.','','## References',''];state.board.forEach((k,i)=>{let x=byKey(k);if(!x)return;lines.push('### '+(i+1)+'. '+cardInfo(x).name,'','- Source: '+(x.url||cardInfo(x).url),'- Reference: '+cardInfo(x).sub,'- Observation: '+(x.lesson||x.takeaway||site(x.site_id)?.takeaway||''),'- Project note: '+(state.notesByKey[k]||''),'')});let a=document.createElement('a'),u=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown'}));a.href=u;a.download='b2b-atlas-research.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);notify('Research brief exported')}
 document.addEventListener('click',ev=>{
  const external=ev.target.closest('a[href]');
- if(external&&/^\/(websites|sections|patterns|insights)(\/|$)/.test(location.pathname)){
+ if(external&&/^\/(websites|sections|patterns|insights)(\/|$)/.test(logicalPath())){
    try{const dest=new URL(external.href,location.origin);
      if(/^https?:$/.test(dest.protocol)&&dest.origin!==location.origin)
        growthSend('external_click',location.pathname);
    }catch(_){}
  }
  let link=ev.target.closest('a[data-link]');if(link){
-   const destination=link.dataset.link;
+   if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
+   const destination=locale.split(new URL(link.dataset.link,location.origin).pathname).path+new URL(link.dataset.link,location.origin).search+new URL(link.dataset.link,location.origin).hash;
    if(/^\/(websites|sections|patterns|insights)\/[a-z0-9-]+$/.test(destination))
      growthSend('content_click',location.pathname,destination);
    ev.preventDefault();closeOverlay(false);go(destination);return
- }let target=ev.target.closest('[data-action]');if(!target)return;let a=target.dataset.action,k=target.dataset.key,v=target.dataset.value;if(a==='save')toggleIn(k,'saved');else if(a==='board')toggleIn(k,'board');else if(a==='compare-toggle')toggleCompare(target.dataset.siteId);else if(a==='compare-clear')clearCompare();else if(a==='comparison-save')saveComparison();else if(a==='comparison-update')saveComparison(target.dataset.id);else if(a==='comparison-delete')deleteComparison(target.dataset.id);else if(a==='comparison-export')exportComparison();else if(a==='preview'){growthSend('preview',location.pathname);quickPreview(k)}else if(a==='image')expandImage();else if(a==='global-search')globalSearch();else if(a==='close-overlay')closeOverlay();else if(a==='mobile-menu'){const n=$('#mobile-menu');n.hidden=!n.hidden;target.setAttribute('aria-expanded',String(!n.hidden))}else if(a==='copy'){navigator.clipboard?.writeText(v).then(()=>notify(v+' copied'),()=>notify('Copy unavailable'))}else if(a==='density')updateListing('density',v);else if(a==='category')updateListing(location.pathname.startsWith('/sections')?'category':'sector',v);else if(a==='filter-remove'){updateListing(target.dataset.field,'');$$('[data-field="'+target.dataset.field+'"]').forEach(input=>input.value='')}else if(a==='reset-filters'){go(location.pathname)}else if(a==='thumb'){let n=Number(target.dataset.index);currentScreen=n;let x=currentScreens[n];if(!x)return;$('#detail-image').src=x.url;$('#detail-image').alt=x.label;$('#detail-hero').dataset.index=n;$('#capture-label').textContent=x.label;$('#capture-source').href=x.source;$$('.capture-thumbs button').forEach((b,i)=>{b.classList.toggle('selected',i===n);b.setAttribute('aria-pressed',String(i===n))})}else if(a==='anchor'){ev.preventDefault();const id=target.dataset.target,section=document.getElementById(id);if(section){history.replaceState(history.state,'',location.pathname+location.search+'#'+encodeURIComponent(id));const toc=target.closest('.insight-mobile-toc');if(toc)toc.open=false;section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});if(section.hasAttribute('tabindex'))section.focus({preventScroll:true})}}else if(a==='share-article'){const u=location.href;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(u).then(()=>notify('文章链接已复制'),()=>notify('复制失败，请从地址栏复制'))}else notify('请从地址栏复制文章链接')}else if(a==='folder-delete')folderDelete(target.dataset.folderid);else if(a==='folder-remove-item')folderRemove(target.dataset.folderid,k);else if(a==='export-personal')personalExport();else if(a==='logout')logOut();else if(a==='import-legacy')importLegacy();else if(a==='export-board')exportBoard()});
+ }let target=ev.target.closest('[data-action]');if(!target)return;let a=target.dataset.action,k=target.dataset.key,v=target.dataset.value;if(a==='save')toggleIn(k,'saved');else if(a==='board')toggleIn(k,'board');else if(a==='compare-toggle')toggleCompare(target.dataset.siteId);else if(a==='compare-clear')clearCompare();else if(a==='comparison-save')saveComparison();else if(a==='comparison-update')saveComparison(target.dataset.id);else if(a==='comparison-delete')deleteComparison(target.dataset.id);else if(a==='comparison-export')exportComparison();else if(a==='preview'){growthSend('preview',location.pathname);quickPreview(k)}else if(a==='image')expandImage();else if(a==='global-search')globalSearch();else if(a==='close-overlay')closeOverlay();else if(a==='mobile-menu'){const n=$('#mobile-menu');n.hidden=!n.hidden;target.setAttribute('aria-expanded',String(!n.hidden))}else if(a==='copy'){navigator.clipboard?.writeText(v).then(()=>notify(v+' copied'),()=>notify('Copy unavailable'))}else if(a==='density')updateListing('density',v);else if(a==='category')updateListing(logicalPath().startsWith('/sections')?'category':'sector',v);else if(a==='filter-remove'){updateListing(target.dataset.field,'');$$('[data-field="'+target.dataset.field+'"]').forEach(input=>input.value='')}else if(a==='reset-filters'){go(location.pathname)}else if(a==='thumb'){let n=Number(target.dataset.index);currentScreen=n;let x=currentScreens[n];if(!x)return;$('#detail-image').src=x.url;$('#detail-image').alt=x.label;$('#detail-hero').dataset.index=n;$('#capture-label').textContent=x.label;$('#capture-source').href=x.source;$$('.capture-thumbs button').forEach((b,i)=>{b.classList.toggle('selected',i===n);b.setAttribute('aria-pressed',String(i===n))})}else if(a==='anchor'){ev.preventDefault();const id=target.dataset.target,section=document.getElementById(id);if(section){history.replaceState(history.state,'',location.pathname+location.search+'#'+encodeURIComponent(id));const toc=target.closest('.insight-mobile-toc');if(toc)toc.open=false;section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});if(section.hasAttribute('tabindex'))section.focus({preventScroll:true})}}else if(a==='share-article'){const u=location.href;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(u).then(()=>notify('文章链接已复制'),()=>notify('复制失败，请从地址栏复制'))}else notify('请从地址栏复制文章链接')}else if(a==='folder-delete')folderDelete(target.dataset.folderid);else if(a==='folder-remove-item')folderRemove(target.dataset.folderid,k);else if(a==='export-personal')personalExport();else if(a==='logout')logOut();else if(a==='import-legacy')importLegacy();else if(a==='export-board')exportBoard()});
 // V60: missing screenshots get a neutral placeholder, never another company's image.
 document.addEventListener('error',ev=>{
  const image=ev.target;

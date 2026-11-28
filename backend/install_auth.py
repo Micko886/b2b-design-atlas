@@ -24,7 +24,8 @@ def patch_main(source: str) -> str:
     extra=(
         "from app.user_auth import register_auth_routes\n"
         "register_auth_routes(app)\n"
-        "from app.seo_routes import register_seo_routes, seo_document\n"
+        "from app.seo_routes import register_seo_routes\n"
+        "from app.locale_routes import localized_document as seo_document\n"
         "register_seo_routes(app)\n"
         "from app.admin_routes import register_admin_routes\n"
         "register_admin_routes(app)\n"

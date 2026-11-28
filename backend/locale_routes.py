@@ -1,0 +1,108 @@
+"""V97 staged locale routing. Legacy editorial text remains in its original language.
+The Chinese mirror is deliberately noindex until translated pairs are available.
+"""
+import json,re,html
+from fastapi.responses import HTMLResponse
+from app import seo_routes
+
+ROUTES={"websites","sections","patterns","insights","account","collections","discover","board","login","register","forgot-password","reset-password","compare","topics","directory","methodology"}
+EN_PAGES={
+ "":("B2B Atlas · B2B Design Research Library","Explore real industrial, technology and enterprise websites, interface sections and design patterns."),
+ "websites":("Websites · B2B Design References","Explore real B2B websites, visual styles and conversion design."),
+ "sections":("Sections · Interface Design References","Study real B2B website sections, product presentations, cases and trust signals."),
+ "patterns":("Patterns · Design Research","Explore reusable design problems, principles and patterns from real cases."),
+ "insights":("Insights · Design Research","Read original research on B2B websites, visual systems and content strategy.")
+}
+SHELL={
+  "跳转到主要内容": "Skip to main content",
+  "首页": "Home",
+  "研究板": "Research board",
+  "我的收藏": "Saved references",
+  "个人中心": "Account",
+  "个人中心 / 登录": "Account / Sign in",
+  "资讯文章": "Insights",
+  "正在加载设计资源…": "Loading design references…",
+  "更聪明地发现、理解与收藏优秀的 B2B 设计。": "Discover, understand and save exceptional B2B design.",
+  "专注工业、科技和企业产品的视觉研究。": "Visual research for industry, technology and enterprise products.",
+  "Websites 网站": "Websites",
+  "Sections 页面模块": "Sections",
+  "Patterns 设计模式": "Patterns",
+  "Insights 资讯与研究": "Insights",
+  "行业研究专题": "Industry research",
+  "全部公开资源索引": "Public resource directory",
+  "研究方法与引用说明": "Research methodology & sources",
+  "研究文章 RSS": "Research RSS",
+  "网站研究档案": "Website studies",
+  "真实页面参考": "Real interface references",
+  "可复用设计方法": "Reusable design methods",
+  "设计研究文章": "Design research articles",
+  "研究工作台": "Research board",
+  "探索更多案例": "Explore more references",
+  "独立设计研究 · 基于真实网站截图": "Independent design research · Real website captures",
+  "发现值得研究的": "Discover design",
+  "B2B 数字设计。": "worth studying.",
+  "汇集工业、科技与企业产品的优秀网站、页面模块和设计方法。发现灵感，更深入地理解设计背后的逻辑。": "Explore exceptional B2B websites, interface sections and design methods across industry and technology. Find inspiration and understand the reasoning behind it."
+}
+def split_path(full_path):
+    path="/"+full_path.strip("/") if full_path.strip("/") else "/"
+    if path=="/zh" or path.startswith("/zh/"):
+        return "zh",path[3:] or "/"
+    return "en",path
+def known(path):
+    return path=="/" or path.strip("/").split("/")[0] in ROUTES
+def localized_path(path,lang):
+    if not known(path):return path
+    return ("/zh"+path) if lang=="zh" else path
+def localized_document(full_path):
+    lang,path=split_path(full_path)
+    # Never remap private admin/API paths into the SPA.
+    if lang=="zh" and not known(path):
+        path="/__unknown_locale_route__"
+    response=seo_routes.seo_document(path)
+    body=response.body.decode("utf-8")
+    indexed=response.headers.get("X-Robots-Tag")!="noindex" and response.status_code==200
+    body=re.sub(r'<html lang="[^"]*"', '<html lang="'+("zh-CN" if lang=="zh" else "en")+'"',body,count=1)
+    for lang_id in ("en","zh"):
+        target=localized_path(path,lang_id) if known(path) else ("/zh/" if lang_id=="zh" else "/")
+        body=re.sub(r'href="[^"]*" data-language="'+lang_id+'"', 'href="'+html.escape(target,quote=True)+'" data-language="'+lang_id+'"'+(' aria-current="true"' if lang==lang_id else ''),body,count=1)
+    if lang=="en":
+        # Only translate static shell strings, not editorial content or account data.
+        for old,new in SHELL.items():
+            body=body.replace(">"+old+"<",">"+html.escape(new)+"<")
+            body=body.replace('title="'+old+'"','title="'+html.escape(new,quote=True)+'"')
+            body=body.replace('aria-label="'+old+'"','aria-label="'+html.escape(new,quote=True)+'"')
+        key=path.strip("/")
+        if indexed and key in EN_PAGES:
+            title,desc=EN_PAGES[key]
+            overrides=seo_routes.read_page_seo().get(key or "home",{})
+            for field in ("seo_title","seo_description"):
+                value=overrides.get(field)
+                if isinstance(value,str) and value and not re.search(r"[\u3400-\u9fff]",value):
+                    if field=="seo_title":title=value
+                    else:desc=value
+            full=title if title.startswith("B2B Atlas") else title+" · B2B Atlas"
+            body=re.sub(r"<title>.*?</title>",lambda _: "<title>"+html.escape(full)+"</title>",body,count=1,flags=re.S)
+            for attr,value in (('name="description"',desc),('property="og:title"',full),('property="og:description"',desc),('name="twitter:title"',full),('name="twitter:description"',desc),('property="og:locale"',"en_US")):
+                body=re.sub(r'(<meta '+attr+r' content=")[^"]*(")',lambda m:m[1]+html.escape(value,quote=True)+m[2],body,count=1)
+            body=re.sub(r'(<div class="shell listing seo-prerender"><h1>).*?(</h1>)',lambda m:m[1]+html.escape(title)+m[2],body,count=1,flags=re.S)
+            body=re.sub(r'(<div class="shell listing seo-prerender"><h1>.*?</h1><p>).*?(</p>)',lambda m:m[1]+html.escape(desc)+m[2],body,count=1,flags=re.S)
+            schema={"@context":"https://schema.org","@type":"WebSite" if not key else "CollectionPage","name":"B2B Atlas" if not key else title,"url":seo_routes.ORIGIN+path,"description":desc,"inLanguage":"en"}
+            body=re.sub(r'(<script id="atlas-seo-schema" type="application/ld\+json">).*?(</script>)',lambda m:m[1]+json.dumps(schema,ensure_ascii=False).replace("<","\\u003c")+m[2],body,count=1,flags=re.S)
+        elif indexed:
+            body=body.replace('<main id="app" tabindex="-1">','<main id="app" tabindex="-1"><p class="locale-original-notice">Editorial content may be shown in its original language while translations are being prepared.</p>',1)
+    else:
+        # Prefix genuine public/private app navigation only; assets, admin and external links stay untouched.
+        def rebase(m):
+            value=m[2]
+            if value.startswith("//"):return m[0]
+            base=re.split(r"[?#]",value,maxsplit=1)[0]
+            return m[1]+'="/zh'+value+'"' if known(base) else m[0]
+        # Keep language switch links explicit; rebase before restoring the switch.
+        body=re.sub(r'(href|data-link)="(/[^"]*)"',rebase,body)
+        for lang_id in ("en","zh"):
+            target=localized_path(path,lang_id) if known(path) else ("/zh/" if lang_id=="zh" else "/")
+            body=re.sub(r'href="[^"]*" data-language="'+lang_id+'"', 'href="'+html.escape(target,quote=True)+'" data-language="'+lang_id+'"',body,count=1)
+        body=body.replace('name="robots" content="index, follow"','name="robots" content="noindex, follow"')
+        body=re.sub(r'<script id="atlas-seo-schema" type="application/ld\+json">.*?</script>',"",body,flags=re.S)
+    headers={"Cache-Control":"no-cache","Content-Language":"zh-CN" if lang=="zh" else "en","X-Robots-Tag":"index, follow" if indexed and lang=="en" else "noindex"}
+    return HTMLResponse(body,status_code=response.status_code,headers=headers)

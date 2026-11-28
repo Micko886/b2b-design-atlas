@@ -11,6 +11,7 @@ RUN find /srv/atlas/static/assets -maxdepth 1 -type f -name "atlas-*.js" -delete
 # One HTML entry, one stylesheet, one app script and two immutable research datasets.
 COPY backend/user_auth.py /srv/atlas/app/user_auth.py
 COPY backend/seo_routes.py /srv/atlas/app/seo_routes.py
+COPY backend/locale_routes.py /srv/atlas/app/locale_routes.py
 COPY backend/seo_directory.py /srv/atlas/app/seo_directory.py
 COPY backend/seo_methodology.py /srv/atlas/app/seo_methodology.py
 COPY backend/seo_feed.py /srv/atlas/app/seo_feed.py
@@ -34,6 +35,7 @@ RUN python /srv/atlas/install_auth.py
 COPY frontend/index.html /srv/atlas/static/index.html
 COPY frontend/app.css /srv/atlas/static/assets/app.css
 COPY frontend/app.js /srv/atlas/static/assets/app.js
+COPY frontend/locale.js /srv/atlas/static/assets/locale.js
 COPY frontend/visual-placeholder.svg /srv/atlas/static/assets/visual-placeholder.svg
 COPY frontend/admin.html /srv/atlas/static/admin.html
 COPY frontend/admin.css /srv/atlas/static/assets/admin.css
@@ -57,6 +59,7 @@ COPY scripts/guard_restore.py /srv/atlas/scripts/guard_restore.py
 COPY scripts/verify-preview-smoke.py /srv/atlas/scripts/verify-preview-smoke.py
 COPY scripts/backup-postgres.sh /srv/atlas/scripts/backup-postgres.sh
 COPY scripts/verify-postgres-backup.sh /srv/atlas/scripts/verify-postgres-backup.sh
+COPY tests/test_locale_v97.py /srv/atlas/tests/test_locale_v97.py
 COPY tests/test_cms_visibility.py /srv/atlas/tests/test_cms_visibility.py
 COPY tests/test_restore_guard.py /srv/atlas/tests/test_restore_guard.py
 COPY tests/test_admin_guards.py /srv/atlas/tests/test_admin_guards.py
@@ -108,6 +111,7 @@ COPY tests/test_release_identity.py /srv/atlas/tests/test_release_identity.py
 COPY tests/test_auth_workflow_v544.py /srv/atlas/tests/test_auth_workflow_v544.py
 COPY tests/browser/cms-v525.spec.mjs /srv/atlas/tests/browser/cms-v525.spec.mjs
 RUN bash -n /srv/atlas/scripts/backup-postgres.sh /srv/atlas/scripts/verify-postgres-backup.sh \
+ && python -m unittest discover -s /srv/atlas/tests -p "test_locale_v97.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_cms_visibility.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_restore_guard.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_admin_guards.py" -v \
