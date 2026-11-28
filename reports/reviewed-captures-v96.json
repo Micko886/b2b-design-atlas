@@ -83,7 +83,26 @@
       "featured": false,
       "curation_batch": "v96-reviewed",
       "screenshot_url": "/screenshots/sites/instrumental.webp",
-      "seo_keywords": "Instrumental,B2B 网站设计,工业设计研究"
+      "seo_keywords": "Instrumental,B2B 网站设计,工业设计研究",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "name": "Instrumental",
+          "summary": "The captured homepage pairs a charcoal background with a large white value proposition, a green expert-consultation button and colorful wireframe graphics. Product, Outcomes, Resources and Company organize the navigation. The study examines how manufacturing software connects product explanation, business outcomes and expert consultation. The screenshot is not independent evidence of production yield or efficiency.",
+          "focus": "Manufacturing data and acceleration software for electronics",
+          "model": "Enterprise software for manufacturing teams",
+          "takeaway": "Name the audience and core business task in the hero headline. Use outcome, product and resource routes to support visitors at different stages of procurement.",
+          "visual_style": "Dark minimalism, white typography, green CTA and geometric wireframes",
+          "design_strengths": [
+            "Large value proposition",
+            "Clear expert-consultation CTA",
+            "Grouped product, outcomes and resource navigation"
+          ],
+          "capture_label": "Homepage",
+          "seo_title": "Instrumental website design study: manufacturing software and expert consultation",
+          "seo_description": "A real homepage capture examining Instrumental's dark visual identity, value proposition, consultation CTA, outcomes and resource navigation."
+        }
+      }
     },
     {
       "id": "robotiq",
@@ -107,7 +126,26 @@
       "featured": false,
       "curation_batch": "v96-reviewed",
       "screenshot_url": "/screenshots/sites/robotiq.webp",
-      "seo_keywords": "Robotiq,B2B 网站设计,工业设计研究"
+      "seo_keywords": "Robotiq,B2B 网站设计,工业设计研究",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "name": "Robotiq",
+          "summary": "This capture is Robotiq's official resource center, not its homepage. It combines a photograph of gripping equipment and cardboard boxes, a translucent headline area, a blue section bar, filters for ebooks and case studies, and resource cards. The study examines how automation suppliers connect applications, case studies and resource discovery; the image does not independently verify equipment performance.",
+          "focus": "Industrial robot applications and automation resources",
+          "model": "Industrial automation products and application resources",
+          "takeaway": "A technical resource center needs a clear purpose, recognizable applications and useful categories so engineers can explore cases and ebooks.",
+          "visual_style": "Equipment photography, blue section accents and an orange inquiry CTA",
+          "design_strengths": [
+            "Industrial application photography",
+            "Resource-type filtering",
+            "Separate resource cards and inquiry entry"
+          ],
+          "capture_label": "Official resource center",
+          "seo_title": "Robotiq resource center design study: robotics and technical resources",
+          "seo_description": "Study real Robotiq resource-center photography, case and ebook categories, resource cards and inquiry navigation."
+        }
+      }
     }
   ],
   "modules": [
@@ -130,7 +168,17 @@
         928
       ],
       "seo_title": "Instrumental · 制造软件价值主张 · 页面模块设计研究",
-      "seo_description": "首页主视觉以深灰背景和左侧白色大标题突出面向复杂电子产品的制造加速定位，绿色专家咨询按钮形成明确行动层级，右侧线框图形起到视觉平衡作用。并非实际软件界面截图。"
+      "seo_description": "首页主视觉以深灰背景和左侧白色大标题突出面向复杂电子产品的制造加速定位，绿色专家咨询按钮形成明确行动层级，右侧线框图形起到视觉平衡作用。并非实际软件界面截图。",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Instrumental · Manufacturing software value proposition",
+          "summary": "The homepage hero uses a dark background and large white headline to position manufacturing acceleration for complex electronics. A green expert-consultation CTA provides a clear action; abstract wireframes balance the composition. This is not an actual software UI screenshot.",
+          "lesson": "Explain the audience and business problem before introducing a consultation action. Do not present abstract graphics as a real product interface.",
+          "seo_title": "Instrumental homepage hero: manufacturing software positioning",
+          "seo_description": "Study the real hero's dark background, value proposition, consultation action and abstract graphics."
+        }
+      }
     },
     {
       "id": "robotiq-resource-hero",
@@ -151,7 +199,17 @@
         727
       ],
       "seo_title": "Robotiq · 技术资源中心首屏 · 页面模块设计研究",
-      "seo_description": "资源中心以工业抓取装置与纸箱的真实场景作为背景，半透明白色标题区解释案例与电子书栏目用途，蓝色栏目条划分进入资料列表的层次。此裁切不包含完整下方筛选列表。"
+      "seo_description": "资源中心以工业抓取装置与纸箱的真实场景作为背景，半透明白色标题区解释案例与电子书栏目用途，蓝色栏目条划分进入资料列表的层次。此裁切不包含完整下方筛选列表。",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Robotiq · Technical resource center hero",
+          "summary": "A real scene of gripping equipment and cardboard boxes introduces the resource center. A translucent title panel explains cases and ebooks, while the blue section bar transitions into the resource list. The crop does not include the entire filter list.",
+          "lesson": "State the purpose of a resource center and connect it to real applications. Maintain a continuous hierarchy from the introduction to resource discovery.",
+          "seo_title": "Robotiq resource center hero: applications and technical resources",
+          "seo_description": "Study the application photography, resource introduction and visual transition into the resource list."
+        }
+      }
     },
     {
       "id": "sendcutsend-sheet-cutting",
@@ -172,7 +230,17 @@
         800
       ],
       "seo_title": "SendCutSend · 板材切割服务与报价入口 · 页面模块设计研究",
-      "seo_description": "真实板材切割服务首屏把加工设备和激光火花作为背景，左侧列出服务名称、文件上传说明、材料和生产时间提示，再以红色主要报价按钮与次级指南入口承接不同需求。数值仅为页面展示的供应商信息，未独立核验。"
+      "seo_description": "真实板材切割服务首屏把加工设备和激光火花作为背景，左侧列出服务名称、文件上传说明、材料和生产时间提示，再以红色主要报价按钮与次级指南入口承接不同需求。数值仅为页面展示的供应商信息，未独立核验。",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "SendCutSend · Sheet cutting service and quotation entry",
+          "summary": "The real sheet-cutting hero combines laser-cutting imagery with service information, file-upload guidance, material and production-time details, a red quotation CTA and a secondary guide. The figures are supplier statements shown on the page, not independently verified.",
+          "lesson": "Place the service, process inputs, key constraints and quotation action in one visual context, with a guide for visitors still researching manufacturing requirements.",
+          "seo_title": "SendCutSend sheet cutting: service details and quotation CTA",
+          "seo_description": "Study the real sheet-cutting service hero, process guidance, key constraints and quotation entry."
+        }
+      }
     }
   ],
   "rejected": [

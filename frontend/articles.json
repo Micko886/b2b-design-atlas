@@ -2104,7 +2104,145 @@
       "published_at": "2026-11-29",
       "updated_at": "2026-11-29",
       "author": "B2B Atlas 编辑部",
-      "featured": false
+      "featured": false,
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "How industrial manufacturing websites explain pricing: from examples to project quotes",
+          "subtitle": "Organize public pricing conditions, engineering constraints and quotation steps into a credible procurement journey.",
+          "author": "B2B Atlas Editorial",
+          "tags": [
+            "Industrial RFQ",
+            "Pricing transparency",
+            "Digital manufacturing",
+            "RFQ"
+          ],
+          "takeaways": [
+            "Distinguish published examples, estimates and actual project quotations",
+            "Explain material, dimension, quantity and process conditions alongside prices",
+            "Connect file preparation, engineering review and quotation feedback"
+          ],
+          "sections": [
+            {
+              "title": "1. Price examples should help buyers understand procurement",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Industrial services rarely fit a fixed price. Buyers first need to understand a supplier's capabilities and decide whether to invest further time and budget. A pricing page should explain the conditions that determine cost, not create a misleading low-price anchor. Research can compare materials, dimensions, quantities and additional operations within the same service, then trace the actual quotation path."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "SendCutSend publishes manufacturing price examples and quotation explanations for its services. Its sheet-cutting page includes a design-file upload entry. These are checkable public statements; this article has not tested its quote tool, transaction prices or manufacturing outcomes. The cover is an existing Fictiv case screenshot, not a SendCutSend screenshot."
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · SendCutSend pricing",
+                  "url": "https://sendcutsend.com/pricing/"
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · SendCutSend sheet cutting",
+                  "url": "https://sendcutsend.com/services/sheet-cutting/"
+                }
+              ]
+            },
+            {
+              "title": "2. Distinguish four levels of pricing information",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Example prices, preliminary estimates, formal quotes and final orders are distinct. Examples explain pricing mechanics; estimates depend on known inputs; formal quotations require technical and commercial checks; final order amounts follow the confirmed transaction. Make these distinctions explicit rather than allowing a prominent number to conceal its conditions."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Information level",
+                      "What the interface should explain"
+                    ],
+                    [
+                      "Example price",
+                      "Material, dimensions, process and example quantity"
+                    ],
+                    [
+                      "Preliminary estimate",
+                      "Known inputs, unconfirmed conditions and estimate range"
+                    ],
+                    [
+                      "Project quotation",
+                      "Technical review status, validity and scope"
+                    ],
+                    [
+                      "Order confirmation",
+                      "Confirmed project scope and commercial terms"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This is a general editorial framework, not a description of any supplier's quotation policy. Equipment suppliers that do not publish prices can explain cost drivers and required information instead of inventing a price range."
+                }
+              ]
+            },
+            {
+              "title": "3. Make technical conditions and quotation actions visible together",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "For engineers with design files, quotation entry should explain supported formats, material options and required manufacturing inputs. For teams still exploring feasibility, offer capabilities, design constraints, related cases and consultation paths first. Do not force both audiences through the same long form."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "The Xometry RFQ hero and Fictiv production-process module provide useful comparisons: one connects service discovery and quotation actions; the other explains subsequent manufacturing stages. Study information relationships rather than inferring conversion rates or delivery promises."
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · SendCutSend quotation help",
+                  "url": "https://sendcutsend.com/faq/how-to-get-a-custom-quote/"
+                }
+              ]
+            },
+            {
+              "title": "4. Explain missing information and errors",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "When a price cannot be calculated, identify whether the issue is a missing material, unsupported file format, unconfirmed dimensions or a need for human technical review. Preserve entered information, allow users to return to the relevant step and provide an understandable next action instead of forcing a restart or showing only a failure message."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Explain supported files and required inputs before upload",
+                    "Identify selected and unconfirmed operations in the result",
+                    "Clearly distinguish estimates from formal quotation status",
+                    "Do not display an uncalculable price as zero or a default low price"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "5. Validate quotation experience with observable tasks",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Before launch, test three scenarios: an existing engineering file, an undecided manufacturing process and a request requiring manual confirmation. Check whether users can locate required information, understand pricing conditions and choose a sensible next step. Design acceptance evaluates information completeness and interaction continuity; do not submit fictional inquiries or real orders, or interpret task completion as commercial conversion."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Find a price example and identify its applicable conditions",
+                    "Locate material and process guidance from the service page",
+                    "Distinguish an estimate from a formal quote",
+                    "Check input, error and back-navigation clarity on mobile"
+                  ]
+                }
+              ]
+            }
+          ],
+          "seo_title": "Industrial manufacturing website pricing: examples, cost conditions and RFQ paths",
+          "seo_description": "A design study of digital manufacturing quotation experiences using public SendCutSend pricing and service documentation alongside Xometry and Fictiv references."
+        }
+      }
     }
   ]
 }
