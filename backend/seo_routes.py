@@ -3,12 +3,16 @@ Only public, published resources receive indexable metadata.
 No user data enters HTML, sitemap or social tags.
 """
 from __future__ import annotations
-import html, json, os, re
+import html, json, os, re, mimetypes
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
+
+# V78: slim Linux MIME tables can serve valid WebP as octet-stream.
+# Register this before Starlette's FileResponse resolves media types.
+mimetypes.add_type("image/webp",".webp",strict=True)
 
 BASE = Path(__file__).resolve().parents[1]
 STATIC = BASE / "static"

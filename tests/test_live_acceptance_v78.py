@@ -43,4 +43,9 @@ class BrowserFreeAcceptanceV78(unittest.TestCase):
         self.assertIn("status == 200",self.script)
         self.assertIn("EXPECTED_SHA",self.script)
 
+    def test_server_declares_webp_as_image_not_octet_stream(self):
+        from app import seo_routes
+        import mimetypes
+        self.assertEqual(mimetypes.guess_type("featured.webp")[0],"image/webp")
+
 if __name__=="__main__":unittest.main()
