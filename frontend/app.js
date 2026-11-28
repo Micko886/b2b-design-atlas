@@ -168,7 +168,7 @@ function discoveryAdvancedControls(type){
  ${advancedSelection([['有人工检查档案','verified']],state.researchOnly,'研究资料完整度','researchOnly')}
  </div><p class="discovery-advanced-note">目标客户按企业档案中的英文关键词匹配；页面结构来自已记录的模块顺序；“已核实”仅表示有人工检查的研究档案，不代表网站质量排名。未记录的字段不会被推测。</p></div></details>`;
 }
-function matchList(type){const isSite=type==='websites';let src=isSite?state.sites.slice():state.modules.slice();let q=state.q.trim().toLowerCase(),terms=q.split(/\s+/).filter(Boolean);
+function matchList(type){const isSite=type==='websites';let src=isSite?state.sites.slice():state.modules.slice();let q=searchText(state.q),terms=q.split(/\s+/).filter(Boolean);
 src=src.filter(x=>{let s=isSite?x:site(x.site_id);if(!s)return false;
 const p=state.profiles[s.id]||null;
 if(isSite&&state.sector&&s.sector!==state.sector)return false;
@@ -180,9 +180,10 @@ if(state.styleTag&&!(p?.style||[]).includes(state.styleTag))return false;
 if(state.audienceTerm&&!(p?.audience||'').toLowerCase().includes(state.audienceTerm.toLowerCase()))return false;
 if(state.structureTerm&&(!STRUCTURE_TERMS.some(x=>x[1]===state.structureTerm)||!new RegExp(state.structureTerm,'i').test(researchStructureText(p))))return false;
 if(state.researchOnly==='verified'&&!p?.checked)return false;
-if(terms.length){const hay=[s.name,s.sector,s.focus,s.summary,s.takeaway,s.visual_style,...(s.design_strengths||[]),x.title,x.lesson,x.category,p?.type,p?.audience,p?.about,p?.country,...(p?.style||[]),...((p?.structure||[]).flatMap(z=>Array.isArray(z)?z:[])),...((p?.breakdown||[]).flatMap(z=>Array.isArray(z)?z:[]))].filter(Boolean).join(' ').toLowerCase();
-if(!terms.every(t=>hay.includes(t)))return false}return true});
-if(state.sort==='az')src.sort((a,b)=>cardInfo(a).name.localeCompare(cardInfo(b).name));return src}
+if(terms.length){const hay=[s.name,s.sector,s.focus,s.summary,s.takeaway,s.visual_style,...(s.design_strengths||[]),x.title,x.lesson,x.category,p?.type,p?.audience,p?.about,p?.country,...(p?.style||[]),...((p?.structure||[]).flatMap(z=>Array.isArray(z)?z:[])),...((p?.breakdown||[]).flatMap(z=>Array.isArray(z)?z:[]))].filter(Boolean).join(' ');
+if(!terms.every(t=>searchText(hay).includes(t)))return false}return true});
+if(state.sort==='az')src.sort((a,b)=>cardInfo(a).name.localeCompare(cardInfo(b).name));
+else if(q)src.sort((a,b)=>searchRank(q,cardInfo(b).name,[b.summary,b.lesson,b.category,b.sector,site(b.site_id)?.name])-searchRank(q,cardInfo(a).name,[a.summary,a.lesson,a.category,a.sector,site(a.site_id)?.name]));return src}
 function paletteCircles(x){return '<span class="palette-dots" aria-label="Representative screenshot colors">'+pal(x).slice(0,3).map(c=>'<button type="button" class="color-dot" style="--swatch:'+safeHex(c)+'" title="Copy '+safeHex(c)+'" data-action="copy" data-value="'+safeHex(c)+'" aria-label="Copy '+safeHex(c)+'"></button>').join('')+'</span>'}
 function card(x,index,type){
  const info=cardInfo(x),k=key(x),kind=entityKind(x),isSite=kind==='site',selected=isSite&&state.compare.includes(x.id);
@@ -487,10 +488,19 @@ function screenshots(s,mod,p){
 function attrRow(k,v){return v?'<div><dt>'+h(k)+'</dt><dd>'+h(v)+'</dd></div>':''}
 function fullPalette(s,mod,p){let colors=(p&&!mod&&p.colors&&p.colors.length)?p.colors:pal(mod||s).map(x=>[x,'Screenshot color']);return '<div class="palette-grid">'+colors.map(([c,n])=>'<button class="palette-sample" data-action="copy" data-value="'+safeHex(c)+'" title="Copy '+safeHex(c)+'"><span style="background:'+safeHex(c)+'"></span><strong>'+safeHex(c)+'</strong><small>'+h(n)+'</small></button>').join('')+'</div><p class="source-note">'+(p&&!mod?'Observed source-page CSS colors; not an official brand guide.':'Extracted from screenshot imagery; not verified brand tokens.')+'</p>'}
 function detailBreakdown(s,m,p){if(m)return [['Section purpose',m.lesson||m.summary||'A real captured section'],['Information hierarchy','Study the ordering of text, visuals and next actions.']];if(p&&p.breakdown?.length)return p.breakdown;return [['Editorial observation',s.takeaway||s.summary||'Review the original source capture.','Compare the visual emphasis with your own user task.'],['Visual direction',s.visual_style||'Not yet audited','An observed editorial description, not a measured specification.'],...(s.design_strengths||[]).slice(0,3).map(t=>['Design attribute',t,'Inspect the screenshot and original source before reusing this idea.'])]}
+function similarSites(s,limit=3){
+ const ids=new Set(state.modules.filter(m=>m.site_id===s.id).map(m=>m.id));
+ const patterns=state.patterns.filter(p=>(p.modules||[]).some(id=>ids.has(id)));
+ const linked=new Set(patterns.flatMap(p=>p.modules||[]));
+ return state.sites.filter(x=>x.id!==s.id).map(x=>{
+  const shared=state.modules.filter(m=>m.site_id===x.id&&linked.has(m.id)).length;
+  return {site:x,score:(s.sector&&s.sector===x.sector?4:0)+Math.min(shared,3)};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.site.name.localeCompare(b.site.name)).slice(0,limit).map(x=>x.site);
+}
 function detailView(s,m){
  const p=state.profiles[s.id],data=screenshots(s,m,p);currentScreens=data;currentScreen=0;
  const name=m?m.title:s.name,desc=m?`${s.name} · ${m.category}`:s.focus;
- const k=key(m||s),reviewed=!!(p&&!m);
+ const k=key(m||s),reviewed=!!(p?.checked&&!m);
  const related=state.modules.filter(x=>x.site_id===s.id&&x.id!==m?.id).slice(0,8);
  const relatedPatterns=state.patterns.filter(x=>(x.modules||[]).some(id=>m?id===m.id:state.modules.some(y=>y.site_id===s.id&&y.id===id))).slice(0,4);
  const breakdown=detailBreakdown(s,m,p);
@@ -520,8 +530,8 @@ function detailView(s,m){
   <section class="detail-structure" id="structure"><div class="section-heading"><div><span class="eyebrow">INFORMATION ARCHITECTURE</span><h2>网站如何组织复杂内容</h2><p>从品牌价值到技术能力，理解信息的呈现顺序。</p></div></div>
   <div class="structure-list">${p?.structure?.length&&!m?p.structure.map((a,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span><b>${h(a[0])}</b><small>${h(a[1])}</small></div>`).join(''):`<div><span>01</span><b>项目定位</b><small>${h(s.focus||s.sector)}</small></div><div><span>02</span><b>设计参考</b><small>通过截图和关联 Sections 分析网页结构</small></div>`}</div></section>
   <section class="detail-related" id="key-sections"><div class="section-heading"><div><span class="eyebrow">RELATED REFERENCES</span><h2>来自 ${h(s.name)} 的页面参考</h2></div><a href="/sections" data-link="/sections">浏览全部 ↗</a></div>${related.length?`<div class="section-grid">${related.slice(0,6).map((x,i)=>card(x,i,'sections')).join('')}</div>`:'<p class="source-note">当前暂无相关页面截图。</p>'}</section>
-  <section class="detail-related" id="related-patterns"><div class="section-heading"><div><span class="eyebrow">REUSABLE THINKING</span><h2>同类设计方法</h2></div><a href="/patterns" data-link="/patterns">更多模式 ↗</a></div>${relatedPatterns.length?`<div class="pattern-preview">${relatedPatterns.map(patternCard).join('')}</div>`:'<p class="source-note">尚未建立已审核的关联模式。</p>'}</section>
-  <section class="detail-related"><div class="section-heading"><div><span class="eyebrow">CONTINUE DISCOVERING</span><h2>继续探索相似网站</h2></div><a href="/websites" data-link="/websites">浏览全部 ↗</a></div><div class="section-grid">${state.sites.filter(x=>x.id!==s.id).sort((a,b)=>Number(b.sector===s.sector)-Number(a.sector===s.sector)).slice(0,3).map((x,i)=>card(x,i,'websites')).join('')}</div></section>
+  <section class="detail-related" id="related-patterns"><div class="section-heading"><div><span class="eyebrow">REUSABLE THINKING</span><h2>${m?'引用此模块的设计模式':'此网站涉及的设计模式'}</h2></div><a href="/patterns" data-link="/patterns">更多模式 ↗</a></div>${relatedPatterns.length?`<div class="pattern-preview">${relatedPatterns.map(patternCard).join('')}</div>`:'<p class="source-note">尚未建立已审核的关联模式。</p>'}</section>
+  <section class="detail-related"><div class="section-heading"><div><span class="eyebrow">CONTINUE DISCOVERING</span><h2>继续探索相似网站</h2></div><a href="/websites" data-link="/websites">浏览全部 ↗</a></div>${similarSites(s).length?'<div class="section-grid">'+similarSites(s).map((x,i)=>card(x,i,'websites')).join('')+'</div>':'<p class="source-note">暂无具有相同行业或明确设计模式关联的网站。</p>'}</section>
   ${citingArticleSection(m?'module':'website',m?.id||s.id)}
   <section class="detail-sources"><strong>资料来源</strong><span>${reviewed?'部分属性来自已检查的官网与样式声明。其他资源仍以截图观察为主。':'当前资料为收录时的编辑性描述，部分设计属性尚未独立核实。'}</span><div class="sources">${(p?.sources?.length&&!m?p.sources:[[s.name,s.url]]).map(([title,url])=>`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(title)} ↗</a>`).join('')}</div></section>
  </div>`;
@@ -825,7 +835,7 @@ function boardView(){
  if(!loggedIn())return accountPrompt('研究板是账户专属空间。登录后可以整理案例、填写笔记并导出。');
  const items=state.board.map(byKey).filter(Boolean),comparisons=state.comparisons||[];
  const savedComparisons=comparisons.length?`<section class="board-comparisons"><div class="section-heading"><div><span class="eyebrow">SAVED COMPARISONS</span><h2>已保存的网站对比</h2><p>重新打开、调整网站组合，或导出对比报告。</p></div><span>${comparisons.length} 组</span></div><div class="board-comparison-list">${comparisons.map(c=>`<article><a href="/compare?saved=${encodeURIComponent(c.id)}" data-link="/compare?saved=${encodeURIComponent(c.id)}"><strong>${h(c.name)}</strong><span>${(c.site_ids||[]).map(id=>h(site(id)?.name||id)).join(' × ')}</span><small>${(c.site_ids||[]).length} 个网站 · 更新于 ${h((c.updated_at||'').slice(0,10))}</small></a><button data-action="comparison-delete" data-id="${h(c.id)}" aria-label="删除对比记录">×</button></article>`).join('')}</div></section>`:`<section class="board-comparisons board-comparisons-empty"><div><span class="eyebrow">SAVED COMPARISONS</span><h2>网站对比记录</h2><p>在 Websites 选择 2–4 个网站，比较后即可保存到这里。</p><a href="/websites" data-link="/websites">选择网站开始对比 ↗</a></div></section>`;
- return `<div class="shell utility-page">${topHeading('WORKSPACE','我的研究板','将设计参考整理为项目研究资料，笔记会保存到你的账号。')}${savedComparisons}<div class="board-tools"><span>${items.length} 个研究参考</span><button data-action="export-board" class="primary-button" ${!items.length?'disabled':''}>导出 Markdown ↗</button></div>${items.length?`<div class="board-grid">${items.map(x=>`<article class="board-item"><div class="board-image"><a href="${cardInfo(x).url}" data-link="${cardInfo(x).url}"><img loading="lazy" src="${img(entityImage(x))}" alt="${h(cardInfo(x).name)}"></a></div><div class="board-heading"><a href="${cardInfo(x).url}" data-link="${cardInfo(x).url}">${h(cardInfo(x).name)}</a><button data-action="board" data-key="${h(key(x))}" aria-label="从研究板移除">×</button></div><p>${h(cardInfo(x).sub)}</p><label>研究笔记<textarea data-note="${h(key(x))}" maxlength="2000" placeholder="这条参考对项目有什么价值？">${h(state.notesByKey[key(x)]||'')}</textarea><small class="board-note-status" data-note-status="${h(key(x))}" role="status">编辑后自动保存</small></label></article>`).join('')}</div>`:`<div class="account-empty"><h2>研究板还是空的</h2><p>打开案例详情，选择“研究工作台”即可加入。</p><a href="/websites" data-link="/websites" class="primary-button">探索网站 ↗</a></div>`}</div>`;
+ return `<div class="shell utility-page">${topHeading('WORKSPACE','我的研究板','将设计参考整理为项目研究资料，笔记会保存到你的账号。')}${savedComparisons}<div class="board-tools"><span>${items.length} 个研究参考</span><button data-action="export-board" class="primary-button" ${!items.length?'disabled':''}>导出 Markdown ↗</button></div>${items.length?`<div class="board-grid">${items.map(x=>`<article class="board-item"><div class="board-image"><a href="${cardInfo(x).url}" data-link="${cardInfo(x).url}"><img loading="lazy" src="${img(entityImage(x))}" alt="${h(cardInfo(x).name)}"></a></div><div class="board-heading"><a href="${cardInfo(x).url}" data-link="${cardInfo(x).url}">${h(cardInfo(x).name)}</a><button data-action="board" data-key="${h(key(x))}" aria-label="从研究板移除">×</button></div><p>${h(cardInfo(x).sub)}</p><label>研究笔记<textarea data-note="${h(key(x))}" maxlength="3000" placeholder="这条参考对项目有什么价值？">${h(state.notesByKey[key(x)]||'')}</textarea><small class="board-note-status" data-note-status="${h(key(x))}" role="status">编辑后自动保存</small></label></article>`).join('')}</div>`:`<div class="account-empty"><h2>研究板还是空的</h2><p>打开案例详情，选择“研究工作台”即可加入。</p><a href="/websites" data-link="/websites" class="primary-button">探索网站 ↗</a></div>`}</div>`;
 }
 
 function notFound(){
