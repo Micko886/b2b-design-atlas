@@ -1439,7 +1439,7 @@ function takeFields(){
  if(source){
    base.source_locale=source;
    const other=source==='en'?'zh':'en',all={...(base.translations||{})},alt={...(all[other]||{})};
-   $('#cms-edit-form [data-translation-key]').forEach(el=>{
+   document.querySelectorAll('#cms-edit-form [data-translation-key]').forEach(el=>{
      const key=el.dataset.translationKey,value=el.value.trim();
      if(value)alt[key]=el.dataset.translationList==='true'?value.split('\n').map(x=>x.trim()).filter(Boolean):value;
      else delete alt[key];
