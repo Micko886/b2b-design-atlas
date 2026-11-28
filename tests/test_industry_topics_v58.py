@@ -107,6 +107,37 @@ class IndustryStudyTests(unittest.TestCase):
                 self.assertIn('href="/patterns/',body)
                 self.assertNotIn("javascript:",body.lower())
 
+    def test_v82_technical_research_has_valid_metadata_and_bidirectional_links(self):
+        slugs=("industrial-technical-download-center","industrial-product-model-comparison")
+        keys={"website":"sites","module":"modules","pattern":"patterns","article":"articles"}
+        for slug in slugs:
+            with self.subTest(slug=slug):
+                article=self.by_id[slug]
+                self.assertEqual(cms_routes.cleaned("article",slug,article)["id"],slug)
+                self.assertEqual(len(article["sections"]),5)
+                self.assertGreaterEqual(len(article["takeaways"]),3)
+                self.assertGreaterEqual(len(article["seo_description"]),50)
+                self.assertLessEqual(len(article["seo_description"]),170)
+                self.assertGreaterEqual(len("".join(
+                    b.get("text","") for section in article["sections"]
+                    for b in section["blocks"] if b.get("type")=="paragraph")),700)
+                for kind,ref in article["references"]:
+                    self.assertIn(ref,self.catalog[keys[kind]])
+                for section in article["sections"]:
+                    for block in section["blocks"]:
+                        if block.get("type")=="link":
+                            self.assertEqual(urlparse(block["url"]).scheme,"https")
+                record=seo_routes.seo_record("insights/"+slug,self.catalog)
+                self.assertTrue(record["indexed"])
+                self.assertEqual(record["description"],article["seo_description"])
+                body=seo_routes.public_prerender("insights/"+slug,record,self.catalog)
+                self.assertIn(article["title"],body)
+                self.assertIn("官方参考",body)
+                self.assertIn('href="/insights/technical-spec-content-architecture"',body)
+                self.assertIn("<table",body)
+                self.assertIn(("insights/"+slug),seo_routes.sitemap_xml(self.catalog))
+                self.assertIn(["article",slug],self.by_id["technical-spec-content-architecture"]["references"])
+
     def test_topic_navigation_and_article_links_are_in_spa(self):
         js=(STATIC/"assets"/"app.js").read_text(encoding="utf-8")
         css=(STATIC/"assets"/"app.css").read_text(encoding="utf-8")
