@@ -274,14 +274,19 @@ def article_sources(item,collection,limit=24):
                 sources.append((str(block.get("text") or "参考资料")[:200],url))
                 seen.add(url)
             if len(sources)>=limit:return sources
-    sites=collection.get("sites",{})
+    # V84: include the exact original page of cited modules, not only homepages.
+    groups={"website":("sites","name","原始案例网站"),"module":("modules","title","原始页面模块")}
     for ref in item.get("references",[]) if isinstance(item.get("references"),list) else []:
-        if not isinstance(ref,(tuple,list)) or len(ref)<2 or ref[0]!="website":continue
-        source=sites.get(ref[1]) if isinstance(sites,dict) and isinstance(ref[1],str) else None
+        if (not isinstance(ref,(tuple,list)) or len(ref)!=2 or
+            not isinstance(ref[0],str) or ref[0] not in groups or
+            not isinstance(ref[1],str) or not _SLUG.fullmatch(ref[1])):continue
+        key,field,label=groups[ref[0]]
+        group=collection.get(key,{})
+        source=group.get(ref[1]) if isinstance(group,dict) else None
         if not isinstance(source,dict):continue
         url=source_url(source.get("url"))
         if url and url not in seen:
-            sources.append(("原始案例网站 · "+str(source.get("name") or ref[1])[:140],url))
+            sources.append((label+" · "+str(source.get(field) or ref[1])[:140],url))
             seen.add(url)
         if len(sources)>=limit:break
     return sources
@@ -402,13 +407,18 @@ def public_prerender(path, record, collection):
         if module_links:out.append('<section><h2>参考页面模块</h2><ul>'+''.join(module_links)+'</ul></section>')
     elif kind=="insights":
         if item.get("author"):out.append('<p>作者：'+safe(item["author"],150)+'</p>')
-        if item.get("published_at"):out.append('<p>发布：'+safe(item["published_at"],20)+'</p>')
+        published=valid_date(item.get("published_at"))
+        modified=article_lastmod(item)
+        if published:out.append('<p>发布：<time datetime="'+published+'">'+published+'</time></p>')
+        if modified and published and modified>published:
+            out.append('<p>更新：<time datetime="'+modified+'">'+modified+'</time></p>')
         out.append(_paragraph(item.get("subtitle")))
+        out.append('<p>独立编辑研究；设计建议和第三方技术事实应分别核验。<a href="/methodology">研究方法与引用说明</a></p>')
         points=_bullet_list(item.get("takeaways"))
-        if points:out.append('<section><h2>核心观点</h2>'+points+'</section>')
+        if points:out.append('<section id="insight-takeaways"><h2>核心观点</h2>'+points+'</section>')
         for i,section in enumerate(item.get("sections",[]) if isinstance(item.get("sections"),list) else []):
             if not isinstance(section,dict):continue
-            out.append('<section><h2>'+safe(section.get("title") or "章节 "+str(i+1),200)+'</h2>')
+            out.append('<section id="insight-section-'+str(i+1)+'"><h2>'+safe(section.get("title") or "章节 "+str(i+1),200)+'</h2>')
             blocks=section.get("blocks")
             if isinstance(blocks,list):
                 for block in blocks:
@@ -529,14 +539,17 @@ def llms_document(collection):
             if not isinstance(slug,str) or not _SLUG.fullmatch(slug) or not isinstance(item,dict):continue
             title=label(item.get("title"))
             if title:
-                lines.append("- ["+title+"]("+ORIGIN+"/insights/"+slug+")")
+                summary=label(item.get("seo_description") or item.get("subtitle"))
+                date=article_lastmod(item)
+                context=(" — "+summary if summary else "")+("（更新 "+date+"）" if date else "")
+                lines.append("- ["+title+"]("+ORIGIN+"/insights/"+slug+")"+context)
                 count+=1
     from app import seo_topics
     topics=seo_topics.live_topics(collection)
     if topics:
         lines.extend(["","## 行业专题"])
         for slug,info in topics:
-            lines.append("- ["+info["title"]+"]("+ORIGIN+"/topics/"+slug+")")
+            lines.append("- ["+info["title"]+"]("+ORIGIN+"/topics/"+slug+") — "+label(info["description"]))
     lines.extend(["", "## 来源与使用说明",
         "- 文章页面列出其公开参考链接与原始案例，便于读者核对。",
         "- 网站案例的编辑观察不等于对第三方产品或性能的独立验证。",
