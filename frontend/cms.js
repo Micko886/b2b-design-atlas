@@ -1360,7 +1360,7 @@ async function selectItem(slug,push=false,afterWrite=false){
    state.selected=result;
    clearListFailure();
    resetArticleStructureHistory();
-   if(result.kind==='module')await loadSiteChoices();
+   if(['module','article'].includes(result.kind))await loadSiteChoices();
    state.editorTab=result.status==='review'&&can('review')?'review':'content';
    renderForm(result);drawItems();if(push)history.pushState({},'',editorUrl(slug));
    window.scrollTo({top:0,behavior:'instant'});
@@ -3261,7 +3261,7 @@ function boot(){
  $('#cms-new').addEventListener('click',async()=>{
    if(state.busy||state.dirty){message('请先保存当前草稿，或返回列表后再新建内容。',false);return}
    if(state.kind==='article')try{await loadCmsTaxonomy()}catch(err){message(err.message,false)}
-   if(state.kind==='module')await loadSiteChoices();
+   if(['module','article'].includes(state.kind))await loadSiteChoices();
    const form=$('#cms-create-form');form.reset();
    $('#cms-create-kind').value=state.kind;$('#cms-create-advanced').open=false;
    createSlugAuto=true;createSlugSuffix=newCreateSuffix();updateCreateFields();
@@ -3270,7 +3270,7 @@ function boot(){
  });
  $('#cms-create-kind').addEventListener('change',async()=>{
   const kind=$('#cms-create-kind').value;
-  if(kind==='module')await loadSiteChoices();
+  if(['module','article'].includes(kind))await loadSiteChoices();
   if(kind==='article')try{await loadCmsTaxonomy()}catch(err){message(err.message,false)}
   if($('#cms-create-kind').value===kind)updateCreateFields();
  });
