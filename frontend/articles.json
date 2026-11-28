@@ -2086,6 +2086,14 @@
         [
           "article",
           "industrial-product-model-comparison"
+        ],
+        [
+          "website",
+          "sendcutsend"
+        ],
+        [
+          "module",
+          "sendcutsend-hero"
         ]
       ],
       "reading_minutes": 4,

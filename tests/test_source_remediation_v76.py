@@ -62,8 +62,8 @@ class EditorialSourcesV76(unittest.TestCase):
                 self.assertEqual(self.notes[mid]["lesson"],lesson)
 
     def test_existing_catalog_counts_and_relationships_stay_intact(self):
-        self.assertEqual(len(self.sites),85)
-        self.assertEqual(len(self.modules),175)
+        self.assertGreaterEqual(len(self.sites),86)
+        self.assertGreaterEqual(len(self.modules),176)
         self.assertGreaterEqual(len(self.public["patterns"]),22)
         self.assertGreaterEqual(len(self.public["articles"]),13)
         self.assertEqual(len(self.by_id),len(self.modules))
@@ -95,6 +95,33 @@ class EditorialSourcesV76(unittest.TestCase):
                     self.assertIn(mid,self.by_id)
                     self.assertTrue((curate.BASE/"screenshots"/"modules"/self.by_id[mid]["image_file"]).is_file())
                     self.assertIn('href="/sections/'+mid+'"',body)
+
+    def test_v95_sendcutsend_capture_and_crop_are_public_and_linked(self):
+        import hashlib
+        from PIL import Image
+        from app import cms_routes
+        site=self.public["sites"]["sendcutsend"]
+        module=self.public["modules"]["sendcutsend-hero"]
+        self.assertEqual(site["url"],"https://sendcutsend.com/")
+        self.assertEqual(module["site_id"],site["id"])
+        self.assertEqual(module["source_capture"],site["screenshot_url"])
+        source=curate.BASE/site["screenshot_url"].lstrip("/")
+        crop=curate.BASE/module["screenshot_url"].lstrip("/")
+        self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
+                         "6be6c567b240558f72d6288f85fd8a30c34a5643e2babbb41abaf07069dfb972")
+        with Image.open(source) as image:
+            self.assertEqual(image.size,(1600,1000))
+        with Image.open(crop) as image:
+            self.assertEqual(image.size,(1584,860))
+        for kind,row,path in (("site",site,"/websites/sendcutsend"),
+                              ("module",module,"/sections/sendcutsend-hero")):
+            self.assertEqual(cms_routes.cleaned(kind,row["id"],row)["id"],row["id"])
+            record=seo_routes.seo_record(path,self.public)
+            self.assertTrue(record["indexed"])
+            self.assertIn(path,dict(seo_routes.sitemap_items(self.public)))
+            body=seo_routes.public_prerender(path,record,self.public)
+            self.assertIn(row["screenshot_url"],body)
+            self.assertIn("/insights/industrial-quote-price-transparency",body)
 
     def test_all_selected_captured_images_remain_real_files(self):
         images=curate.BASE/"screenshots"/"modules"

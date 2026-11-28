@@ -94,9 +94,34 @@
           "task": "加工能力、工艺边界与行动入口"
         }
       ],
-      "status": "capture_pending",
-      "screenshot": null,
-      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked"
+      "status": "homepage_reviewed",
+      "screenshot": "/screenshots/sites/sendcutsend.webp",
+      "source_check": "official page indexed in public search; visual appearance and live HTTP not yet independently checked",
+      "capture": {
+        "actual_url": "https://sendcutsend.com/",
+        "captured_at": "2026-11-28T20:24:28.445288+00:00",
+        "viewport": {
+          "width": 1600,
+          "height": 1000,
+          "device_pixel_ratio": 1
+        },
+        "image": {
+          "width": 1600,
+          "height": 1000,
+          "format": "WEBP",
+          "sha256": "6be6c567b240558f72d6288f85fd8a30c34a5643e2babbb41abaf07069dfb972",
+          "git_blob": "3cf0776fced59428ada3cd3018d71ad8251a261c"
+        },
+        "alt_text": "SendCutSend 首页：深色加工背景、白色大标题与红色主要按钮",
+        "editorial_observation": "已检查实际截图，页面标题与来源域名匹配，首屏可读，无明显阻挡。仅首页已审核；价格和服务页仍待采集。",
+        "crop_bounds": {
+          "left": 0,
+          "top": 80,
+          "right": 1584,
+          "bottom": 940
+        },
+        "workflow_run": 46186192252
+      }
     },
     {
       "id": "relativity-space",
