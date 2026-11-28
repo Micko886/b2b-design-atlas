@@ -10,7 +10,7 @@ The application now uses **one HTML shell, one CSS design system, and one JavaSc
 - `frontend/app.css` — unified responsive design language, white background and electric blue accents.
 - `frontend/app.js` — homepage, site and section galleries, pattern studies, research profiles, saved references and project board.
 - `frontend/research.json` — five reviewed research profiles (including Vast and Fictiv).
-- `frontend/patterns.json` — 20 curated design patterns.
+- `frontend/patterns.json` — 22 curated design patterns.
 
 The Docker build preserves the existing Python API and source-attributed screenshots. It replaces the old frontend directly instead of adding another CSS or JS override. Screenshot color palettes are generated from existing image files.
 
@@ -43,3 +43,15 @@ The current Render preview and its free service plan remain unchanged. Use a sep
 7. Confirm final domain and TLS, then perform Google/Bing verification and sitemap submission. This is external work, not guaranteed indexing.
 
 No production migration, paid upgrade, DNS change, backup execution or restore is implied by this checklist.
+
+## Editorial intake: native capture, not publication
+
+`reports/editorial-intake-v95.json` contains eight candidates and their reviewed page targets.
+On a network-enabled capture workstation with Chromium, a matching chromedriver, Selenium and Pillow installed, run:
+
+```sh
+ATLAS_CHROMEDRIVER=/path/to/chromedriver \
+python scripts/capture_intake.py sendcutsend --page 1 --output /tmp/atlas-review
+```
+
+The command captures a native 1600 × 1000 viewport, encodes WebP without resizing, and records the final URL, timestamp, actual viewport, dimensions and SHA-256. Captures go outside the repository and remain `visual_review_required`. Review page identity, consent overlays, meaningful content, crop bounds, alt text, and editorial notes before inclusion. Never publish blocked, blank or synthetic screenshots. No automated publication, production browser dependency or Playwright test is introduced.
