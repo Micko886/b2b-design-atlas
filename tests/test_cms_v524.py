@@ -56,6 +56,18 @@ class UnifiedEditorUI(unittest.TestCase):
             with self.subTest(needle=needle):
                 self.assertIn(needle,self.js)
 
+    def test_pattern_module_picker_uses_public_choices_and_keeps_draft_schema(self):
+        for needle in ("async function loadModuleChoices()",
+                       "await api('/api/module-library')",
+                       "if(result.kind==='pattern')await loadModuleChoices()",
+                       "state.selected?.kind!=='pattern'",
+                       "state.moduleChoices.some(x=>x.id===id)",
+                       "if(existing.includes(id))",
+                       "field.dispatchEvent(new Event('input',{bubbles:true}))"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle,self.js)
+        self.assertIn(".cms-module-picker",self.css)
+
     def test_pattern_preview_updates_without_publishing(self):
         for needle in (
             "cms-pattern-preview-card",
