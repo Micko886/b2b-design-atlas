@@ -64,7 +64,7 @@ class EditorialSourcesV76(unittest.TestCase):
     def test_existing_catalog_counts_and_relationships_stay_intact(self):
         self.assertEqual(len(self.sites),85)
         self.assertEqual(len(self.modules),175)
-        self.assertEqual(len(self.public["patterns"]),20)
+        self.assertGreaterEqual(len(self.public["patterns"]),22)
         self.assertGreaterEqual(len(self.public["articles"]),13)
         self.assertEqual(len(self.by_id),len(self.modules))
         for module in self.modules:
@@ -74,6 +74,27 @@ class EditorialSourcesV76(unittest.TestCase):
         for pattern in self.public["patterns"].values():
             for mid in pattern.get("modules",[]):
                 self.assertIn(mid,self.by_id)
+
+    def test_v95_new_patterns_reference_real_captured_modules(self):
+        expected={
+            "technical-evidence-boundaries":("cfs-energy-fusion-system","helion-fusion-technology","figure-robotics-figure-03"),
+            "manufacturing-constraint-guidance":("xometry-3d-printing-service","formlabs-form4-product","rosler-mass-finishing")
+        }
+        for slug,modules in expected.items():
+            with self.subTest(pattern=slug):
+                pattern=self.public["patterns"][slug]
+                self.assertEqual(tuple(pattern["modules"]),modules)
+                path="/patterns/"+slug
+                record=seo_routes.seo_record(path,self.public)
+                self.assertTrue(record["indexed"])
+                body=seo_routes.public_prerender(path,record,self.public)
+                self.assertIn(pattern["title"],body)
+                self.assertIn(path,dict(seo_routes.sitemap_items(self.public)))
+                for mid in modules:
+                    self.assertIn(mid,curate.MODULES_EDIT)
+                    self.assertIn(mid,self.by_id)
+                    self.assertTrue((curate.BASE/"screenshots"/"modules"/self.by_id[mid]["image_file"]).is_file())
+                    self.assertIn('href="/sections/'+mid+'"',body)
 
     def test_all_selected_captured_images_remain_real_files(self):
         images=curate.BASE/"screenshots"/"modules"
