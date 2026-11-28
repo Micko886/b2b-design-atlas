@@ -444,6 +444,30 @@ def cleaned(kind,slug,payload):
                 user_auth.error(422,"章节图片只能从媒体资源库选择。")
             if s.get("image_caption") and (not isinstance(s["image_caption"],str) or len(s["image_caption"])>240):
                 user_auth.error(422,"图片说明不可超过 240 字。")
+    if "source_locale" in result and result["source_locale"] not in ("en","zh"):
+        user_auth.error(422,"内容原始语言必须为 en 或 zh。")
+    if "translations" in result:
+        from app.locale_content import FIELDS,SEO
+        translations=result["translations"]
+        if not isinstance(translations,dict) or any(lang not in ("en","zh") for lang in translations):
+            user_auth.error(422,"翻译语言仅支持 EN / ZH。")
+        for lang,fields in translations.items():
+            if not isinstance(fields,dict) or any(key not in FIELDS[kind]+SEO for key in fields):
+                user_auth.error(422,"翻译仅允许文本字段，不能修改资源关联和身份。")
+            for key,value in fields.items():
+                if key=="sections":
+                    if not isinstance(value,list) or len(value)>40:user_auth.error(422,"翻译章节格式不正确。")
+                    for section in value:
+                        if not isinstance(section,dict) or not isinstance(section.get("title"),str):user_auth.error(422,"翻译章节缺少标题。")
+                        if "blocks" in section:validate_article_blocks(section["blocks"])
+                        for text_key in ("paragraphs","bullets"):
+                            texts=section.get(text_key,[])
+                            if not isinstance(texts,list) or any(not isinstance(t,str) or len(t)>12000 for t in texts):user_auth.error(422,"翻译章节文字格式不正确。")
+                elif key in ("tags","takeaways","design_strengths"):
+                    if not isinstance(value,list) or len(value)>60 or any(not isinstance(t,str) or len(t)>1800 for t in value):user_auth.error(422,"翻译列表格式不正确。")
+                else:
+                    maximum={"seo_title":100,"seo_description":300,"seo_keywords":240}.get(key,1800)
+                    if not isinstance(value,str) or len(value)>maximum:user_auth.error(422,"翻译字段过长或格式不正确："+key)
     for field in ("screenshot_url","source_capture"):
         if field in result:
             value=result[field]

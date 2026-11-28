@@ -220,5 +220,9 @@ function sync(){
  });
  try{localStorage.setItem('atlas-language',locale)}catch(_){}
 }
-window.AtlasLocale={split,href,current,text,apply,sync,known};
+const fields={"site":["name","summary","focus","model","takeaway","visual_style","design_strengths","capture_label"],"module":["title","summary","lesson"],"pattern":["title","question","principle","compare","when"],"article":["title","subtitle","author","tags","takeaways","sections"]},required={"site":["name","summary"],"module":["title","lesson"],"pattern":["title","question","principle"],"article":["title","subtitle","author","sections"]},seoFields=["seo_title","seo_description","seo_keywords"];
+function sourceLocale(kind,item){return ['en','zh'].includes(item.source_locale)?item.source_locale:/[\u3400-\u9fff]/.test(JSON.stringify(fields[kind].map(k=>item[k]||'')))?'zh':'en'}
+function complete(kind,item,lang){if(lang===sourceLocale(kind,item))return true;const alt=item.translations?.[lang]||{},need=new Set([...required[kind],...fields[kind].filter(k=>item[k]?.length)]);return [...need].every(k=>alt[k]?.length&& (['sections','tags','takeaways','design_strengths'].includes(k)?Array.isArray(alt[k]):typeof alt[k]==='string'))}
+function project(kind,item,lang=current()){const source=sourceLocale(kind,item),ready=complete(kind,item,lang),out={...item,_content_locale:source,_translation_complete:ready};if(lang===source||!ready)return out;const alt=item.translations[lang];for(const k of [...fields[kind],...seoFields]){if(Object.prototype.hasOwnProperty.call(alt,k))out[k]=alt[k];else if(seoFields.includes(k))delete out[k]}out._content_locale=lang;return out}
+window.AtlasLocale={split,href,current,text,apply,sync,known,project,complete,sourceLocale};
 })();

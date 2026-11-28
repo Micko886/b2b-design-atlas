@@ -1248,6 +1248,16 @@ async function runSeoAudit(){
      +'<p class="cms-seo-note">'+h(data.note)+'</p>';
  }catch(err){root.innerHTML='<div class="cms-error">'+h(err.message)+'</div>'}
 }
+const translationFields={"site":["name","summary","focus","model","takeaway","visual_style","design_strengths","capture_label"],"module":["title","summary","lesson"],"pattern":["title","question","principle","compare","when"],"article":["title","subtitle","author","tags","takeaways","sections"]},translationSEO=["seo_title","seo_description","seo_keywords"];
+const translationLabels={name:'网站名称',title:'标题',summary:'简介',focus:'业务方向',model:'商业模式',takeaway:'设计启示',visual_style:'视觉风格',design_strengths:'设计优势（每行一条）',capture_label:'截图说明',lesson:'设计方法',question:'设计问题',principle:'核心原则',compare:'比较视角',when:'适用场景',subtitle:'文章摘要',author:'作者',tags:'关键词（每行一条）',takeaways:'核心观点（每行一条）',seo_title:'SEO 标题',seo_description:'SEO 描述',seo_keywords:'SEO 关键词'};
+function translationPanel(kind,values,editable){
+ const fields=translationFields[kind],source=['en','zh'].includes(values.source_locale)?values.source_locale:/[\u3400-\u9fff]/.test(JSON.stringify(fields.map(k=>values[k]||'')))?'zh':'en',other=source==='en'?'zh':'en',alt=values.translations?.[other]||{},locked=editable?'':' disabled';
+ const controls=[...fields.filter(k=>k!=='sections'),...translationSEO].map(key=>{
+  const list=['tags','takeaways','design_strengths'].includes(key),value=alt[key],original=values[key],valueText=list?(Array.isArray(value)?value.join('\n'):''):value||'',originalText=Array.isArray(original)?original.join(' · '):original||'';
+  return '<label class="cms-translation-field"><span>'+h(translationLabels[key]||key)+'</span><small lang="'+(source==='zh'?'zh-CN':'en')+'">'+h(originalText||'—')+'</small><textarea rows="'+(list?3:2)+'" data-translation-key="'+h(key)+'" data-translation-list="'+String(list)+'" lang="'+(other==='zh'?'zh-CN':'en')+'" placeholder="填写译文"'+locked+'>'+h(valueText)+'</textarea></label>';
+ }).join('');
+ return '<details class="cms-translations"><summary>EN / 中文 · 双语内容 <small>原文 '+source.toUpperCase()+' → '+other.toUpperCase()+'</small></summary><p>只翻译文字，图片、URL、分类关系和收藏仍共用。翻译随草稿保存并审核；完整译文才会替换原文。</p><input type="hidden" id="cms-translation-source" value="'+source+'"><div class="cms-translation-grid">'+controls+'</div>'+(kind==='article'?'<p>正文双语块编辑将在后续开放；当前先维护标题、摘要、关键词及 SEO。已有完整正文译文保持不变。</p>':'')+'</details>';
+}
 function renderForm(item){
  const isPreview=mode==='preview',values=item.payload||{},editable=can('edit');
  const specs=fieldSpecs[item.kind];
@@ -1287,6 +1297,7 @@ function renderForm(item){
  const form='<div class="cms-editor-content"><form id="cms-edit-form" class="cms-form">'
   +(item.kind==='site'?siteEditorForm(values,editable):simpleEditorForm(item.kind,values,editable))
   +seoSettings(values,item.kind,editable)
+  +translationPanel(item.kind,values,editable)
   +(item.kind==='article'?articleStudio(values,editable):'')
   +(editable?'<div class="cms-easy-save-note"><span class="cms-autosave-led" aria-hidden="true"></span><span id="cms-autosave-status" role="status" aria-live="polite">修改后自动保存草稿</span><button type="button" data-autosave-retry hidden>重试保存</button><button type="button" data-autosave-copy hidden>复制未保存内容</button></div>':'')
   +'</form></div>';
@@ -1423,6 +1434,18 @@ function takeFields(){
    else if(type==='bool')base[name]=value==='true';
    else if(type==='number')base[name]=value===''?null:Number(value);
    else base[name]=value.trim();
+ }
+ const source=$('#cms-translation-source')?.value;
+ if(source){
+   base.source_locale=source;
+   const other=source==='en'?'zh':'en',all={...(base.translations||{})},alt={...(all[other]||{})};
+   $('#cms-edit-form [data-translation-key]').forEach(el=>{
+     const key=el.dataset.translationKey,value=el.value.trim();
+     if(value)alt[key]=el.dataset.translationList==='true'?value.split('\n').map(x=>x.trim()).filter(Boolean):value;
+     else delete alt[key];
+   });
+   if(Object.keys(alt).length)all[other]=alt;else delete all[other];
+   if(Object.keys(all).length)base.translations=all;else delete base.translations;
  }
  if(state.selected.kind==='article'){
    base.tags=linesFrom('#v51-tags');

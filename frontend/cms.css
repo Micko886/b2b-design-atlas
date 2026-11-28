@@ -1546,3 +1546,5 @@ body.cms-editor-active .cms-edit-quick-actions{display:flex;align-items:center;g
 .cms-module-picker button{flex:none;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface);color:var(--ink-strong);font-weight:700;cursor:pointer}
 .cms-module-picker button:focus-visible,.cms-module-picker select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:480px){.cms-module-picker>div{flex-wrap:wrap}.cms-module-picker select{flex-basis:100%}.cms-module-picker button{margin-left:auto}}
+
+.cms-translations{border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0}.cms-translations summary{cursor:pointer;font-weight:700}.cms-translations summary small{font-weight:400;margin-left:8px}.cms-translation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cms-translation-field{display:grid;gap:5px;min-width:0}.cms-translation-field small{overflow-wrap:anywhere;opacity:.75;white-space:pre-wrap}.cms-translation-field textarea{width:100%;min-height:56px;resize:vertical}@media(max-width:680px){.cms-translation-grid{grid-template-columns:1fr}}

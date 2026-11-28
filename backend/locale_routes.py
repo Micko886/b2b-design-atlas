@@ -3,7 +3,7 @@ The Chinese mirror is deliberately noindex until translated pairs are available.
 """
 import json,re,html
 from fastapi.responses import HTMLResponse
-from app import seo_routes
+from app import seo_routes, locale_content
 
 ROUTES={"websites","sections","patterns","insights","account","collections","discover","board","login","register","forgot-password","reset-password","compare","topics","directory","methodology"}
 EN_PAGES={
@@ -58,7 +58,11 @@ def localized_document(full_path):
     # Never remap private admin/API paths into the SPA.
     if lang=="zh" and not known(path):
         path="/__unknown_locale_route__"
-    response=seo_routes.seo_document(path)
+    parts=path.strip("/").split("/")
+    kind={"websites":"sites","sections":"modules","patterns":"patterns","insights":"articles"}.get(parts[0])
+    projected=locale_content.project_catalog(seo_routes.catalog(),lang) if kind or path=="/" else None
+    item=projected.get(kind,{}).get(parts[1]) if projected is not None and kind and len(parts)==2 else None
+    response=seo_routes.seo_document(path,projected)
     body=response.body.decode("utf-8")
     indexed=response.headers.get("X-Robots-Tag")!="noindex" and response.status_code==200
     body=re.sub(r'<html lang="[^"]*"', '<html lang="'+("zh-CN" if lang=="zh" else "en")+'"',body,count=1)
@@ -88,6 +92,19 @@ def localized_document(full_path):
             body=re.sub(r'(<div class="shell listing seo-prerender"><h1>.*?</h1><p>).*?(</p>)',lambda m:m[1]+html.escape(desc)+m[2],body,count=1,flags=re.S)
             schema={"@context":"https://schema.org","@type":"WebSite" if not key else "CollectionPage","name":"B2B Atlas" if not key else title,"url":seo_routes.ORIGIN+path,"description":desc,"inLanguage":"en"}
             body=re.sub(r'(<script id="atlas-seo-schema" type="application/ld\+json">).*?(</script>)',lambda m:m[1]+json.dumps(schema,ensure_ascii=False).replace("<","\\u003c")+m[2],body,count=1,flags=re.S)
+        elif indexed and item and item["_content_locale"]=="en":
+            # Translated detail metadata must match the projected record, not the legacy suffix.
+            original=seo_routes.seo_record(path,projected)
+            title=original["title"]
+            for old,new in ((" · 网站设计研究"," · Website design study"),(" · 页面模块研究"," · Interface section study"),(" · 设计模式"," · Design pattern")):
+                title=title.replace(old,new)
+            full=title if title.startswith("B2B Atlas") else title+" · B2B Atlas"
+            body=re.sub(r"<title>.*?</title>",lambda _: "<title>"+html.escape(full)+"</title>",body,count=1,flags=re.S)
+            for attr,value in (('property="og:title"',full),('name="twitter:title"',full),('property="og:locale"',"en_US")):
+                body=re.sub(r'(<meta '+attr+r' content=")[^"]*(")',lambda m:m[1]+html.escape(value,quote=True)+m[2],body,count=1)
+            body=body.replace('"inLanguage": "zh-CN"','"inLanguage": "en"')
+            labels={"研究概述":"Research overview","业务聚焦":"Business focus","商业模式":"Business model","视觉风格":"Visual style","设计启示":"Design takeaway","设计优势":"Design strengths","行业":"Industry","模块分类":"Section category","设计要点":"Design lesson","模块说明":"Section overview","设计类型":"Pattern family","设计问题":"Design problem","核心原则":"Core principle","适用场景":"When to use","比较视角":"Comparison","参考页面模块":"Reference sections","核心观点":"Key takeaways","相关研究与参考资料":"Related research","参考资料与原始来源":"References and original sources","引用此资料的研究文章":"Research citing this reference","此网站的页面模块":"Sections from this website","运用此模块的设计模式":"Patterns using this section"}
+            for old,new in labels.items():body=body.replace(">"+old+"<",">"+new+"<")
         elif indexed:
             body=body.replace('<main id="app" tabindex="-1">','<main id="app" tabindex="-1"><p class="locale-original-notice">Editorial content may be shown in its original language while translations are being prepared.</p>',1)
     else:

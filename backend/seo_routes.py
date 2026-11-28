@@ -607,10 +607,10 @@ def seo_schema(path,record,collection,canonical,image):
     return {**base,"@graph":[article,breadcrumbs]}
 
 
-def seo_document(full_path):
+def seo_document(full_path,collection_override=None):
     clean="/"+full_path.strip("/") if full_path.strip("/") else "/"
     parts=[part for part in clean.strip("/").split("/") if part]
-    collection=catalog() if (not parts or parts[0] in PUBLIC or parts[0] in ("directory","topics")) else ({} if parts==["methodology"] else None)
+    collection=(collection_override if collection_override is not None else catalog()) if (not parts or parts[0] in PUBLIC or parts[0] in ("directory","topics")) else ({} if parts==["methodology"] else None)
     page_overrides=read_page_seo() if collection is not None else {}
     record=seo_record(clean,collection,page_overrides)
     found=record is not None

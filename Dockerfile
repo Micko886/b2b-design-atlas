@@ -12,6 +12,7 @@ RUN find /srv/atlas/static/assets -maxdepth 1 -type f -name "atlas-*.js" -delete
 COPY backend/user_auth.py /srv/atlas/app/user_auth.py
 COPY backend/seo_routes.py /srv/atlas/app/seo_routes.py
 COPY backend/locale_routes.py /srv/atlas/app/locale_routes.py
+COPY backend/locale_content.py /srv/atlas/app/locale_content.py
 COPY backend/seo_directory.py /srv/atlas/app/seo_directory.py
 COPY backend/seo_methodology.py /srv/atlas/app/seo_methodology.py
 COPY backend/seo_feed.py /srv/atlas/app/seo_feed.py
