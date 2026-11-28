@@ -118,6 +118,19 @@ class GrowthTests(unittest.TestCase):
         self.assertEqual(report["totals"]["sessions"],1)
         self.assertEqual(report["channels"][0]["key"],"organic")
 
+    def test_v93_date_bounds_and_content_scope(self):
+        growth.ingest(self.db,self.event(utm_source="google",utm_medium="organic"),"atlas.example",self.now)
+        growth.ingest(self.db,self.event(session=str(uuid.uuid4())),"atlas.example",self.now)
+        tomorrow=self.now+timedelta(days=1)
+        growth.ingest(self.db,self.event(session=str(uuid.uuid4()),path="/websites/future"),"atlas.example",tomorrow)
+        data=growth.report(7,self.db,channel="organic",now=self.now)
+        self.assertEqual(data["totals"]["sessions"],1)
+        self.assertEqual(data["content_scope"],"all_channels")
+        self.assertEqual(data["content"][0]["views"],2)
+        self.assertFalse(any(x["path"]=="/websites/future" for x in data["content"]))
+        all_data=growth.report(7,self.db,now=self.now)
+        self.assertEqual(all_data["totals"]["sessions"],2)
+
     def test_persisted_schema_has_no_pii_columns(self):
         for table in ("atlas_growth_sessions","atlas_growth_daily","atlas_growth_content"):
             fields={r["name"] for r in self.db.all("PRAGMA table_info("+table+")")}
