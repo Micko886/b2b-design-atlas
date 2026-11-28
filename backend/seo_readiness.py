@@ -196,6 +196,28 @@ def build_report(collection):
         +("与已发布路由一致。" if xml_ok else "存在缺失、重复或 XML 解析错误。"),
         "" if xml_ok else "修复 URL 重复或非公开路径，并重新检查 Sitemap XML。")
 
+    # V85: verify that indexable resources actually expose readable HTML.
+    # This catches empty SPA placeholders and missing editorial body regressions.
+    before=len(errors)
+    rendered=0
+    for path in paths:
+        if not isinstance(path,str) or path not in public_paths:continue
+        try:
+            record=seo_routes.seo_record(path,collection)
+            if not record or not record.get("indexed"):continue
+            body=seo_routes.public_prerender(path,record,collection)
+            if not isinstance(body,str) or not re.search(r"<h1(?:\s|>)",body,re.I):
+                failure("missing_public_body",path,"公开页面缺少可阅读的 H1 正文。")
+                continue
+            rendered+=1
+            if "正在加载设计资源…" in body:
+                failure("placeholder_body",path,"公开正文仅提供加载占位内容。")
+        except Exception as exc:
+            failure("prerender_error",path,"公开正文生成失败："+type(exc).__name__)
+    body_ok=len(errors)==before
+    add("public_body","公开页面正文与无 JS 可读性","pass" if body_ok else "fail",
+        str(rendered)+" 个公开页面生成可阅读正文；"+str(len(errors)-before)+" 处异常。",
+        "" if body_ok else "修复对应公开页面的服务端正文。")
     metadata_ok=not errors
     add("metadata","全量公开路由与 Schema 自检",
         "pass" if metadata_ok else "fail",
