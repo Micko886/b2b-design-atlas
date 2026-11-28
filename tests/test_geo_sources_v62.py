@@ -77,6 +77,30 @@ class GeoSourcesV62(unittest.TestCase):
         self.assertIn('aria-label="研究来源"',html)
         self.assertIn('rel="nofollow noopener noreferrer"',html)
 
+    def test_v84_module_citations_are_exact_and_deduplicated(self):
+        article={"references":[["module","hero"],["module","missing"],
+                               ["module","hero"],["website","factory"]]}
+        catalog={"sites":{"factory":{"name":"Factory","url":"https://factory.example.org/"}},
+                 "modules":{"hero":{"title":"Product hero","url":"https://factory.example.org/products"}}}
+        self.assertEqual(seo_routes.article_sources(article,catalog),[
+            ("原始页面模块 · Product hero","https://factory.example.org/products"),
+            ("原始案例网站 · Factory","https://factory.example.org/")])
+
+    def test_v84_citation_anchors_and_ai_summary_are_public(self):
+        article={"title":"Technical study","subtitle":"Selection and documentation",
+                 "published_at":"2026-11-24","updated_at":"2026-11-27",
+                 "takeaways":["Compare conditions"],"sections":[
+                     {"title":"Source","paragraphs":["Public evidence"]}]}
+        catalog={"sites":{},"modules":{},"patterns":{},"articles":{"guide":article}}
+        record=seo_routes.seo_record("insights/guide",catalog)
+        body=seo_routes.public_prerender("/insights/guide",record,catalog)
+        self.assertIn('id="insight-section-1"',body)
+        self.assertIn('id="insight-takeaways"',body)
+        self.assertIn('datetime="2026-11-27"',body)
+        discovery=seo_routes.llms_document(catalog)
+        self.assertIn("Selection and documentation",discovery)
+        self.assertIn("2026-11-27",discovery)
+
     def test_unverified_modified_date_is_not_fabricated(self):
         c={"sites":{},"modules":{},"patterns":{},"articles":{"a":{"sections":[],"updated_at":"tomorrow"}}}
         r={"title":"Research","description":"Description","kind":"article",
@@ -110,7 +134,7 @@ class GeoSourcesV62(unittest.TestCase):
     def test_all_original_articles_expose_traced_sources(self):
         articles=json.loads((STATIC/"assets"/"articles.json").read_text(encoding="utf-8"))["articles"]
         catalog=seo_routes.base_catalog()
-        self.assertEqual(len(articles),13)
+        self.assertGreaterEqual(len(articles),15)
         without_sources=[]
         for item in articles:
             with self.subTest(article=item["id"]):
@@ -118,7 +142,7 @@ class GeoSourcesV62(unittest.TestCase):
                 if not sources:without_sources.append(item["id"])
                 self.assertEqual(len(sources),len(set(u for _,u in sources)))
                 self.assertTrue(all(url.startswith(("http://","https://")) for _,url in sources))
-        self.assertEqual(without_sources,[],"Original 13 articles must have traceable published sources")
+        self.assertEqual(without_sources,[],"Published articles must have traceable published sources")
 
     def test_frontend_source_contract_has_no_unsafe_html_urls(self):
         js=(STATIC/"assets"/"app.js").read_text(encoding="utf-8")
