@@ -1,7 +1,7 @@
 """V50 public-catalog visibility regression tests (run during Docker build)."""
 import json
 import unittest
-from app.cms_routes import published_overrides
+from app.cms_routes import published_overrides, public_catalog_response
 
 
 def entry(status, published_json=None, kind="article", slug="original-article"):
@@ -22,6 +22,22 @@ class ContentVisibilityTests(unittest.TestCase):
             published_overrides([entry("published", json.dumps(snapshot))], {key}),
             {key: snapshot},
         )
+
+    def test_public_catalog_conditional_response_tracks_published_representation(self):
+        payload={"articles":[{"id":"public","title":"Published"}]}
+        first=public_catalog_response(payload)
+        self.assertEqual(first.status_code,200)
+        tag=first.headers["etag"]
+        self.assertEqual(first.headers["cache-control"],"no-cache")
+        self.assertEqual(json.loads(first.body),payload)
+        self.assertNotIn("set-cookie",first.headers)
+        same=public_catalog_response(payload,'W/'+tag)
+        self.assertEqual(same.status_code,304)
+        self.assertEqual(same.body,b"")
+        self.assertEqual(same.headers["etag"],tag)
+        updated=public_catalog_response({"articles":[]},tag)
+        self.assertEqual(updated.status_code,200)
+        self.assertNotEqual(updated.headers["etag"],tag)
 
     def test_draft_never_leaks_new_resource(self):
         self.assertEqual(published_overrides([entry("draft", slug="new")], set()), {})
