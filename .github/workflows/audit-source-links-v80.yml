@@ -1,0 +1,53 @@
+name: V80 one-off check of public external source links
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_source_links_v80.py'
+      - '.github/workflows/audit-source-links-v80.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: atlas-v80-external-evidence
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit original public source URLs by direct HTTP (no Playwright)
+        run: |
+          python -m py_compile scripts/audit_source_links_v80.py
+          python scripts/audit_source_links_v80.py
+      - name: Validate factual report including restricted/unknown states
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("reports/source-links-v80.json")
+          report=json.loads(p.read_text())
+          summary=report["summary"]
+          assert report["schema"]=="b2b-atlas-source-links-v80"
+          assert summary["total"]>=80
+          assert sum(summary[k] for k in ("reachable","restricted","needs_review","unknown"))==summary["total"]
+          assert all(r["status"] in ("reachable","restricted","needs_review","unknown") for r in report["results"])
+          print("V80_HTTP_EVIDENCE",summary)
+          PY
+      - name: Commit only dated source availability evidence
+        run: |
+          git config user.name "B2B Atlas Source Audit"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/source-links-v80.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data(seo): record dated third-party link HTTP checks without inventing status"
+            git restore .
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

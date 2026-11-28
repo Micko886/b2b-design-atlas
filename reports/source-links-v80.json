@@ -1,0 +1,15 @@
+{
+  "schema": "b2b-atlas-source-links-v80",
+  "checked_at": null,
+  "scope": "Original publicly curated links only; pending first real HTTP run",
+  "method": "No check has yet completed",
+  "summary": {
+    "total": 0,
+    "reachable": 0,
+    "restricted": 0,
+    "needs_review": 0,
+    "unknown": 0
+  },
+  "results": [],
+  "note": "Pending GitHub Actions V80 check. Do not infer link availability from this bootstrap."
+}

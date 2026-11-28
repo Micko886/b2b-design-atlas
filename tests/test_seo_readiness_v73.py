@@ -75,7 +75,8 @@ class LaunchPreflightV73(unittest.TestCase):
         self.assertIn('rel="canonical" href="https://design.example.org/websites/factory"',html)
         self.assertNotIn('google-site-verification',private)
         self.assertNotIn('msvalidate.01',private)
-        self.assertFalse(any(x["status"]=="pending" for x in report["checks"]))
+        self.assertFalse(any(x["status"]=="pending" for x in report["checks"]
+                             if x["code"]!="source_links"))
 
     def test_bad_verification_code_is_rejected_without_html_injection(self):
         with patch.dict(os.environ,{

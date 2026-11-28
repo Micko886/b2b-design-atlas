@@ -7,6 +7,9 @@ from __future__ import annotations
 
 import os
 import re
+import json
+from pathlib import Path
+from datetime import datetime,timezone
 import xml.etree.ElementTree as ET
 from collections import Counter
 from urllib.parse import urlsplit
@@ -46,6 +49,52 @@ def schema_canonical(schema,canonical):
                (node.get("url")==canonical or node.get("mainEntityOfPage")==canonical)
                for node in nodes)
 
+
+
+# V80: read-only dated results from a separate GitHub HTTP checker.
+# No network calls, user data, CMS drafts, or automatic link deletion.
+SOURCE_REPORT=Path(__file__).resolve().parents[1]/"reports"/"source-links-v80.json"
+
+def source_link_health(path=SOURCE_REPORT,now=None):
+    pending=("pending","尚无第三方公开来源 HTTP 检查结果。",
+             "运行 V80 外部链接检查并查看 reports/source-links-v80.json。")
+    try:
+        report=json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(report,dict) or report.get("schema")!="b2b-atlas-source-links-v80":
+            return pending
+        data=report.get("summary")
+        rows=report.get("results")
+        if not isinstance(data,dict) or not isinstance(rows,list):return pending
+        keys=("reachable","restricted","needs_review","unknown")
+        count=[data.get(key) for key in keys]
+        total=data.get("total")
+        if (type(total)!=int or total<1 or len(rows)!=total or
+            any(type(v)!=int or v<0 for v in count) or sum(count)!=total):
+            return pending
+        when=report.get("checked_at")
+        if not isinstance(when,str):return pending
+        checked=datetime.fromisoformat(when.replace("Z","+00:00"))
+        if checked.tzinfo is None:return pending
+        age=((now or datetime.now(timezone.utc))-checked).total_seconds()/86400
+        if age < -1:return pending
+        label=(checked.date().isoformat()+" 对原始来源 "+str(total)+" 个 URL 做 HTTP 采样："
+              +str(count[0])+" 个有响应、"+str(count[1])+" 个访问受限、"
+              +str(count[2])+" 个待人工确认、"+str(count[3])+" 个无法判断。"
+              +"不包括 CMS 已发布覆盖数据，也不证明内容未变化或被搜索引擎收录。")
+        examples=[]
+        for row in rows:
+            if isinstance(row,dict) and row.get("status")=="needs_review":
+                ref=row.get("records")
+                if isinstance(ref,list):
+                    examples.extend(str(x)[:70] for x in ref[:1] if isinstance(x,str))
+            if len(examples)>=3:break
+        if examples:label+=" 待复查："+", ".join(examples[:3])+"。"
+        action=("详情见 reports/source-links-v80.json。403/429、验证码、超时"
+                "不代表网站失效；404/410 需要人工确认，不自动删链接。")
+        if age>30:return "pending",label+" 已超过 30 天，建议重检。",action
+        return ("pass" if count[0]==total else "pending"),label,action
+    except (OSError,ValueError,TypeError,OverflowError):
+        return pending
 
 def build_report(collection):
     """Check the same sitemap, robots, JSON-LD and llms data used in HTTP."""
@@ -151,6 +200,9 @@ def build_report(collection):
         "AI 导航 "+str(len(links))+" 条链接，RSS "+str(len(feed_links) if feed_valid else 0)
         +" 条文章链接；"+str(len(bad))+" 条异常链接。",
         "" if discovery_ok else "修复 llms.txt 或 feed.xml 中无法对应公开资源的链接。")
+
+    src_status,src_detail,src_action=source_link_health()
+    add("source_links","第三方来源链接 · HTTP 采样",src_status,src_detail,src_action)
 
     platforms=seo_routes.verification_state()
     for provider,label,var in (

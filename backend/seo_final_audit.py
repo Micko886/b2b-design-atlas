@@ -76,8 +76,9 @@ def editorial_graph(public):
 
 def reading_depth(kind,item):
     if kind=="site":
-        fields=("summary","focus","model","design_lessons","visual_style",
-                "business_focus","business_model","strengths","insights")
+        fields=("summary","focus","model","takeaway","design_strengths",
+                "design_lessons","visual_style","business_focus",
+                "business_model","strengths","insights")
         threshold=95
     elif kind=="module":
         fields=("summary","lesson","focus","description","design_notes","analysis")
@@ -129,7 +130,7 @@ def analyze(collection,kind_filter=None,offset=0,limit=12):
                                "priority":"normal"})
             # Directory/collection pages already expose these URLs. Here we
             # signal missing contextual editorial references only.
-            if not incoming.get(key):
+            if kind!="article" and not incoming.get(key):
                 issues.append({"code":"contextual_links",
                                "label":"尚无其他已发布研究资料明确关联此条内容",
                                "advice":"可从已发布文章的参考资源或设计模式关联该记录；公开目录仍能访问，"

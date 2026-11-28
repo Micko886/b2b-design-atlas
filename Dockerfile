@@ -16,6 +16,7 @@ COPY backend/seo_methodology.py /srv/atlas/app/seo_methodology.py
 COPY backend/seo_feed.py /srv/atlas/app/seo_feed.py
 COPY backend/seo_topics.py /srv/atlas/app/seo_topics.py
 COPY backend/seo_readiness.py /srv/atlas/app/seo_readiness.py
+COPY reports/source-links-v80.json /srv/atlas/reports/source-links-v80.json
 COPY backend/seo_final_audit.py /srv/atlas/app/seo_final_audit.py
 COPY backend/seo_history.py /srv/atlas/app/seo_history.py
 COPY backend/admin_routes.py /srv/atlas/app/admin_routes.py
@@ -99,6 +100,7 @@ COPY tests/test_source_remediation_v76.py /srv/atlas/tests/test_source_remediati
 COPY tests/test_retina_featured_v77.py /srv/atlas/tests/test_retina_featured_v77.py
 COPY tests/test_live_acceptance_v78.py /srv/atlas/tests/test_live_acceptance_v78.py
 COPY tests/test_media_quality_v79.py /srv/atlas/tests/test_media_quality_v79.py
+COPY tests/test_external_source_audit_v80.py /srv/atlas/tests/test_external_source_audit_v80.py
 COPY tests/test_release_identity.py /srv/atlas/tests/test_release_identity.py
 COPY tests/test_auth_workflow_v544.py /srv/atlas/tests/test_auth_workflow_v544.py
 COPY tests/browser/cms-v525.spec.mjs /srv/atlas/tests/browser/cms-v525.spec.mjs
@@ -149,6 +151,7 @@ RUN bash -n /srv/atlas/scripts/backup-postgres.sh /srv/atlas/scripts/verify-post
  && python -m unittest discover -s /srv/atlas/tests -p "test_retina_featured_v77.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_live_acceptance_v78.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_media_quality_v79.py" -v \
+ && python -m unittest discover -s /srv/atlas/tests -p "test_external_source_audit_v80.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_release_identity.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_auth_workflow_v544.py" -v
 EXPOSE 8000
