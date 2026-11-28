@@ -31,6 +31,17 @@ TOPICS={
         "questions":["能否按设备、应用任务与系统架构进入？","产品规格、兼容性及集成步骤是否可交叉查找？","方案说明是否明确来源与适用边界？"]
     }
 }
+# V83: individually selected supporting studies; not keyword-generated pages.
+SUPPORTING_STUDIES={
+    "manufacturing":("industrial-rfq-journey","technical-spec-content-architecture",
+                     "b2b-trust-signals","industrial-technical-download-center"),
+    "robotics":("industrial-photography-and-3d","vast-cinematic-engineering",
+                "sections-as-research-unit"),
+    "automation":("product-navigation-families","technical-spec-content-architecture",
+                  "website-to-pattern-workflow","industrial-technical-download-center",
+                  "industrial-product-model-comparison"),
+}
+
 REFERENCE_TYPES={
     "website":("sites","websites","网站案例"),
     "module":("modules","sections","页面模块"),
@@ -89,7 +100,7 @@ def references(collection,article):
     for ref in raw if isinstance(raw,list) else []:
         if not isinstance(ref,(list,tuple)) or len(ref)!=2:continue
         kind,slug=ref
-        if kind not in REFERENCE_TYPES or not isinstance(slug,str) or not seo_routes._SLUG.fullmatch(slug):
+        if not isinstance(kind,str) or kind not in REFERENCE_TYPES or not isinstance(slug,str) or not seo_routes._SLUG.fullmatch(slug):
             continue
         key,route,_label=REFERENCE_TYPES[kind]
         item=collection.get(key,{}) if isinstance(collection,dict) else {}
@@ -133,7 +144,14 @@ def sitemap_entries(collection):
 
 def _links(collection,article):
     result=[]
-    for kind,slug,item in references(collection,article):
+    refs=references(collection,article)
+    topic=article.get("industry_topic")
+    if isinstance(topic,str) and topic in SUPPORTING_STUDIES:
+        extra={"references":[["article",slug] for slug in SUPPORTING_STUDIES[topic]]}
+        used={(kind,slug) for kind,slug,_ in refs}
+        refs.extend(ref for ref in references(collection,extra)
+                    if (ref[0],ref[1]) not in used)
+    for kind,slug,item in refs:
         _key,route,label=REFERENCE_TYPES[kind]
         title=item.get("name") if kind=="website" else item.get("title")
         description=item.get("summary") or item.get("question") or item.get("lesson") or item.get("subtitle")
@@ -175,10 +193,11 @@ def prerender(path,record,collection):
             article=study(collection,slug)
             links=_links(collection,article)
             count=sum(link["kind"]=="website" for link in links)
+            studies=1+sum(link["kind"]=="article" for link in links)
             cards.append('<li><strong>'+seo.safe(info["name"])+'</strong>'
                          '<h2><a href="/topics/'+slug+'">'+seo.safe(info["title"])+'</a></h2>'
                          '<p>'+seo.safe(info["description"],300)+'</p>'
-                         '<p>'+str(count)+' 个已发布来源案例 · 1 篇行业研究</p></li>')
+                         '<p>'+str(count)+' 个已发布来源案例 · '+str(studies)+' 篇研究文章</p></li>')
         return ('<div class="shell atlas-topics" aria-label="行业专题">'
                 '<p class="topics-kicker">INDUSTRY / RESEARCH</p>'
                 '<p class="topics-breadcrumb"><a href="/">首页</a> / 行业专题</p>'
