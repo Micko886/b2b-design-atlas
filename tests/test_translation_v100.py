@@ -49,4 +49,20 @@ class TranslationTests(unittest.TestCase):
         self.assertIn('"inLanguage": "en"',body)
         self.assertIn("https://sendcutsend.com/pricing/",body)
         self.assertNotIn("Editorial content may be shown",body)
+    def test_complete_pair_has_reciprocal_alternates_and_chinese_self_canonical(self):
+        path="/patterns/object-first-hero"
+        for prefix in ("","/zh"):
+            response=locale_routes.localized_document(prefix+path)
+            self.assertEqual(response.status_code,200)
+            self.assertEqual(response.headers["x-robots-tag"],"index, follow")
+            body=response.body.decode()
+            self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+prefix+path+'"',body)
+            for code,p in (("en",""),("zh-CN","/zh"),("x-default","")):
+                self.assertIn('hreflang="'+code+'" href="'+seo_routes.ORIGIN+p+path+'"',body)
+        import xml.etree.ElementTree as ET
+        root=ET.fromstring(locale_routes.translated_sitemap(seo_routes.base_catalog()))
+        urls={n.text for n in root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        self.assertIn(seo_routes.ORIGIN+"/zh"+path,urls)
+        self.assertNotIn(seo_routes.ORIGIN+"/zh/insights/industrial-rfq-journey",urls)
+        self.assertNotIn(seo_routes.ORIGIN+"/zh/account",urls)
 if __name__=="__main__":unittest.main()

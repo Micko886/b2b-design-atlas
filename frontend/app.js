@@ -186,7 +186,7 @@ if(state.styleTag&&!(p?.style||[]).includes(state.styleTag))return false;
 if(state.audienceTerm&&!(p?.audience||'').toLowerCase().includes(state.audienceTerm.toLowerCase()))return false;
 if(state.structureTerm&&(!STRUCTURE_TERMS.some(x=>x[1]===state.structureTerm)||!new RegExp(state.structureTerm,'i').test(researchStructureText(p))))return false;
 if(state.researchOnly==='verified'&&!p?.checked)return false;
-if(terms.length){const hay=[s.name,s.sector,s.focus,s.summary,s.takeaway,s.visual_style,...(s.design_strengths||[]),x.title,x.lesson,x.category,p?.type,p?.audience,p?.about,p?.country,...(p?.style||[]),...((p?.structure||[]).flatMap(z=>Array.isArray(z)?z:[])),...((p?.breakdown||[]).flatMap(z=>Array.isArray(z)?z:[]))].filter(Boolean).join(' ');
+if(terms.length){const hay=[s.name,s.sector,s.focus,s.summary,s.takeaway,s.visual_style,...(s.design_strengths||[]),x.title,x.lesson,x.category,s._search_text,x._search_text,p?.type,p?.audience,p?.about,p?.country,...(p?.style||[]),...((p?.structure||[]).flatMap(z=>Array.isArray(z)?z:[])),...((p?.breakdown||[]).flatMap(z=>Array.isArray(z)?z:[]))].filter(Boolean).join(' ');
 if(!terms.every(t=>searchText(hay).includes(t)))return false}return true});
 if(state.sort==='az')src.sort((a,b)=>cardInfo(a).name.localeCompare(cardInfo(b).name));
 else if(q)src.sort((a,b)=>searchRank(q,cardInfo(b).name,[b.summary,b.lesson,b.category,b.sector,site(b.site_id)?.name])-searchRank(q,cardInfo(a).name,[a.summary,a.lesson,a.category,a.sector,site(a.site_id)?.name]));return src}
@@ -334,7 +334,7 @@ function renderInsightResults(){
  const params=new URLSearchParams(location.search),category=params.get('category')||'',q=(params.get('q')||'').trim().toLowerCase(),sort=params.get('sort')||'latest';
  const topic=researchTopic(params.get('topic')),baseline=!category&&!q&&!topic&&sort==='latest',feature=state.articles.find(a=>a.featured)||state.articles[0];
  const hero=$('.insight-feature');if(hero)hero.hidden=!baseline;
- let rows=state.articles.filter(a=>!category||a.category===category).filter(a=>!topic||topic.related.includes(a.id)||a.industry_topic===topic.id).filter(a=>!q||[a.title,a.subtitle,a.category,...a.tags,...a.takeaways,...a.sections.map(s=>s.title)].join(' ').toLowerCase().includes(q));
+ let rows=state.articles.filter(a=>!category||a.category===category).filter(a=>!topic||topic.related.includes(a.id)||a.industry_topic===topic.id).filter(a=>!q||[a._search_text,a.title,a.subtitle,a.category,...a.tags,...a.takeaways,...a.sections.map(s=>s.title)].join(' ').toLowerCase().includes(q));
  if(sort==='az')rows.sort((a,b)=>a.title.localeCompare(b.title,'zh-Hans'));
  else rows.sort((a,b)=>(b.published_at||'').localeCompare(a.published_at||''));
  if(baseline&&feature)rows=rows.filter(a=>a.id!==feature.id);
@@ -890,9 +890,10 @@ function refreshSeo(section,parts,isMissing){
  document.title=title.startsWith('B2B Atlas')?title:title+' · B2B Atlas';
  const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=description;
  const isPrivate=isMissing||['account','board','collections','discover','login','register','forgot-password','reset-password','compare'].includes(section);
- let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}const duplicate=locale.current()==='zh';robots.content=isPrivate||duplicate?'noindex, follow':'index, follow';
+ let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}const paired=!!item?._paired&&!isPrivate;const duplicate=locale.current()==='zh'&&!paired;robots.content=isPrivate||duplicate?'noindex, follow':'index, follow';
  let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}
- canonical.href=publicOrigin+(logicalPath().replace(/\/+$/,'')||'/');if(isPrivate)canonical.remove();
+ canonical.href=publicOrigin+(paired&&!en()?'/zh':'')+(logicalPath().replace(/\/+$/,'')||'/');if(isPrivate)canonical.remove();
+ document.querySelectorAll('link[hreflang]').forEach(x=>x.remove());if(paired)for(const [code,prefix] of [['en',''],['zh-CN','/zh'],['x-default','']]){const alternate=document.createElement('link');alternate.rel='alternate';alternate.hreflang=code;alternate.href=publicOrigin+prefix+logicalPath();document.head.appendChild(alternate)}
  const og=[['og:title',document.title],['og:description',description],['og:url',canonical.href],['og:image',publicOrigin+image],['og:type',section==='insights'&&id?'article':'website'],['og:locale',id&&/[\u3400-\u9fff]/.test(title+' '+description)?'zh_CN':en()?'en_US':'zh_CN']];
  for(const [property,value] of og){
   let meta=document.querySelector('meta[property="'+property+'"]');if(!meta){meta=document.createElement('meta');meta.setAttribute('property',property);document.head.appendChild(meta)}meta.content=value;
@@ -907,8 +908,8 @@ function refreshSeo(section,parts,isMissing){
  else if(item){
   const categories={websites:'Websites · B2B 网站灵感库',sections:'Sections · 页面模块参考',patterns:'Patterns · 设计模式研究',insights:'Insights · 资讯与研究'};
   const breadcrumb={'@type':'BreadcrumbList',itemListElement:[
-   {'@type':'ListItem',position:1,name:'首页',item:publicOrigin+'/'},
-   {'@type':'ListItem',position:2,name:categories[section]||section,item:publicOrigin+'/'+section},
+   {'@type':'ListItem',position:1,name:'首页',item:publicOrigin+(!en()&&paired?'/zh/':'/')},
+   {'@type':'ListItem',position:2,name:categories[section]||section,item:publicOrigin+(!en()&&paired?'/zh':'')+'/'+section},
    {'@type':'ListItem',position:3,name:title,item:current}]};
   const keywords=item.seo_keywords||((section==='insights'&&Array.isArray(item.tags))?item.tags.join(', '):'');
   if(section==='insights'){
@@ -969,10 +970,10 @@ function renderGlobalMatches(q){
  const target=$('#global-matches');if(!target)return;
  if(!searchText(q)){target.innerHTML='<p>试试“工业制造”、“RFQ”或“产品选型”。</p>';localize(target);return}
  const groups=[
-  ['网站案例',state.sites.map(s=>({label:s.name,sub:s.sector,url:pathSite(s),fields:[s.sector,s.focus,s.summary,s.visual_style,s.takeaway,...(s.design_strengths||[]),state.profiles[s.id]?.type,state.profiles[s.id]?.audience]}))],
-  ['页面模块',state.modules.map(m=>({label:m.title,sub:site(m.site_id)?.name||m.category,url:pathModule(m),fields:[m.category,m.lesson,m.summary,site(m.site_id)?.name]}))],
-  ['设计模式',state.patterns.map(p=>({label:p.title,sub:p.family,url:'/patterns/'+encodeURIComponent(p.id),fields:[p.family,p.question,p.principle,p.when]}))],
-  ['研究文章',state.articles.map(a=>({label:a.title,sub:articleCat(a.category)?.name||a.category,url:articleLink(a),fields:[a.subtitle,...(a.tags||[]),...(a.takeaways||[])]}))]
+  ['网站案例',state.sites.map(s=>({label:s.name,sub:s.sector,url:pathSite(s),fields:[s._search_text,s.sector,s.focus,s.summary,s.visual_style,s.takeaway,...(s.design_strengths||[]),state.profiles[s.id]?.type,state.profiles[s.id]?.audience]}))],
+  ['页面模块',state.modules.map(m=>({label:m.title,sub:site(m.site_id)?.name||m.category,url:pathModule(m),fields:[m._search_text,m.category,m.lesson,m.summary,site(m.site_id)?.name]}))],
+  ['设计模式',state.patterns.map(p=>({label:p.title,sub:p.family,url:'/patterns/'+encodeURIComponent(p.id),fields:[p._search_text,p.family,p.question,p.principle,p.when]}))],
+  ['研究文章',state.articles.map(a=>({label:a.title,sub:articleCat(a.category)?.name||a.category,url:articleLink(a),fields:[a._search_text,a.subtitle,...(a.tags||[]),...(a.takeaways||[])]}))]
  ];
  target.innerHTML=groups.map(([label,items])=>{
   const found=items.map(x=>({...x,rank:searchRank(q,x.label,x.fields)})).filter(x=>x.rank>0).sort((a,b)=>b.rank-a.rank||a.label.localeCompare(b.label));

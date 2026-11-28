@@ -1,5 +1,5 @@
 """V97 staged locale routing. Legacy editorial text remains in its original language.
-The Chinese mirror is deliberately noindex until translated pairs are available.
+Only complete translated detail pairs receive independent locale indexing.
 """
 import json,re,html
 from fastapi.responses import HTMLResponse
@@ -65,6 +65,7 @@ def localized_document(full_path):
     response=seo_routes.seo_document(path,projected)
     body=response.body.decode("utf-8")
     indexed=response.headers.get("X-Robots-Tag")!="noindex" and response.status_code==200
+    paired=bool(indexed and item and item.get("_paired"))
     body=re.sub(r'<html lang="[^"]*"', '<html lang="'+("zh-CN" if lang=="zh" else "en")+'"',body,count=1)
     for lang_id in ("en","zh"):
         target=localized_path(path,lang_id) if known(path) else ("/zh/" if lang_id=="zh" else "/")
@@ -128,7 +129,45 @@ def localized_document(full_path):
         for lang_id in ("en","zh"):
             target=localized_path(path,lang_id) if known(path) else ("/zh/" if lang_id=="zh" else "/")
             body=re.sub(r'href="[^"]*" data-language="'+lang_id+'"', 'href="'+html.escape(target,quote=True)+'" data-language="'+lang_id+'"',body,count=1)
-        body=body.replace('name="robots" content="index, follow"','name="robots" content="noindex, follow"')
-        body=re.sub(r'<script id="atlas-seo-schema" type="application/ld\+json">.*?</script>',"",body,flags=re.S)
-    headers={"Cache-Control":"no-cache","Content-Language":"zh-CN" if lang=="zh" else "en","X-Robots-Tag":"index, follow" if indexed and lang=="en" else "noindex"}
+        if paired:
+            canonical=seo_routes.ORIGIN+"/zh"+path
+            body=re.sub(r'(<link rel="canonical" href=")[^"]*(")',lambda m:m[1]+html.escape(canonical,quote=True)+m[2],body,count=1)
+            body=re.sub(r'(<meta property="og:url" content=")[^"]*(")',lambda m:m[1]+html.escape(canonical,quote=True)+m[2],body,count=1)
+            def schema_zh(match):
+                node=json.loads(match[2])
+                def localized(value):
+                    if isinstance(value,list):return [localized(x) for x in value]
+                    if not isinstance(value,dict):return value
+                    out={}
+                    for key,val in value.items():
+                        if key in ("url","item","mainEntityOfPage") and isinstance(val,str) and val.startswith(seo_routes.ORIGIN+"/"):
+                            suffix=val[len(seo_routes.ORIGIN):]
+                            if known(suffix):val=seo_routes.ORIGIN+"/zh"+suffix
+                        out[key]=localized(val)
+                    return out
+                return match[1]+json.dumps(localized(node),ensure_ascii=False).replace("<","\\u003c")+match[3]
+            body=re.sub(r'(<script id="atlas-seo-schema" type="application/ld\+json">)(.*?)(</script>)',schema_zh,body,count=1,flags=re.S)
+        else:
+            body=body.replace('name="robots" content="index, follow"','name="robots" content="noindex, follow"')
+            body=re.sub(r'<script id="atlas-seo-schema" type="application/ld\+json">.*?</script>',"",body,flags=re.S)
+    if paired:
+        alternates="".join('<link rel="alternate" hreflang="'+code+'" href="'+html.escape(seo_routes.ORIGIN+prefix+path,quote=True)+'">' for code,prefix in (("en",""),("zh-CN","/zh"),("x-default","")))
+        body=body.replace("</head>",alternates+"</head>",1)
+    headers={"Cache-Control":"no-cache","Content-Language":"zh-CN" if lang=="zh" else "en","X-Robots-Tag":"index, follow" if indexed and (lang=="en" or paired) else "noindex"}
     return HTMLResponse(body,status_code=response.status_code,headers=headers)
+
+
+def translated_sitemap(collection):
+    """Independent Chinese sitemap: only published, complete translated detail pairs."""
+    nodes=[]
+    for group,route in (("sites","websites"),("modules","sections"),("patterns","patterns"),("articles","insights")):
+        for slug,item in sorted(collection.get(group,{}).items()):
+            if not seo_routes._SLUG.fullmatch(slug):continue
+            kind=locale_content.KIND[group]
+            if not all(locale_content.complete(kind,item,lang) for lang in ("en","zh")):continue
+            path="/"+route+"/"+slug
+            lastmod=seo_routes.article_lastmod(item) if group=="articles" else None
+            date="<lastmod>"+lastmod+"</lastmod>" if lastmod else ""
+            links="".join('<xhtml:link rel="alternate" hreflang="'+code+'" href="'+html.escape(seo_routes.ORIGIN+prefix+path,quote=True)+'"/>' for code,prefix in (("en",""),("zh-CN","/zh"),("x-default","")))
+            nodes.append("<url><loc>"+html.escape(seo_routes.ORIGIN+"/zh"+path)+"</loc>"+date+links+"</url>")
+    return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+"".join(nodes)+"</urlset>"

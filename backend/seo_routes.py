@@ -698,7 +698,7 @@ def robots_document():
     return ("User-agent: *\nDisallow: /admin\nDisallow: /api/admin\nDisallow: /account"
             "\nDisallow: /collections\nDisallow: /board\nDisallow: /login"
             "\nDisallow: /register\nDisallow: /forgot-password"
-            "\nDisallow: /reset-password\nDisallow: /compare\nSitemap: "+ORIGIN+"/sitemap.xml\n")
+            "\nDisallow: /reset-password\nDisallow: /compare\nSitemap: "+ORIGIN+"/sitemap.xml\nSitemap: "+ORIGIN+"/sitemap-zh.xml\n")
 
 
 def sitemap_xml(collection):
@@ -719,6 +719,12 @@ def register_seo_routes(app:FastAPI):
     @app.get("/sitemap.xml",include_in_schema=False)
     def sitemap():
         return Response(sitemap_xml(catalog()),media_type="application/xml",
+                        headers={"Cache-Control":"public, max-age=3600"})
+
+    @app.get("/sitemap-zh.xml",include_in_schema=False)
+    def sitemap_zh():
+        from app.locale_routes import translated_sitemap
+        return Response(translated_sitemap(catalog()),media_type="application/xml",
                         headers={"Cache-Control":"public, max-age=3600"})
 
     @app.get("/llms.txt",include_in_schema=False)
