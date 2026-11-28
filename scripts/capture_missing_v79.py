@@ -29,7 +29,10 @@ BLOCKED=re.compile(r"just a moment|checking your browser|captcha|access denied|"
 
 def sources():
     with tarfile.open(ARCHIVE,"r:gz") as bundle:
-        f=bundle.extractfile("app/source_index.json")
+        matches=[m for m in bundle.getmembers() if m.isfile()
+                 and m.name.lstrip("./").endswith("app/source_index.json")]
+        if len(matches)!=1:raise ValueError("Expected exactly one source catalog in archive")
+        f=bundle.extractfile(matches[0])
         if f is None:raise ValueError("Original catalog not in archive")
         rows=json.load(f)["sites"]
     sites={r["id"]:r for r in rows}
