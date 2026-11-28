@@ -380,7 +380,7 @@
     $('#atlas-growth-campaigns').innerHTML=growthBarRows(d.campaigns);
     $('#atlas-growth-landings').innerHTML=growthBarRows(d.landing_pages);
     const funnel=[
-      ['到访会话',t.sessions||0,100],
+      ['到访会话',t.sessions||0,t.sessions?100:0],
       ['有互动会话',t.engaged_sessions||0,growthPercent(t.engaged_sessions,t.sessions)],
       ['完成注册',t.registrations||0,growthPercent(t.registrations,t.sessions)],
       ['会话内首次收藏',t.first_saves||0,growthPercent(t.first_saves,t.sessions)],
@@ -394,17 +394,18 @@
       +((d.scroll_depth||[]).map(row=>'<div class="atlas-growth-bar-row"><div class="atlas-growth-bar-head"><strong>'+row.depth+'% 页面</strong><span>'+growthNumber(row.sessions)+' 会话</span></div>'
          +'<div class="atlas-growth-bar-track"><i style="width:'+growthPercent(row.sessions,t.sessions)+'%"></i></div></div>').join(''));
     const contents=d.content||[];
-    $('#atlas-growth-content').innerHTML=contents.length?
+    $('#atlas-growth-content').innerHTML='<p class="atlas-growth-method">内容榜单为当前日期范围的全渠道汇总，不随渠道筛选改变。</p>'+(contents.length?
        '<table class="atlas-growth-table"><thead><tr><th>内容页</th><th>浏览</th><th>预览</th><th>站内点击</th><th>外链</th></tr></thead><tbody>'
        +contents.slice(0,14).map(row=>'<tr><td><a rel="noopener" target="_blank" href="'+esc(row.path)+'">'+esc(row.path)+'</a></td>'
          +'<td>'+growthNumber(row.views)+'</td><td>'+growthNumber(row.previews)+'</td>'
          +'<td>'+growthNumber(row.content_clicks)+'</td><td>'+growthNumber(row.external_clicks)+'</td></tr>').join('')
-       +'</tbody></table>':growthEmpty();
+       +'</tbody></table>':growthEmpty());
     $('#atlas-growth-export').disabled=false;
   }
   async function loadGrowth(){
     if(mode!=='admin'){renderGrowthLocked();return}
-    if(state.growthFetching)return;
+    const requestId=(state.growthRequestId||0)+1;
+    state.growthRequestId=requestId;
     state.growthFetching=true;
     setText('#atlas-growth-note','正在查询真实来源、转化与浏览行为…');
     const btn=$('#atlas-growth-export');btn.disabled=true;
@@ -412,12 +413,15 @@
       const url='/api/admin/growth?days='+state.trafficDays+'&channel='+encodeURIComponent(state.growthChannel);
       const response=await fetch(url,{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
       if(!response.ok)throw Error(response.status===401?'登录已过期':response.status===403?'当前账户没有管理员权限':'HTTP '+response.status);
-      renderGrowth(await response.json());
+      const data=await response.json();
+      if(requestId===state.growthRequestId)renderGrowth(data);
     }catch(err){
+      if(requestId!==state.growthRequestId)return;
       state.growth=null;
       setText('#atlas-growth-note','真实运营归因统计暂不可用：'+err.message);
       $('#atlas-growth-metrics').innerHTML=growthEmpty('接口暂不可用，不代表流量为零。');
-    }finally{state.growthFetching=false}
+      for(const key of ['channels','daily','sources','campaigns','funnel','devices','scroll','landings','content'])$('#atlas-growth-'+key).innerHTML=growthEmpty('本次查询失败，请刷新后重试。');
+    }finally{if(requestId===state.growthRequestId)state.growthFetching=false}
   }
   function exportGrowthCsv(){
     if(mode!=='admin'||!state.growth)return;
