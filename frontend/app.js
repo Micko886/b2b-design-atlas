@@ -392,18 +392,27 @@ function industrySeries(a){
  +'<p>章节中的官方链接用于核实公开资料，设计观察与编辑建议不代表企业经营或技术效果。</p></div>';
 }
 function insightSourceLinks(a){
- const siteRefs=Array.isArray(a.references)?a.references.filter(r=>Array.isArray(r)&&r[0]==='website'):[];
- const seen=new Set();
- const entries=siteRefs.map(r=>site(r[1])).filter(x=>{
-  if(!x||typeof x.url!=='string'||!/^https?:\/\/[^<>\s"'\\]+$/i.test(x.url))return false;
-  try{const parsed=new URL(x.url);if(parsed.username||parsed.password||!parsed.hostname)return false}catch{return false}
-  if(seen.has(x.url))return false;
-  seen.add(x.url);return true;
- });
+ const seen=new Set(),entries=[];
+ const add=(url,label)=>{
+  if(entries.length>=24||typeof url!=='string'||!/^https?:\/\/[^<>\s"'\\]+$/i.test(url))return;
+  try{const parsed=new URL(url);if(parsed.username||parsed.password||!parsed.hostname)return}catch{return}
+  if(seen.has(url))return;
+  seen.add(url);entries.push({url,label});
+ };
+ for(const section of Array.isArray(a.sections)?a.sections:[]){
+  for(const block of Array.isArray(section?.blocks)?section.blocks:[]){
+   if(block?.type==='link')add(block.url,block.text||'参考资料');
+  }
+ }
+ for(const ref of Array.isArray(a.references)?a.references:[]){
+  if(!Array.isArray(ref)||ref.length!==2)continue;
+  const entry=ref[0]==='website'?site(ref[1]):ref[0]==='module'?moduleBy(ref[1]):null;
+  if(entry)add(entry.url,(ref[0]==='website'?'原始案例网站 · ':'原始页面模块 · ')+(entry.name||entry.title||entry.id));
+ }
  if(!entries.length)return '';
- return '<div class="insight-aside-group insight-source-links"><h3>原始案例网站</h3>'
-  +'<p>以下是文章研究对象的公开网站，便于读者自行核验，不代表独立测评。</p>'
-  +entries.map(x=>'<a target="_blank" rel="nofollow noopener noreferrer" href="'+h(x.url)+'">'+h(x.name||x.id)+' · 查看原站 ↗</a>').join('')
+ return '<div class="insight-aside-group insight-source-links"><h3>参考资料与原始来源</h3>'
+  +'<p>原始案例网站、页面模块及公开资料供读者核验，不代表独立测评。</p>'
+  +entries.map(x=>'<a target="_blank" rel="nofollow noopener noreferrer" href="'+h(x.url)+'">'+h(x.label)+' ↗</a>').join('')
   +'</div>';
 }
 
@@ -425,10 +434,10 @@ function insightArticle(a){
  }).join('');
  return `<div class="shell insight-article">
  <nav class="insight-breadcrumb" aria-label="当前位置"><a href="/" data-link="/">首页</a><span>/</span><a href="/insights" data-link="/insights">资讯与研究</a><span>/</span><a href="/insights?category=${h(a.category)}" data-link="/insights?category=${h(a.category)}">${h(cat?.name||a.category)}</a></nav>
- <header class="insight-article-header"><a href="/insights?category=${h(a.category)}" data-link="/insights?category=${h(a.category)}" class="insight-article-category">${h(cat?.name||a.category)}</a><h1>${h(a.title)}</h1><p>${h(a.subtitle)}</p><div class="insight-article-meta"><span class="insight-author-avatar">BA</span><span> B2B Atlas 编辑部</span><i></i><time datetime="${h(a.published_at)}">${h(articleDate(a))}</time><i></i><span>阅读约 ${a.reading_minutes} 分钟</span><button type="button" class="detail-bookmark-button" data-action="save" data-key="${h(key(a))}" aria-pressed="${saved(key(a))}">${bookmarkIcon(saved(key(a)))} ${saved(key(a))?'已收藏':'收藏文章'}</button><button data-action="share-article" type="button"><span aria-hidden="true">↗</span> 复制文章链接</button></div></header>
+ <header class="insight-article-header"><a href="/insights?category=${h(a.category)}" data-link="/insights?category=${h(a.category)}" class="insight-article-category">${h(cat?.name||a.category)}</a><h1>${h(a.title)}</h1><p>${h(a.subtitle)}</p><div class="insight-article-meta"><span class="insight-author-avatar">BA</span><span> ${h(a.author||"B2B Atlas 编辑部")}</span><i></i><time datetime="${h(a.published_at)}">${h(articleDate(a))}</time>${/^\d{4}-\d{2}-\d{2}$/.test(a.updated_at||"")&&a.updated_at>a.published_at?`<i></i><span>更新 <time datetime="${h(a.updated_at)}">${h(a.updated_at)}</time></span>`:""}<i></i><span>阅读约 ${a.reading_minutes} 分钟</span><button type="button" class="detail-bookmark-button" data-action="save" data-key="${h(key(a))}" aria-pressed="${saved(key(a))}">${bookmarkIcon(saved(key(a)))} ${saved(key(a))?'已收藏':'收藏文章'}</button><button data-action="share-article" type="button"><span aria-hidden="true">↗</span> 复制文章链接</button></div></header>
  ${industrySeries(a)}
  <figure class="insight-cover"><img loading="eager" fetchpriority="high" decoding="async" src="${img(articleImage(a))}" alt="${h(site(a.cover_site)?.name||'设计案例')} 网站截图"><figcaption>配图：B2B Atlas 收录的 ${h(site(a.cover_site)?.name||'网站')} 页面截图，供设计观察使用。</figcaption></figure>
- <div class="insight-article-layout"><article class="insight-prose">${articleMobileToc(a)}<div class="insight-intro"><span class="eyebrow">EDITORIAL NOTE</span><p>${h(a.subtitle)}</p></div><div class="insight-takeaways"><h2>本文要点</h2><ul>${a.takeaways.map(t=>`<li>${h(t)}</li>`).join('')}</ul></div>${sections}
+ <div class="insight-article-layout"><article class="insight-prose">${articleMobileToc(a)}<div class="insight-intro"><span class="eyebrow">EDITORIAL NOTE</span><p>${h(a.subtitle)}</p></div><div class="insight-takeaways" id="insight-takeaways"><h2>本文要点</h2><ul>${a.takeaways.map(t=>`<li>${h(t)}</li>`).join('')}</ul></div>${sections}
  <div class="insight-conclusion"><h2>把观察带回设计项目</h2><p>这些内容是基于收录案例与设计方法整理的编辑性研究，适合用于建立讨论框架。具体到你的项目，仍需结合真实用户、业务内容和产品限制验证。</p><div class="insight-tags">${a.tags.map(t=>`<span># ${h(t)}</span>`).join('')}</div></div></article>
  <aside class="insight-article-aside"><div class="insight-aside-inner"><div class="insight-aside-group"><h3>文章目录</h3><nav aria-label="文章目录">${a.sections.map((s,i)=>`<a href="#insight-section-${i+1}" data-action="anchor" data-target="insight-section-${i+1}"><span>${String(i+1).padStart(2,'0')}</span>${h(s.title)}</a>`).join('')}</nav></div><div class="insight-aside-group"><h3>关联研究资源</h3><div class="insight-references">${a.references.map(insightReference).join('')}</div></div>${insightSourceLinks(a)}<a class="insight-back" href="/insights" data-link="/insights">← 返回全部文章</a></div></aside></div>
  <nav class="insight-article-pager" aria-label="上一篇和下一篇"><div>${prev?`<a href="${articleLink(prev)}" data-link="${articleLink(prev)}"><span>← 上一篇</span><strong>${h(prev.title)}</strong></a>`:''}</div><div>${next?`<a href="${articleLink(next)}" data-link="${articleLink(next)}"><span>下一篇 →</span><strong>${h(next.title)}</strong></a>`:''}</div></nav>
