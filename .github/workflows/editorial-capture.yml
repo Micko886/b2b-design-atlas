@@ -1,6 +1,10 @@
 name: Editorial screenshot capture
 
 on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [main]
+    paths: ['.github/workflows/editorial-capture.yml']
   workflow_dispatch:
     inputs:
       candidate:
@@ -32,6 +36,7 @@ concurrency:
 
 jobs:
   capture:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'editorial/capture-pilot-v95'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -47,8 +52,8 @@ jobs:
         run: python -m unittest discover -s tests -p test_capture_intake.py -v
       - name: Capture one reviewed public page
         env:
-          CANDIDATE: ${{ inputs.candidate }}
-          PAGE_INDEX: ${{ inputs.page }}
+          CANDIDATE: ${{ inputs.candidate || 'sendcutsend' }}
+          PAGE_INDEX: ${{ inputs.page || '1' }}
         run: |
           command -v google-chrome
           export ATLAS_CHROME_BINARY="$(command -v google-chrome)"
@@ -63,7 +68,7 @@ jobs:
       - name: Store review-only WebP and provenance
         uses: actions/upload-artifact@v4
         with:
-          name: atlas-review-${{ inputs.candidate }}-${{ inputs.page }}
+          name: atlas-review-${{ inputs.candidate || 'sendcutsend' }}-${{ inputs.page || '1' }}
           path: ${{ runner.temp }}/atlas-review/
           if-no-files-found: error
           retention-days: 7
