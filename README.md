@@ -22,10 +22,24 @@ Websites and Sections: full-width native-ratio masonry gallery, filter bar, comp
 
 Detail: actual source screenshots with a thumbnail gallery, project attributes, color/typography evidence, design breakdowns and linked sections and patterns.
 
-Patterns: independent educational examples tied to actual section captures. Board and saved items are kept in the browser's local storage.
+Patterns: independent educational examples tied to actual section captures. Saved items and the research board are account-scoped and stored through authenticated APIs. Browser legacy records are imported only with confirmation.
 
 ## Release checks
 
 Review desktop (1440px), tablet (768px) and mobile (390px) for layout overflow, real image loading, category and style filters, search, screenshot switching, source links, patterns, saved items, board notes, export and keyboard access.
 
 See `frontend/README.md` for the design contract.
+
+## V94 · Production migration checklist (not a migration)
+
+The current Render preview and its free service plan remain unchanged. Use a separate target server and PostgreSQL instance; do not point the preview at a production database for testing.
+
+1. Pin the exact Git commit, build the existing Dockerfile and require all regression gates to pass. Keep the source archive and screenshots as part of the immutable image.
+2. Inventory the source PostgreSQL schema, database version, storage, and media storage. CMS drafts, published overrides, archive tombstones, users, account collections, media, and analytics must all be included; do not restore just the public JSON catalog.
+3. Set the backup database URL, age public recipient and persistent directory outside the container. Run `scripts/backup-postgres.sh`; store the encrypted archive and SHA256 manifest securely. Never commit a connection string or age private identity. Rehearse `scripts/verify-postgres-backup.sh` against a NEW empty disposable database using its explicit guard; compare table counts and sampled media hashes without exposing private records.
+4. Configure the target with `ATLAS_USERS_DATABASE_URL`, `ATLAS_ADMIN_USER_IDS`, `ATLAS_PUBLIC_ORIGIN` and required secrets via the deployment platform. Keep ephemeral auth disabled. Set optional SMTP and search-engine verification values only when obtained. Retain the required persistent storage, HTTPS, health check `/api/health`, and a restricted database network.
+5. With an approved maintenance window, stop source writes before final backup, restore on the target, validate login, permission boundaries, CMS publish/restore, screenshots, saved items and research notes. Verify the deployed SHA, canonical URLs, robots, sitemap, feed, llms.txt and the public catalog. The existing read-only preview smoke script is deliberately pinned to the preview hostname; adapt its allowlist explicitly for the approved target before use.
+6. Switch DNS only after the target passes. Keep the original service and encrypted backup intact during the rollback window. If validation fails before cutover, leave DNS unchanged. After cutover, reconcile any target-side writes before rolling back; never blindly overwrite the source database.
+7. Confirm final domain and TLS, then perform Google/Bing verification and sitemap submission. This is external work, not guaranteed indexing.
+
+No production migration, paid upgrade, DNS change, backup execution or restore is implied by this checklist.
