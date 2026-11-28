@@ -109,6 +109,23 @@ class TopicLandingV69(unittest.TestCase):
         self.assertEqual(len(set(urls)),3)
         self.assertTrue(all(x.startswith(seo_routes.ORIGIN+"/") for x in urls))
 
+    def test_v83_supporting_articles_are_published_only_and_bidirectional(self):
+        slug="industrial-technical-download-center"
+        self.catalog["articles"][slug]={"title":"Technical downloads",
+            "subtitle":"Published documentation study",
+            "published_at":"2026-11-29","references":[["website","vention"],["pattern","proof"]]}
+        topic=self.get("topics/automation")[1]
+        self.assertIn('href="/insights/'+slug+'"',topic)
+        self.assertNotIn('href="/insights/industrial-product-model-comparison"',topic)
+        case=self.get("websites/vention")[1]
+        self.assertIn("引用此资料的研究文章",case)
+        self.assertIn('href="/insights/'+slug+'"',case)
+        pattern=self.get("patterns/proof")[1]
+        self.assertIn('href="/insights/'+slug+'"',pattern)
+        self.catalog["articles"].pop(slug)
+        self.assertNotIn('href="/insights/'+slug+'"',self.get("topics/automation")[1])
+        self.assertNotIn('href="/insights/'+slug+'"',self.get("websites/vention")[1])
+
     def test_metadata_escaping_and_readonly_catalog(self):
         initial=copy.deepcopy(self.catalog)
         self.catalog["sites"]["vention"]["name"]='<script>alert("x")</script>'
