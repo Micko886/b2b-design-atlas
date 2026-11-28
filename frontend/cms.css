@@ -1538,3 +1538,11 @@ body.cms-editor-active .cms-edit-quick-actions{display:flex;align-items:center;g
 #cms-final-note{display:block;font-size:10px;line-height:1.6;color:var(--muted);margin-top:9px}
 @media(max-width:600px){.cms-final-head{align-items:stretch}.cms-final-actions{width:100%}.cms-final-actions select{flex:1}.cms-final-item{align-items:flex-start}}
 
+
+/* Editor polish: select real references without hand-entering slugs. */
+.cms-module-picker{display:grid;gap:6px;margin-top:4px}
+.cms-module-picker>div{display:flex;align-items:center;gap:8px;min-width:0}
+.cms-module-picker select{flex:1;min-width:0;max-width:100%;min-height:40px;color:var(--ink-strong);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.cms-module-picker button{flex:none;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface);color:var(--ink-strong);font-weight:700;cursor:pointer}
+.cms-module-picker button:focus-visible,.cms-module-picker select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:480px){.cms-module-picker>div{flex-wrap:wrap}.cms-module-picker select{flex-basis:100%}.cms-module-picker button{margin-left:auto}}
