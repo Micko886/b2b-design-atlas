@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-29",
   "editorial_notice": "本栏目收录 B2B Atlas 原创设计研究与方法文章，非实时新闻；案例分析属于编辑观察，商业表现和技术指标仅以可核实来源为准。",
   "categories": [
     {
@@ -561,10 +561,18 @@
         [
           "module",
           "tekna-machines-cnc-range"
+        ],
+        [
+          "article",
+          "industrial-technical-download-center"
+        ],
+        [
+          "article",
+          "industrial-product-model-comparison"
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-29"
     },
     {
       "id": "industrial-photography-and-3d",
@@ -913,10 +921,14 @@
         [
           "module",
           "tekna-machines-cnc-range"
+        ],
+        [
+          "article",
+          "industrial-product-model-comparison"
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-29"
     },
     {
       "id": "industry-manufacturing-web-experience",
@@ -1543,8 +1555,364 @@
         [
           "article",
           "industry-manufacturing-web-experience"
+        ],
+        [
+          "article",
+          "industrial-technical-download-center"
         ]
-      ]
+      ],
+      "updated_at": "2026-11-29"
+    },
+    {
+      "id": "industrial-technical-download-center",
+      "title": "工业 B2B 官网技术资料与下载中心怎么设计？",
+      "seo_title": "工业 B2B 官网技术资料与下载中心设计：选型、版本与文档导航",
+      "subtitle": "从下载入口到版本可追溯，让工程师能快速找到正确的资料。",
+      "seo_description": "工业 B2B 官网技术资料与下载中心的设计方法：按产品型号、文档用途、语言和版本组织资料，连接产品页与下载入口，明确适用范围和更新日期，并提供可执行的资料中心验收清单。",
+      "category": "content",
+      "cover_site": "prima-power",
+      "tags": [
+        "技术资料",
+        "下载中心",
+        "工业官网",
+        "文档导航"
+      ],
+      "takeaways": [
+        "按用户的选型任务组织资料，而不是按内部文件夹分类",
+        "下载前展示型号、语言、版本、格式及适用范围",
+        "让产品页与资料中心双向关联，过期文件应有明确状态"
+      ],
+      "sections": [
+        {
+          "title": "一、技术资料中心不是一个 PDF 仓库",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "工程师寻找资料通常有明确目标：确认某个型号的安装尺寸、选择兼容组件、准备技术评审或核对维护要求。把所有 PDF 放进一个无差别的下载列表，会将分类成本转移给访客。更适合的架构是先确定产品或任务，再按资料类型缩小范围。"
+            },
+            {
+              "type": "paragraph",
+              "text": "本站收录的 Prima Power 自动化与机器人、自动化制造线模块，以及 Beckhoff 网站案例，可作为研究复杂产品分类和资料上下文的入口。这里讨论的是可复用的资料中心设计建议，并未核验这些官网当前的所有下载功能或文档版本。"
+            },
+            {
+              "type": "link",
+              "text": "官方参考 · Prima Power 自动化与机器人",
+              "url": "https://www.primapower.com/en/technologies/automation-and-robotics"
+            },
+            {
+              "type": "link",
+              "text": "官方参考 · Beckhoff 官网",
+              "url": "https://www.beckhoff.com/en-us/"
+            }
+          ]
+        },
+        {
+          "title": "二、建立可搜索的文档信息模型",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "每份公开资料应拥有稳定标识，并与产品系列或具体型号建立关联。名称不要只有内部文件编号；访客需要在下载前知道它能回答什么问题。资料类型建议区分选型样本、数据表、安装指南、操作手册和维护资料，避免将宣传手册与技术约束混为一类。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "信息字段",
+                  "用于解决的问题"
+                ],
+                [
+                  "文档名称、类型",
+                  "是否是我要找的规格表或安装指南？"
+                ],
+                [
+                  "产品系列、适用型号",
+                  "这份文件能否用于当前设备？"
+                ],
+                [
+                  "语言、格式、文件大小",
+                  "能否阅读、打开与转发？"
+                ],
+                [
+                  "版本、发布日期、状态",
+                  "是否仍适用于当前版本？"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "三、把下载入口放到产品判断路径中",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "全局资料中心适合已知文件名或型号的访客；产品详情页则适合还在评估方案的人。建议在关键参数之后提供该型号的资料入口，在下载结果中反向链接对应产品页，并保留已选型号作为筛选条件。"
+            },
+            {
+              "type": "paragraph",
+              "text": "公开选型资料可以直接查看；确实需要身份授权的维修资料、客户项目文件或许可文件，应明确说明权限与申请流程。不要为了收集线索，把所有原本公开的基本规格强制放在询盘表单之后。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "产品页：展示与当前型号相关的资料",
+                "资料中心：支持型号、类型与语言筛选",
+                "资料详情：提供用途、适用性、版本及下载操作"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "四、处理版本变更与无法确认的资料",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "文档版本号、实际发布日期和产品适用性应由资料维护者确认。对于已被替换的文档，优先提供新版链接；如果旧版本仍用于存量设备，应标记历史版本并说明适用条件，而非悄悄覆盖文件。未知日期可以写明待确认，不宜将上传日期当作产品版本发布日期。"
+            },
+            {
+              "type": "paragraph",
+              "text": "对于公开且允许索引的资料，可建立简明 HTML 说明页，提供可阅读的核心用途与相关产品，而不是制造只有下载按钮的重复页面。受保护的文件则保持访问权限，不依赖 robots.txt 充当安全控制。"
+            }
+          ]
+        },
+        {
+          "title": "五、用三项任务验收资料中心",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "用真实型号而不是空白演示数据做评审。记录访客从何处开始、在哪一步发现版本或适用性，以及是否能够返回产品页。以下是建议的验收任务，不代表已测试参考网站。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "从一个已知型号找到适用语言的规格表，并确认文件版本",
+                "从某个产品页面定位安装资料，下载前辨别适用型号",
+                "找到已替换文档并识别新版或历史适用范围"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "资料中心的价值在于减少选型和沟通中的不确定性。是否改善询盘或售后效率，应由上线后的真实任务完成情况与业务数据验证。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "prima-power"
+        ],
+        [
+          "website",
+          "vention"
+        ],
+        [
+          "module",
+          "prima-power-automation-robotics"
+        ],
+        [
+          "module",
+          "prima-power-production-lines"
+        ],
+        [
+          "pattern",
+          "specification-first-navigation"
+        ],
+        [
+          "article",
+          "technical-spec-content-architecture"
+        ],
+        [
+          "article",
+          "industry-automation-web-experience"
+        ]
+      ],
+      "reading_minutes": 4,
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "author": "B2B Atlas 编辑部",
+      "featured": false
+    },
+    {
+      "id": "industrial-product-model-comparison",
+      "title": "工业产品型号比较页怎么设计？从参数表到选型决策",
+      "seo_title": "工业产品型号比较页设计：参数对比、适用范围与 B2B 选型",
+      "subtitle": "帮助采购与工程团队理解型号差异，而不仅仅是把参数并排展示。",
+      "seo_description": "面向工业设备及复杂 B2B 产品的网站型号比较设计研究：从系列分类、参数单位、差异高亮和适用条件入手，结合 ARBURG 与 Tekna 产品目录参考，给出可复用的比较表结构、移动端策略和选型验收任务。",
+      "category": "content",
+      "cover_site": "vention",
+      "tags": [
+        "产品比较",
+        "工业选型",
+        "参数表",
+        "B2B 产品页"
+      ],
+      "takeaways": [
+        "先确认型号可比，再组织统一维度的技术参数",
+        "区分必须满足的约束、影响选择的差异及未知信息",
+        "将对比结果连接至型号详情、资料与技术咨询"
+      ],
+      "sections": [
+        {
+          "title": "一、先区分产品系列，再比较型号",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "工业设备采购者需要比较的是能否完成任务，而不是单纯判断哪台设备的数字更大。设备类型、加工对象、安装环境或系统兼容性不同，可能使两款产品根本不适合放在同一张表中。比较入口应出现在系列内或明确的可比产品集合中。"
+            },
+            {
+              "type": "paragraph",
+              "text": "本站的 ARBURG 产品家族模块与 Tekna CNC 产品系列模块，是研究如何先建立产品分类、再进入型号判断的实际参考。下文为编辑提出的比较页设计方法，不声称这两个官网已经实现所描述的比较功能。"
+            },
+            {
+              "type": "link",
+              "text": "官方参考 · ARBURG 产品世界",
+              "url": "https://www.arburg.com/en/product-world/"
+            },
+            {
+              "type": "link",
+              "text": "官方参考 · Tekna 产品系列",
+              "url": "https://www.tekna.it/en/products-range"
+            }
+          ]
+        },
+        {
+          "title": "二、建立可解释的比较维度",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "对比表不是将所有字段机械并列。先统一参数定义、测试条件及单位，再按采购决策顺序安排信息。例如设备选型可先判断加工范围和安装限制，再了解生产能力、接口、维护条件与资料。下面是通用字段示意，不包含任何企业的实际产品参数。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "比较维度",
+                  "应展示的依据"
+                ],
+                [
+                  "基础适配",
+                  "适用材料、任务或工艺范围"
+                ],
+                [
+                  "技术约束",
+                  "尺寸、环境、接口及必要条件"
+                ],
+                [
+                  "能力差异",
+                  "同定义、同单位、同测试条件的参数"
+                ],
+                [
+                  "实施与支持",
+                  "安装要求、可用配件与相关资料"
+                ],
+                [
+                  "后续行动",
+                  "型号详情、技术咨询或询价入口"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "缺失值必须明确区分为未公开、待确认或不适用，不能把空白替换为零，也不要为不同测试条件的数值制造直接排名。"
+            }
+          ]
+        },
+        {
+          "title": "三、突出影响选择的差异，而不是制造胜负",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "用户可以先浏览全部参数，再选择仅查看差异。对于必须满足的约束，例如空间、兼容性或材料条件，应允许用户记录自身要求，但在规则和数据没有得到验证前，不应宣称自动匹配结果就是最终选型结论。"
+            },
+            {
+              "type": "paragraph",
+              "text": "相同项目可以折叠，关键限制应始终可见；颜色提示必须配合文字或图标说明。比较表中的单位、注释和依据链接不要被差异高亮遮蔽。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "统一字段名称与计量单位",
+                "标注不适用和未核实的信息",
+                "对有条件的性能数值提供脚注或原始资料"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "四、设计可持续使用的桌面与移动端比较体验",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "桌面端适合固定参数列和型号标题，让横向浏览仍保有上下文。移动端可减少同时比较的型号数量，以清晰的分组或横向滑动呈现参数，但必须保留每个数值对应的型号。不要把比较表拆成难以辨认关联关系的零散卡片。"
+            },
+            {
+              "type": "paragraph",
+              "text": "允许用户移除型号、返回原筛选结果或分享公开的比较条件。分享链接不应包含私人项目需求、客户联系方式或登录后的研究记录；个人比较清单应继续受账户权限保护。"
+            }
+          ]
+        },
+        {
+          "title": "五、把比较结果连接到下一步",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "当访客发现型号可能适合自己的需求时，应该能直接进入对应型号详情、技术资料或咨询入口。如果两款型号的差异取决于实际工况，应在咨询入口说明需要准备哪些条件，而不是直接推送一个笼统的联系按钮。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "选择同一系列的两个型号，检查字段、单位和注释是否对齐",
+                "在移动端确认型号名称与限制条件是否始终可识别",
+                "从一个关键差异进入型号详情并找到对应资料",
+                "模拟未知或不适用的参数，确认界面没有误导性推荐"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "这些任务用于设计验收，不等于实际设备选型，也不能代替供应商与工程团队对技术条件的确认。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "vention"
+        ],
+        [
+          "module",
+          "arburg-product-family"
+        ],
+        [
+          "module",
+          "tekna-machines-cnc-range"
+        ],
+        [
+          "pattern",
+          "equipment-family-system"
+        ],
+        [
+          "pattern",
+          "specification-first-navigation"
+        ],
+        [
+          "article",
+          "product-navigation-families"
+        ],
+        [
+          "article",
+          "technical-spec-content-architecture"
+        ],
+        [
+          "article",
+          "industrial-technical-download-center"
+        ]
+      ],
+      "reading_minutes": 4,
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "author": "B2B Atlas 编辑部",
+      "featured": false
     }
   ]
 }
