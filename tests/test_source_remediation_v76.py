@@ -84,11 +84,20 @@ class EditorialSourcesV76(unittest.TestCase):
                 self.assertIsInstance(filename,str)
                 self.assertTrue((images/filename).is_file(),mid)
         originals=curate.BASE/"screenshots"/"sites"
-        # These two source records currently have no genuine site screenshot.
-        # Keep neutral fallbacks; never invent or borrow an image for them.
+        # V79: capture success is not guaranteed (consent or bot controls).
+        # In either state, source image claims must match genuine local files.
         for sid in ("molex","festo"):
-            self.assertFalse((originals/(sid+".webp")).exists(),sid)
-            self.assertFalse(self.sites[sid].get("screenshot_url"))
+            picture=originals/(sid+".webp")
+            published=self.public["sites"][sid]
+            if picture.is_file():
+                from PIL import Image
+                with Image.open(picture) as image:
+                    self.assertGreaterEqual(image.width,1440)
+                    self.assertGreaterEqual(image.height,800)
+                self.assertEqual(published.get("screenshot_url"),
+                                 "/screenshots/sites/"+sid+".webp")
+            else:
+                self.assertFalse(published.get("screenshot_url"))
         for sid in curate.SITES:
             if sid not in ("molex","festo"):
                 self.assertTrue((originals/(sid+".webp")).is_file(),sid)

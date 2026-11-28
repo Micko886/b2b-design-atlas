@@ -1,0 +1,61 @@
+name: V79 capture missing genuine website screenshots
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/capture_missing_v79.py'
+      - '.github/workflows/capture-missing-v79.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: atlas-v79-authentic-site-images
+  cancel-in-progress: false
+jobs:
+  capture-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare actual webpage screenshot acquisition, not tests
+        run: |
+          python -m pip install -q playwright pillow
+          google-chrome --version
+          python -m py_compile scripts/capture_missing_v79.py
+      - name: Capture approved original URLs for missing public site covers
+        run: python scripts/capture_missing_v79.py
+      - name: Verify source evidence and preserve blocked states
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          report=json.loads(Path("screenshots/quality-v79/capture-report.json").read_text())
+          assert {r["site"] for r in report["results"]}=={"molex","festo"}
+          for result in report["results"]:
+              if result["status"] not in ("captured","verified-existing"):
+                  print("SOURCE_UNAVAILABLE_NOT_REPLACED",result["site"],result.get("reason"))
+                  continue
+              path=Path("screenshots/sites")/(result["site"]+".webp")
+              with Image.open(path) as im:
+                  assert im.format=="WEBP" and im.width>=1440 and im.height>=800
+          PY
+      - name: Commit only verified screenshots and factual capture report
+        run: |
+          git config user.name "B2B Atlas Evidence Capture"
+          git config user.email "actions@users.noreply.github.com"
+          git add screenshots/quality-v79/capture-report.json
+          for sid in molex festo; do
+            if [ -f "screenshots/sites/${sid}.webp" ]; then git add "screenshots/sites/${sid}.webp"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "assets(v79): add verified real site captures and record any unavailable sources"
+            git restore .
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
