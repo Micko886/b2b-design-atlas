@@ -3260,7 +3260,7 @@ function boot(){
    if(e.target.closest('[data-media-close]')){state.mediaTarget=null;state.mediaField=null;$('#cms-media-dialog').close();return}
    if(e.target.closest('[data-dialog-close]')){$('#cms-create-dialog').close();return}
  });
- document.addEventListener('input',e=>{if(e.target.closest('[data-gallery-label]')){syncGalleryLabels();return}if(e.target.closest('#cms-edit-form')){if(e.target.id==='cms-module-choice')return;markDraftDirty();syncSiteTitle();if(e.target.id==='field-cover_site')syncSiteImage();refreshArticlePreview();refreshSeoSnippet();refreshContentPreview()}});
+ document.addEventListener('input',e=>{if(e.target.closest('[data-gallery-label]')){syncGalleryLabels();return}if(e.target.closest('#cms-edit-form')){if(e.target.id==='cms-module-choice')return;markDraftDirty();syncSiteTitle();refreshArticlePreview();if(e.target.id==='field-cover_site')syncSiteImage();refreshSeoSnippet();refreshContentPreview()}});
  $('#cms-review-filter').addEventListener('click',()=>{
   if(mode!=='admin'||!can('review'))return;
   state.status='review';state.q='';state.page=1;state.selectedSlugs.clear();
