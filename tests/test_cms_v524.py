@@ -35,13 +35,24 @@ class UnifiedEditorUI(unittest.TestCase):
         for needle in (
             "async function loadSiteChoices()",
             "await api('/api/source-library')",
-            "if(result.kind==='module')await loadSiteChoices()",
+            "if(['module','article'].includes(result.kind))await loadSiteChoices()",
             "state.kind==='module'&&state.siteChoices.length",
             "选择关联的网站案例",
             "['site_id','所属网站','text',true]",
             "['lesson','设计方法','long',true]",
             "easyImagePreview('screenshot_url',values,editable",
             "data-editor-pick-media"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle,self.js)
+
+    def test_article_cover_uses_published_site_choices(self):
+        for needle in (
+            "if(['module','article'].includes(result.kind))await loadSiteChoices()",
+            "if(['module','article'].includes(state.kind))await loadSiteChoices()",
+            "if(['module','article'].includes(kind))await loadSiteChoices()",
+            "state.kind==='article'&&state.siteChoices.length",
+            "选择已有分类或输入新分类",
+            "['cover_site','关联网站案例','text']"):
             with self.subTest(needle=needle):
                 self.assertIn(needle,self.js)
 
