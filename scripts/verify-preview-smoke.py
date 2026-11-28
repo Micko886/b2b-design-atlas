@@ -30,12 +30,12 @@ def check(condition: bool, description: str):
         print("PASS " + description)
 
 
-def fetch(path: str):
+def fetch(path: str, extra_headers=None):
     request = Request(
         ORIGIN + path,
         headers={"Accept": "application/json,text/html,*/*",
                  "Cache-Control": "no-cache",
-                 "User-Agent": "Atlas-Preview-Smoke/1.0"},
+                 "User-Agent": "Atlas-Preview-Smoke/1.0", **(extra_headers or {})},
         method="GET",
     )
     try:
@@ -177,6 +177,17 @@ def main():
         rss_ok = False
     check(status == 200 and rss_ok,
           "research RSS is valid XML with published items")
+
+    # V89: public content is revalidated; private data must never be cached here.
+    for path in ("/api/source-library","/api/module-library","/assets/patterns.json","/assets/articles.json"):
+        status,headers,body=fetch(path)
+        etag=headers.get("ETag","")
+        check(status==200 and bool(etag) and headers.get("X-Atlas-Catalog")=="published",
+              f"{path} returns a published representation ETag")
+        if etag:
+            code,revalidated,response_body=fetch(path,{"If-None-Match":etag})
+            check(code==304 and not response_body and revalidated.get("ETag")==etag,
+                  f"{path} supports conditional revalidation without a body")
 
     # V85: cross-check deployed article, topic, canonical, citation and discovery.
     v82_paths=("/insights/industrial-technical-download-center",
