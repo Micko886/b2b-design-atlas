@@ -1,51 +1,45 @@
-name: Editorial batch capture
+name: Editorial reviewed batch transfer
 on:
   pull_request:
     types: [synchronize]
     branches: [main]
     paths: ['.github/workflows/editorial-capture.yml']
 permissions:
+  actions: read
   contents: read
 jobs:
-  capture:
+  transfer:
     if: github.head_ref == 'editorial/capture-pilot-v95'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 3
     strategy:
       fail-fast: false
-      max-parallel: 3
       matrix:
         include:
-          - {candidate: molex, page: 1}
-          - {candidate: festo, page: 1}
-          - {candidate: instrumental, page: 1}
-          - {candidate: neura-robotics, page: 1}
-          - {candidate: robotiq, page: 1}
-          - {candidate: sendcutsend, page: 3}
+          - {candidate: instrumental, page: '1', padded: '01', sha: '83dfdc5e4611facadfa0a5f7e5c2b9e2716264cfcfa396aa14ad0ed1127b0712'}
+          - {candidate: robotiq, page: '1', padded: '01', sha: '40b898fef569d24b76838b4bc5b3e28660afd511c381f0e3b560399287225a90'}
+          - {candidate: sendcutsend, page: '3', padded: '03', sha: 'b43dc31968f1cc135338c43d24676fc2bc7ac952081a670a90d20e8dcdc81432'}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install 'selenium>=4.20,<5' 'Pillow>=11,<13'
-      - run: python -m unittest discover -s tests -p test_capture_intake.py -v
-      - name: Capture official page
-        env:
-          CANDIDATE: ${{ matrix.candidate }}
-          PAGE_INDEX: ${{ matrix.page }}
-        run: |
-          export ATLAS_CHROME_BINARY="$(command -v google-chrome)"
-          if command -v chromedriver >/dev/null; then
-            export ATLAS_CHROMEDRIVER="$(command -v chromedriver)"
-          else
-            export ATLAS_CHROMEDRIVER="$CHROMEWEBDRIVER/chromedriver"
-          fi
-          python scripts/capture_intake.py "$CANDIDATE" --page "$PAGE_INDEX" --output "$RUNNER_TEMP/atlas-review"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: atlas-review-${{ matrix.candidate }}-${{ matrix.page }}
-          path: ${{ runner.temp }}/atlas-review/
-          if-no-files-found: error
-          retention-days: 7
+          run-id: '46186556296'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/atlas-reviewed
+      - name: Verify reviewed public screenshot
+        env:
+          REVIEW_DIR: ${{ runner.temp }}/atlas-reviewed
+          CANDIDATE: ${{ matrix.candidate }}
+          PAGE: ${{ matrix.padded }}
+          HASH: ${{ matrix.sha }}
+        run: |
+          python - <<'PY'
+          import base64,hashlib,os
+          from pathlib import Path
+          data=(Path(os.environ["REVIEW_DIR"])/(os.environ["CANDIDATE"]+"-"+os.environ["PAGE"]+".webp")).read_bytes()
+          assert hashlib.sha256(data).hexdigest()==os.environ["HASH"]
+          assert len(data)<250000
+          encoded=base64.b64encode(data).decode()
+          for i in range(0,len(encoded),512):
+              print("ATLAS_REVIEW_B64 "+encoded[i:i+512])
+          PY
