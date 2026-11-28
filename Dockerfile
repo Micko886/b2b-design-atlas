@@ -61,6 +61,7 @@ COPY scripts/verify-preview-smoke.py /srv/atlas/scripts/verify-preview-smoke.py
 COPY scripts/backup-postgres.sh /srv/atlas/scripts/backup-postgres.sh
 COPY scripts/verify-postgres-backup.sh /srv/atlas/scripts/verify-postgres-backup.sh
 COPY tests/test_locale_v97.py /srv/atlas/tests/test_locale_v97.py
+COPY tests/test_translation_v100.py /srv/atlas/tests/test_translation_v100.py
 COPY tests/test_cms_visibility.py /srv/atlas/tests/test_cms_visibility.py
 COPY tests/test_restore_guard.py /srv/atlas/tests/test_restore_guard.py
 COPY tests/test_admin_guards.py /srv/atlas/tests/test_admin_guards.py
@@ -113,6 +114,7 @@ COPY tests/test_auth_workflow_v544.py /srv/atlas/tests/test_auth_workflow_v544.p
 COPY tests/browser/cms-v525.spec.mjs /srv/atlas/tests/browser/cms-v525.spec.mjs
 RUN bash -n /srv/atlas/scripts/backup-postgres.sh /srv/atlas/scripts/verify-postgres-backup.sh \
  && python -m unittest discover -s /srv/atlas/tests -p "test_locale_v97.py" -v \
+ && python -m unittest discover -s /srv/atlas/tests -p "test_translation_v100.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_cms_visibility.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_restore_guard.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_admin_guards.py" -v \

@@ -102,7 +102,16 @@ def localized_document(full_path):
             body=re.sub(r"<title>.*?</title>",lambda _: "<title>"+html.escape(full)+"</title>",body,count=1,flags=re.S)
             for attr,value in (('property="og:title"',full),('name="twitter:title"',full),('property="og:locale"',"en_US")):
                 body=re.sub(r'(<meta '+attr+r' content=")[^"]*(")',lambda m:m[1]+html.escape(value,quote=True)+m[2],body,count=1)
-            body=body.replace('"inLanguage": "zh-CN"','"inLanguage": "en"')
+            def schema_en(match):
+                try:
+                    node=json.loads(match[2])
+                    def translate(value):
+                        if isinstance(value,list):return [translate(x) for x in value]
+                        if not isinstance(value,dict):return value
+                        return {k:("en" if k=="inLanguage" else title if k in ("headline","name") and v==original["title"] else translate(v)) for k,v in value.items()}
+                    return match[1]+json.dumps(translate(node),ensure_ascii=False).replace("<","\\u003c")+match[3]
+                except (ValueError,TypeError):return match[0]
+            body=re.sub(r'(<script id="atlas-seo-schema" type="application/ld\+json">)(.*?)(</script>)',schema_en,body,count=1,flags=re.S)
             labels={"研究概述":"Research overview","业务聚焦":"Business focus","商业模式":"Business model","视觉风格":"Visual style","设计启示":"Design takeaway","设计优势":"Design strengths","行业":"Industry","模块分类":"Section category","设计要点":"Design lesson","模块说明":"Section overview","设计类型":"Pattern family","设计问题":"Design problem","核心原则":"Core principle","适用场景":"When to use","比较视角":"Comparison","参考页面模块":"Reference sections","核心观点":"Key takeaways","相关研究与参考资料":"Related research","参考资料与原始来源":"References and original sources","引用此资料的研究文章":"Research citing this reference","此网站的页面模块":"Sections from this website","运用此模块的设计模式":"Patterns using this section"}
             for old,new in labels.items():body=body.replace(">"+old+"<",">"+new+"<")
         elif indexed:

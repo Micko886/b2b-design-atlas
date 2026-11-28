@@ -1,0 +1,52 @@
+"""V100-V102: immutable localized published projections, completeness and CMS safeguards."""
+import unittest,json
+from app import locale_content,locale_routes,seo_routes,cms_routes
+from unittest.mock import patch
+class TranslationTests(unittest.TestCase):
+    def test_all_22_patterns_have_both_languages(self):
+        rows=seo_routes.base_catalog()["patterns"]
+        self.assertGreaterEqual(len(rows),22)
+        for slug,row in rows.items():
+            with self.subTest(slug=slug):
+                if not row.get("source_locale"):continue
+                for lang in ("en","zh"):
+                    p=locale_content.project("pattern",row,lang)
+                    self.assertTrue(p["_translation_complete"])
+                    self.assertEqual(p["_content_locale"],lang)
+                    self.assertEqual(p["modules"],row["modules"])
+                    self.assertEqual(p["id"],slug)
+                self.assertNotEqual(locale_content.project("pattern",row,"en")["title"],locale_content.project("pattern",row,"zh")["title"])
+    def test_recent_sites_modules_and_full_article_translated(self):
+        base=seo_routes.base_catalog()
+        for kind,group,ids in (("site","sites",("sendcutsend","instrumental","robotiq")),("module","modules",("sendcutsend-hero","instrumental-hero","robotiq-resource-hero","sendcutsend-sheet-cutting")),("article","articles",("industrial-quote-price-transparency",))):
+            for slug in ids:
+                with self.subTest(slug=slug):
+                    row=base[group][slug]
+                    p=locale_content.project(kind,row,"en")
+                    self.assertTrue(p["_translation_complete"])
+                    self.assertEqual(p["_content_locale"],"en")
+                    self.assertEqual(p["id"],row["id"])
+                    for field in ("url","site_id","screenshot_url","references"):
+                        self.assertEqual(p.get(field),row.get(field))
+    def test_partial_overlay_does_not_mix_or_change_original(self):
+        row={"id":"sample","title":"原文","question":"问题","principle":"原则","translations":{"en":{"title":"English","id":"bad"}}}
+        p=locale_content.project("pattern",row,"en")
+        self.assertFalse(p["_translation_complete"])
+        self.assertEqual(p["title"],"原文")
+        self.assertEqual(p["id"],"sample")
+        self.assertNotIn("_content_locale",row)
+        with self.assertRaises(Exception) as ctx:
+            cms_routes.cleaned("pattern","sample",{**row,"family":"Proof"})
+        self.assertEqual(ctx.exception.status_code,422)
+    def test_article_translation_cannot_change_source_link(self):
+        row={"title":"原文","subtitle":"摘要","author":"编辑","sections":[{"title":"来源","blocks":[{"type":"link","text":"来源","url":"https://example.org/"}]}],"translations":{"en":{"title":"English","subtitle":"Summary","author":"Editor","sections":[{"title":"Source","blocks":[{"type":"link","text":"Source","url":"https://different.example/"}]}]}}}
+        self.assertFalse(locale_content.complete("article",row,"en"))
+    def test_rendered_english_article_uses_translated_body(self):
+        response=locale_routes.localized_document("insights/industrial-quote-price-transparency")
+        self.assertEqual(response.status_code,200)
+        body=response.body.decode()
+        self.assertIn("Price examples should help buyers understand procurement",body)
+        self.assertIn('"inLanguage": "en"',body)
+        self.assertIn("https://sendcutsend.com/pricing/",body)
+        self.assertNotIn("Editorial content may be shown",body)
+if __name__=="__main__":unittest.main()

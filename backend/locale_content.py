@@ -8,13 +8,31 @@ def source_locale(kind,item):
     value=item.get("source_locale")
     if value in ("en","zh"):return value
     return "zh" if re.search(r"[\u3400-\u9fff]",json.dumps([item.get(k,"") for k in FIELDS[kind]],ensure_ascii=False)) else "en"
+def equivalent_sections(original,translated):
+    if not isinstance(original,list) or not isinstance(translated,list) or len(original)!=len(translated):return False
+    for old,new in zip(original,translated):
+        if not isinstance(old,dict) or not isinstance(new,dict) or not new.get("title"):return False
+        if isinstance(old.get("blocks"),list):
+            a,b=old["blocks"],new.get("blocks")
+            if not isinstance(b,list) or len(a)!=len(b):return False
+            for x,y in zip(a,b):
+                if not isinstance(x,dict) or not isinstance(y,dict) or x.get("type")!=y.get("type"):return False
+                if x.get("type")=="link" and x.get("url")!=y.get("url"):return False
+                if x.get("type")=="image" and x.get("src")!=y.get("src"):return False
+                for key in ("text","items","rows","alt","caption"):
+                    if x.get(key) and not y.get(key):return False
+        else:
+            for key in ("paragraphs","bullets","callout","image","image_caption"):
+                if old.get(key) and not new.get(key):return False
+            if old.get("image")!=new.get("image"):return False
+    return True
 def complete(kind,item,lang):
     if lang==source_locale(kind,item):return True
     data=item.get("translations",{})
     alt=data.get(lang,{}) if isinstance(data,dict) else {}
     if not isinstance(alt,dict):return False
     need=set(REQUIRED[kind])|{k for k in FIELDS[kind] if item.get(k)}
-    return all(alt.get(k) and isinstance(alt[k],list if k in ("sections","tags","takeaways","design_strengths") else str) for k in need)
+    return all(alt.get(k) and isinstance(alt[k],list if k in ("sections","tags","takeaways","design_strengths") else str) for k in need) and (kind!="article" or equivalent_sections(item.get("sections"),alt.get("sections")))
 def project(kind,item,lang):
     source=source_locale(kind,item)
     result={**item,"_content_locale":source,"_translation_complete":complete(kind,item,lang)}
