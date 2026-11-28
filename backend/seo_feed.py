@@ -17,17 +17,20 @@ def xml_text(value,limit=600):
                    0x10000<=ord(char)<=0x10FFFF)
 
 
-def build(catalog,origin):
+def build(catalog,origin,lang=None):
     """Generate RSS only from the already-published catalog snapshot."""
     from app import seo_routes
     origin=origin.rstrip("/")
     root=ET.Element("rss",{"version":"2.0"})
     channel=ET.SubElement(root,"channel")
-    ET.SubElement(channel,"title").text="B2B Atlas · 研究文章"
-    ET.SubElement(channel,"link").text=origin+"/insights"
-    ET.SubElement(channel,"description").text="B2B 网站、页面模块与设计方法的公开研究文章。"
-    ET.SubElement(channel,"language").text="zh-CN"
-    ET.SubElement(channel,"{"+ATOM+"}link",{"href":origin+"/feed.xml",
+    english=lang=="en"
+    prefix="/zh" if lang=="zh" else ""
+    feed_path="/feed-"+lang+".xml" if lang else "/feed.xml"
+    ET.SubElement(channel,"title").text="B2B Atlas · Research articles" if english else "B2B Atlas · 研究文章"
+    ET.SubElement(channel,"link").text=origin+prefix+"/insights"
+    ET.SubElement(channel,"description").text="Public research on B2B websites, interface sections and design methods." if english else "B2B 网站、页面模块与设计方法的公开研究文章。"
+    ET.SubElement(channel,"language").text="en" if english else "zh-CN"
+    ET.SubElement(channel,"{"+ATOM+"}link",{"href":origin+feed_path,
                                        "rel":"self","type":"application/rss+xml"})
     entries=catalog.get("articles",{}) if isinstance(catalog,dict) else {}
     if not isinstance(entries,dict):entries={}
@@ -40,9 +43,13 @@ def build(catalog,origin):
         if not isinstance(slug,str) or not seo_routes._SLUG.fullmatch(slug):
             continue
         if not isinstance(article,dict):continue
+        if lang:
+            from app import locale_content
+            article=locale_content.project("article",article,lang)
+            if not article["_translation_complete"] or (lang=="zh" and not article["_paired"]):continue
         title=xml_text(article.get("title"),200).strip()
         if not title:continue
-        url=origin+"/insights/"+slug
+        url=origin+prefix+"/insights/"+slug
         entry=ET.SubElement(channel,"item")
         ET.SubElement(entry,"title").text=title
         ET.SubElement(entry,"link").text=url
