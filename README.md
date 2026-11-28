@@ -55,3 +55,7 @@ python scripts/capture_intake.py sendcutsend --page 1 --output /tmp/atlas-review
 ```
 
 The command captures a native 1600 × 1000 viewport, encodes WebP without resizing, and records the final URL, timestamp, actual viewport, dimensions and SHA-256. Captures go outside the repository and remain `visual_review_required`. Review page identity, consent overlays, meaningful content, crop bounds, alt text, and editorial notes before inclusion. Never publish blocked, blank or synthetic screenshots. No automated publication, production browser dependency or Playwright test is introduced.
+
+### Optional GitHub Actions capture
+
+Open [Editorial screenshot capture](https://github.com/Micko886/b2b-design-atlas/actions/workflows/editorial-capture.yml), select **Run workflow**, choose one candidate and its page index, and retrieve the resulting review artifact after a successful run. The workflow is manual-only, uses read-only repository access, times out after five minutes, and retains artifacts for seven days. It does not write to main, deploy the website or publish any screenshots. Check your Actions allowance before running; no paid service upgrade is required by the workflow itself.
