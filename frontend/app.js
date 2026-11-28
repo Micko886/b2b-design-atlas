@@ -262,9 +262,9 @@ function homeView(){
 }
 /* Insights editorial module — all content comes from articles.json */
 const INDUSTRY_TOPICS=[
- {id:'manufacturing',label:'工业制造',en:'MANUFACTURING',summary:'从工艺能力到技术资料、信任证据和 RFQ 询价',related:['industry-manufacturing-web-experience','industrial-rfq-journey','technical-spec-content-architecture','b2b-trust-signals']},
+ {id:'manufacturing',label:'工业制造',en:'MANUFACTURING',summary:'从工艺能力到技术资料、信任证据和 RFQ 询价',related:['industry-manufacturing-web-experience','industrial-rfq-journey','technical-spec-content-architecture','b2b-trust-signals','industrial-technical-download-center']},
  {id:'robotics',label:'机器人',en:'ROBOTICS',summary:'让产品演示、真实任务、能力边界和部署证据互相支撑',related:['industry-robotics-web-experience','industrial-photography-and-3d','vast-cinematic-engineering','sections-as-research-unit']},
- {id:'automation',label:'工业自动化',en:'AUTOMATION',summary:'按设备选型、系统组成与实施阶段组织复杂信息',related:['industry-automation-web-experience','product-navigation-families','technical-spec-content-architecture','website-to-pattern-workflow']}
+ {id:'automation',label:'工业自动化',en:'AUTOMATION',summary:'按设备选型、系统组成与实施阶段组织复杂信息',related:['industry-automation-web-experience','product-navigation-families','technical-spec-content-architecture','website-to-pattern-workflow','industrial-technical-download-center','industrial-product-model-comparison']}
 ];
 function researchTopic(topic){return INDUSTRY_TOPICS.find(x=>x.id===topic)}
 function topicLinks(){
@@ -409,7 +409,9 @@ function insightSourceLinks(a){
 
 function insightArticle(a){
  const cat=articleCat(a.category),url=articleLink(a);
- const related=[...state.articles.filter(x=>x.id!==a.id&&x.category===a.category),...state.articles.filter(x=>x.id!==a.id&&x.category!==a.category)].slice(0,3);
+ const explicit=(Array.isArray(a.references)?a.references:[]).filter(r=>Array.isArray(r)&&r[0]==='article').map(r=>articleBy(r[1])).filter(Boolean);
+ const incoming=state.articles.filter(x=>Array.isArray(x.references)&&x.references.some(r=>Array.isArray(r)&&r[0]==='article'&&r[1]===a.id));
+ const related=[...new Map([...explicit,...incoming,...state.articles.filter(x=>x.category===a.category)].filter(x=>x.id!==a.id).map(x=>[x.id,x])).values()].slice(0,3);
  const index=state.articles.findIndex(x=>x.id===a.id),prev=state.articles[index-1],next=state.articles[index+1];
  const sections=a.sections.map((s,i)=>{
    const body=Array.isArray(s.blocks)?s.blocks.map(renderInsightBlock).join(''):
@@ -450,7 +452,12 @@ function patternsView(){
  <div class="pattern-grid">${rows.map(patternCard).join('')}</div></section>
  <section class="pattern-bottom"><div class="section-heading"><div><h2>从一种模式，找到更多真实参考</h2><p>研究模式和网站之间的关联，而不是孤立地复制页面。</p></div></div><div class="home-quick-nav"><a href="/websites" data-link="/websites" class="quick-card quick-websites"><span class="quick-icon">◉</span><span><strong>Websites</strong><small>完整网站研究</small></span><b>↗</b></a><a href="/sections" data-link="/sections" class="quick-card quick-sections"><span class="quick-icon">▱</span><span><strong>Sections</strong><small>真实页面模块</small></span><b>↗</b></a></div></section></div>`;
 }
-function patternDetail(p){const examples=p.modules.map(moduleBy).filter(Boolean);return '<div class="shell pattern-study"><div class="breadcrumb"><a href="/patterns" data-link="/patterns">← Patterns</a> <span>/</span> '+h(p.family)+'</div><div class="pattern-study-head"><div><span class="eyebrow">'+h(p.family)+'</span><h1>'+h(p.title)+'</h1><p>'+h(p.question)+'</p></div><div class="pattern-detail-actions"><button class="quiet-button detail-bookmark-button" data-action="save" data-key="pattern:'+h(p.id)+'">'+bookmarkIcon(saved(key(p)))+(saved(key(p))?' 已收藏':' 收藏模式')+'</button><a href="/patterns" data-link="/patterns" class="quiet-button">全部模式 ↗</a></div></div><div class="pattern-summary"><div><span>Design principle</span><p>'+h(p.principle)+'</p></div><div><span>When to use</span><p>'+h(p.when)+'</p></div><div><span>What to compare</span><p>'+h(p.compare)+'</p></div></div><div class="section-heading"><h2>Real examples</h2><span>'+examples.length+' reviewed sections</span></div><div class="section-grid">'+examples.map((m,i)=>card(m,i,'sections')).join('')+'</div><div class="pattern-guidance"><h2>Applying this pattern</h2><p>Start with the buyer task and available content. Evaluate the examples above for their visual order, clarity and next action; do not copy the appearance without its context.</p><a href="/sections" data-link="/sections">Explore more sections ↗</a></div></div>'}
+function citingArticleSection(kind,id){
+ const articles=state.articles.filter(a=>Array.isArray(a.references)&&a.references.some(r=>Array.isArray(r)&&r[0]===kind&&r[1]===id)).sort((a,b)=>String(b.published_at||'').localeCompare(String(a.published_at||''))||String(a.id).localeCompare(String(b.id))).slice(0,6);
+ if(!articles.length)return '';
+ return '<section class="detail-related"><div class="section-heading"><div><span class="eyebrow">RELATED RESEARCH</span><h2>引用此资料的研究文章</h2></div><a href="/insights" data-link="/insights">全部研究 ↗</a></div><div class="insight-grid">'+articles.map((a,i)=>articleCard(a,i,true)).join('')+'</div></section>';
+}
+function patternDetail(p){const examples=p.modules.map(moduleBy).filter(Boolean);return '<div class="shell pattern-study"><div class="breadcrumb"><a href="/patterns" data-link="/patterns">← Patterns</a> <span>/</span> '+h(p.family)+'</div><div class="pattern-study-head"><div><span class="eyebrow">'+h(p.family)+'</span><h1>'+h(p.title)+'</h1><p>'+h(p.question)+'</p></div><div class="pattern-detail-actions"><button class="quiet-button detail-bookmark-button" data-action="save" data-key="pattern:'+h(p.id)+'">'+bookmarkIcon(saved(key(p)))+(saved(key(p))?' 已收藏':' 收藏模式')+'</button><a href="/patterns" data-link="/patterns" class="quiet-button">全部模式 ↗</a></div></div><div class="pattern-summary"><div><span>Design principle</span><p>'+h(p.principle)+'</p></div><div><span>When to use</span><p>'+h(p.when)+'</p></div><div><span>What to compare</span><p>'+h(p.compare)+'</p></div></div><div class="section-heading"><h2>Real examples</h2><span>'+examples.length+' reviewed sections</span></div><div class="section-grid">'+examples.map((m,i)=>card(m,i,'sections')).join('')+'</div><div class="pattern-guidance"><h2>Applying this pattern</h2><p>Start with the buyer task and available content. Evaluate the examples above for their visual order, clarity and next action; do not copy the appearance without its context.</p><a href="/sections" data-link="/sections">Explore more sections ↗</a></div>'+citingArticleSection('pattern',p.id)+'</div>'}
 function screenshots(s,mod,p){
  if(mod)return [{label:mod.title,url:mod.screenshot_url,source:mod.url},...state.modules.filter(x=>x.site_id===s.id&&x.id!==mod.id).slice(0,8).map(x=>({label:x.title,url:x.screenshot_url,source:x.url}))];
  const safe=url=>typeof url==='string'&&((/^\/screenshots\/[a-zA-Z0-9_./-]{1,200}$/.test(url)&&!url.includes('..'))||/^\/api\/media\/[0-9a-f-]{36}$/.test(url));
@@ -505,6 +512,7 @@ function detailView(s,m){
   <section class="detail-related" id="key-sections"><div class="section-heading"><div><span class="eyebrow">RELATED REFERENCES</span><h2>来自 ${h(s.name)} 的页面参考</h2></div><a href="/sections" data-link="/sections">浏览全部 ↗</a></div>${related.length?`<div class="section-grid">${related.slice(0,6).map((x,i)=>card(x,i,'sections')).join('')}</div>`:'<p class="source-note">当前暂无相关页面截图。</p>'}</section>
   <section class="detail-related" id="related-patterns"><div class="section-heading"><div><span class="eyebrow">REUSABLE THINKING</span><h2>同类设计方法</h2></div><a href="/patterns" data-link="/patterns">更多模式 ↗</a></div>${relatedPatterns.length?`<div class="pattern-preview">${relatedPatterns.map(patternCard).join('')}</div>`:'<p class="source-note">尚未建立已审核的关联模式。</p>'}</section>
   <section class="detail-related"><div class="section-heading"><div><span class="eyebrow">CONTINUE DISCOVERING</span><h2>继续探索相似网站</h2></div><a href="/websites" data-link="/websites">浏览全部 ↗</a></div><div class="section-grid">${state.sites.filter(x=>x.id!==s.id).sort((a,b)=>Number(b.sector===s.sector)-Number(a.sector===s.sector)).slice(0,3).map((x,i)=>card(x,i,'websites')).join('')}</div></section>
+  ${citingArticleSection(m?'module':'website',m?.id||s.id)}
   <section class="detail-sources"><strong>资料来源</strong><span>${reviewed?'部分属性来自已检查的官网与样式声明。其他资源仍以截图观察为主。':'当前资料为收录时的编辑性描述，部分设计属性尚未独立核实。'}</span><div class="sources">${(p?.sources?.length&&!m?p.sources:[[s.name,s.url]]).map(([title,url])=>`<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(title)} ↗</a>`).join('')}</div></section>
  </div>`;
 }
