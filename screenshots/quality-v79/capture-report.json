@@ -1,0 +1,17 @@
+{
+  "method": "Original official-site browser capture at 2x DPR; no generated images",
+  "results": [
+    {
+      "site": "molex",
+      "url": "https://www.molex.com/en-us/products/industrial-solutions",
+      "status": "not-captured",
+      "reason": "Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.molex.com/en-us/products/industrial-solutions\nCall log:\n  - navigating to \"https://www.molex.com/en-us/products/industrial-solutions\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "site": "festo",
+      "url": "https://www.festo.com/us/en/full-category-overview",
+      "status": "not-captured",
+      "reason": "HTTP 403"
+    }
+  ]
+}
