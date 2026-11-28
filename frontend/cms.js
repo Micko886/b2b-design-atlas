@@ -10,7 +10,7 @@ const kinds={site:{title:'网站内容',label:'Websites',icon:'globe',public:'/a
  module:{title:'页面模块',label:'Sections',icon:'layers',public:'/api/module-library',url:'/sections/'},
  pattern:{title:'设计模式',label:'Patterns',icon:'shapes',public:'/assets/patterns.json',url:'/patterns/'},
  article:{title:'研究文章',label:'Insights',icon:'article',public:'/assets/articles.json',url:'/insights/'}};
-const state={kind:new URLSearchParams(location.search).get('kind')||'site',items:[],records:{},selected:null,mediaField:null,csrf:'',user:null,dirty:false,q:'',status:'',busy:false,selectedSlugs:new Set(),page:1,pageSize:24,sort:'recent',taxonomy:{},tagSuggestions:[],mediaTarget:null,categoryRecords:[],categoryEditing:null,tagRecords:[],tagEditing:null,tagSearch:'',role:null,capabilities:[],scheduleItems:[],teamPeople:[],teamSelected:null,siteChoices:[]};
+const state={kind:new URLSearchParams(location.search).get('kind')||'site',items:[],records:{},selected:null,mediaField:null,csrf:'',user:null,dirty:false,q:'',status:'',busy:false,selectedSlugs:new Set(),page:1,pageSize:24,sort:'recent',taxonomy:{},tagSuggestions:[],mediaTarget:null,categoryRecords:[],categoryEditing:null,tagRecords:[],tagEditing:null,tagSearch:'',role:null,capabilities:[],scheduleItems:[],teamPeople:[],teamSelected:null,siteChoices:[],moduleChoices:[]};
 if(!kinds[state.kind])state.kind='site';
 const fieldSpecs={
  site:[
@@ -819,6 +819,10 @@ function formField(spec,values,editable){
  else if(type==='json'){
    const pretty=typeof value==='string'?value:JSON.stringify(value,null,2);
    input='<textarea '+attr+disabled+' rows="7" spellcheck="false">'+h(pretty)+'</textarea>';
+ }else if(type==='lines'&&name==='modules'&&state.kind==='pattern'){
+   input='<textarea '+attr+disabled+' rows="4" placeholder="每行一个模块标识">'+h(Array.isArray(value)?value.join('\n'):String(value||''))+'</textarea>'
+    +(editable&&state.moduleChoices.length?'<div class="cms-module-picker"><label for="cms-module-choice">从公开页面模块选择</label><div><select id="cms-module-choice"><option value="">选择模块…</option>'+state.moduleChoices.map(m=>'<option value="'+h(m.id)+'">'+h(m.title)+' · '+h(m.site)+'</option>').join('')+'</select><button type="button" data-add-module>添加</button></div></div>':'')
+    +'<small>保留已有模块标识；添加的模块不会在草稿审核前公开。</small>';
  }else if(type==='lines')input='<textarea '+attr+disabled+' rows="4" placeholder="每行写一条设计亮点">'+h(Array.isArray(value)?value.join('\n'):String(value||''))+'</textarea>';
  else if(type==='long')input='<textarea '+attr+disabled+' rows="4"'+(required?' required':'')+'>'+h(value)+'</textarea>';
  else input='<input '+attr+(name==='category'&&state.kind==='article'?' list="v51-categories"':'')+disabled+' type="'+(type==='url'?'url':type==='number'?'number':'text')+'" value="'+h(value)+'"'+(required?' required':'')+'>';
@@ -911,9 +915,9 @@ function siteEditorForm(values,editable){
 }
 // V52.4: Plain-language editors share the same focused layout without modifying CMS payload schemas.
 function easyImagePreview(field,values,editable,explanation){
- const url=String(values[field]||''),valid=validSiteShot(url);
+ const url=String(values[field]||''),fallback=field==='cover_image'?state.siteChoices.find(x=>x.id===values.cover_site)?.image:'',display=validSiteShot(url)?url:fallback,valid=validSiteShot(display);
  return '<aside class="cms-easy-visual"><strong>展示图片</strong><p>'+h(explanation)+'</p>'
-  +'<div class="cms-easy-shot"><img id="cms-site-image" src="'+(valid?h(url):'')+'" alt="当前图片"'+(valid?'':' hidden')+'>'
+  +'<div class="cms-easy-shot"><img id="cms-site-image" src="'+(valid?h(display):'')+'" alt="当前图片"'+(valid?'':' hidden')+'>'
   +'<div id="cms-site-image-empty"'+(valid?' hidden':'')+'>暂未添加图片</div></div>'
   +'<input type="hidden" id="field-'+field+'" data-field="'+field+'" data-type="text" value="'+h(url)+'">'
   +(editable&&can('media')?'<button type="button" class="cms-easy-upload" data-editor-pick-media="field-'+field+'">选择或上传图片</button>':'')
@@ -932,7 +936,7 @@ function simpleEditorForm(kind,values,editable){
    basic=[['title','模式名称','text',true],['family','所属类别','text',true],
      ['question','解决什么问题','long',true],['principle','核心设计原则','long',true]];
    extra=[['when','适用场景','long'],['compare','可以比较什么','long'],
-     ['modules','关联页面模块（每行一个标识）','lines']];
+     ['modules','关联页面模块','lines']];
    aside='<aside class="cms-easy-visual cms-pattern-preview"><strong>即时预览</strong>'
     +'<div class="cms-pattern-preview-card"><small id="cms-preview-category">'+h(values.family||'设计模式')+'</small>'
     +'<h3 id="cms-preview-title">'+h(values.title||'设计模式名称')+'</h3>'
@@ -969,8 +973,15 @@ async function loadSiteChoices(){
  if(state.siteChoices.length)return;
  try{
    const res=await api('/api/source-library');
-   state.siteChoices=Array.isArray(res.sites)?res.sites.map(x=>({id:x.id,name:x.name||x.id})): [];
+   state.siteChoices=Array.isArray(res.sites)?res.sites.map(x=>({id:x.id,name:x.name||x.id,image:x.screenshot_url||''})): [];
  }catch(e){console.warn('[CMS] site options unavailable',e)}
+}
+async function loadModuleChoices(){
+ try{
+   await loadSiteChoices();
+   const res=await api('/api/module-library'),names=new Map(state.siteChoices.map(x=>[x.id,x.name]));
+   state.moduleChoices=(Array.isArray(res.modules)?res.modules:[]).filter(x=>typeof x.id==='string'&&x.id&&x.title).map(x=>({id:x.id,title:x.title,site:names.get(x.site_id)||x.site_id||''})).sort((a,b)=>a.site.localeCompare(b.site)||a.title.localeCompare(b.title));
+ }catch(e){state.moduleChoices=[];console.warn('[CMS] module options unavailable',e)}
 }
 function syncSiteTitle(){
  if(!state.selected)return;
@@ -980,7 +991,8 @@ function syncSiteImage(){
  if(!state.selected||state.selected.kind==='pattern')return;
  const field=$('#field-screenshot_url')||$('#field-cover_image'),img=$('#cms-site-image'),empty=$('#cms-site-image-empty');
  if(!field||!img||!empty)return;
- const value=field.value.trim();
+ const explicit=field.value.trim();
+ const value=explicit|| (state.selected.kind==='article'?state.siteChoices.find(x=>x.id===$('#field-cover_site')?.value)?.image||'':'');
  const safe=(/^\/screenshots\/[a-zA-Z0-9_./-]{1,200}$/.test(value)&&!value.includes('..'))||
    /^\/api\/media\/[0-9a-f-]{36}$/.test(value);
  img.hidden=!safe;empty.hidden=Boolean(safe);
@@ -1361,6 +1373,7 @@ async function selectItem(slug,push=false,afterWrite=false){
    clearListFailure();
    resetArticleStructureHistory();
    if(['module','article'].includes(result.kind))await loadSiteChoices();
+   if(result.kind==='pattern')await loadModuleChoices();
    state.editorTab=result.status==='review'&&can('review')?'review':'content';
    renderForm(result);drawItems();if(push)history.pushState({},'',editorUrl(slug));
    window.scrollTo({top:0,behavior:'instant'});
@@ -2998,6 +3011,14 @@ function boot(){
  setNotice(mode==='admin'?'管理员工作区：编辑先保存草稿，审核通过后才会进入公开目录。':'只读预览：这里展示公开网站资料，不会提供编辑或发布权限。');
  if(mode==='preview')$('#cms-state').innerHTML='<span class="status-led"></span> PUBLIC PREVIEW';
  document.addEventListener('click',async e=>{
+   if(e.target.closest('[data-add-module]')){
+     if(!can('edit')||state.busy||state.selected?.kind!=='pattern')return;
+     const choice=$('#cms-module-choice'),field=$('#field-modules'),id=choice?.value;
+     if(!field||!id||!state.moduleChoices.some(x=>x.id===id))return;
+     const existing=field.value.split('\n').map(x=>x.trim()).filter(Boolean);
+     if(existing.includes(id)){message('此模块已经关联');return}
+     field.value=[...existing,id].join('\n');choice.value='';field.dispatchEvent(new Event('input',{bubbles:true}));return;
+   }
    if(e.target.closest('[data-v559-create-first]')){
      if(!can('edit'))return;
      $('#cms-new').click();return;
@@ -3239,7 +3260,7 @@ function boot(){
    if(e.target.closest('[data-media-close]')){state.mediaTarget=null;state.mediaField=null;$('#cms-media-dialog').close();return}
    if(e.target.closest('[data-dialog-close]')){$('#cms-create-dialog').close();return}
  });
- document.addEventListener('input',e=>{if(e.target.closest('[data-gallery-label]')){syncGalleryLabels();return}if(e.target.closest('#cms-edit-form')){markDraftDirty();syncSiteTitle();refreshArticlePreview();refreshSeoSnippet();refreshContentPreview()}});
+ document.addEventListener('input',e=>{if(e.target.closest('[data-gallery-label]')){syncGalleryLabels();return}if(e.target.closest('#cms-edit-form')){if(e.target.id==='cms-module-choice')return;markDraftDirty();syncSiteTitle();if(e.target.id==='field-cover_site')syncSiteImage();refreshArticlePreview();refreshSeoSnippet();refreshContentPreview()}});
  $('#cms-review-filter').addEventListener('click',()=>{
   if(mode!=='admin'||!can('review'))return;
   state.status='review';state.q='';state.page=1;state.selectedSlugs.clear();
