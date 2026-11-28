@@ -178,6 +178,31 @@ def main():
     check(status == 200 and rss_ok,
           "research RSS is valid XML with published items")
 
+    # V85: cross-check deployed article, topic, canonical, citation and discovery.
+    v82_paths=("/insights/industrial-technical-download-center",
+               "/insights/industrial-product-model-comparison")
+    for path in v82_paths:
+        status,headers,body=fetch(path)
+        html=body.decode("utf-8","replace")
+        check(status==200 and 'rel="canonical" href="'+ORIGIN+path+'"' in html
+              and 'id="insight-section-1"' in html and 'id="insight-takeaways"' in html
+              and 'aria-label="研究来源"' in html and "<table" in html,
+              f"V85 {path} has canonical, citable sections and source-backed body")
+        check(ORIGIN+path in locs,f"V85 {path} is present in the live sitemap")
+    status,_,body=fetch("/topics/automation")
+    check(status==200 and all(path in body.decode("utf-8","replace") for path in v82_paths),
+          "V85 automation topic contains both new published studies")
+    status,_,body=fetch("/websites/vention")
+    check(status==200 and b"/insights/industrial-product-model-comparison" in body,
+          "V85 case page contains an explicit research backlink")
+    status,_,body=fetch("/llms.txt")
+    check(status==200 and all(path.encode() in body for path in v82_paths),
+          "V85 AI discovery index exposes both new public studies")
+    status,headers,body=fetch("/insights/nonexistent-v85-qa")
+    check(status==404 and "noindex" in headers.get("X-Robots-Tag","").lower()
+          and b'rel="canonical"' not in body,
+          "V85 unpublished route returns 404 noindex without canonical")
+
     # The four V77 cards are genuine, exact-pixel WebP files; read only
     # the response signature here, with geometry verified in Docker tests.
     for sid in ("vast", "figure-robotics", "fictiv", "skydio"):
