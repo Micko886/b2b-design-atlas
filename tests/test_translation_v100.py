@@ -65,4 +65,20 @@ class TranslationTests(unittest.TestCase):
         self.assertIn(seo_routes.ORIGIN+"/zh"+path,urls)
         self.assertNotIn(seo_routes.ORIGIN+"/zh/insights/industrial-rfq-journey",urls)
         self.assertNotIn(seo_routes.ORIGIN+"/zh/account",urls)
+    def test_v107_translated_articles_modules_and_discovery_feeds(self):
+        from app import seo_feed
+        import xml.etree.ElementTree as ET
+        base=seo_routes.base_catalog()
+        for slug in ("industrial-technical-download-center","industrial-product-model-comparison"):
+            self.assertTrue(locale_content.complete("article",base["articles"][slug],"en"))
+        for slug in ("skydio-drone-products","figure-robotics-figure-03","fictiv-process-stages","arburg-product-family"):
+            self.assertTrue(locale_content.complete("module",base["modules"][slug],"en"))
+        for lang,prefix in (("en",""),("zh","/zh")):
+            feed=ET.fromstring(seo_feed.build(base,seo_routes.ORIGIN,lang))
+            urls={x.text for x in feed.findall("./channel/item/link")}
+            self.assertIn(seo_routes.ORIGIN+prefix+"/insights/industrial-technical-download-center",urls)
+            self.assertNotIn(seo_routes.ORIGIN+prefix+"/insights/industrial-rfq-journey",urls)
+            index=locale_routes.localized_llms(base,lang)
+            self.assertIn(seo_routes.ORIGIN+prefix+"/insights/industrial-product-model-comparison",index)
+            self.assertNotIn(seo_routes.ORIGIN+prefix+"/account",index)
 if __name__=="__main__":unittest.main()

@@ -507,7 +507,7 @@ function apply(root){
  }
  root.querySelectorAll('a[href]:not([data-language])').forEach(a=>{
   const value=a.getAttribute('href');if(!value||a.target==='_blank')return;
-  a.setAttribute('href',href(value,locale));
+  a.setAttribute('href',/^\/feed(?:-en|-zh)?\.xml$/.test(value)?'/feed-'+locale+'.xml':href(value,locale));
   if(a.hasAttribute('data-link'))a.dataset.link=href(a.dataset.link,locale);
  });
 }

@@ -150,6 +150,9 @@ def localized_document(full_path):
         else:
             body=body.replace('name="robots" content="index, follow"','name="robots" content="noindex, follow"')
             body=re.sub(r'<script id="atlas-seo-schema" type="application/ld\+json">.*?</script>',"",body,flags=re.S)
+    feed_path="/feed-"+lang+".xml"
+    body=body.replace('href="/feed.xml"','href="'+feed_path+'"')
+    body=body.replace('title="B2B Atlas 研究文章"','title="'+("B2B Atlas research articles" if lang=="en" else "B2B Atlas 研究文章")+'"')
     if paired:
         alternates="".join('<link rel="alternate" hreflang="'+code+'" href="'+html.escape(seo_routes.ORIGIN+prefix+path,quote=True)+'">' for code,prefix in (("en",""),("zh-CN","/zh"),("x-default","")))
         body=body.replace("</head>",alternates+"</head>",1)
@@ -171,3 +174,30 @@ def translated_sitemap(collection):
             links="".join('<xhtml:link rel="alternate" hreflang="'+code+'" href="'+html.escape(seo_routes.ORIGIN+prefix+path,quote=True)+'"/>' for code,prefix in (("en",""),("zh-CN","/zh"),("x-default","")))
             nodes.append("<url><loc>"+html.escape(seo_routes.ORIGIN+"/zh"+path)+"</loc>"+date+links+"</url>")
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+"".join(nodes)+"</urlset>"
+
+
+def localized_llms(collection,lang):
+    """Language-specific published research links; never invent a translation."""
+    english=lang=="en"
+    prefix="" if english else "/zh"
+    origin=seo_routes.ORIGIN
+    def label(value):
+        return re.sub(r"\s+"," ",re.sub(r"[\[\]()<>#*\\\r\n]+"," ",str(value or "")[:240])).strip()
+    lines=["# B2B Atlas","","> "+("Independent design research using real B2B websites and interface captures. Editorial observations are not independent verification of supplier performance." if english else "基于真实 B2B 网站和界面截图的独立设计研究。编辑观察不等于供应商性能的独立验证。"),"",
+           "## "+("Available localized research" if english else "已发布的双语研究")]
+    for group,route,en_title,zh_title in (("sites","websites","Website studies","网站案例"),("modules","sections","Interface sections","页面模块"),("patterns","patterns","Design patterns","设计模式"),("articles","insights","Research articles","研究文章")):
+        lines.extend(["","### "+(en_title if english else zh_title)])
+        for slug,item in sorted(collection.get(group,{}).items()):
+            if not isinstance(slug,str) or not seo_routes._SLUG.fullmatch(slug):continue
+            row=locale_content.project(locale_content.KIND[group],item,lang)
+            if not row["_translation_complete"] or (not english and not row["_paired"]):continue
+            title=label(row.get("title") or row.get("name"))
+            if not title:continue
+            lines.append("- ["+title+"]("+origin+prefix+"/"+route+"/"+slug+")")
+    lines.extend(["","## "+("Navigation and feeds" if english else "导航与订阅"),
+      "- [English RSS]("+origin+"/feed-en.xml)",
+      "- [中文 RSS]("+origin+"/feed-zh.xml)",
+      "- [English sitemap]("+origin+"/sitemap.xml)",
+      "- [中文 Sitemap]("+origin+"/sitemap-zh.xml)",
+      "- ["+("中文 AI 索引" if english else "English AI index")+"]("+origin+("/llms-zh.txt" if english else "/llms-en.txt")+")",""])
+    return "\n".join(lines)

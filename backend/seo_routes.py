@@ -731,6 +731,28 @@ def register_seo_routes(app:FastAPI):
     def llms():
         return PlainTextResponse(llms_document(catalog()),headers={"Cache-Control":"public, max-age=3600"})
 
+    @app.get("/feed-en.xml",include_in_schema=False)
+    def feed_en():
+        from app import seo_feed
+        return Response(seo_feed.build(catalog(),ORIGIN,"en"),media_type="application/rss+xml",
+                        headers={"Cache-Control":"public, max-age=600"})
+
+    @app.get("/feed-zh.xml",include_in_schema=False)
+    def feed_zh():
+        from app import seo_feed
+        return Response(seo_feed.build(catalog(),ORIGIN,"zh"),media_type="application/rss+xml",
+                        headers={"Cache-Control":"public, max-age=600"})
+
+    @app.get("/llms-en.txt",include_in_schema=False)
+    def llms_en():
+        from app.locale_routes import localized_llms
+        return PlainTextResponse(localized_llms(catalog(),"en"),headers={"Cache-Control":"public, max-age=3600"})
+
+    @app.get("/llms-zh.txt",include_in_schema=False)
+    def llms_zh():
+        from app.locale_routes import localized_llms
+        return PlainTextResponse(localized_llms(catalog(),"zh"),headers={"Cache-Control":"public, max-age=3600"})
+
     @app.get("/feed.xml",include_in_schema=False)
     def feed():
         from app import seo_feed
