@@ -54,6 +54,34 @@ class EvidenceAndQualityV80(unittest.TestCase):
         self.assertIn("不代表网站失效",action)
         self.assertIn("404/410",action)
 
+    def test_summary_must_match_actual_row_statuses(self):
+        row={"status":"restricted","url":"https://example.org/blocked"}
+        body=self.report([row])
+        body["summary"].update(reachable=1,restricted=0)
+        status,detail,_=self.check(body)
+        self.assertEqual(status,"pending")
+        self.assertIn("尚无",detail)
+
+    def test_duplicate_urls_and_invalid_rows_are_rejected(self):
+        row={"status":"reachable","url":"https://example.org"}
+        for rows in ([row,row], [row,{"status":"reachable","url":None}]):
+            with self.subTest(rows=rows):
+                self.assertEqual(self.check(self.report(rows))[0],"pending")
+        body=self.report([row])
+        body["results"][0]["status"]=[]
+        self.assertEqual(self.check(body)[0],"pending")
+
+    def test_unresolved_categories_show_actionable_source_examples(self):
+        rows=[
+            {"status":"restricted","url":"https://example.org/blocked",
+             "records":["site:blocked-example"]},
+            {"status":"unknown","url":"https://example.org/timeout"},
+        ]
+        status,detail,_=self.check(self.report(rows))
+        self.assertEqual(status,"pending")
+        self.assertIn("访问受限：site:blocked-example",detail)
+        self.assertIn("无法判断：https://example.org/timeout",detail)
+
     def test_old_or_naive_dates_never_count_as_fresh(self):
         row={"status":"reachable","url":"https://example.org",
              "records":["site:example"]}
