@@ -801,16 +801,34 @@ def register_cms_routes(app: FastAPI):
             if result.rowcount!=1:user_auth.error(409,"批次不存在或已审核。")
         return {"id":batch_id,"status":data.status}
 
+    @app.get("/api/admin/seo/keyword-metrics",include_in_schema=False)
+    def research_keyword_metrics(request:Request,keyword:str,language:str="en"):
+        require_admin(request)
+        if not keyword.strip() or len(keyword)>180 or language not in ("en","zh"):
+            user_auth.error(422,"关键词参数无效。")
+        from app import keyword_research as research
+        ident=research.key(language,keyword)
+        if not any(research.key(r["language"],r["keyword"])==ident for r in research.snapshot()):
+            user_auth.error(404,"关键词不存在。")
+        ensure_cms()
+        with user_auth.db() as db:
+            history=research.reviewed_history(db)
+        rows=history.get(ident,[])
+        return JSONResponse({"keyword":keyword,"language":language,"series":research.metric_series(rows),"observations":len(rows),"direct_verified":False},headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex"})
+
     @app.get("/api/admin/seo/keywords",include_in_schema=False)
     def research_keywords(request:Request,q:str="",language:str="all",level:str="all",
                           state:str="all",priority:str="all",formula:str="all",
                           evidence:str="all",offset:int=0,limit:int=25):
         require_admin(request)
-        if len(q)>180 or offset<0 or limit<1 or limit>100 or offset>100000 or evidence not in ("all","reference","pending"):
+        if len(q)>180 or offset<0 or limit<1 or limit>100 or offset>100000 or evidence not in ("all","reference","pending","reviewed"):
             user_auth.error(422,"关键词筛选参数无效。")
         from app import keyword_research
         try:
-            data=keyword_research.search(q,language,level,state,priority,formula,evidence,offset,limit)
+            ensure_cms()
+            with user_auth.db() as db:
+                history=keyword_research.reviewed_history(db)
+            data=keyword_research.search(q,language,level,state,priority,formula,evidence,offset,limit,history=history)
         except (OSError,ValueError,KeyError,TypeError):
             user_auth.error(503,"关键词研究数据暂不可用，请检查版本资源。")
         return JSONResponse(data,headers={"Cache-Control":"private, no-store","X-Robots-Tag":"noindex"})
