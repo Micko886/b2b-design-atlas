@@ -1772,7 +1772,177 @@
           "article",
           "industry-automation-web-experience"
         ]
-      ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Manufacturing website research: five layers from process capabilities to credible RFQs",
+          "subtitle": "Use Fictiv and other references to study process capabilities, quotation prerequisites and delivery workflows rather than empty inquiry buttons.",
+          "seo_title": "Manufacturing website design: capabilities, technical resources and RFQs",
+          "seo_description": "A five-layer manufacturing B2B website study using Fictiv's capability pages and quotation help, with process guidance, evidence, quotation steps and acceptance tasks.",
+          "seo_keywords": "manufacturing website, B2B design, RFQ, machining capabilities, procurement",
+          "tags": [
+            "Industry research",
+            "Manufacturing",
+            "RFQ",
+            "Manufacturing services",
+            "Information architecture"
+          ],
+          "takeaways": [
+            "Help engineers and buyers identify which requirements can be handled, rather than listing every process.",
+            "Connect capability explanations, constraints, evidence and quotation entry points.",
+            "Verify website promises separately from actual delivery capacity; do not infer costs, yield or lead times from design examples.",
+            "Explain required files and what happens after an RFQ is submitted."
+          ],
+          "sections": [
+            {
+              "title": "1. Research scope: a website as a procurement decision journey",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "**Verifiable information:** Fictiv's public service materials emphasize manufacturing processes and production capabilities. Its help center explains quotation, part upload, production and fulfillment workflows. Manufacturing services, online quotations and engineering support share a business context, showing that procurement is an information journey rather than simply a final form."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Design observation:** Engineers often need to establish whether a part can be made and whether materials and finishes meet requirements. Procurement staff may also need communication, cost composition, delivery constraints and traceable documents. The hero need not answer everything, but should clarify where different visitors start."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "First visit: identify supported processes and product scope",
+                    "Technical evaluation: locate design constraints, file requirements and material options",
+                    "Planned procurement: understand quote inputs, feedback and subsequent communication",
+                    "Formal cooperation: check quality information, deliverable evidence and change procedures"
+                  ]
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Fictiv manufacturing capabilities",
+                  "url": "https://www.fictiv.com/capabilities"
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Fictiv getting started and quotation guidance",
+                  "url": "https://www.fictiv.com/help/getting-started/how-to-get-started-with-fictiv"
+                }
+              ]
+            },
+            {
+              "title": "2. Explain business fit in the hero, not just machinery",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Product photography, factory scenes and precision parts communicate industry context quickly, but cannot establish specification fit. Present the **business offering, applicable stage and key actions** together: identify service types and prototype or production scope, then offer separate process-discovery and quotation entry points. Use terminology from the actual service catalogue."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "For complex manufacturing companies, organize navigation around process capabilities, applications, technical resources and contact or quotation, rather than internal departments. Visitors who know CNC, sheet metal or injection molding should find the appropriate pages directly; those who know only their application need a task-oriented route."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Visitor question",
+                      "Answer the page should provide",
+                      "Design pitfall"
+                    ],
+                    [
+                      "Can it be manufactured?",
+                      "Process and material scope, constraints",
+                      "Imagery and vague slogans alone"
+                    ],
+                    [
+                      "Is the solution suitable?",
+                      "Examples, selection guidance and technical resources",
+                      "Compressing every model into one menu"
+                    ],
+                    [
+                      "How do I request a quote?",
+                      "File checklist, quotation entry and next steps",
+                      "Revealing prerequisites only after clicking a CTA"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "3. Connect technical constraints and quotation workflows",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "**Verifiable information:** Fictiv's help resources explain online configuration, exact quotation and manual quotation scenarios. Information exchange before and after quotation involves actual steps. Examine whether technical inputs are explained before the action and engineering review or further confirmation afterward, rather than focusing only on button prominence."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Design recommendation:** Use a simple process module to connect service pages and RFQs: select process, confirm materials and specifications, prepare drawings or models, send the request, then await verification or feedback. An illustrative workflow must not become a guaranteed timeline or unsupported claim of instant quotation."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Explain accepted file types and confidentiality considerations near upload",
+                    "Clarify units, ranges and parameters requiring manual confirmation",
+                    "Provide actionable corrections for failed quotations or missing inputs",
+                    "Use distinct wording for exact quotations and estimates"
+                  ]
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Fictiv next steps after requesting an exact CNC quote",
+                  "url": "https://www.fictiv.com/help/getting-a-quote/what-happens-after-i-request-an-exact-cnc-quote"
+                }
+              ]
+            },
+            {
+              "title": "4. Place trust information where uncertainty arises",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Customer cases, quality capabilities, team information, process descriptions and production imagery can build professional trust, but answer different questions. Engineers focus on fit and constraints; buyers may focus on delivery, communication and risk handling. Place relevant evidence on process, quotation and comparison pages rather than stacking customer logos in the hero."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Evidence boundary:** This study examines public-page information structures, not independently verified yield, order cycles or procurement costs at Fictiv or any other company. Operational content needs company confirmation of certification validity, customer-name permissions, image publication rights and specification version dates."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Process page: specifications, manufacturing cases and technical guidance",
+                    "Quotation page: file requirements, review and feedback expectations",
+                    "About page: engineering support scope, team responsibilities and verifiable qualifications",
+                    "Project case: context, approach and disclosable delivery outcomes"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "5. A manufacturing website review checklist",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Can visitors identify what the company does, whom it serves and how to evaluate it within ten seconds?",
+                    "Can they reach a specific process page without guessing menu labels?",
+                    "Does the process page cover purpose, specifications, constraints and resources?",
+                    "Are file requirements and subsequent human communication explained near the RFQ action?",
+                    "Are quality, customer and lead-time claims supported by valid sources and responsible owners?",
+                    "Can mobile visitors review specifications, upload files and request a quote?"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Practice:** Select a real product or manufacturing service and a real but anonymized quotation task. Ask an engineer, buyer and first-time visitor to complete it. Record where they get stuck and prioritize improvements accordingly. This is a design research framework, not proof of a company's conversion results."
+                },
+                {
+                  "type": "link",
+                  "text": "Continue researching · Official manufacturing capabilities",
+                  "url": "https://www.fictiv.com/capabilities"
+                }
+              ]
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "industry-robotics-web-experience",
@@ -1986,7 +2156,187 @@
           "article",
           "industry-automation-web-experience"
         ]
-      ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Robotics website research: demonstrations, capability boundaries and application evidence",
+          "subtitle": "Compare Figure humanoid robots and Skydio autonomous flying systems to study hardware imagery, task demonstrations, software and deployment information.",
+          "seo_title": "Robotics website design: demonstrations, technical credibility and applications",
+          "seo_description": "A robotics B2B website study comparing Figure 03 and Skydio product information, demonstrations, hardware and software explanations, deployment evidence and editorial review tasks.",
+          "seo_keywords": "robotics website, humanoid robots, drones, product demonstrations, B2B UX",
+          "tags": [
+            "Industry research",
+            "Robotics",
+            "Product narrative",
+            "Demonstration evidence",
+            "Capability boundaries"
+          ],
+          "takeaways": [
+            "A demonstration shows an action in a particular context, not unlimited general capability.",
+            "Distinguish hardware specifications, software capabilities, task scenarios and actual deployment status.",
+            "Humanoid and autonomous flying systems address different purchasing questions.",
+            "Credible application narratives need conditions, constraints and sources, not just spectacular footage."
+          ],
+          "sections": [
+            {
+              "title": "1. Two robot types, two sets of visitor tasks",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "**Verifiable information:** Figure's official materials describe Figure 03 and related hardware, perception and manipulation capabilities. Skydio's portfolio covers drones, docks, autonomy, mission software and integrated services. Both concern robotics, but operating environments, deployment requirements and purchasing roles differ."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Research judgment:** Start with what target users need to assess, not whether visuals look futuristic. Humanoid content may need to explain environments, task types and maturity; autonomous flight content often describes missions, hardware combinations, remote management and applicability. Both should distinguish product information from experimental demonstrations."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Information dimension",
+                      "Humanoid robotics",
+                      "Autonomous flight systems"
+                    ],
+                    [
+                      "Product",
+                      "Robot body, movement and manipulation",
+                      "Aircraft, docks, ground and cloud systems"
+                    ],
+                    [
+                      "Task evidence",
+                      "Specific operations and environmental conditions",
+                      "Inspection or response workflows and operating conditions"
+                    ],
+                    [
+                      "Adoption path",
+                      "Application fit and deployment validation",
+                      "Hardware combinations, software and operational workflows"
+                    ]
+                  ]
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Figure 03 product introduction",
+                  "url": "https://www.figure.ai/figure"
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Skydio products and integrated solutions",
+                  "url": "https://www.skydio.com/products"
+                }
+              ]
+            },
+            {
+              "title": "2. Separate showing capability from establishing evidence",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Fast editing, wide shots and close-ups help visitors recognize products, but footage without context leaves uncertainty about remote control, scripted actions or autonomous execution. Use demonstrations as entry points, then provide task cases, technical explanations and documentation for verification."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Verifiable information:** Figure has published an introduction to Figure 03 and reports about progress at BMW's factory. These are company statements. Cite the publisher and source rather than treating them as independent third-party test conclusions."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Presentation: identify the task and label demonstration conditions",
+                    "Explanation: use diagrams to connect hardware, software and task workflows",
+                    "Verification: public deployment information, documentation or reliable sources",
+                    "Limitations: applicable environments, maintenance and safety requirements; identify unknowns"
+                  ]
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Figure 03 announcement",
+                  "url": "https://www.figure.ai/news/introducing-figure-03?id=Figure03"
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Figure company announcement about BMW deployment",
+                  "url": "https://www.figure.ai/news/f-03-at-bmw"
+                }
+              ]
+            },
+            {
+              "title": "3. Photography and 3D serve different purposes",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "High-resolution product photography helps identify actual form, scale, connections and human-machine relationships. Exploded views or illustrations explain internal structures, sensors and movement logic. Label photography, animation and concept images; do not use renders to imply unrealized capabilities."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Robotics websites especially need context: the environment, software or systems involved, and whether imagery depicts product explanation or field application. Large images may increase impact without improving engineering or purchasing decisions."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Hero: real product and a specific task description",
+                    "Features: relationships between diagrams, sensors and software capabilities",
+                    "Cases: task context, environment, demonstration and known constraints",
+                    "Technical resources: verifiable specifications, publication dates and links"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "4. Connect software, hardware and deployment in one architecture",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "**Verifiable information:** Skydio's official product pages organize aircraft, docks, autonomy, software and services as connected system components. The design lesson is that customers buy more than a photogenic object: they need workflows involving tasks, data and people."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Design recommendation:** Let visitors start with tasks, then explore hardware platforms, software tools and professional support. Where applicability needs verification, explain what a contact or demo request provides rather than assuming immediate deployment in every scenario."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Tasks: environments, operations and outcome types",
+                    "Products: robot bodies, accessories, software and control systems",
+                    "Implementation: deployment conditions, training, support and maintenance",
+                    "Evidence: verifiable cases, document versions and sources"
+                  ]
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Skydio autonomy",
+                  "url": "https://www.skydio.com/skydio-autonomy"
+                }
+              ]
+            },
+            {
+              "title": "5. Editorial review checklist for robotics websites",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Does every demonstration identify its task, context or scope?",
+                    "Are company statements, design observations and independent findings distinguished?",
+                    "Can users locate products, software, applications and deployment information separately?",
+                    "Are photography, illustrative renders and concepts clearly labeled?",
+                    "Do visitors know what information is needed after requesting contact or a demo?",
+                    "Is essential information readable when mobile video is muted or unavailable?"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Practice:** Define three actual purchasing tasks for the target robot and test whether visitors can find capability evidence, operating constraints and next steps from the hero. Do not infer unverified autonomy levels, performance figures or safety certifications."
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Skydio hardware, software and services",
+                  "url": "https://www.skydio.com/products"
+                }
+              ]
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "industry-automation-web-experience",
@@ -2201,7 +2551,183 @@
           "industrial-technical-download-center"
         ]
       ],
-      "updated_at": "2026-11-29"
+      "updated_at": "2026-11-29",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Industrial automation website research: from equipment selection to system integration",
+          "subtitle": "Use Vention's automation platform and Beckhoff's control technology to examine how complex websites connect catalogues, solutions, software and engineering implementation.",
+          "seo_title": "Industrial automation website design: equipment selection, software and integration",
+          "seo_description": "A design study using Vention MachineBuilder and Beckhoff automation products to compare equipment, task and system-oriented navigation, with selection and deployment review tasks.",
+          "seo_keywords": "industrial automation website, equipment selection, system integration, motion control, industrial software, B2B information architecture",
+          "tags": [
+            "Industry research",
+            "Industrial automation",
+            "Equipment selection",
+            "Industrial software",
+            "System integration"
+          ],
+          "takeaways": [
+            "Support entry by equipment model, business task and system architecture.",
+            "Connect product details, compatibility, software workflows and deployment support within one procurement architecture.",
+            "Explain solution components and applicability rather than simply enlarging product renders.",
+            "Evaluate websites with achievable selection tasks rather than visual style alone."
+          ],
+          "sections": [
+            {
+              "title": "1. Research question: what are customers selecting?",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "**Verifiable information:** Vention presents hardware, software, MachineBuilder and its manufacturing automation platform together. Beckhoff's product information includes industrial PCs, I/O, drives, automation software and machine vision. Their organization suggests that customers may arrive with known component names or only a production-line task."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Research judgment:** A single product-center route can confuse visitors unfamiliar with models. Consider at least two entry dimensions: components and models for known engineering requirements, and applications for planning, integration and early procurement."
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Vention manufacturing automation platform",
+                  "url": "https://vention.com/software/manufacturing-automation-platform"
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Beckhoff automation portfolio",
+                  "url": "https://www.beckhoff.com/en-us/products/automation/"
+                }
+              ]
+            },
+            {
+              "title": "2. Keep product catalogues and system architecture parallel",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Vention's MachineBuilder illustrates a workflow from design and configuration to building. Beckhoff groups control, I/O, drives and software by technical system. Beyond menu aesthetics, ask whether visitors can identify **compatibility, combinations, constraints and next steps**."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "User task",
+                      "Recommended entry",
+                      "Core questions to answer"
+                    ],
+                    [
+                      "Known model",
+                      "Component or family catalogue",
+                      "Specifications, versions, compatibility, documents"
+                    ],
+                    [
+                      "Known process objective",
+                      "Applications and industry solutions",
+                      "Task fit, system components, implementation scope"
+                    ],
+                    [
+                      "Integration planning",
+                      "Platform architecture, tools and resources",
+                      "Software, controls, commissioning and maintenance relationships"
+                    ],
+                    [
+                      "Procurement preparation",
+                      "Solution inquiry or quote",
+                      "Inputs, next steps and responsibilities"
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Design recommendation:** Retain detailed specifications on component pages, with applicable systems and typical combinations. Application pages can begin with tasks and link back to components. Cross-links should help professionals verify choices progressively, not merely increase clicks."
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Vention MachineBuilder",
+                  "url": "https://vention.com/software/machine-builder"
+                }
+              ]
+            },
+            {
+              "title": "3. Organize software, control and implementation into readable stages",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Automation buyers may need to consider mechanical structures, controllers, sensors, software and maintenance simultaneously. A single long feature page obscures standard capabilities versus configuration and engineering support. Organize information into system components, configuration and validation, on-site implementation, and operation and maintenance, with navigation between layers."
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Evidence boundary:** Beckhoff describes PC-based control and TwinCAT; Vention presents tools from design to deployment. These are public company descriptions. This study does not independently verify compatibility scope, implementation duration or overall costs."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "System components: hardware, software, communication and key compatibility requirements",
+                    "Configuration validation: selection tools, technical documents, versions and limitations",
+                    "Implementation: installation, commissioning, training and engineering support",
+                    "Operation: maintenance, diagnostics, upgrades and service channels"
+                  ]
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Beckhoff automation technology and software",
+                  "url": "https://www.beckhoff.com/en-us/products/automation/"
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Vention applications and implementation services",
+                  "url": "https://vention.com/applications"
+                }
+              ]
+            },
+            {
+              "title": "4. Evaluate navigation using a realistic task",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Create a task without commercially sensitive information: a manufacturer wants to add an automation workstation to an existing production line but has not chosen mechanical or control solutions. Ask three user roles to locate applications, typical system components, required documents and contact entry. Misunderstanding points can explain navigation issues more directly than heatmaps alone."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Engineers: locate specifications, downloads, control architecture and compatibility information",
+                    "Production managers: understand task fit, deployment conditions and maintenance",
+                    "Procurement: locate quotation inputs, service scope and next steps",
+                    "Cross-functional teams: check terminology explanations and cross-referencing"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Record publicly verifiable material separately from editorial recommendations. Do not infer undisclosed capacity, ROI, success rates or deployment durations from similar products. Such figures belong in cases only when verified by the company and approved for disclosure."
+                }
+              ]
+            },
+            {
+              "title": "5. Actionable industrial automation website checklist",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Are there at least two predictable entry paths by equipment, task or industry?",
+                    "Do product details distinguish specifications, compatibility, resources and uses?",
+                    "Do solution pages identify system components and implementation conditions requiring confirmation?",
+                    "Are engineering support, operating software and maintenance resources linked to products?",
+                    "Do different user roles understand next steps at contact, consultation and quotation entry points?",
+                    "Are demonstrations, renders and deployed cases kept distinct?"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Conclusion:** Industrial automation websites need not make every visitor read every product. They should enable different users to complete clear information tasks. This research framework must be implemented using actual catalogues, engineering-team verification and user testing."
+                },
+                {
+                  "type": "link",
+                  "text": "Official source · Vention automation platform",
+                  "url": "https://vention.com/software/manufacturing-automation-platform"
+                }
+              ]
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "industrial-technical-download-center",
