@@ -20,9 +20,15 @@ ORIGIN = os.getenv("ATLAS_PUBLIC_ORIGIN","https://b2b-design-atlas-preview.onren
 PUBLIC = {
     "":("B2B Atlas · B2B 视觉设计研究库","工业、科技与企业产品的网站、页面模块和设计模式研究库。"),
     "websites":("Websites · B2B 网站灵感库","探索真实的工业、科技与企业官网，研究配色、布局与 B2B 转化设计。"),
-    "sections":("Sections · 页面模块参考","发现优秀 B2B 官网首屏、产品、案例和信任模块，研究页面设计细节。"),
-    "patterns":("Patterns · 设计模式研究","从真实案例中探索可复用的 B2B 设计问题、原则和页面模式。"),
-    "insights":("Insights · 资讯与研究","阅读 B2B 网站案例分析、设计方法、视觉系统和内容策略原创文章。")
+    "sections":("网页模块设计灵感 · B2B 页面案例","浏览真实 B2B 网站的首屏、产品展示、案例与信任模块，研究网页布局、信息层级和设计细节。"),
+    "patterns":("B2B UX 设计模式 · 真实案例研究","从真实工业与科技网站研究可复用的 UX 设计模式，包括产品导航、询价路径、技术证据和视觉叙事。"),
+    "insights":("B2B 网站设计研究 · 原创文章","阅读基于真实案例的 B2B 网站设计分析，研究工业产品页面、信息架构、视觉系统、信任证据与询价转化。")
+}
+# K06 editorial defaults; approved CMS overrides retain precedence.
+PUBLIC_KEYWORDS = {
+    "sections":"网页模块设计灵感, B2B首屏案例, 产品展示模块, 信任背书",
+    "patterns":"B2B UX设计模式, 产品导航, 询价路径, 技术证据",
+    "insights":"B2B网站设计研究, 工业产品页面, 信息架构, 询价转化",
 }
 PRIVATE = {
     "account":("个人中心","管理个人资料、收藏与研究板。"),
@@ -100,7 +106,7 @@ def seo_record(path,collection=None,page_overrides=None):
         return {"title":cfg.get("seo_title") or PUBLIC[k][0],
                 "description":cfg.get("seo_description") or PUBLIC[k][1],
                 "image":public_image(cfg.get("seo_image")),
-                "keywords":cfg.get("seo_keywords") or "",
+                "keywords":cfg.get("seo_keywords",PUBLIC_KEYWORDS.get(page,"")) or "",
                 "path":"/"+k if k else "/","indexed":True}
     if parts==["methodology"]:
         from app import seo_methodology
