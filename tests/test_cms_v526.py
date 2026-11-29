@@ -144,7 +144,7 @@ class CMSReleaseFlowTests(unittest.TestCase):
             ("site",slug))],["create","submit","publish"])
 
     def test_media_upload_gallery_release_and_delete_reference_guards(self):
-        image=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMBAeKf3UYAAAAASUVORK5CYII=")
+        image=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==")
         uploaded=self.route("POST","/api/admin/media",
                            cms_routes.MediaUpload(name="hero.png",mime="image/png",
                             content=base64.b64encode(image).decode("ascii")),object())
