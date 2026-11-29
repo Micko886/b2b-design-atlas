@@ -196,9 +196,13 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "B2B Homepage Design: Value Proposition and Hero Content",
+          "seo_keywords": "B2B homepage value proposition design, B2B hero section best practices, Homepage design, Hero, Information hierarchy"
         }
-      }
+      },
+      "seo_title": "B2B 官网首页设计：价值主张与首屏内容",
+      "seo_keywords": "B2B官网首页价值主张设计, B2B首屏最佳实践, 首页设计, Hero, 信息层级"
     },
     {
       "id": "vast-cinematic-engineering",
@@ -350,9 +354,13 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "Vast Aerospace Website Design: Visual Credibility",
+          "seo_keywords": "Vast aerospace website design analysis, Aerospace, Brand narrative, Imagery"
         }
-      }
+      },
+      "seo_title": "Vast 航天网站设计：工程品牌的视觉可信度",
+      "seo_keywords": "Vast航天网站设计分析, 航天, 品牌叙事, 影像"
     },
     {
       "id": "industrial-rfq-journey",
@@ -508,9 +516,13 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "Manufacturing RFQ Conversion Journey: From Discovery to Quote",
+          "seo_keywords": "manufacturing RFQ conversion journey, industrial RFQ form best practices, B2B RFQ form best practices, RFQ, Manufacturing, Conversion journey"
         }
-      }
+      },
+      "seo_title": "制造业网站询价转化路径：从产品发现到 RFQ",
+      "seo_keywords": "制造业网站询价转化路径, 工业询价表单最佳实践, B2B询价表单最佳实践, RFQ, 制造业, 转化路径"
     },
     {
       "id": "design-palette-beyond-screenshot",
@@ -654,9 +666,13 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "Website Color System Analysis: Beyond Color Swatches",
+          "seo_keywords": "website color system analysis, Color, Design systems, Visual research"
         }
-      }
+      },
+      "seo_title": "网站色彩系统分析：不止于配色取样",
+      "seo_keywords": "网站色彩系统分析, 配色, 设计系统, 视觉研究"
     },
     {
       "id": "sections-as-research-unit",
@@ -804,9 +820,13 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "Website Section Design Research: Why Sections Matter",
+          "seo_keywords": "website section design research method, Sections, Design analysis, Research methods"
         }
-      }
+      },
+      "seo_title": "网页模块设计研究：为什么拆解页面模块",
+      "seo_keywords": "网页模块设计研究方法, Sections, 设计拆解, 研究方法"
     },
     {
       "id": "technical-spec-content-architecture",
@@ -962,9 +982,13 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "Industrial Product Page Design: Technical Specifications",
+          "seo_keywords": "industrial product specification content architecture, industrial product specification page best practices, B2B product specification page best practices, Content architecture, Technical specifications, Navigation"
         }
-      }
+      },
+      "seo_title": "工业产品页设计：技术规格与信息架构",
+      "seo_keywords": "工业产品技术规格信息架构, 工业产品参数页最佳实践, B2B产品参数页最佳实践, 内容架构, 技术规格, 导航"
     },
     {
       "id": "industrial-photography-and-3d",
@@ -1112,9 +1136,13 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "Industrial Product Photography vs 3D Visualization",
+          "seo_keywords": "industrial product photography vs 3D visualization, industrial product photography best practices, industrial 3D product visualization best practices, Product photography, 3D, Visual design"
         }
-      }
+      },
+      "seo_title": "工业产品网站设计：实拍与 3D 展示",
+      "seo_keywords": "工业产品实拍与3D展示, 工业产品摄影最佳实践, 工业产品3D展示最佳实践, 产品摄影, 3D, 视觉设计"
     },
     {
       "id": "b2b-trust-signals",
@@ -1262,9 +1290,13 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "B2B Website Trust Signals: Where to Place Them",
+          "seo_keywords": "B2B website trust signals placement, B2B trust signals best practices, Trust systems, Customer cases, RFQ"
         }
-      }
+      },
+      "seo_title": "B2B 网站信任背书：如何布局可信证据",
+      "seo_keywords": "B2B网站信任背书布局, B2B信任背书最佳实践, 信任体系, 客户案例, 询盘"
     },
     {
       "id": "website-to-pattern-workflow",
@@ -1412,9 +1444,13 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "B2B Design Research Workflow: Websites to Patterns",
+          "seo_keywords": "B2B design research workflow, Workflow, Saved references, Research notes"
         }
-      }
+      },
+      "seo_title": "B2B 设计研究工作流：从网站到设计模式",
+      "seo_keywords": "B2B设计研究工作流, 工作流, 收藏, 研究笔记"
     },
     {
       "id": "product-navigation-families",
@@ -1566,17 +1602,21 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_title": "B2B Product Portfolio Navigation Design",
+          "seo_keywords": "B2B product portfolio navigation design, B2B website navigation best practices, industrial website navigation best practices, Navigation design, Product portfolios, Information architecture"
         }
-      }
+      },
+      "seo_title": "B2B 多产品线网站导航设计",
+      "seo_keywords": "B2B多产品线导航设计, B2B网站导航最佳实践, 工业网站导航最佳实践, 导航设计, 多产品, 信息架构"
     },
     {
       "id": "industry-manufacturing-web-experience",
       "title": "制造业官网专题：从加工能力到可信询价的五层信息架构",
       "subtitle": "用 Fictiv 等案例研究制造服务如何解释工艺能力、报价前提和交付流程，避免把询盘页面做成空洞的按钮集合。",
-      "seo_title": "制造业官网怎么设计？能力展示、技术资料与 RFQ 询价专题",
+      "seo_title": "制造业官网信息架构与 RFQ 询价研究",
       "seo_description": "制造业 B2B 官网设计研究专题：从 Fictiv 的制造能力入口和报价帮助中心出发，拆解工艺与材料说明、技术资料、验证证据、询价步骤和售后预期，附可执行的页面评审清单。",
-      "seo_keywords": "制造业官网, B2B 设计, RFQ 询价, 加工能力, 工艺导航, 采购转化",
+      "seo_keywords": "制造业官网信息架构, 制造业官网, B2B 设计, RFQ 询价, 加工能力, 工艺导航, 采购转化, 行业专题, 工业制造, RFQ, 制造服务, 信息架构",
       "industry_topic": "manufacturing",
       "category": "cases",
       "cover_site": "fictiv",
@@ -1778,9 +1818,9 @@
         "en": {
           "title": "Manufacturing website research: five layers from process capabilities to credible RFQs",
           "subtitle": "Use Fictiv and other references to study process capabilities, quotation prerequisites and delivery workflows rather than empty inquiry buttons.",
-          "seo_title": "Manufacturing website design: capabilities, technical resources and RFQs",
+          "seo_title": "Manufacturing Website Information Architecture and RFQ Research",
           "seo_description": "A five-layer manufacturing B2B website study using Fictiv's capability pages and quotation help, with process guidance, evidence, quotation steps and acceptance tasks.",
-          "seo_keywords": "manufacturing website, B2B design, RFQ, machining capabilities, procurement",
+          "seo_keywords": "manufacturing website information architecture, manufacturing website, B2B design, RFQ, machining capabilities, procurement, Industry research, Manufacturing, Manufacturing services, Information architecture",
           "tags": [
             "Industry research",
             "Manufacturing",
@@ -1948,9 +1988,9 @@
       "id": "industry-robotics-web-experience",
       "title": "机器人官网专题：让演示、能力边界与场景证据同时成立",
       "subtitle": "对照 Figure 的人形机器人与 Skydio 的自主飞行机器人资料，研究硬件影像、任务演示、软件系统和部署信息该如何分层。",
-      "seo_title": "机器人公司官网设计专题：产品演示、技术可信度和应用场景",
+      "seo_title": "机器人官网能力证据与产品演示研究",
       "seo_description": "机器人 B2B 网站设计研究专题：结合 Figure 03 与 Skydio 官方产品资料，对比人形机器人和自主飞行机器人的能力展示、任务视频、软硬件说明与部署证据，附网站内容评审清单。",
-      "seo_keywords": "机器人官网, 人形机器人, 无人机, 工业机器人, 产品演示, B2B UX",
+      "seo_keywords": "机器人官网能力证据设计, 机器人官网, 人形机器人, 无人机, 工业机器人, 产品演示, B2B UX, 行业专题, 机器人, 产品叙事, 演示证据, 能力边界",
       "industry_topic": "robotics",
       "category": "cases",
       "cover_site": "figure-robotics",
@@ -2162,9 +2202,9 @@
         "en": {
           "title": "Robotics website research: demonstrations, capability boundaries and application evidence",
           "subtitle": "Compare Figure humanoid robots and Skydio autonomous flying systems to study hardware imagery, task demonstrations, software and deployment information.",
-          "seo_title": "Robotics website design: demonstrations, technical credibility and applications",
+          "seo_title": "Robotics Website Capability Evidence and Product Demonstrations",
           "seo_description": "A robotics B2B website study comparing Figure 03 and Skydio product information, demonstrations, hardware and software explanations, deployment evidence and editorial review tasks.",
-          "seo_keywords": "robotics website, humanoid robots, drones, product demonstrations, B2B UX",
+          "seo_keywords": "robotics website capability evidence, robotics website, humanoid robots, drones, product demonstrations, B2B UX, Industry research, Robotics, Product narrative, Demonstration evidence, Capability boundaries",
           "tags": [
             "Industry research",
             "Robotics",
@@ -2342,9 +2382,9 @@
       "id": "industry-automation-web-experience",
       "title": "工业自动化官网专题：从设备选型到集成部署的内容路径",
       "subtitle": "结合 Vention 的自动化平台和 Beckhoff 的控制技术资料，研究复杂系统网站如何把产品目录、方案搭配、软件与工程实施组织为清晰路径。",
-      "seo_title": "工业自动化官网设计专题：设备选型、软件平台与系统集成",
+      "seo_title": "工业自动化设备选型体验与系统集成研究",
       "seo_description": "工业自动化 B2B 官网设计研究：从 Vention 的 MachineBuilder 和 Beckhoff 的自动化产品体系出发，比较按设备、任务和系统架构组织内容的方法，附选型、集成与部署路径评审清单。",
-      "seo_keywords": "工业自动化网站, 设备选型, 系统集成, 运动控制, 工业软件, B2B 信息架构",
+      "seo_keywords": "工业自动化设备选型体验, 工业自动化网站, 设备选型, 系统集成, 运动控制, 工业软件, B2B 信息架构, 行业专题, 工业自动化",
       "industry_topic": "automation",
       "category": "cases",
       "cover_site": "vention",
@@ -2557,9 +2597,9 @@
         "en": {
           "title": "Industrial automation website research: from equipment selection to system integration",
           "subtitle": "Use Vention's automation platform and Beckhoff's control technology to examine how complex websites connect catalogues, solutions, software and engineering implementation.",
-          "seo_title": "Industrial automation website design: equipment selection, software and integration",
+          "seo_title": "Industrial Automation Equipment Selection UX and Integration",
           "seo_description": "A design study using Vention MachineBuilder and Beckhoff automation products to compare equipment, task and system-oriented navigation, with selection and deployment review tasks.",
-          "seo_keywords": "industrial automation website, equipment selection, system integration, motion control, industrial software, B2B information architecture",
+          "seo_keywords": "industrial automation equipment selection UX, industrial automation website, equipment selection, system integration, motion control, industrial software, B2B information architecture, Industry research, Industrial automation",
           "tags": [
             "Industry research",
             "Industrial automation",
@@ -2732,7 +2772,7 @@
     {
       "id": "industrial-technical-download-center",
       "title": "工业 B2B 官网技术资料与下载中心怎么设计？",
-      "seo_title": "工业 B2B 官网技术资料与下载中心设计：选型、版本与文档导航",
+      "seo_title": "工业官网技术资料下载中心设计",
       "subtitle": "从下载入口到版本可追溯，让工程师能快速找到正确的资料。",
       "seo_description": "工业 B2B 官网技术资料与下载中心的设计方法：按产品型号、文档用途、语言和版本组织资料，连接产品页与下载入口，明确适用范围和更新日期，并提供可执行的资料中心验收清单。",
       "category": "content",
@@ -2902,7 +2942,7 @@
         "en": {
           "title": "Designing technical resource and download centers for industrial B2B websites",
           "subtitle": "Help engineers locate the right documents, from download entry points to traceable versions.",
-          "seo_title": "Industrial B2B technical resource centers: model selection, versions and navigation",
+          "seo_title": "Industrial Website Technical Download Center Design",
           "seo_description": "A design framework for organizing technical documents by model, purpose, language and version, connecting product pages with downloads and validating resource-center tasks.",
           "tags": [
             "Technical documentation",
@@ -3029,14 +3069,16 @@
               ]
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_keywords": "industrial website technical download center design, industrial download center best practices, B2B download center best practices, Technical documentation, Download center, Industrial websites, Document navigation"
         }
-      }
+      },
+      "seo_keywords": "工业官网技术资料下载中心设计, 工业资料下载中心最佳实践, B2B资料下载中心最佳实践, 技术资料, 下载中心, 工业官网, 文档导航"
     },
     {
       "id": "industrial-product-model-comparison",
       "title": "工业产品型号比较页怎么设计？从参数表到选型决策",
-      "seo_title": "工业产品型号比较页设计：参数对比、适用范围与 B2B 选型",
+      "seo_title": "工业产品型号对比与选型页面设计",
       "subtitle": "帮助采购与工程团队理解型号差异，而不仅仅是把参数并排展示。",
       "seo_description": "面向工业设备及复杂 B2B 产品的网站型号比较设计研究：从系列分类、参数单位、差异高亮和适用条件入手，结合 ARBURG 与 Tekna 产品目录参考，给出可复用的比较表结构、移动端策略和选型验收任务。",
       "category": "content",
@@ -3219,7 +3261,7 @@
         "en": {
           "title": "Designing industrial product model comparisons: from specification tables to selection decisions",
           "subtitle": "Help procurement and engineering teams understand model differences, not merely display specifications side by side.",
-          "seo_title": "Industrial product comparison design: specifications, applicability and B2B selection",
+          "seo_title": "Industrial Product Model Comparison Design",
           "seo_description": "A reusable model-comparison framework covering equipment families, units, meaningful differences, applicability, mobile design and acceptance tasks using ARBURG and Tekna references.",
           "tags": [
             "Product comparison",
@@ -3355,14 +3397,16 @@
               ]
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2B Atlas Editorial",
+          "seo_keywords": "industrial product model comparison design, industrial product comparison page best practices, B2B product comparison page best practices, Product comparison, Industrial selection, Specification tables, B2B product pages"
         }
-      }
+      },
+      "seo_keywords": "工业产品型号对比设计, 工业产品对比页最佳实践, B2B产品对比页最佳实践, 产品比较, 工业选型, 参数表, B2B 产品页"
     },
     {
       "id": "industrial-quote-price-transparency",
       "title": "工业制造网站如何解释价格？从报价示例到项目询价",
-      "seo_title": "工业制造网站报价设计：价格示例、成本条件与 RFQ 路径",
+      "seo_title": "制造业网站报价透明设计与 RFQ 路径",
       "subtitle": "将可公开的价格条件、工程约束和实际询价步骤组织成一条可信的采购路径。",
       "seo_description": "面向数字制造与工业服务网站的报价体验研究，参考 SendCutSend 的官方报价说明、加工服务页面，以及现有 Xometry、Fictiv 案例，提出价格示例、输入条件、技术约束与询价反馈的设计框架。",
       "category": "conversion",
@@ -3684,10 +3728,12 @@
               ]
             }
           ],
-          "seo_title": "Industrial manufacturing website pricing: examples, cost conditions and RFQ paths",
-          "seo_description": "A design study of digital manufacturing quotation experiences using public SendCutSend pricing and service documentation alongside Xometry and Fictiv references."
+          "seo_title": "Manufacturing Website Pricing Transparency and RFQ Paths",
+          "seo_description": "A design study of digital manufacturing quotation experiences using public SendCutSend pricing and service documentation alongside Xometry and Fictiv references.",
+          "seo_keywords": "manufacturing website pricing transparency, Industrial RFQ, Pricing transparency, Digital manufacturing, RFQ"
         }
-      }
+      },
+      "seo_keywords": "制造业网站报价透明设计, 工业询价, 价格透明, 数字制造, RFQ"
     }
   ]
 }
