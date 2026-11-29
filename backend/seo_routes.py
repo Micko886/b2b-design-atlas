@@ -719,6 +719,22 @@ def sitemap_xml(collection):
             +"".join(urls)+"</urlset>")
 
 
+def screenshot_cache_policy(path,method,status,content_type):
+    """Cache only successful public image responses, never SPA or error pages."""
+    if method not in ("GET","HEAD") or status not in (200,206,304):
+        return None
+    if path=="/assets/responsive-media-v116.json":
+        return "no-cache" if status==304 or content_type.split(";",1)[0]=="application/json" else None
+    if status!=304 and content_type.split(";",1)[0] not in ("image/webp","image/png","image/jpeg"):
+        return None
+    if re.fullmatch(r"/screenshots/responsive/(sites|modules)/[a-zA-Z0-9_-]+-[0-9a-f]{16}-(480|800|1280)\.webp",path):
+        # Source hashes identify the capture, but encoder changes may alter bytes.
+        return "public, max-age=604800"
+    if re.fullmatch(r"/screenshots/(sites|modules|featured|research)/[a-zA-Z0-9_-]+\.(webp|png|jpe?g)",path):
+        return "no-cache"
+    return None
+
+
 def register_seo_routes(app:FastAPI):
     @app.get("/robots.txt",include_in_schema=False)
     def robots():
@@ -769,6 +785,8 @@ def register_seo_routes(app:FastAPI):
     @app.middleware("http")
     async def security_headers(request,call_next):
         response=await call_next(request)
+        policy=screenshot_cache_policy(request.url.path,request.method,response.status_code,response.headers.get("content-type",""))
+        if policy:response.headers["Cache-Control"]=policy
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["Referrer-Policy"]="strict-origin-when-cross-origin"
         response.headers["X-Frame-Options"]="DENY"
