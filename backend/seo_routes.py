@@ -472,6 +472,9 @@ def public_prerender(path, record, collection):
                                     "引用此资料的研究文章",limit=6))
     if kind=="insights":
         out.append('<p class="research-methodology-link"><a href="/methodology">研究方法与引用说明</a></p>')
+    from app import seo_directory
+    lang=item.get("_content_locale","zh")
+    out.append(seo_directory.aggregate_backlinks(path,collection,lang if lang in ("en","zh") else "zh"))
     out.append('</article>'+nav+'</div>')
     return ''.join(out)
 
@@ -556,6 +559,9 @@ def llms_document(collection):
         lines.extend(["","## 行业专题"])
         for slug,info in topics:
             lines.append("- ["+info["title"]+"]("+ORIGIN+"/topics/"+slug+") — "+label(info["description"]))
+    from app import seo_directory
+    aggregates=seo_directory.aggregate_llms(collection,"zh",ORIGIN)
+    if aggregates:lines.extend(["","## 设计灵感专题集合",*aggregates])
     lines.extend(["", "## 来源与使用说明",
         "- 文章页面列出其公开参考链接与原始案例，便于读者核对。",
         "- 网站案例的编辑观察不等于对第三方产品或性能的独立验证。",
