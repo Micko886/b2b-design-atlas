@@ -7,7 +7,7 @@ source URL is always rejected. Does not connect or print credentials.
 import os
 import re
 import sys
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, parse_qsl
 
 def identity(raw):
     if not raw:
@@ -15,6 +15,13 @@ def identity(raw):
     url = urlsplit(raw)
     if url.scheme not in ("postgresql", "postgres") or not url.hostname:
         raise ValueError("only PostgreSQL connection URLs are supported")
+    # libpq URI query parameters can override the host/database in the path.
+    # Permit only connection security/time-out options, never target overrides.
+    if url.fragment or "," in url.netloc or "%" in url.hostname:
+        raise ValueError("ambiguous database target")
+    options=parse_qsl(url.query,keep_blank_values=True,strict_parsing=True)
+    if len({key for key,_ in options})!=len(options) or any(key not in ("sslmode","connect_timeout") for key,_ in options):
+        raise ValueError("database URL contains unsupported connection options")
     db = unquote(url.path.lstrip("/"))
     if not db or "/" in db:
         raise ValueError("database name is required")
