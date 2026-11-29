@@ -106,6 +106,32 @@ class DirectoryV64(unittest.TestCase):
                 self.assertGreaterEqual(len(rows),seo_directory.MIN_AGGREGATE_SOURCES)
                 self.assertTrue(all(seo_routes.image_dimensions(image) for _,_,image in rows))
 
+    def test_k09_answers_and_discovery_are_source_gated(self):
+        from app import locale_routes,locale_content
+        base=seo_routes.base_catalog()
+        for key in seo_directory.AGGREGATES:
+            parts=["directory",*key]
+            path="/"+"/".join(parts)
+            for lang,prefix in (("en",""),("zh","/zh")):
+                projected=locale_content.project_catalog(base,lang)
+                answers=seo_directory.aggregate_answers(parts,projected,lang)
+                self.assertIn("atlas-aggregate-answers",answers)
+                self.assertEqual(answers.count("<article>"),2)
+                self.assertIn(seo_routes.ORIGIN+prefix+path,locale_routes.localized_llms(base,lang))
+                links=seo_directory.aggregate_link_map(projected)
+                for k,source,en,zh in seo_directory.AGGREGATE_ANSWERS:
+                    if k==key:self.assertIn(path,[link["path"] for link in links[source]])
+        key=("module","hero")
+        slug="b2b-homepage-value-proposition"
+        removed={**base,"articles":{k:v for k,v in base["articles"].items() if k!=slug}}
+        projected=locale_content.project_catalog(removed,"en")
+        answers=seo_directory.aggregate_answers(["directory",*key],projected,"en")
+        self.assertNotIn("/insights/"+slug,answers)
+        self.assertEqual(answers.count("<article>"),1)
+        empty={**base,"modules":{}}
+        self.assertNotIn("/directory/module/hero",locale_routes.localized_llms(empty,"en"))
+        self.assertNotIn("/directory/module/hero",[link["path"] for values in seo_directory.aggregate_link_map(empty).values() for link in values])
+
     def test_catalog_changes_do_not_expose_unpublished_content(self):
         # Published-only caller contract; an item removed from that view
         # must vanish from both HTML and sitemap without redeploy.
