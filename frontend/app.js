@@ -50,10 +50,10 @@ function originalDimensions(url){
 }
 function responsiveAttrs(original,sizes){
  const meta=captureDimensions(original);
- if(!meta||!Number.isInteger(meta.width)||!Number.isInteger(meta.height)||meta.width<1||meta.height<1)return '';
+ if(!meta||!Number.isInteger(meta.width)||!Number.isInteger(meta.height)||meta.width<1||meta.height<1)return original?' data-original-src="'+h(original)+'"':'';
  const candidates=(Array.isArray(meta.variants)?meta.variants:[]).filter(v=>/^\/screenshots\/responsive\/(sites|modules)\/[a-z0-9_-]+\.webp$/i.test(v.url)&&Number.isInteger(v.width)&&v.width>0&&v.width<meta.width);
  const dims=' width="'+meta.width+'" height="'+meta.height+'"';
- if(!candidates.length)return dims;
+ if(!candidates.length)return dims+' data-original-src="'+h(original)+'"';
  const sources=[...candidates,{url:original,width:meta.width}].sort((a,b)=>a.width-b.width);
  return dims+' srcset="'+h(sources.map(v=>v.url+' '+v.width+'w').join(', '))+'" sizes="'+h(sizes)+'" data-original-src="'+h(original)+'"';
 }
@@ -469,7 +469,7 @@ function insightArticle(a){
  <nav class="insight-breadcrumb" aria-label="当前位置"><a href="/" data-link="/">首页</a><span>/</span><a href="/insights" data-link="/insights">资讯与研究</a><span>/</span><a href="/insights?category=${h(a.category)}" data-link="/insights?category=${h(a.category)}">${h(cat?.name||a.category)}</a></nav>
  <header class="insight-article-header"><a href="/insights?category=${h(a.category)}" data-link="/insights?category=${h(a.category)}" class="insight-article-category">${h(cat?.name||a.category)}</a><h1>${h(a.title)}</h1><p>${h(a.subtitle)}</p><div class="insight-article-meta"><span class="insight-author-avatar">BA</span><span> ${h(a.author||"B2B Atlas 编辑部")}</span><i></i><time datetime="${h(a.published_at)}">${h(articleDate(a))}</time>${/^\d{4}-\d{2}-\d{2}$/.test(a.updated_at||"")&&a.updated_at>a.published_at?`<i></i><span>更新 <time datetime="${h(a.updated_at)}">${h(a.updated_at)}</time></span>`:""}<i></i><span>阅读约 ${a.reading_minutes} 分钟</span><button type="button" class="detail-bookmark-button" data-action="save" data-key="${h(key(a))}" aria-pressed="${saved(key(a))}">${bookmarkIcon(saved(key(a)))} ${saved(key(a))?'已收藏':'收藏文章'}</button><button data-action="share-article" type="button"><span aria-hidden="true">↗</span> 复制文章链接</button></div></header>
  ${industrySeries(a)}
- <figure class="insight-cover"><img loading="eager" fetchpriority="high" decoding="async" src="${img(articleImage(a))}" alt="${h(site(a.cover_site)?.name||'设计案例')} 网站截图"><figcaption>${en()?'Illustration: a collected '+h(site(a.cover_site)?.name||'website')+' screenshot for design research.':'配图：B2B Atlas 收录的 '+h(site(a.cover_site)?.name||'网站')+' 页面截图，供设计观察使用。'}</figcaption></figure>
+ <figure class="insight-cover"><img loading="eager" fetchpriority="high" decoding="async" src="${img(articleImage(a))}"${responsiveAttrs(articleImage(a),'(max-width: 680px) 94vw, (max-width: 1100px) 86vw, 920px')} alt="${h(site(a.cover_site)?.name||'设计案例')} 网站截图"><figcaption>${en()?'Illustration: a collected '+h(site(a.cover_site)?.name||'website')+' screenshot for design research.':'配图：B2B Atlas 收录的 '+h(site(a.cover_site)?.name||'网站')+' 页面截图，供设计观察使用。'}</figcaption></figure>
  <div class="insight-article-layout"><article class="insight-prose">${articleMobileToc(a)}<div class="insight-intro"><span class="eyebrow">EDITORIAL NOTE</span><p>${h(a.subtitle)}</p></div><div class="insight-takeaways" id="insight-takeaways"><h2>本文要点</h2><ul>${a.takeaways.map(t=>`<li>${h(t)}</li>`).join('')}</ul></div>${sections}
  <div class="insight-conclusion"><h2>把观察带回设计项目</h2><p>这些内容是基于收录案例与设计方法整理的编辑性研究，适合用于建立讨论框架。具体到你的项目，仍需结合真实用户、业务内容和产品限制验证。</p><div class="insight-tags">${a.tags.map(t=>`<span data-user-content># ${h(t)}</span>`).join('')}</div></div></article>
  <aside class="insight-article-aside"><div class="insight-aside-inner"><div class="insight-aside-group"><h3>文章目录</h3><nav aria-label="文章目录">${a.sections.map((s,i)=>`<a href="#insight-section-${i+1}" data-action="anchor" data-target="insight-section-${i+1}"><span>${String(i+1).padStart(2,'0')}</span>${h(s.title)}</a>`).join('')}</nav></div><div class="insight-aside-group"><h3>关联研究资源</h3><div class="insight-references">${a.references.map(insightReference).join('')}</div></div>${insightSourceLinks(a)}<a class="insight-back" href="/insights" data-link="/insights">← 返回全部文章</a></div></aside></div>
@@ -1045,9 +1045,22 @@ document.addEventListener('click',ev=>{
 document.addEventListener('error',ev=>{
  const image=ev.target;
  if(image?.tagName!=='IMG')return;
- if(image.dataset.originalSrc&&!image.dataset.originalRetried){image.dataset.originalRetried='1';image.removeAttribute('srcset');image.removeAttribute('sizes');image.src=image.dataset.originalSrc;return}
+ if(image.dataset.originalSrc&&!image.dataset.originalRetried){
+  image.dataset.originalRetried='1';
+  const original=new URL(image.dataset.originalSrc,location.origin).href;
+  const retry=image.hasAttribute('srcset')||image.src!==original;
+  image.removeAttribute('srcset');image.removeAttribute('sizes');
+  if(retry){image.src=image.dataset.originalSrc;return}
+ }
  const visual=image.closest('.reference-media,.insight-topic-visual,.insight-card-media,.insight-feature-image,.hero-preview,.case-cover,.spotlight-image,.detail-hero');
- if(!visual||visual.classList.contains('visual-load-failed'))return;
+ if(!visual){
+  // Galleries and multi-image pattern cards must not hide their healthy siblings.
+  if(image.closest('.capture-thumbs,.pattern-media,.insight-cover,.image-modal')&&!image.dataset.placeholderRetried){
+   image.dataset.placeholderRetried='1';image.removeAttribute('srcset');image.removeAttribute('sizes');image.src='/assets/visual-placeholder.svg';
+  }
+  return;
+ }
+ if(visual.classList.contains('visual-load-failed'))return;
  visual.classList.add('visual-load-failed');
  visual.setAttribute('data-image-status',t('图片预览暂不可用'));
 },true);
