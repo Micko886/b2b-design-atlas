@@ -155,15 +155,24 @@ def aggregate_llms(collection,lang,origin):
     return ["- ["+info[lang][0]+"]("+origin+prefix+"/directory/"+"/".join(key)+") — "+info[lang][1]
             for key,info in AGGREGATES.items() if aggregate_rows(["directory",*key],collection)]
 
+def aggregate_link_map(collection):
+    result={}
+    for key,info in AGGREGATES.items():
+        rows=aggregate_rows(["directory",*key],collection)
+        if not rows:continue
+        target="/directory/"+"/".join(key)
+        link={"path":target,"en":info["en"][0],"zh":info["zh"][0]}
+        paths=set(info["related"])|{source for k,source,_,_ in AGGREGATE_ANSWERS if k==key}
+        paths.update("/"+info["route"]+"/"+slug for slug,_,_ in rows)
+        paths.add("/"+info["route"])
+        for path in sorted(paths):result.setdefault(path,[]).append(link)
+    return result
+
 def aggregate_backlinks(path,collection,lang):
     from app import seo_routes as seo
-    links=[]
-    for key,info in AGGREGATES.items():
-        if path not in info["related"] and not any(k==key and source==path for k,source,_,_ in AGGREGATE_ANSWERS):continue
-        if aggregate_rows(["directory",*key],collection):
-            links.append('<li><a href="/directory/'+"/".join(key)+'">'+seo.safe(info[lang][0],180)+'</a></li>')
+    links=aggregate_link_map(collection).get(path,[])
     if not links:return ""
-    return '<section><h2>'+("Explore related design collections" if lang=="en" else "探索相关设计案例集合")+'</h2><ul>'+''.join(links)+'</ul></section>'
+    return '<section><h2>'+("Explore related design collections" if lang=="en" else "探索相关设计案例集合")+'</h2><ul>'+''.join('<li><a href="'+link["path"]+'">'+seo.safe(link[lang],180)+'</a></li>' for link in links)+'</ul></section>'
 
 def aggregate_prerender(parts,record,collection):
     from app import seo_routes as seo
