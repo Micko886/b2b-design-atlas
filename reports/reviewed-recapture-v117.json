@@ -1,0 +1,26 @@
+{
+  "schema": "atlas-reviewed-recapture-v117",
+  "workflow_run": 46233599686,
+  "id": "fictiv-process-stages",
+  "site_id": "fictiv",
+  "source_url": "https://www.fictiv.com/why-choose-fictiv/how-it-works",
+  "page_title": "How Fictiv Works - Fictiv",
+  "heading": "Four steps—from file to delivery",
+  "captured_at": "2026-11-29T06:28:40.818199+00:00",
+  "source_path": "screenshots/research/fictiv-process-stages-v117.webp",
+  "source_sha256": "de0899eef155f28b18a37be5ff4594d128ef37b464f99a04a0cb23694b69c245",
+  "native_size": [
+    1600,
+    857
+  ],
+  "device_pixel_ratio": 1,
+  "scroll_y": 642,
+  "crop_px": [
+    150,
+    176,
+    1450,
+    568
+  ],
+  "review_note": "Reviewed the captured four illustrated stages Design, Quote, Make and Deliver. Crop excludes the sticky navigation, partially obscured heading and lower privacy notice; no scaling or generated pixels.",
+  "status": "visually_reviewed"
+}

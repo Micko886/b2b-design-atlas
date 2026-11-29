@@ -49,4 +49,18 @@ class ResponsiveMediaTests(unittest.TestCase):
         self.assertIn("id=\"detail-image\" src=\"${img(data[0].url)}\"",js)
         self.assertIn("grid-template-columns:repeat(auto-fill,minmax(88px,1fr))",css)
         self.assertIn('button[data-action="compare-toggle"]',css)
+    def test_fictiv_native_recapture_has_reviewed_provenance_and_valid_dimensions(self):
+        from app import seo_routes,locale_content
+        m=json.loads((BASE/"reports/reviewed-recapture-v117.json").read_text())
+        row=seo_routes.base_catalog()["modules"][m["id"]]
+        self.assertEqual(row["url"],m["source_url"])
+        self.assertEqual(row["source_capture"],"/"+m["source_path"])
+        self.assertEqual(row["crop_px"],m["crop_px"])
+        self.assertEqual(hashlib.sha256((BASE/m["source_path"]).read_bytes()).hexdigest(),m["source_sha256"])
+        left,top,right,bottom=m["crop_px"]
+        with Image.open(BASE/row["screenshot_url"].lstrip("/")) as im:
+            self.assertEqual(im.size,(right-left,bottom-top))
+        self.assertNotIn(m["id"],self.audit["summary"]["module"]["low_pixels"])
+        self.assertTrue(locale_content.complete("module",row,"en"))
+        self.assertTrue(locale_content.complete("module",row,"zh"))
 if __name__=="__main__":unittest.main()
