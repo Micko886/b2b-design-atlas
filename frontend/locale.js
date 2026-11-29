@@ -505,7 +505,30 @@ const dict={
   "分类文章": "Category articles",
   "阅读：": "Read:",
   "原始来源": "Original sources",
-  "文章配图": "Article image"
+  "文章配图": "Article image",
+  "Engineering · 工程": "Engineering",
+  "Procurement · 采购": "Procurement",
+  "Manufacturing · 制造": "Manufacturing",
+  "Operations · 运营": "Operations",
+  "Government · 政府": "Government",
+  "Research · 研究": "Research",
+  "Commercial · 商业": "Commercial",
+  "Hero / Opening · 首屏": "Hero / Opening",
+  "Product · 产品": "Product",
+  "Proof · 信任证据": "Proof",
+  "Use Case · 应用场景": "Use case",
+  "Platform · 平台": "Platform",
+  "Contact / Inquiry · 转化入口": "Contact / Inquiry",
+  "继续探索相似网站": "Explore similar websites",
+  "暂无具有相同行业或明确设计模式关联的网站。": "No related websites in the same industry or linked design patterns yet.",
+  "资料来源": "Sources",
+  "部分属性来自已检查的官网与样式声明。其他资源仍以截图观察为主。": "Some attributes come from reviewed official websites and style declarations; other resources rely primarily on screenshot observations.",
+  "当前资料为收录时的编辑性描述，部分设计属性尚未独立核实。": "This editorial description reflects the collected material; some design attributes have not been independently verified.",
+  "登录后可查看你保存的网站对比。": "Sign in to view saved website comparisons.",
+  "登录后即可收藏与建立研究板。": "Sign in to save references and build your research board.",
+  "⇄ 对比": "⇄ Compare",
+  "⇄ 已加入对比": "⇄ Added to comparison",
+  "⇄ 加入对比": "⇄ Add to comparison"
 };
 const zhDict={
   "Layout & composition": "布局与构图",
@@ -755,7 +778,71 @@ const zhDict={
   "COMPARE": "比较",
   "SAVE TO RESEARCH WORKSPACE": "保存到研究工作台",
   "Library unavailable": "资源库暂不可用",
-  "Unable to load the curated data right now. Refresh to retry.": "暂时无法加载资源，请刷新重试。"
+  "Unable to load the curated data right now. Refresh to retry.": "暂时无法加载资源，请刷新重试。",
+  "Engineering · 工程": "工程",
+  "Procurement · 采购": "采购",
+  "Manufacturing · 制造": "制造",
+  "Operations · 运营": "运营",
+  "Government · 政府": "政府",
+  "Research · 研究": "研究",
+  "Commercial · 商业": "商业",
+  "Hero / Opening · 首屏": "首屏／开场",
+  "Product · 产品": "产品",
+  "Proof · 信任证据": "信任证据",
+  "Use Case · 应用场景": "应用场景",
+  "Platform · 平台": "平台",
+  "Contact / Inquiry · 转化入口": "联系／询价入口",
+  "Visual Direction": "视觉方向",
+  "Conversion & RFQ": "转化与询价",
+  "Process & Storytelling": "流程与叙事",
+  "Black": "黑色",
+  "White": "白色",
+  "Gray": "灰色",
+  "Red": "红色",
+  "Orange": "橙色",
+  "Yellow": "黄色",
+  "Green": "绿色",
+  "Cyan": "青色",
+  "Blue": "蓝色",
+  "Purple": "紫色",
+  "Pink": "粉色",
+  "Product": "产品",
+  "Capability": "能力",
+  "Process": "流程",
+  "Case Study": "案例研究",
+  "Trust": "信任",
+  "Navigation": "导航",
+  "CTA": "行动入口",
+  "Application": "应用",
+  "Technology": "技术",
+  "Enterprise Software": "企业软件",
+  "Energy": "能源",
+  "Healthcare": "医疗健康",
+  "Medical Technology": "医疗科技",
+  "Industrial Automation": "工业自动化",
+  "Industrial Components": "工业部件",
+  "Logistics": "物流",
+  "Architecture": "建筑",
+  "Materials": "材料",
+  "Design": "设计",
+  "Fintech": "金融科技",
+  "Visual Research Library": "视觉研究库",
+  "Main navigation": "主导航",
+  "Mobile navigation": "移动端导航",
+  "Open navigation": "打开导航",
+  "Search all references": "搜索全部参考",
+  "Saved collection": "收藏资料",
+  "Language": "语言",
+  "EXPLORE": "探索",
+  "RESEARCH": "研究",
+  "YOUR LIBRARY": "个人资料库",
+  "INDUSTRY / RESEARCH": "行业研究",
+  "PUBLIC RESOURCE INDEX / B2B ATLAS": "公开资源索引／B2B ATLAS",
+  "RESEARCH METHODOLOGY / B2B ATLAS": "研究方法／B2B ATLAS",
+  "Websites 网站": "网站案例",
+  "Sections 页面模块": "页面模块",
+  "Patterns 设计模式": "设计模式",
+  "Insights 资讯与研究": "资讯与研究"
 };
 const routes=new Set(['websites','sections','patterns','insights','account','collections','discover','board','login','register','forgot-password','reset-password','compare','topics','directory','methodology']);
 function split(path){const zh=/^\/zh(?:\/|$)/.test(path);return {locale:zh?'zh':'en',path:zh?(path.slice(3)||'/'):path||'/'}}
@@ -783,7 +870,7 @@ function apply(root){
  {
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest('script,style,textarea,[contenteditable],[data-user-content]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   while(walker.nextNode())translateNode(walker.currentNode);
-  root.querySelectorAll('[title],[aria-label],[placeholder]').forEach(el=>['title','aria-label','placeholder'].forEach(k=>{if(el.hasAttribute(k))el.setAttribute(k,text(el.getAttribute(k)))}));
+  root.querySelectorAll('[title],[aria-label],[placeholder]').forEach(el=>{if(!el.closest('[data-user-content]'))['title','aria-label','placeholder'].forEach(k=>{if(el.hasAttribute(k))el.setAttribute(k,text(el.getAttribute(k)))})});
  }
  root.querySelectorAll('a[href]:not([data-language])').forEach(a=>{
   const value=a.getAttribute('href');if(!value||a.target==='_blank')return;
@@ -812,5 +899,5 @@ function complete(kind,item,lang){if(lang===sourceLocale(kind,item))return true;
 function project(kind,item,lang=current()){const source=sourceLocale(kind,item),ready=complete(kind,item,lang),out={...item,_content_locale:source,_translation_complete:ready,_paired:complete(kind,item,'en')&&complete(kind,item,'zh'),_search_text:JSON.stringify([...fields[kind].map(k=>item[k]),item.translations||{}])};if(kind==='site')out._style_text=[item.visual_style,...(Array.isArray(item.design_strengths)?item.design_strengths:[]),item.translations?.en?.visual_style,...(Array.isArray(item.translations?.en?.design_strengths)?item.translations.en.design_strengths:[])].filter(Boolean).join(' ');if(lang===source||!ready)return out;const alt=item.translations[lang];for(const k of [...fields[kind],...seoFields]){if(Object.prototype.hasOwnProperty.call(alt,k))out[k]=alt[k];else if(seoFields.includes(k))delete out[k]}out._content_locale=lang;return out}
 function profileSearch(profile){if(!profile)return [];const values=[profile.type,profile.audience,profile.about,profile.country,...(profile.style||[]),...(profile.structure||[]).flat(),...(profile.breakdown||[]).flat()].filter(x=>typeof x==='string');return values.flatMap(x=>[x,zhDict[x]||x])}
 window.AtlasLocale={split,href,current,text,apply,sync,known,project,complete,sourceLocale,profileSearch};
-if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>{if(!document.querySelector('script[src^="/assets/app.js"]')){apply(document.body);sync();const menu=document.querySelector('.mobile-menu-button'),nav=document.querySelector('#mobile-menu');if(menu&&nav)menu.addEventListener('click',()=>{nav.hidden=!nav.hidden;menu.setAttribute('aria-expanded',String(!nav.hidden))});const search=document.querySelector('[data-action="global-search"]');if(search)search.addEventListener('click',()=>{location.href=href('/websites',current())})}});
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function')document.addEventListener('DOMContentLoaded',()=>{if(!document.querySelector('script[src^="/assets/app.js"]')){apply(document.body);sync();const menu=document.querySelector('.mobile-menu-button'),nav=document.querySelector('#mobile-menu');if(menu&&nav)menu.addEventListener('click',()=>{nav.hidden=!nav.hidden;menu.setAttribute('aria-expanded',String(!nav.hidden))});const search=document.querySelector('[data-action="global-search"]');if(search)search.addEventListener('click',()=>{location.href=href('/websites',current())})}});
 })();

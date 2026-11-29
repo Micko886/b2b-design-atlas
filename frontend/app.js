@@ -165,7 +165,7 @@ function advancedSelection(entries,selected,all,field){
 function discoveryAdvancedControls(type){
  const typeOpts=researchSiteTypes(),tags=researchStyleTags();
  const advancedActive=visibleAdvancedFilters().length;
- return `<details class="discovery-advanced" ${advancedActive?'open':''}><summary><span>高级研究筛选</span><small>从已收录的企业档案和页面结构中匹配 · ${Object.keys(state.profiles).length} 份深度档案</small><b>${advancedActive||'+'}</b></summary><div class="discovery-advanced-inner">
+ return `<details class="discovery-advanced" ${advancedActive?'open':''}><summary><span>高级研究筛选</span><small>${en()?`Match company profiles and recorded page structures · ${Object.keys(state.profiles).length} in-depth profiles`:`从已收录的企业档案和页面结构中匹配 · ${Object.keys(state.profiles).length} 份深度档案`}</small><b>${advancedActive||'+'}</b></summary><div class="discovery-advanced-inner">
  <div class="discovery-advanced-fields">
  ${selection(typeOpts,state.siteType,'全部网站类型','siteType')}
  ${advancedSelection(AUDIENCE_TERMS,state.audienceTerm,'目标客户关键词','audienceTerm')}
@@ -519,7 +519,7 @@ function detailView(s,m){
  return `<div class="shell dossier dossier-v38">
   <div class="detail-back-row"><a href="${target}" data-link="${target}">${en()?'← Back to ':'← 返回'}${m?'Sections':'Websites'}</a><div class="detail-utilities"><button data-action="save" data-key="${h(k)}" aria-label="收藏">${bookmarkIcon(saved(k))}</button><button data-action="board" data-key="${h(k)}" aria-label="添加到工作台">${inBoard(k)?'✓':'+'}</button>${!m?'<button data-action="compare-toggle" data-site-id="'+h(s.id)+'" aria-pressed="'+state.compare.includes(s.id)+'" title="加入网站对比">⇄ 对比</button>':''}<a href="${h(m?.url||s.url)}" target="_blank" rel="noopener noreferrer" aria-label="打开原始网站">↗</a></div></div>
   <div class="detail-top"><div class="detail-visual">
-   <button class="detail-hero" id="detail-hero" data-action="image" data-index="0" aria-label="查看大图"><img id="detail-image" src="${img(data[0].url)}" alt="${h(data[0].label)} 网页截图" fetchpriority="high"><span>⤢ 放大查看</span></button>
+   <button class="detail-hero" id="detail-hero" data-action="image" data-index="0" aria-label="查看大图"><img id="detail-image" src="${img(data[0].url)}" alt="${h(t(data[0].label))}${en()?' website screenshot':' 网页截图'}" fetchpriority="high"><span>⤢ 放大查看</span></button>
    <div class="capture-note"><strong id="capture-label">${h(data[0].label)}</strong><a id="capture-source" href="${h(data[0].source)}" target="_blank" rel="noopener noreferrer">原始页面 ↗</a></div>
    <div class="capture-thumbs">${data.map((x,i)=>`<button class="${i===0?'selected':''}" data-action="thumb" data-index="${i}" aria-pressed="${i===0}" title="${h(x.label)}"><img src="${img(x.url)}" alt="" loading="lazy"><span>${h(x.label)}</span></button>`).join('')}</div>
   </div>
@@ -717,7 +717,7 @@ function savedDetailCard(k){
  <h3><a href="${info.url}" data-link="${info.url}">${h(info.name)}</a></h3><p>${h(info.sub)}</p>
  ${tags.length?`<div class="library-tags">${tags.map(t=>`<span data-user-content># ${h(t)}</span>`).join('')}</div>`:''}
  ${attached.length?`<div class="library-folders-inline">${attached.map(f=>`<span style="--folder-color:${h(f.color)}"><span data-user-content>${h(f.name)}</span><button data-action="folder-remove-item" data-folderid="${h(f.id)}" data-key="${h(k)}" aria-label="从收藏夹移除">×</button></span>`).join('')}</div>`:''}
- <div class="library-item-controls">${available.length?`<label>加入收藏夹 <select data-folder-add="${h(k)}"><option value="">选择收藏夹</option>${available.map(f=>`<option value="${h(f.id)}">${h(f.name)}</option>`).join('')}</select></label>`:'<a href="/collections" data-link="/collections">管理收藏夹 ↗</a>'}
+ <div class="library-item-controls">${available.length?`<label>加入收藏夹 <select data-folder-add="${h(k)}"><option value="">选择收藏夹</option>${available.map(f=>`<option data-user-content value="${h(f.id)}">${h(f.name)}</option>`).join('')}</select></label>`:'<a href="/collections" data-link="/collections">管理收藏夹 ↗</a>'}
  <details><summary>笔记与标签 ${meta.note?'●':''}</summary><form class="library-annotation-form" data-key="${h(k)}"><label>研究笔记<textarea name="note" maxlength="3000" rows="3" placeholder="有什么值得借鉴的设计？">${h(meta.note||'')}</textarea></label><label>标签（用逗号分隔）<input name="tags" maxlength="250" value="${h(tags.join('，'))}" placeholder="首屏，视觉设计，RFQ"></label><button type="submit">保存笔记 ↗</button></form></details></div></div></article>`;
 }
 function collectionsView(){
