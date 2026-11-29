@@ -1,4 +1,4 @@
-name: Read-only bilingual live acceptance
+name: Review-only missing screenshot capture
 on:
   pull_request:
     types: [opened, synchronize]
@@ -7,78 +7,53 @@ on:
 permissions:
   contents: read
 jobs:
-  acceptance:
+  capture:
     if: github.head_ref == 'editorial/locale-inventory-v110'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
-      - name: Verify live bilingual HTTP documents, indexes and anonymous access
+      - uses: actions/checkout@v4
+        with:
+          ref: 63d8667cf2ef1e42804287424da45c2657358bcb
+          persist-credentials: false
+      - name: Install capture dependencies
+        run: python -m pip install 'selenium>=4.20,<5' 'Pillow>=11,<13'
+      - name: Capture public pages without bypassing restrictions
         run: |
+          export ATLAS_CHROME_BINARY="$(command -v google-chrome)"
+          export ATLAS_CHROMEDRIVER="$(command -v chromedriver)"
           python - <<'PY'
-          import json,re,xml.etree.ElementTree as ET
-          from urllib.request import Request,urlopen
-          from urllib.error import HTTPError
-          from concurrent.futures import ThreadPoolExecutor
-          from urllib.parse import urlsplit
-          origin="https://b2b-design-atlas-preview.onrender.com"
-          checks=[]
-          def check(ok,desc):
-              checks.append(bool(ok))
-              print(("PASS " if ok else "FAIL ")+desc,flush=True)
-          def get(path):
-              req=Request(origin+path,headers={"User-Agent":"Atlas-ReadOnly-Localization-Acceptance/1.0","Cache-Control":"no-cache"})
+          import sys,os,json,base64
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          import capture_intake as c
+          from PIL import Image
+          from io import BytesIO
+          targets={
+            "molex":{"url":"https://www.molex.com/en-us/products/industrial-solutions","task":"Original industrial solutions page"},
+            "festo":{"url":"https://www.festo.com/us/en/full-category-overview","task":"Original category overview"},
+            "fictiv-process-stages":{"url":"https://www.fictiv.com/why-choose-fictiv/how-it-works","task":"Locate original production-stage section"}
+          }
+          root=Path(os.environ["RUNNER_TEMP"])/"atlas-review"
+          root.mkdir(exist_ok=True)
+          c.candidate_page=lambda candidate,index:targets[candidate]
+          for name in targets:
               try:
-                  with urlopen(req,timeout=20) as r:
-                      return r.status,r.headers,r.read(2_000_000).decode("utf-8","replace")
-              except HTTPError as e:
-                  return e.code,e.headers,e.read(10000).decode("utf-8","replace")
-          status,head,body=get("/api/atlas-build")
-          check(status==200 and json.loads(body).get("commit")=="b80abb4e2496918db90dd55db4b6f78f859700be","live commit fingerprint")
-          ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
-          s,h,b=get("/sitemap-zh.xml")
-          urls={x.text for x in ET.fromstring(b).findall("s:url/s:loc",ns)}
-          check(s==200,"Chinese sitemap returns 200")
-          for route,expected in (("websites",88),("sections",179),("patterns",22),("insights",16)):
-              count=sum(urlsplit(u).path.startswith("/zh/"+route+"/") for u in urls)
-              check(count==expected,route+" Chinese indexed detail count "+str(count))
-          s,h,b=get("/sitemap.xml")
-          enurls={x.text for x in ET.fromstring(b).findall("s:url/s:loc",ns)}
-          check(all(origin+urlsplit(u).path[3:] in enurls for u in urls),"every Chinese sitemap URL has English counterpart")
-          paths=["/","/websites","/sections","/patterns","/insights","/topics","/topics/manufacturing","/topics/robotics","/topics/automation","/directory","/directory/websites/1","/directory/sections/2","/methodology","/websites/vast","/sections/fictiv-process-stages","/patterns/object-first-hero","/insights/industrial-rfq-journey"]
-          def inspect(path):
-              result=[]
-              for prefix,lang in (("","en"),("/zh","zh-CN")):
-                  target=prefix+path
-                  s,h,b=get(target)
-                  canonical=origin+target
-                  schemas=re.findall(r'<script id="atlas-seo-schema" type="application/ld\+json">(.*?)</script>',b,re.S)
-                  valid_schema=bool(schemas)
-                  if valid_schema:
-                      try:json.loads(schemas[0])
-                      except ValueError:valid_schema=False
-                  ok=(s==200 and h.get("Content-Language")==lang and "index, follow"==h.get("X-Robots-Tag") and '<link rel="canonical" href="'+canonical+'"' in b and 'hreflang="en" href="'+origin+path+'"' in b and 'hreflang="zh-CN" href="'+origin+"/zh"+path+'"' in b and valid_schema)
-                  result.append((ok,target+" "+str(s)+" "+str(h.get("Content-Language"))+" canonical/alternates/schema"))
-              return result
-          with ThreadPoolExecutor(max_workers=4) as pool:
-              for batch in pool.map(inspect,paths):
-                  for ok,desc in batch:check(ok,desc)
-          for locale,prefix in (("en",""),("zh","/zh")):
-              s,h,b=get("/feed-"+locale+".xml")
-              items=ET.fromstring(b).findall("./channel/item")
-              check(s==200 and len(items)==16 and all(x.findtext("link").startswith(origin+prefix+"/insights/") for x in items),locale+" RSS: 16 published articles")
-              s,h,b=get("/llms-"+locale+".txt")
-              check(s==200 and all(origin+prefix+"/"+route+"/" in b for route in ("websites","sections","patterns","insights")),locale+" AI index references four collections")
-              for path in ("/account","/login","/register","/board","/collections"):
-                  s,h,b=get(prefix+path)
-                  check(s==200 and h.get("X-Robots-Tag")=="noindex" and h.get("Content-Language")==("en" if locale=="en" else "zh-CN"),prefix+path+" public shell noindex")
-          s,h,b=get("/api/auth/me")
-          check(s==200 and json.loads(b).get("authenticated") is False,"anonymous session remains unauthenticated")
-          for path in ("/api/admin/overview","/api/me/library"):
-              s,h,b=get(path)
-              check(s==401,path+" denies anonymous data access")
-          for path in ("/zh/not-a-real-page","/zh/admin"):
-              s,h,b=get(path)
-              check(s==404,path+" not a localized admin or public page")
-          print("ATLAS_ACCEPTANCE "+json.dumps({"passed":sum(checks),"total":len(checks),"sitemap_zh":len(urls),"sitemap_en":len(enurls)}),flush=True)
-          if not all(checks):raise SystemExit(1)
+                  c.capture(name,1,root)
+                  meta=json.loads((root/(name+"-01.json")).read_text())
+                  p=root/(name+"-01.webp")
+                  with Image.open(p) as im:
+                      im.thumbnail((800,500))
+                      out=BytesIO()
+                      im.save(out,"WEBP",quality=80)
+                  print("REVIEW_META "+json.dumps(meta,ensure_ascii=False),flush=True)
+                  print("REVIEW_THUMB "+name+" "+base64.b64encode(out.getvalue()).decode(),flush=True)
+              except Exception as e:
+                  print("CAPTURE_UNAVAILABLE "+json.dumps({"id":name,"reason":str(e)[:350]}),flush=True)
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v115-review-only-captures
+          path: ${{ runner.temp }}/atlas-review/
+          if-no-files-found: warn
+          retention-days: 7
