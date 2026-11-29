@@ -12,6 +12,7 @@ class DirectoryV64(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)
+        self.real_static=seo_routes.STATIC
         (self.root/"index.html").write_text(
             '<html><head><title>Initial</title><meta name="description" content="default">'
             '<script src="/assets/app.js?v=seo-geo-v62-1" defer></script></head>'
@@ -80,7 +81,7 @@ class DirectoryV64(unittest.TestCase):
         ids=seo_directory.AGGREGATES[("industry","industrial")]["ids"][:4]
         self.catalog["sites"]={slug:{"id":slug,"name":slug,"summary":"Source study","source_locale":"en",
             "translations":{"zh":{"name":slug,"summary":"真实案例"}},"screenshot_url":"/screenshots/sites/"+slug+".webp"} for slug in ids}
-        with patch.object(seo_routes,"image_dimensions",return_value=(1200,800)):
+        with patch.object(seo_routes,"image_dimensions",side_effect=lambda path:(1200,800) if path else None):
             self.assertEqual(len(seo_directory.aggregate_rows(parts,self.catalog)),4)
             path="/"+"/".join(parts)
             self.assertIn(path,[p for p,_ in seo_routes.sitemap_items(self.catalog)])
@@ -99,7 +100,11 @@ class DirectoryV64(unittest.TestCase):
             self.assertNotIn(path,[p for p,_ in seo_routes.sitemap_items(self.catalog)])
 
     def test_k08_actual_catalog_supports_all_curated_collections(self):
-        base=seo_routes.base_catalog()
+        # The fixture STATIC contains only index.html, not the real research JSON.
+        seo_routes.base_catalog.cache_clear()
+        with patch.object(seo_routes,"STATIC",self.real_static):
+            base=seo_routes.base_catalog()
+        self.addCleanup(seo_routes.base_catalog.cache_clear)
         for key in seo_directory.AGGREGATES:
             with self.subTest(key=key):
                 rows=seo_directory.aggregate_rows(["directory",*key],base)
@@ -108,7 +113,11 @@ class DirectoryV64(unittest.TestCase):
 
     def test_k09_answers_and_discovery_are_source_gated(self):
         from app import locale_routes,locale_content
-        base=seo_routes.base_catalog()
+        # The fixture STATIC contains only index.html, not the real research JSON.
+        seo_routes.base_catalog.cache_clear()
+        with patch.object(seo_routes,"STATIC",self.real_static):
+            base=seo_routes.base_catalog()
+        self.addCleanup(seo_routes.base_catalog.cache_clear)
         for key in seo_directory.AGGREGATES:
             parts=["directory",*key]
             path="/"+"/".join(parts)
