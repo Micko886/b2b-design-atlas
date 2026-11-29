@@ -56,6 +56,15 @@ CMS_READY = False
 CACHE_LOCK = threading.Lock()
 CACHE = {"until":0.0, "items":{}}
 SCHEMA = [
+    """CREATE TABLE IF NOT EXISTS atlas_keyword_import_batches(
+        id TEXT PRIMARY KEY, digest TEXT NOT NULL UNIQUE,
+        rows_json TEXT NOT NULL, row_count INTEGER NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('pending','reviewed','rejected')),
+        created_by TEXT NOT NULL, created_at TEXT NOT NULL,
+        reviewed_by TEXT, reviewed_at TEXT, review_note TEXT
+    )""",
+    """CREATE INDEX IF NOT EXISTS atlas_keyword_import_batches_created
+       ON atlas_keyword_import_batches(created_at DESC,id DESC)""",
     """CREATE TABLE IF NOT EXISTS atlas_cms_entries (
         kind TEXT NOT NULL CHECK(kind IN ('site','module','pattern','article')),
         slug TEXT NOT NULL,
@@ -718,6 +727,13 @@ def public_catalog_response(payload,if_none_match=""):
     return response
 
 
+class KeywordImportData(BaseModel):
+    csv: str = Field(max_length=256000)
+
+class KeywordReviewData(BaseModel):
+    status: Literal["reviewed","rejected"]
+    note: str = Field(max_length=500)
+
 def register_cms_routes(app: FastAPI):
     @app.middleware("http")
     async def published_catalog_overlay(request:Request,call_next):
@@ -733,6 +749,57 @@ def register_cms_routes(app: FastAPI):
             return public_catalog_response(public_payload(routes[path]),
                                            request.headers.get("if-none-match",""))
         return await call_next(request)
+
+    @app.get("/api/admin/seo/keyword-imports",include_in_schema=False)
+    def keyword_import_history(request:Request):
+        require_admin(request);ensure_cms()
+        with user_auth.db() as db:
+            items=db.all("SELECT id,row_count,status,created_at,reviewed_at,review_note FROM atlas_keyword_import_batches ORDER BY created_at DESC,id DESC LIMIT 30")
+        return JSONResponse({"items":items},headers={"Cache-Control":"private, no-store"})
+
+    @app.get("/api/admin/seo/keyword-imports/{batch_id}",include_in_schema=False)
+    def keyword_import_detail(batch_id:str,request:Request):
+        require_admin(request);ensure_cms()
+        with user_auth.db() as db:
+            row=db.one("SELECT id,row_count,status,created_at,reviewed_at,review_note,rows_json FROM atlas_keyword_import_batches WHERE id=?",(batch_id,))
+        if not row:user_auth.error(404,"导入批次不存在。")
+        row["items"]=json.loads(row.pop("rows_json"))
+        return JSONResponse(row,headers={"Cache-Control":"private, no-store"})
+
+    @app.post("/api/admin/seo/keyword-imports/validate",include_in_schema=False)
+    def keyword_import_validate(data:KeywordImportData,request:Request):
+        require_admin(request,mutate=True)
+        from app import keyword_imports
+        try:rows=keyword_imports.parse_import(data.csv)
+        except ValueError as e:user_auth.error(422,str(e))
+        return {"row_count":len(rows),"items":rows[:5],"status":"validation_only","digest":keyword_imports.digest(rows)}
+
+    @app.post("/api/admin/seo/keyword-imports",include_in_schema=False,status_code=201)
+    def keyword_import_save(data:KeywordImportData,request:Request):
+        session=require_admin(request,mutate=True)
+        from app import keyword_imports
+        try:rows=keyword_imports.parse_import(data.csv)
+        except ValueError as e:user_auth.error(422,str(e))
+        ensure_cms()
+        digest=keyword_imports.digest(rows);ident=str(uuid.uuid4())
+        with user_auth.db() as db:
+            result=db.execute("""INSERT INTO atlas_keyword_import_batches
+              (id,digest,rows_json,row_count,status,created_by,created_at)
+              VALUES(?,?,?,?,'pending',?,?) ON CONFLICT(digest) DO NOTHING""",
+              (ident,digest,json.dumps(rows,ensure_ascii=False),len(rows),session["user_id"],utc_now()))
+            if result.rowcount!=1:user_auth.error(409,"相同数据批次已登记，请查看历史记录。")
+        return {"id":ident,"row_count":len(rows),"status":"pending"}
+
+    @app.post("/api/admin/seo/keyword-imports/{batch_id}/review",include_in_schema=False)
+    def keyword_import_review(batch_id:str,data:KeywordReviewData,request:Request):
+        session=require_admin(request,mutate=True,permission="review");ensure_cms()
+        note=data.note.strip()
+        if len(note)<5:user_auth.error(422,"请填写至少 5 字的审核说明。")
+        with user_auth.db() as db:
+            result=db.execute("""UPDATE atlas_keyword_import_batches SET status=?,reviewed_by=?,reviewed_at=?,review_note=?
+                WHERE id=? AND status='pending'""",(data.status,session["user_id"],utc_now(),note,batch_id))
+            if result.rowcount!=1:user_auth.error(409,"批次不存在或已审核。")
+        return {"id":batch_id,"status":data.status}
 
     @app.get("/api/admin/seo/keywords",include_in_schema=False)
     def research_keywords(request:Request,q:str="",language:str="all",level:str="all",
