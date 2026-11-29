@@ -1,0 +1,1064 @@
+{
+  "candidates": 2023,
+  "observations": 6,
+  "candidate_matches": 5,
+  "market_matches": 3,
+  "direct_provider_verified": 0,
+  "sample_queries": 7,
+  "first_batch": [
+    {
+      "keyword": "B2B UX design patterns",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/patterns"
+    },
+    {
+      "keyword": "B2B website design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/websites"
+    },
+    {
+      "keyword": "B2B website design inspiration",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/"
+    },
+    {
+      "keyword": "B2B website design research",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/insights"
+    },
+    {
+      "keyword": "industrial automation website design",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/topics/automation"
+    },
+    {
+      "keyword": "manufacturing website design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/topics/manufacturing"
+    },
+    {
+      "keyword": "robotics website design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/topics/robotics"
+    },
+    {
+      "keyword": "website section design inspiration",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/sections"
+    },
+    {
+      "keyword": "B2B UX设计模式",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/zh/patterns"
+    },
+    {
+      "keyword": "B2B网站设计案例",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/zh/websites"
+    },
+    {
+      "keyword": "B2B网站设计灵感",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/zh/"
+    },
+    {
+      "keyword": "B2B网站设计研究",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/zh/insights"
+    },
+    {
+      "keyword": "制造业网站设计案例",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/zh/topics/manufacturing"
+    },
+    {
+      "keyword": "工业自动化网站设计",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/zh/topics/automation"
+    },
+    {
+      "keyword": "机器人网站设计案例",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/zh/topics/robotics"
+    },
+    {
+      "keyword": "网页模块设计灵感",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": "/zh/sections"
+    },
+    {
+      "keyword": "B2B web design gallery",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "secondary",
+      "target_url": "/"
+    },
+    {
+      "keyword": "industrial website design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": ""
+    },
+    {
+      "keyword": "industrial website design inspiration",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "core",
+      "target_url": ""
+    },
+    {
+      "keyword": "B2B网站设计",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "secondary",
+      "target_url": "/zh/websites"
+    },
+    {
+      "keyword": "B2B网站设计库",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "secondary",
+      "target_url": "/zh/"
+    },
+    {
+      "keyword": "工业网站设计案例",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": ""
+    },
+    {
+      "keyword": "工业网站设计灵感",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P0",
+      "level": "core",
+      "target_url": ""
+    },
+    {
+      "keyword": "B2B 3D product visualization best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "B2B 3D product visualization design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "B2B download center best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-technical-download-center"
+    },
+    {
+      "keyword": "B2B download center design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-technical-download-center"
+    },
+    {
+      "keyword": "B2B hero section best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/b2b-homepage-value-proposition"
+    },
+    {
+      "keyword": "B2B hero section design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/b2b-homepage-value-proposition"
+    },
+    {
+      "keyword": "B2B pricing page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-quote-price-transparency"
+    },
+    {
+      "keyword": "B2B pricing page design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-quote-price-transparency"
+    },
+    {
+      "keyword": "B2B product comparison page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-product-model-comparison"
+    },
+    {
+      "keyword": "B2B product comparison page design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-product-model-comparison"
+    },
+    {
+      "keyword": "B2B product page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "B2B product page design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "B2B product photography best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "B2B product photography design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "B2B product specification page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "B2B product specification page design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "B2B RFQ form best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-rfq-journey"
+    },
+    {
+      "keyword": "B2B RFQ form design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-rfq-journey"
+    },
+    {
+      "keyword": "B2B trust signals best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/b2b-trust-signals"
+    },
+    {
+      "keyword": "B2B trust signals design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/b2b-trust-signals"
+    },
+    {
+      "keyword": "B2B web design",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "B2B web design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/websites"
+    },
+    {
+      "keyword": "B2B website navigation best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/product-navigation-families"
+    },
+    {
+      "keyword": "B2B website navigation design guide",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/product-navigation-families"
+    },
+    {
+      "keyword": "best B2B websites",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "best Industrial Automation websites",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "best Manufacturing websites",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "best Robotics websites",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "Industrial 3D product visualization best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "Industrial Automation web design",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "Industrial Automation web design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/topics/automation"
+    },
+    {
+      "keyword": "Industrial Automation website design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": "/topics/automation"
+    },
+    {
+      "keyword": "Industrial download center best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-technical-download-center"
+    },
+    {
+      "keyword": "Industrial hero section best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/b2b-homepage-value-proposition"
+    },
+    {
+      "keyword": "Industrial product comparison page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-product-model-comparison"
+    },
+    {
+      "keyword": "Industrial product page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "Industrial product photography best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "Industrial product specification page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "Industrial RFQ form best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-rfq-journey"
+    },
+    {
+      "keyword": "Industrial trust signals best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/b2b-trust-signals"
+    },
+    {
+      "keyword": "Industrial website navigation best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/product-navigation-families"
+    },
+    {
+      "keyword": "Manufacturing 3D product visualization best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "Manufacturing download center best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-technical-download-center"
+    },
+    {
+      "keyword": "Manufacturing hero section best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/b2b-homepage-value-proposition"
+    },
+    {
+      "keyword": "Manufacturing pricing page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-quote-price-transparency"
+    },
+    {
+      "keyword": "Manufacturing product comparison page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-product-model-comparison"
+    },
+    {
+      "keyword": "Manufacturing product page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "Manufacturing product photography best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "Manufacturing product specification page best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "Manufacturing RFQ form best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/industrial-rfq-journey"
+    },
+    {
+      "keyword": "Manufacturing trust signals best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/b2b-trust-signals"
+    },
+    {
+      "keyword": "Manufacturing web design",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "Manufacturing web design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/topics/manufacturing"
+    },
+    {
+      "keyword": "Manufacturing website navigation best practices",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/insights/product-navigation-families"
+    },
+    {
+      "keyword": "Robotics web design",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "Robotics web design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/topics/robotics"
+    },
+    {
+      "keyword": "Robotics website design",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "B2B产品3D展示最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "B2B产品参数页最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "B2B产品对比页最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/industrial-product-model-comparison"
+    },
+    {
+      "keyword": "B2B产品摄影最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/industrial-photography-and-3d"
+    },
+    {
+      "keyword": "B2B产品详情页最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/technical-spec-content-architecture"
+    },
+    {
+      "keyword": "B2B价格页面最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/industrial-quote-price-transparency"
+    },
+    {
+      "keyword": "B2B信任背书最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/b2b-trust-signals"
+    },
+    {
+      "keyword": "B2B网站导航最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/product-navigation-families"
+    },
+    {
+      "keyword": "B2B网页设计",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "B2B网页设计案例",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/websites"
+    },
+    {
+      "keyword": "B2B询价表单最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/industrial-rfq-journey"
+    },
+    {
+      "keyword": "B2B资料下载中心最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/industrial-technical-download-center"
+    },
+    {
+      "keyword": "B2B首屏最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/b2b-homepage-value-proposition"
+    },
+    {
+      "keyword": "企业官网设计灵感",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "优秀B2B网站",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "优秀制造业网站",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "优秀国外网站设计案例",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "优秀工业自动化网站",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "优秀机器人网站",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": ""
+    },
+    {
+      "keyword": "制造业产品3D展示最佳实践",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P1",
+      "level": "long_tail",
+      "target_url": "/zh/insights/industrial-photography-and-3d"
+    }
+  ],
+  "remaining_without_matching_public_reference": 2020,
+  "metrics": [
+    {
+      "keyword": "b2b website design",
+      "market": "US",
+      "provider": "DataForSEO (quoted by FactoryJet)",
+      "period": "2026-08",
+      "volume": 480,
+      "kd": 1,
+      "cpc": null,
+      "currency": null,
+      "paid_competition_pct": null,
+      "url": "https://factoryjet.com/services/b2b-website-design",
+      "note": "Publisher-reported values, not direct API verification.",
+      "language": "en",
+      "engine": "Google",
+      "retrieved": "2026-11-29",
+      "evidence_type": "public_secondary",
+      "trend_12m": null,
+      "candidate_match": true,
+      "market_match": true,
+      "confidence": "reference_only",
+      "target_url": "/websites"
+    },
+    {
+      "keyword": "manufacturing website design",
+      "market": "US",
+      "provider": "Google Ads (quoted by Sitecostly)",
+      "period": "2026-10",
+      "volume": 390,
+      "kd": null,
+      "cpc": null,
+      "currency": null,
+      "paid_competition_pct": null,
+      "url": "https://sitecostly.com/web-design-for-manufacturing",
+      "note": "Google groups close variants; no organic KD reported.",
+      "language": "en",
+      "engine": "Google",
+      "retrieved": "2026-11-29",
+      "evidence_type": "public_secondary",
+      "trend_12m": null,
+      "candidate_match": true,
+      "market_match": true,
+      "confidence": "reference_only",
+      "target_url": null
+    },
+    {
+      "keyword": "website design inspiration",
+      "market": "US",
+      "provider": "SEOJuice",
+      "period": null,
+      "volume": 1600,
+      "kd": null,
+      "cpc": 5.02,
+      "currency": "USD",
+      "paid_competition_pct": 32,
+      "url": "https://seojuice.com/keyword-research/digital-marketing/Content-Marketing/US/",
+      "note": "Published KD -1 treated as missing; data measurement date not disclosed.",
+      "language": "en",
+      "engine": "Google",
+      "retrieved": "2026-11-29",
+      "evidence_type": "public_secondary",
+      "trend_12m": null,
+      "candidate_match": true,
+      "market_match": true,
+      "confidence": "reference_only",
+      "target_url": null
+    },
+    {
+      "keyword": "website design samples",
+      "market": "US",
+      "provider": "SEOJuice",
+      "period": null,
+      "volume": 1300,
+      "kd": 66,
+      "cpc": 4.32,
+      "currency": "USD",
+      "paid_competition_pct": 25,
+      "url": "https://seojuice.com/keyword-research/digital-marketing/Content-Marketing/US/",
+      "note": "Related research term; not automatically merged into candidate matrix.",
+      "language": "en",
+      "engine": "Google",
+      "retrieved": "2026-11-29",
+      "evidence_type": "public_secondary",
+      "trend_12m": null,
+      "candidate_match": false,
+      "market_match": false,
+      "confidence": "reference_only",
+      "target_url": null
+    },
+    {
+      "keyword": "web design inspiration",
+      "market": "GLOBAL_UNCONFIRMED",
+      "provider": "SEO PowerSuite",
+      "period": "2024",
+      "volume": 1380,
+      "kd": 54.3,
+      "cpc": 5.35,
+      "currency": "USD",
+      "paid_competition_pct": null,
+      "url": "https://www.link-assistant.com/news/web-design-keywords.html",
+      "note": "Historical report; market not confirmed for this row. Never merge into US metrics.",
+      "language": "en",
+      "engine": "Google",
+      "retrieved": "2026-11-29",
+      "evidence_type": "public_secondary",
+      "trend_12m": null,
+      "candidate_match": true,
+      "market_match": false,
+      "confidence": "reference_only",
+      "target_url": null
+    },
+    {
+      "keyword": "landing page inspiration",
+      "market": "UNSPECIFIED",
+      "provider": "Probedex",
+      "period": "2026-10",
+      "volume": 4270,
+      "kd": null,
+      "cpc": 2.69,
+      "currency": "USD",
+      "paid_competition_pct": null,
+      "url": "https://probedex.ai/domain/lapa.ninja",
+      "note": "Competitor report, search geography not established; not a US observation.",
+      "language": "en",
+      "engine": "Google",
+      "retrieved": "2026-11-29",
+      "evidence_type": "public_secondary",
+      "trend_12m": null,
+      "candidate_match": true,
+      "market_match": false,
+      "confidence": "reference_only",
+      "target_url": null
+    }
+  ],
+  "samples": [
+    {
+      "keyword": "B2B website design examples",
+      "intent": "examples",
+      "decision": "prioritize_review",
+      "target": "/websites",
+      "urls": [
+        "https://bootstrapcreative.com/examples/",
+        "https://mobbin.com/explore/sites/categories/b2b-websites",
+        "https://www.sitebuilderreport.com/inspiration/b2b-websites"
+      ],
+      "note": "Galleries and editorial roundups; real captures and analysis are differentiators.",
+      "language": "en",
+      "retrieved": "2026-11-29",
+      "sample_type": "public_web_results_non_ranked",
+      "market": "UNSPECIFIED",
+      "candidate_match": true
+    },
+    {
+      "keyword": "B2B website design inspiration",
+      "intent": "inspiration",
+      "decision": "prioritize_review",
+      "target": "/",
+      "urls": [
+        "https://bootstrapcreative.com/example_categories/b2b-website/",
+        "https://mobbin.com/explore/sites/categories/b2b-websites"
+      ],
+      "note": "Overlaps examples intent; review query overlap before distinguishing homepage and gallery.",
+      "language": "en",
+      "retrieved": "2026-11-29",
+      "sample_type": "public_web_results_non_ranked",
+      "market": "UNSPECIFIED",
+      "candidate_match": true
+    },
+    {
+      "keyword": "industrial website design inspiration",
+      "intent": "inspiration",
+      "decision": "content_gap_review",
+      "target": null,
+      "urls": [
+        "https://www.webdesign-inspiration.com/web-designs/industry/industrial",
+        "https://bootstrapcreative.com/example_categories/industrial/",
+        "https://createtoday.io/examples?category=industrial"
+      ],
+      "note": "Dedicated industrial galleries exist; do not create a route until content coverage is checked.",
+      "language": "en",
+      "retrieved": "2026-11-29",
+      "sample_type": "public_web_results_non_ranked",
+      "market": "UNSPECIFIED",
+      "candidate_match": true
+    },
+    {
+      "keyword": "manufacturing website design examples",
+      "intent": "examples",
+      "decision": "prioritize_review",
+      "target": "/topics/manufacturing",
+      "urls": [
+        "https://bootstrapcreative.com/example_categories/manufacturing-website/",
+        "https://rudo.co.uk/insights/articles/manufacturing-website-examples/",
+        "https://www.dbswebsite.com/blog/manufacturing-web-design-examples/"
+      ],
+      "note": "Roundups and agency portfolios; existing topic needs enough visual examples.",
+      "language": "en",
+      "retrieved": "2026-11-29",
+      "sample_type": "public_web_results_non_ranked",
+      "market": "UNSPECIFIED",
+      "candidate_match": true
+    },
+    {
+      "keyword": "robotics website design examples",
+      "intent": "examples",
+      "decision": "prioritize_review",
+      "target": "/topics/robotics",
+      "urls": [
+        "https://jeppesen.dev/tools/website-examples/robotics-deeptech/",
+        "https://webflow.com/made-in-webflow/robotics",
+        "https://dribbble.com/search/robotics-website-design"
+      ],
+      "note": "Curated examples and design concepts; distinguish actual live sites from concepts.",
+      "language": "en",
+      "retrieved": "2026-11-29",
+      "sample_type": "public_web_results_non_ranked",
+      "market": "UNSPECIFIED",
+      "candidate_match": true
+    },
+    {
+      "keyword": "b2b hero section examples",
+      "intent": "examples",
+      "decision": "content_gap_review",
+      "target": null,
+      "urls": [
+        "https://dribbble.com/search/b2b-hero-section",
+        "https://www.webanatomy.ai/best-landing-pages/b2b"
+      ],
+      "note": "Module intent, not necessarily exact phrase demand; validate source inventory before new page.",
+      "language": "en",
+      "retrieved": "2026-11-29",
+      "sample_type": "public_web_results_non_ranked",
+      "market": "UNSPECIFIED",
+      "candidate_match": true
+    },
+    {
+      "keyword": "b2b website design",
+      "intent": "mixed_service",
+      "decision": "secondary_only",
+      "target": "/websites",
+      "urls": [
+        "https://factoryjet.com/services/b2b-website-design",
+        "https://www.creativecorner.studio/industry/b2b-website-agency",
+        "https://figmatica.com/blog/b2b-website-examples"
+      ],
+      "note": "Service pages compete with editorial examples; avoid claiming agency services.",
+      "language": "en",
+      "retrieved": "2026-11-29",
+      "sample_type": "public_web_results_non_ranked",
+      "market": "UNSPECIFIED",
+      "candidate_match": true
+    }
+  ]
+}
