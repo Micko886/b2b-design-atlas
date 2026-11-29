@@ -575,8 +575,16 @@ def seo_schema(path,record,collection,canonical,image):
         return {**base,"@type":"AboutPage","name":record["title"],
                 "url":canonical,"description":record["description"],"inLanguage":"zh-CN"}
     if record.get("kind")=="directory":
-        return {**base,"@type":"CollectionPage","name":record["title"],
+        data={**base,"@type":"CollectionPage","name":record["title"],
                 "url":canonical,"description":record["description"],"inLanguage":"zh-CN"}
+        if record.get("aggregate"):
+            from app import seo_directory
+            info=seo_directory.AGGREGATES[tuple(parts[1:])]
+            rows=seo_directory.aggregate_rows(parts,collection)
+            data["inLanguage"]="en" if record.get("language")=="en" else "zh-CN"
+            data["keywords"]=record["keywords"]
+            data["mainEntity"]={"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i,"name":item.get("name" if info["route"]=="websites" else "title") or slug,"url":ORIGIN+"/"+info["route"]+"/"+slug} for i,(slug,item,_image) in enumerate(rows,1)]}
+        return data
     if not parts or len(parts)==1:
         item={"@type":"WebSite" if not parts else "CollectionPage",
               "name":"B2B Atlas" if not parts else record["title"],
