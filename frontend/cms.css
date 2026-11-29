@@ -1578,3 +1578,13 @@ body.cms-editor-active .cms-edit-quick-actions{display:flex;align-items:center;g
 .cms-keyword-evidence a{color:var(--blue)}
 .cms-keyword-dialog .cms-dialog-actions{flex-wrap:wrap;gap:8px}
 @media(max-width:600px){.cms-keyword-body{padding:12px}.cms-keyword-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-keyword-filters input,.cms-keyword-filters select,.cms-keyword-dialog button{min-height:44px}.cms-keyword-dialog{max-height:94dvh}}
+
+
+/* K12 compact research import controls */
+#cms-keyword-import-panel{border:1px solid var(--line);border-radius:10px;padding:12px}
+#cms-keyword-import-panel summary{cursor:pointer;font-weight:700}
+.cms-keyword-import{display:grid;gap:10px;padding-top:10px}
+.cms-keyword-import label{display:grid;gap:6px;color:var(--muted-strong);font-size:12px}
+.cms-keyword-import textarea,.cms-keyword-import input[type=file]{width:100%;max-width:100%;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2);color:var(--ink);padding:10px}
+#cms-keyword-history,#cms-keyword-preview,#cms-keyword-batch-detail{display:grid;gap:8px;max-height:320px;overflow:auto;overflow-wrap:anywhere}
+#cms-keyword-import-editor[hidden]{display:none}
