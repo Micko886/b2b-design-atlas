@@ -1,4 +1,4 @@
-name: Public module translation inventory
+name: Read-only bilingual live acceptance
 on:
   pull_request:
     types: [opened, synchronize]
@@ -7,29 +7,78 @@ on:
 permissions:
   contents: read
 jobs:
-  inventory:
+  acceptance:
     if: github.head_ref == 'editorial/locale-inventory-v110'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Extract and reproduce immutable module catalog
+      - name: Verify live bilingual HTTP documents, indexes and anonymous access
         run: |
-          python -m pip install 'Pillow>=11,<13'
           python - <<'PY'
-          import tarfile,tempfile,os,subprocess,json,shutil
-          from pathlib import Path
-          with tempfile.TemporaryDirectory() as directory:
-              with tarfile.open("atlas-source-v23.tar.gz") as tar:
-                  tar.extractall(directory,filter="data")
-              root=Path(directory)
-              shutil.copytree(Path('screenshots'),root/'screenshots',dirs_exist_ok=True)
-              # The archived catalog is built exactly as in the production Dockerfile.
-              subprocess.run(["python",str(root/"create_module_catalog.py")],cwd=root,check=True)
-              rows=json.loads((root/"app/module_catalog.json").read_text())
-              for row in rows:
-                  print("ATLAS_PUBLIC_MODULE "+json.dumps({k:row[k] for k in ("id","site_id","title","summary","lesson") if k in row},ensure_ascii=False))
-              print("ATLAS_PUBLIC_MODULE_COUNT "+str(len(rows)))
+          import json,re,xml.etree.ElementTree as ET
+          from urllib.request import Request,urlopen
+          from urllib.error import HTTPError
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.parse import urlsplit
+          origin="https://b2b-design-atlas-preview.onrender.com"
+          checks=[]
+          def check(ok,desc):
+              checks.append(bool(ok))
+              print(("PASS " if ok else "FAIL ")+desc,flush=True)
+          def get(path):
+              req=Request(origin+path,headers={"User-Agent":"Atlas-ReadOnly-Localization-Acceptance/1.0","Cache-Control":"no-cache"})
+              try:
+                  with urlopen(req,timeout=20) as r:
+                      return r.status,r.headers,r.read(2_000_000).decode("utf-8","replace")
+              except HTTPError as e:
+                  return e.code,e.headers,e.read(10000).decode("utf-8","replace")
+          status,head,body=get("/api/atlas-build")
+          check(status==200 and json.loads(body).get("commit")=="b80abb4e2496918db90dd55db4b6f78f859700be","live commit fingerprint")
+          ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
+          s,h,b=get("/sitemap-zh.xml")
+          urls={x.text for x in ET.fromstring(b).findall("s:url/s:loc",ns)}
+          check(s==200,"Chinese sitemap returns 200")
+          for route,expected in (("websites",88),("sections",179),("patterns",22),("insights",16)):
+              count=sum(urlsplit(u).path.startswith("/zh/"+route+"/") for u in urls)
+              check(count==expected,route+" Chinese indexed detail count "+str(count))
+          s,h,b=get("/sitemap.xml")
+          enurls={x.text for x in ET.fromstring(b).findall("s:url/s:loc",ns)}
+          check(all(origin+urlsplit(u).path[3:] in enurls for u in urls),"every Chinese sitemap URL has English counterpart")
+          paths=["/","/websites","/sections","/patterns","/insights","/topics","/topics/manufacturing","/topics/robotics","/topics/automation","/directory","/directory/websites/1","/directory/sections/2","/methodology","/websites/vast","/sections/fictiv-process-stages","/patterns/object-first-hero","/insights/industrial-rfq-journey"]
+          def inspect(path):
+              result=[]
+              for prefix,lang in (("","en"),("/zh","zh-CN")):
+                  target=prefix+path
+                  s,h,b=get(target)
+                  canonical=origin+target
+                  schemas=re.findall(r'<script id="atlas-seo-schema" type="application/ld\+json">(.*?)</script>',b,re.S)
+                  valid_schema=bool(schemas)
+                  if valid_schema:
+                      try:json.loads(schemas[0])
+                      except ValueError:valid_schema=False
+                  ok=(s==200 and h.get("Content-Language")==lang and "index, follow"==h.get("X-Robots-Tag") and '<link rel="canonical" href="'+canonical+'"' in b and 'hreflang="en" href="'+origin+path+'"' in b and 'hreflang="zh-CN" href="'+origin+"/zh"+path+'"' in b and valid_schema)
+                  result.append((ok,target+" "+str(s)+" "+str(h.get("Content-Language"))+" canonical/alternates/schema"))
+              return result
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              for batch in pool.map(inspect,paths):
+                  for ok,desc in batch:check(ok,desc)
+          for locale,prefix in (("en",""),("zh","/zh")):
+              s,h,b=get("/feed-"+locale+".xml")
+              items=ET.fromstring(b).findall("./channel/item")
+              check(s==200 and len(items)==16 and all(x.findtext("link").startswith(origin+prefix+"/insights/") for x in items),locale+" RSS: 16 published articles")
+              s,h,b=get("/llms-"+locale+".txt")
+              check(s==200 and all(origin+prefix+"/"+route+"/" in b for route in ("websites","sections","patterns","insights")),locale+" AI index references four collections")
+              for path in ("/account","/login","/register","/board","/collections"):
+                  s,h,b=get(prefix+path)
+                  check(s==200 and h.get("X-Robots-Tag")=="noindex" and h.get("Content-Language")==("en" if locale=="en" else "zh-CN"),prefix+path+" public shell noindex")
+          s,h,b=get("/api/auth/me")
+          check(s==200 and json.loads(b).get("authenticated") is False,"anonymous session remains unauthenticated")
+          for path in ("/api/admin/overview","/api/me/library"):
+              s,h,b=get(path)
+              check(s==401,path+" denies anonymous data access")
+          for path in ("/zh/not-a-real-page","/zh/admin"):
+              s,h,b=get(path)
+              check(s==404,path+" not a localized admin or public page")
+          print("ATLAS_ACCEPTANCE "+json.dumps({"passed":sum(checks),"total":len(checks),"sitemap_zh":len(urls),"sitemap_en":len(enurls)}),flush=True)
+          if not all(checks):raise SystemExit(1)
           PY
