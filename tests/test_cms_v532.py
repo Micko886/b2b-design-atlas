@@ -10,7 +10,15 @@ from pydantic import ValidationError
 from app import cms_routes
 from test_cms_v514 import DB
 
-PNG=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMBAeKf3UYAAAAASUVORK5CYII=")
+from io import BytesIO
+from PIL import Image
+
+def make_png(width=1,height=1):
+    output=BytesIO()
+    Image.new("RGB",(width,height),"white").save(output,format="PNG")
+    return output.getvalue()
+
+PNG=make_png()
 
 
 class MediaWorkBenchV532(unittest.TestCase):
@@ -50,6 +58,21 @@ class MediaWorkBenchV532(unittest.TestCase):
             VALUES(?,?,?,?,?,?,?,?,?,?)""",
             (kind,slug,json.dumps(payload),json.dumps(payload) if published else None,
              "published" if published else "draft",1,self.uid,self.uid,"2026-11-26","2026-11-26"))
+
+    def test_decoded_image_quality_and_corruption(self):
+        small=self.upload("small.png")
+        self.assertEqual(small["quality"],{"width":1,"height":1,"warnings":["low_pixels"]})
+        full=make_png(1200,700)
+        self.assertEqual(cms_routes.inspect_upload_image(full,"image/png"),
+                         {"width":1200,"height":700,"warnings":[]})
+        for broken in (PNG[:20],PNG[:-12],b"\x89PNG\r\n\x1a\n"+b"invalid"):
+            with self.subTest(broken=broken):
+                with self.assertRaises(HTTPException) as ctx:
+                    self.call("POST","/api/admin/media",
+                              cms_routes.MediaUpload(name="broken.png",mime="image/png",
+                                 content=base64.b64encode(broken).decode()),object())
+                self.assertEqual(ctx.exception.status_code,422)
+        self.assertEqual(self.listing()["total"],1)
 
     def test_search_and_paginate_across_all_stored_images(self):
         ids=[self.upload("concept-"+str(i)+".png")["id"] for i in range(161)]
