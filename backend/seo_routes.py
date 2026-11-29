@@ -336,7 +336,7 @@ def citing_articles(collection,kind,slug,limit=6):
     return result[:limit]
 
 
-def public_prerender(path, record, collection):
+def public_prerender(path, record, collection,language=None):
     """Serve meaningful, escaped body text without relying on JavaScript execution.
 
     Hydrated SPA replaces this content when ready. Only the published catalog
@@ -362,13 +362,15 @@ def public_prerender(path, record, collection):
             entries=list(collection[key].items())[:12]
             groups.append('<section><h2><a href="/'+route+'">'+safe(label,120)+'</a></h2><ul>'
                           +''.join(_record_link(route,slug,item) for slug,item in entries)+'</ul></section>')
-        return '<div class="shell listing seo-prerender"><h1>'+safe(record["title"],180)+'</h1>'+_paragraph(record["description"])+nav+''.join(groups)+'</div>'
+        from app import seo_directory
+        return '<div class="shell listing seo-prerender"><h1>'+safe(record["title"],180)+'</h1>'+_paragraph(record["description"])+nav+seo_directory.aggregate_backlinks(path,collection,language or "zh")+''.join(groups)+'</div>'
     kind=parts[0]
     if kind not in sections:return ""
     entries=collection[sections[kind]]
     if len(parts)==1:
+        from app import seo_directory
         return ('<div class="shell listing seo-prerender"><h1>'+safe(record["title"],180)+'</h1>'
-                +_paragraph(record["description"])+nav+'<p><a href="/directory">查看完整公开资源目录</a></p><ul>'
+                +_paragraph(record["description"])+nav+seo_directory.aggregate_backlinks(path,collection,language or "zh")+'<p><a href="/directory">查看完整公开资源目录</a></p><ul>'
                 +''.join(_record_link(kind,slug,item) for slug,item in list(entries.items())[:100])
                 +'</ul></div>')
     if len(parts)!=2:return ""
@@ -694,7 +696,7 @@ def seo_document(full_path,collection_override=None,language=None):
         link_data=json.dumps(seo_directory.aggregate_link_map(collection),ensure_ascii=False).replace("<","\\u003c").replace("&","\\u0026")
         extras+='<script id="atlas-collection-links" type="application/json">'+link_data+'</script>'
     template=template.replace("</head>",extras+"</head>",1)
-    prerender=public_prerender(clean,record,collection)
+    prerender=public_prerender(clean,record,collection,language)
     if prerender:
         if standalone_en:prerender=seo_standalone_locale.body_en(prerender)
         template=template.replace('<div class="shell loading">正在加载设计资源…</div>',prerender,1)
