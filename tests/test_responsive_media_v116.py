@@ -34,10 +34,19 @@ class ResponsiveMediaTests(unittest.TestCase):
         self.assertGreater(total,100)
     def test_client_uses_exact_source_manifest_and_retains_full_size_detail(self):
         js=(BASE/"static/assets/app.js").read_text()
-        self.assertIn("state.responsiveMedia[original]",js)
+        self.assertIn("state.responsiveMedia[url]",js)
         self.assertIn("responsiveAttrs(entityImage(x)",js)
         self.assertIn("data-original-src",js)
         self.assertIn("image.dataset.originalRetried",js)
         self.assertIn('id="detail-image" src="${img(data[0].url)}"',js)
         self.assertIn("locale.sync()",js)
+    def test_gallery_keeps_original_and_resets_missing_state_on_switch(self):
+        js=(BASE/"static/assets/app.js").read_text()
+        css=(BASE/"static/assets/app.css").read_text()
+        for token in ("captureDimensions(url)","captureSizeLabel(url)","originalDimensions(data[0].url)","responsiveAttrs(x.url","hero.classList.remove('visual-load-failed')","image.src=x.url||'/assets/visual-placeholder.svg'","image.removeAttribute('width')"):
+            self.assertIn(token,js)
+        self.assertIn("if(!x||!x.url||",js)
+        self.assertIn("id=\"detail-image\" src=\"${img(data[0].url)}\"",js)
+        self.assertIn("grid-template-columns:repeat(auto-fill,minmax(88px,1fr))",css)
+        self.assertIn('button[data-action="compare-toggle"]',css)
 if __name__=="__main__":unittest.main()
