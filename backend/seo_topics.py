@@ -210,6 +210,8 @@ def prerender(path,record,collection):
     slug=record["topic"]
     info=TOPICS[slug]
     article=study(collection,slug)
+    from app import seo_directory
+    related_collections=seo_directory.aggregate_backlinks(path,collection,"en" if record.get("title")!=info["title"] else "zh")
     refs=_links(collection,article)
     grouped=[]
     for kind,(_key,_route,label) in REFERENCE_TYPES.items():
@@ -237,6 +239,7 @@ def prerender(path,record,collection):
             '</div></section>'
             +('<section><h2>研究结论与观察</h2><ul>'+takeaways+'</ul></section>' if takeaways else '')
             +''.join(grouped)
+            +related_collections
             +('<section><h2>其他行业专题</h2><ul class="topics-related">'+siblings+'</ul></section>' if siblings else '')
             +'<p class="topics-note">第三方产品能力和商业表现需以原始来源为准。'
             '<a href="/methodology">阅读研究方法与引用说明</a>。</p>'
