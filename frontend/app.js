@@ -242,7 +242,7 @@ function listView(type){
  const spotlight=!isSite&&!activeDiscoveryFilters(type).length&&state.modules.length
   ?state.modules.find(m=>m.category&&/Hero|首屏/i.test(m.category))||state.modules[0]:null;
  return `<div class="shell listing listing-v38 ${isSite?'listing-websites':'listing-sections'}" data-listing="${type}">
-  <div class="listing-header"><div><div class="eyebrow">${isSite?'WEBSITE DISCOVERY':'PAGE SECTION LIBRARY'}</div><h1>${isSite?'Websites':'Sections'}</h1><p>${isSite?'视觉优先的 B2B 网站灵感库。浏览真实案例，探索不同行业的设计语言。':'按设计任务发现真实网页中的高质量模块，研究页面细节和信息组织。'}</p></div><strong>${n} / CURATED REFERENCES</strong></div>
+  <div class="listing-header"><div><div class="eyebrow">${isSite?'WEBSITE DISCOVERY':'PAGE SECTION LIBRARY'}</div><h1>${en()?(isSite?'B2B Website Design Examples':'Website Section Design Inspiration'):(isSite?'B2B 网站设计案例':'网页模块设计灵感')}</h1><p>${isSite?'视觉优先的 B2B 网站灵感库。浏览真实案例，探索不同行业的设计语言。':'按设计任务发现真实网页中的高质量模块，研究页面细节和信息组织。'}</p></div><strong>${n} / CURATED REFERENCES</strong></div>
   <div class="listing-toolbar"><label class="search-input"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="${isSite?'搜索网站、行业、设计风格…':'搜索页面模块、应用场景或公司…'}" value="${h(state.q)}" aria-label="搜索资源"><kbd>/</kbd></label>
   ${selection(filterChoices,choice,isSite?'行业':'模块类型',tabField)}${selection(FILTER_STYLE,state.style,'风格','style')}${selection(FILTER_COLOR,state.color,'配色','color')}
   <div class="view-control"><button data-action="density" data-value="standard" class="${state.density==='standard'?'active':''}" title="自然瀑布流" aria-label="标准瀑布流">▦</button><button data-action="density" data-value="compact" class="${state.density==='compact'?'active':''}" title="紧凑瀑布流" aria-label="紧凑模式">▤</button></div></div>
@@ -270,7 +270,7 @@ function homeView(){
  return `<div class="home-v38">
   <section class="hero-area"><div class="shell hero-grid"><div class="hero-left">
     <span class="eyebrow">B2B VISUAL RESEARCH LIBRARY</span>
-    <h1>发现值得研究的<br><span>B2B 数字设计。</span></h1>
+    <h1>${en()?'B2B Website Design<br><span>Inspiration.</span>':'B2B 网站设计<br><span>灵感库。</span>'}</h1>
     <p>汇集工业、科技与企业产品的优秀网站、页面模块和设计方法。发现灵感，更深入地理解设计背后的逻辑。</p>
     <form id="home-search" class="hero-search"><span aria-hidden="true">⌕</span><input name="q" aria-label="搜索设计资源" placeholder="搜索网站、公司、页面模块或设计模式…"><button aria-label="搜索">搜索 ↗</button></form>
     <div class="hero-popular"><strong>热门探索</strong>${groups.slice(0,4).map(x=>`<a data-link="/websites?sector=${encodeURIComponent(x.sector)}" href="/websites?sector=${encodeURIComponent(x.sector)}">${h(x.label)}</a>`).join('')}<a data-link="/patterns" href="/patterns">询盘转化</a></div>
@@ -900,9 +900,9 @@ function notFound(){
  </div></div>`;
 }
 function refreshSeo(section,parts,isMissing){
- const labels={home:['B2B Atlas · B2B 视觉设计研究库','工业、科技与企业产品的网站、页面模块和设计模式研究库。'],websites:['Websites · B2B 网站灵感库','探索真实的工业、科技与企业官网，研究配色、布局与 B2B 转化设计。'],sections:['网页模块设计灵感 · B2B 页面案例','浏览真实 B2B 网站的首屏、产品展示、案例与信任模块，研究网页布局、信息层级和设计细节。'],patterns:['B2B UX 设计模式 · 真实案例研究','从真实工业与科技网站研究可复用的 UX 设计模式，包括产品导航、询价路径、技术证据和视觉叙事。'],insights:['B2B 网站设计研究 · 原创文章','阅读基于真实案例的 B2B 网站设计分析，研究工业产品页面、信息架构、视觉系统、信任证据与询价转化。']};
- if(en())Object.assign(labels,{home:['B2B Atlas · B2B Design Research Library','Explore real industrial, technology and enterprise websites, interface sections and design patterns.'],websites:['Websites · B2B Design References','Explore real B2B websites, visual styles and conversion design.'],sections:['Website Section Design Inspiration','Explore real B2B website sections, from hero and product presentations to case studies and trust signals. Study layout and information hierarchy.'],patterns:['B2B UX Design Patterns','Study reusable UX patterns from industrial and technology websites, including product navigation, quotation paths, technical evidence and visual storytelling.'],insights:['B2B Website Design Research','Read original B2B website design analysis based on real cases, covering industrial product pages, information architecture, visual systems and RFQ journeys.']});
- const pageKeywords=en()?{"sections":"website section design inspiration, B2B hero section examples, product presentation sections, trust signals","patterns":"B2B UX design patterns, product navigation, quotation paths, technical evidence","insights":"B2B website design research, industrial product pages, information architecture, RFQ journeys"}:{"sections":"网页模块设计灵感, B2B首屏案例, 产品展示模块, 信任背书","patterns":"B2B UX设计模式, 产品导航, 询价路径, 技术证据","insights":"B2B网站设计研究, 工业产品页面, 信息架构, 询价转化"};
+ const labels={home:['B2B Atlas · B2B 网站设计灵感库','发现真实工业、科技与企业网站设计灵感，浏览网站案例、页面模块、视觉风格和可复用的 UX 设计模式。'],websites:['B2B 网站设计案例','浏览真实 B2B 网站案例，按行业、视觉风格和布局寻找设计参考，研究工业产品展示与转化路径。'],sections:['网页模块设计灵感 · B2B 页面案例','浏览真实 B2B 网站的首屏、产品展示、案例与信任模块，研究网页布局、信息层级和设计细节。'],patterns:['B2B UX 设计模式 · 真实案例研究','从真实工业与科技网站研究可复用的 UX 设计模式，包括产品导航、询价路径、技术证据和视觉叙事。'],insights:['B2B 网站设计研究 · 原创文章','阅读基于真实案例的 B2B 网站设计分析，研究工业产品页面、信息架构、视觉系统、信任证据与询价转化。']};
+ if(en())Object.assign(labels,{home:['B2B Atlas · B2B Website Design Inspiration','Discover real B2B website design inspiration across industry and technology, with website examples, interface sections, visual styles and reusable UX patterns.'],websites:['B2B Website Design Examples','Browse real B2B website examples by industry, visual style and layout. Study industrial product presentation and conversion journeys.'],sections:['Website Section Design Inspiration','Explore real B2B website sections, from hero and product presentations to case studies and trust signals. Study layout and information hierarchy.'],patterns:['B2B UX Design Patterns','Study reusable UX patterns from industrial and technology websites, including product navigation, quotation paths, technical evidence and visual storytelling.'],insights:['B2B Website Design Research','Read original B2B website design analysis based on real cases, covering industrial product pages, information architecture, visual systems and RFQ journeys.']});
+ const pageKeywords=en()?{"home":"B2B website design inspiration, B2B design inspiration, enterprise website inspiration","websites":"B2B website design examples, B2B website examples, B2B website gallery","sections":"website section design inspiration, B2B interface sections, product presentation sections, trust signals","patterns":"B2B UX design patterns, product navigation, quotation paths, technical evidence","insights":"B2B website design research, industrial product pages, information architecture, RFQ journeys"}:{"home":"B2B网站设计灵感, 企业官网设计灵感, B2B设计参考","websites":"B2B网站设计案例, 企业官网案例, B2B网站案例库","sections":"网页模块设计灵感, B2B页面模块, 产品展示模块, 信任背书","patterns":"B2B UX设计模式, 产品导航, 询价路径, 技术证据","insights":"B2B网站设计研究, 工业产品页面, 信息架构, 询价转化"};
  const id=parts[1],item=section==='websites'&&id?site(id):section==='sections'&&id?moduleBy(id):section==='patterns'&&id?pattern(id):section==='insights'&&id?articleBy(id):null;
  const safeImage=value=>typeof value==='string'&&(/^\/api\/media\/[0-9a-f-]{36}$/.test(value)||/^\/screenshots\/(?:sites|modules)\/[a-z0-9][a-z0-9/_-]*\.(?:webp|png|jpe?g)$/i.test(value))?value:null;
  const fallbackImage='/assets/visual-placeholder.svg';
@@ -932,15 +932,15 @@ function refreshSeo(section,parts,isMissing){
  for(const [property,value] of og){
   let meta=document.querySelector('meta[property="'+property+'"]');if(!meta){meta=document.createElement('meta');meta.setAttribute('property',property);document.head.appendChild(meta)}meta.content=value;
  }
- let twitter=document.querySelector('meta[name="twitter:image"]');if(!twitter){twitter=document.createElement('meta');twitter.name='twitter:image';document.head.appendChild(twitter)}twitter.content=publicOrigin+image;
+ for(const [name,value] of [['twitter:title',document.title],['twitter:description',description],['twitter:image',publicOrigin+image],['twitter:image:alt',title]]){let meta=document.querySelector('meta[name="'+name+'"]');if(!meta){meta=document.createElement('meta');meta.name=name;document.head.appendChild(meta)}meta.content=value;}
  let schema=document.getElementById('atlas-seo-schema');if(schema)schema.remove();
  if(isPrivate||duplicate)return;
  const contentLanguage=id?(item?._content_locale==='zh'?'zh-CN':'en'):(en()?'en':'zh-CN');
  const data={'@context':'https://schema.org'},current=canonical.href;
- if(section==='home'){Object.assign(data,{'@type':'WebSite',name:'B2B Atlas',url:current,description,inLanguage:contentLanguage})}
+ if(section==='home'){Object.assign(data,{'@type':'WebSite',name:'B2B Atlas',url:current,description,inLanguage:contentLanguage});const configured=pageSeoOverrides.home?.seo_keywords;const keywords=typeof configured==='string'&&(!en()||!/[\u3400-\u9fff]/.test(configured))?configured:pageKeywords.home;if(keywords)data.keywords=keywords}
  else if(!id){Object.assign(data,{'@type':'CollectionPage',name:title,url:current,description,inLanguage:contentLanguage});const configured=pageSeoOverrides[section]?.seo_keywords;const keywords=typeof configured==='string'&&(!en()||!/[\u3400-\u9fff]/.test(configured))?configured:pageKeywords[section];if(keywords)data.keywords=keywords}
  else if(item){
-  const categories={websites:'Websites · B2B 网站灵感库',sections:'Sections · 页面模块参考',patterns:'Patterns · 设计模式研究',insights:'Insights · 资讯与研究'};
+  const categories={websites:'B2B 网站设计案例',sections:'Sections · 页面模块参考',patterns:'Patterns · 设计模式研究',insights:'Insights · 资讯与研究'};
   const breadcrumb={'@type':'BreadcrumbList',itemListElement:[
    {'@type':'ListItem',position:1,name:en()?'Home':'首页',item:publicOrigin+(!en()&&paired?'/zh/':'/')},
    {'@type':'ListItem',position:2,name:(en()?labels[section]?.[0]:categories[section])||section,item:publicOrigin+(!en()&&paired?'/zh':'')+'/'+section},
