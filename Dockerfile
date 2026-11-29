@@ -58,8 +58,10 @@ COPY scripts/install_reviewed_v95.py /srv/atlas/install_reviewed_v95.py
 COPY scripts/install_reviewed_v96.py /srv/atlas/install_reviewed_v96.py
 COPY reports/reviewed-captures-v96.json /srv/atlas/reports/reviewed-captures-v96.json
 COPY scripts/audit_media_v79.py /srv/atlas/audit_media_v79.py
+COPY scripts/build_responsive_media_v116.py /srv/atlas/build_responsive_media_v116.py
 RUN pip install --no-cache-dir -r requirements.txt 'psycopg[binary]>=3.2,<4' && mkdir -p /srv/atlas/data
 RUN python -m py_compile /srv/atlas/app/seo_topics.py /srv/atlas/curate_editorial_v76.py && python create_module_catalog.py && python install_reviewed_v95.py && python install_reviewed_v96.py && python build_palettes.py && python curate_editorial_v76.py && python install_site_translations_v110.py && python install_module_translations_v111.py && python audit_media_v79.py
+RUN python build_responsive_media_v116.py
 # Regression gate: prevent archived public resources from resurfacing in drafts.
 COPY scripts/guard_restore.py /srv/atlas/scripts/guard_restore.py
 COPY scripts/verify-preview-smoke.py /srv/atlas/scripts/verify-preview-smoke.py
@@ -113,6 +115,7 @@ COPY tests/test_source_remediation_v76.py /srv/atlas/tests/test_source_remediati
 COPY tests/test_retina_featured_v77.py /srv/atlas/tests/test_retina_featured_v77.py
 COPY tests/test_live_acceptance_v78.py /srv/atlas/tests/test_live_acceptance_v78.py
 COPY tests/test_media_quality_v79.py /srv/atlas/tests/test_media_quality_v79.py
+COPY tests/test_responsive_media_v116.py /srv/atlas/tests/test_responsive_media_v116.py
 COPY tests/test_external_source_audit_v80.py /srv/atlas/tests/test_external_source_audit_v80.py
 COPY tests/test_release_identity.py /srv/atlas/tests/test_release_identity.py
 COPY tests/test_auth_workflow_v544.py /srv/atlas/tests/test_auth_workflow_v544.py
@@ -166,6 +169,7 @@ RUN bash -n /srv/atlas/scripts/backup-postgres.sh /srv/atlas/scripts/verify-post
  && python -m unittest discover -s /srv/atlas/tests -p "test_retina_featured_v77.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_live_acceptance_v78.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_media_quality_v79.py" -v \
+ && python -m unittest discover -s /srv/atlas/tests -p "test_responsive_media_v116.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_external_source_audit_v80.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_release_identity.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_auth_workflow_v544.py" -v

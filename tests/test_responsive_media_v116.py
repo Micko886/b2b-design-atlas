@@ -1,0 +1,43 @@
+"""V116 native-sized, source-linked responsive previews."""
+import json,unittest,hashlib
+from pathlib import Path
+from PIL import Image
+BASE=Path(__file__).resolve().parents[1]
+class ResponsiveMediaTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest=json.loads((BASE/"static/assets/responsive-media-v116.json").read_text())
+        cls.audit=json.loads((BASE/"reports/media-quality-v79.json").read_text())
+    def test_manifest_only_contains_verified_present_originals(self):
+        expected={r["path"] for rows in self.audit["images"].values() for r in rows if r["status"]=="present"}
+        self.assertEqual(set(self.manifest),expected)
+        for row in self.manifest.values():
+            self.assertGreater(row["width"],0)
+            self.assertGreater(row["height"],0)
+    def test_all_variants_are_smaller_and_preserve_native_ratio(self):
+        total=0
+        for url,record in self.manifest.items():
+            source=BASE/url.lstrip("/")
+            digest=hashlib.sha256(source.read_bytes()).hexdigest()[:16]
+            for v in record["variants"]:
+                total+=1
+                with self.subTest(path=v["url"]):
+                    self.assertIn(digest,v["url"])
+                    self.assertLess(v["width"],record["width"])
+                    self.assertLess(v["bytes"],record["bytes"])
+                    self.assertLessEqual(abs(v["height"]-record["height"]*v["width"]/record["width"]),1)
+                    path=BASE/v["url"].lstrip("/")
+                    self.assertEqual(path.stat().st_size,v["bytes"])
+                    with Image.open(path) as im:
+                        self.assertEqual(im.size,(v["width"],v["height"]))
+                        self.assertEqual(im.format,"WEBP")
+        self.assertGreater(total,100)
+    def test_client_uses_exact_source_manifest_and_retains_full_size_detail(self):
+        js=(BASE/"static/assets/app.js").read_text()
+        self.assertIn("state.responsiveMedia[original]",js)
+        self.assertIn("responsiveAttrs(entityImage(x)",js)
+        self.assertIn("data-original-src",js)
+        self.assertIn("image.dataset.originalRetried",js)
+        self.assertIn('id="detail-image" src="${img(data[0].url)}"',js)
+        self.assertIn("locale.sync()",js)
+if __name__=="__main__":unittest.main()

@@ -1296,3 +1296,29 @@ body{color:var(--ink);background:#fff;font-family:Inter,"Noto Sans CJK SC",ui-sa
 
 /* V97 language navigation, compact on mobile. */
 .language-switch{display:inline-flex;align-items:center;flex-shrink:0;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}.language-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:700;color:inherit;text-decoration:none}.language-switch a[aria-current=true]{background:#234fe5;color:#fff}.language-switch a:focus-visible{outline:2px solid #234fe5;outline-offset:2px}.locale-original-notice{max-width:1200px;margin:16px auto 0;padding:8px 16px;color:#667085;font-size:12px}.language-switch{order:0}@media(max-width:680px){.language-switch{padding:2px}.language-switch a{padding:2px 4px;font-size:10px;min-height:27px}.topbar-tools .language-switch{margin-right:4px}}@media(max-width:380px){.topbar-tools .account-nav{display:none}.language-switch a{padding:2px 4px}}
+
+/* V114–116: native-proportion research cards, stable dimensions, readable metadata. */
+.masonry .reference-card{border-color:var(--line);background:var(--paper);box-shadow:0 2px 8px rgba(30,48,86,.045);vertical-align:top;transition:border-color .16s ease,box-shadow .16s ease}
+.masonry .reference-card:hover{transform:none;border-color:#bccbef;box-shadow:0 8px 22px rgba(30,48,86,.09)}
+.masonry .reference-media{background:var(--soft);border-radius:12px 12px 0 0}
+.masonry .reference-media img{width:100%;height:auto;max-height:none;object-fit:contain;transform:none!important}
+.masonry .reference-meta{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 9px;padding:12px 13px 13px;background:var(--paper)}
+.masonry .reference-name{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4;min-height:1.4em;font-size:14px}
+.masonry .reference-category{font-size:11px;line-height:1.5;color:var(--muted)}
+.masonry .palette-dots{align-self:center;gap:4px}
+.masonry .color-dot{width:12px;height:12px}
+.masonry-compact .reference-meta{padding:9px 10px 10px;gap:3px 6px}
+.masonry-compact .reference-name{font-size:12px}
+.masonry-compact .palette-dots{display:none}
+.reference-card .card-actions button:focus-visible,.listing-toolbar select:focus-visible,.listing-toolbar button:focus-visible,.language-switch a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.listing-toolbar .search-input:focus-within{box-shadow:0 0 0 2px var(--blue)}
+@media(max-width:680px){
+ .masonry .reference-meta{padding:10px 11px 12px}
+ .masonry .reference-name{font-size:13px}
+ .masonry .reference-category{font-size:11px}
+ .masonry-compact .reference-meta{grid-template-columns:minmax(0,1fr);padding:9px}
+ .masonry-compact .reference-name{font-size:12px}
+ .reference-card .card-actions{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 14px)}
+ .language-switch a{min-height:32px}
+}
+@media(prefers-reduced-motion:reduce){.masonry .reference-card,.masonry .reference-media img{transition:none}}
