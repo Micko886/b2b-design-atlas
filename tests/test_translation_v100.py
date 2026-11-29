@@ -217,7 +217,7 @@ class TranslationTests(unittest.TestCase):
                     self.assertNotIn('/assets/app.js',body)
                 self.assertIn(seo_routes.ORIGIN+"/zh"+path,urls)
         self.assertIn("Research methodology and citations",locale_routes.localized_document("methodology").body.decode())
-        self.assertIn("Manufacturing B2B website design and RFQ research",locale_routes.localized_document("topics/manufacturing").body.decode())
+        self.assertIn("Manufacturing Website Design Examples and RFQ Research",locale_routes.localized_document("topics/manufacturing").body.decode())
         self.assertIn("Page 1 of",locale_routes.localized_document("directory/sections/1").body.decode())
         for kind in seo_directory.KINDS:
             en=seo_directory.entries(locale_content.project_catalog(base,"en"),kind)
