@@ -63,7 +63,7 @@ class TranslationTests(unittest.TestCase):
         root=ET.fromstring(locale_routes.translated_sitemap(seo_routes.base_catalog()))
         urls={n.text for n in root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
         self.assertIn(seo_routes.ORIGIN+"/zh"+path,urls)
-        self.assertNotIn(seo_routes.ORIGIN+"/zh/insights/industrial-photography-and-3d",urls)
+        self.assertIn(seo_routes.ORIGIN+"/zh/insights/industrial-photography-and-3d",urls)
         self.assertNotIn(seo_routes.ORIGIN+"/zh/account",urls)
     def test_v107_translated_articles_modules_and_discovery_feeds(self):
         from app import seo_feed
@@ -77,7 +77,7 @@ class TranslationTests(unittest.TestCase):
             feed=ET.fromstring(seo_feed.build(base,seo_routes.ORIGIN,lang))
             urls={x.text for x in feed.findall("./channel/item/link")}
             self.assertIn(seo_routes.ORIGIN+prefix+"/insights/industrial-technical-download-center",urls)
-            self.assertNotIn(seo_routes.ORIGIN+prefix+"/insights/industrial-photography-and-3d",urls)
+            self.assertIn(seo_routes.ORIGIN+prefix+"/insights/industrial-photography-and-3d",urls)
             index=locale_routes.localized_llms(base,lang)
             self.assertIn(seo_routes.ORIGIN+prefix+"/insights/industrial-product-model-comparison",index)
             self.assertNotIn(seo_routes.ORIGIN+prefix+"/account",index)
@@ -94,4 +94,31 @@ class TranslationTests(unittest.TestCase):
                 for field in ("paragraphs","bullets"):
                     self.assertEqual(len(source.get(field,[])),len(translation.get(field,[])))
                 self.assertEqual(bool(source.get("callout")),bool(translation.get("callout")))
+    def test_all_published_base_articles_are_bilingual(self):
+        import xml.etree.ElementTree as ET
+        from app import seo_feed
+        base=seo_routes.base_catalog()
+        articles=base["articles"]
+        self.assertGreaterEqual(len(articles),16)
+        sitemap=ET.fromstring(locale_routes.translated_sitemap(base))
+        urls={n.text for n in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        for lang,prefix in (("en",""),("zh","/zh")):
+            feed=ET.fromstring(seo_feed.build(base,seo_routes.ORIGIN,lang))
+            feed_urls={n.text for n in feed.findall("./channel/item/link")}
+            for slug,article in articles.items():
+                with self.subTest(slug=slug,lang=lang):
+                    projected=locale_content.project("article",article,lang)
+                    self.assertTrue(projected["_paired"])
+                    self.assertEqual(projected["_content_locale"],lang)
+                    self.assertEqual(projected["references"],article["references"])
+                    self.assertIn(seo_routes.ORIGIN+prefix+"/insights/"+slug,feed_urls)
+                    self.assertIn(seo_routes.ORIGIN+"/zh/insights/"+slug,urls)
+        slug="industrial-photography-and-3d"
+        partial={k:v for k,v in articles[slug].items() if k!="translations"}
+        fixture={**base,"articles":{slug:partial}}
+        for lang in ("en","zh"):
+            feed=ET.fromstring(seo_feed.build(fixture,seo_routes.ORIGIN,lang))
+            self.assertEqual(feed.findall("./channel/item"),[])
+            self.assertNotIn("/insights/"+slug,locale_routes.localized_llms(fixture,lang))
+        self.assertNotIn("/zh/insights/"+slug,locale_routes.translated_sitemap(fixture))
 if __name__=="__main__":unittest.main()

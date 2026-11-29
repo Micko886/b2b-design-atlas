@@ -27,11 +27,19 @@ class LocaleTests(unittest.TestCase):
         for url in ("zh/admin","zh/api/admin","zh/not-a-page"):
             self.assertEqual(locale_routes.localized_document(url).status_code,404)
     def test_legacy_content_stays_available_and_no_duplicate_index(self):
-        en=locale_routes.localized_document("insights/industrial-photography-and-3d")
-        zh=locale_routes.localized_document("zh/insights/industrial-photography-and-3d")
+        # Simulate a published article whose translation has not yet been supplied.
+        # Do not tie this regression to an intentionally untranslated real article.
+        collection=seo_routes.base_catalog()
+        slug="industrial-photography-and-3d"
+        original=collection["articles"][slug]
+        legacy={k:v for k,v in original.items() if k!="translations"}
+        collection={**collection,"articles":{**collection["articles"],slug:legacy}}
+        with patch.object(seo_routes,"catalog",return_value=collection):
+            en=locale_routes.localized_document("insights/"+slug)
+            zh=locale_routes.localized_document("zh/insights/"+slug)
         self.assertEqual(en.status_code,200)
         self.assertEqual(zh.status_code,200)
         self.assertIn("Editorial content may be shown",en.body.decode())
         self.assertEqual(zh.headers["x-robots-tag"],"noindex")
-        self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+'/insights/industrial-photography-and-3d"',zh.body.decode())
+        self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+'/insights/'+slug+'"',zh.body.decode())
 if __name__=="__main__":unittest.main()
