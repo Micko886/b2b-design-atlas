@@ -24,6 +24,10 @@ COPY backend/seo_final_audit.py /srv/atlas/app/seo_final_audit.py
 COPY backend/seo_history.py /srv/atlas/app/seo_history.py
 COPY backend/admin_routes.py /srv/atlas/app/admin_routes.py
 COPY backend/cms_routes.py /srv/atlas/app/cms_routes.py
+COPY backend/keyword_research.py /srv/atlas/app/keyword_research.py
+COPY reports/keyword-candidates-k02.csv /srv/atlas/reports/keyword-candidates-k02.csv
+COPY reports/keyword-page-map-k05.json /srv/atlas/reports/keyword-page-map-k05.json
+COPY reports/keyword-review-k03.json /srv/atlas/reports/keyword-review-k03.json
 COPY backend/cms_access.py /srv/atlas/app/cms_access.py
 COPY backend/cms_team.py /srv/atlas/app/cms_team.py
 COPY backend/cms_schedule.py /srv/atlas/app/cms_schedule.py
