@@ -63,7 +63,7 @@ class TranslationTests(unittest.TestCase):
         root=ET.fromstring(locale_routes.translated_sitemap(seo_routes.base_catalog()))
         urls={n.text for n in root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
         self.assertIn(seo_routes.ORIGIN+"/zh"+path,urls)
-        self.assertNotIn(seo_routes.ORIGIN+"/zh/insights/industrial-rfq-journey",urls)
+        self.assertNotIn(seo_routes.ORIGIN+"/zh/insights/sections-as-research-unit",urls)
         self.assertNotIn(seo_routes.ORIGIN+"/zh/account",urls)
     def test_v107_translated_articles_modules_and_discovery_feeds(self):
         from app import seo_feed
@@ -77,8 +77,21 @@ class TranslationTests(unittest.TestCase):
             feed=ET.fromstring(seo_feed.build(base,seo_routes.ORIGIN,lang))
             urls={x.text for x in feed.findall("./channel/item/link")}
             self.assertIn(seo_routes.ORIGIN+prefix+"/insights/industrial-technical-download-center",urls)
-            self.assertNotIn(seo_routes.ORIGIN+prefix+"/insights/industrial-rfq-journey",urls)
+            self.assertNotIn(seo_routes.ORIGIN+prefix+"/insights/sections-as-research-unit",urls)
             index=locale_routes.localized_llms(base,lang)
             self.assertIn(seo_routes.ORIGIN+prefix+"/insights/industrial-product-model-comparison",index)
             self.assertNotIn(seo_routes.ORIGIN+prefix+"/account",index)
+    def test_four_foundational_articles_have_complete_translations(self):
+        base=seo_routes.base_catalog()["articles"]
+        for slug in ("b2b-homepage-value-proposition","vast-cinematic-engineering","industrial-rfq-journey","design-palette-beyond-screenshot"):
+            original=base[slug]
+            localized=locale_content.project("article",original,"en")
+            self.assertTrue(localized["_paired"],slug)
+            self.assertEqual(localized["_content_locale"],"en")
+            self.assertEqual(localized["references"],original["references"])
+            self.assertEqual(len(localized["sections"]),len(original["sections"]))
+            for source,translation in zip(original["sections"],localized["sections"]):
+                for field in ("paragraphs","bullets"):
+                    self.assertEqual(len(source.get(field,[])),len(translation.get(field,[])))
+                self.assertEqual(bool(source.get("callout")),bool(translation.get("callout")))
 if __name__=="__main__":unittest.main()
