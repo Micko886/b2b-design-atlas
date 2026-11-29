@@ -1,45 +1,31 @@
-name: Editorial reviewed batch transfer
+name: Editorial source translation inventory
 on:
   pull_request:
     types: [synchronize]
     branches: [main]
     paths: ['.github/workflows/editorial-capture.yml']
 permissions:
-  actions: read
   contents: read
 jobs:
-  transfer:
+  inventory:
     if: github.head_ref == 'editorial/capture-pilot-v95'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {candidate: instrumental, page: '1', padded: '01', sha: '83dfdc5e4611facadfa0a5f7e5c2b9e2716264cfcfa396aa14ad0ed1127b0712'}
-          - {candidate: robotiq, page: '1', padded: '01', sha: '40b898fef569d24b76838b4bc5b3e28660afd511c381f0e3b560399287225a90'}
-          - {candidate: sendcutsend, page: '3', padded: '03', sha: 'b43dc31968f1cc135338c43d24676fc2bc7ac952081a670a90d20e8dcdc81432'}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: atlas-review-${{ matrix.candidate }}-${{ matrix.page }}
-          run-id: '46186556296'
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/atlas-reviewed
-      - name: Verify reviewed public screenshot
-        env:
-          REVIEW_DIR: ${{ runner.temp }}/atlas-reviewed
-          CANDIDATE: ${{ matrix.candidate }}
-          PAGE: ${{ matrix.padded }}
-          HASH: ${{ matrix.sha }}
+          ref: 9e755dfeb65338513f980135e7dbeccd47bb2e7f
+          persist-credentials: false
+      - name: Extract only immutable public catalog source
         run: |
           python - <<'PY'
-          import base64,hashlib,os
-          from pathlib import Path
-          data=(Path(os.environ["REVIEW_DIR"])/(os.environ["CANDIDATE"]+"-"+os.environ["PAGE"]+".webp")).read_bytes()
-          assert hashlib.sha256(data).hexdigest()==os.environ["HASH"]
-          assert len(data)<250000
-          encoded=base64.b64encode(data).decode()
-          for i in range(0,len(encoded),512):
-              print("ATLAS_REVIEW_B64 "+encoded[i:i+512])
+          import tarfile,json
+          with tarfile.open("atlas-source-v23.tar.gz") as tar:
+              members=[m for m in tar.getmembers() if m.isfile() and m.name.lstrip("./")=="app/source_index.json"]
+              assert len(members)==1
+              data=json.load(tar.extractfile(members[0]))
+          fields=("id","name","summary","focus","model","takeaway","visual_style","design_strengths","capture_label","seo_title","seo_description","seo_keywords")
+          for row in data["sites"]:
+              print("ATLAS_PUBLIC_SITE "+json.dumps({k:row[k] for k in fields if k in row},ensure_ascii=False))
+          print("ATLAS_PUBLIC_SITE_COUNT "+str(len(data["sites"])))
           PY
