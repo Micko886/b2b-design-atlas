@@ -224,4 +224,26 @@ class TranslationTests(unittest.TestCase):
             zh=seo_directory.entries(locale_content.project_catalog(base,"zh"),kind)
             self.assertEqual([slug for slug,_ in en],[slug for slug,_ in zh])
         self.assertEqual(locale_routes.localized_document("zh/directory/sections/999").status_code,404)
+    def test_k07_detail_seo_coverage_and_locale_integrity(self):
+        base=seo_routes.base_catalog()
+        for group,kind in (("articles","article"),("patterns","pattern"),("sites","site"),("modules","module")):
+            for slug,row in base[group].items():
+                for lang in ("en","zh"):
+                    with self.subTest(group=group,slug=slug,lang=lang):
+                        projected=locale_content.project(kind,row,lang)
+                        self.assertTrue(projected.get("seo_keywords"))
+                        self.assertLessEqual(len(projected["seo_keywords"]),240)
+                        self.assertEqual(projected["_content_locale"],lang)
+                        self.assertEqual(projected["id"],slug)
+                        if kind in ("article","pattern"):
+                            self.assertTrue(projected.get("seo_title"))
+                            self.assertTrue(projected.get("seo_description"))
+        original={"name":"Example","summary":"Real site study","focus":"Industrial products","source_locale":"en","seo_keywords":"reviewed terms"}
+        self.assertEqual(locale_content.project("site",original,"en")["seo_keywords"],"reviewed terms")
+        original["seo_keywords"]=""
+        self.assertEqual(locale_content.project("site",original,"en")["seo_keywords"],"")
+        original.pop("seo_keywords")
+        projected=locale_content.project("site",original,"en")
+        self.assertIn("Example website design",projected["seo_keywords"])
+        self.assertNotIn("seo_keywords",original)
 if __name__=="__main__":unittest.main()
