@@ -40,7 +40,10 @@ def fetch(path: str, extra_headers=None):
     )
     try:
         with OPENER.open(request, timeout=25) as response:
-            return response.status, response.headers, response.read(262144)
+            data = response.read(8 * 1024 * 1024 + 1)
+            if len(data) > 8 * 1024 * 1024:
+                raise ValueError('Smoke response exceeds 8 MiB: ' + path)
+            return response.status, response.headers, data
     except HTTPError as error:
         with error:
             return error.code, error.headers, error.read(2048)
@@ -197,7 +200,7 @@ def main():
         html=body.decode("utf-8","replace")
         check(status==200 and 'rel="canonical" href="'+ORIGIN+path+'"' in html
               and 'id="insight-section-1"' in html and 'id="insight-takeaways"' in html
-              and 'aria-label="研究来源"' in html and "<table" in html,
+              and ('aria-label="研究来源"' in html or 'aria-label="Research sources"' in html or 'aria-label="Sources"' in html) and "<table" in html,
               f"V85 {path} has canonical, citable sections and source-backed body")
         check(ORIGIN+path in locs,f"V85 {path} is present in the live sitemap")
     status,_,body=fetch("/topics/automation")
@@ -228,6 +231,56 @@ def main():
     check(status == 200 and b"function featuredCardImage(s)" in body,
           "active frontend contains retina image routing")
 
+    # V123–V125: bilingual release acceptance, without browser automation.
+    for path in ("/", "/websites/vast", "/sections/fictiv-process-stages",
+                 "/insights/industrial-rfq-journey", "/directory", "/methodology"):
+        for prefix,lang in (("", "en"), ("/zh", "zh-CN")):
+            target=prefix+path
+            status,headers,body=fetch(target)
+            html=body.decode("utf-8","replace")
+            check(status==200 and headers.get("Content-Language")==lang
+                  and '<html lang="'+lang+'">' in html,
+                  f"{target} has the requested locale")
+            check('rel="canonical" href="'+ORIGIN+target+'"' in html
+                  and all('hreflang="'+code+'"' in html for code in ("en","zh-CN","x-default")),
+                  f"{target} has self-canonical and paired hreflang")
+    for prefix in ("","/zh"):
+        for path in ("/account","/collections","/board","/login","/register",
+                     "/forgot-password","/reset-password","/compare"):
+            status,headers,_=fetch(prefix+path)
+            check(status==200 and "noindex" in headers.get("X-Robots-Tag","").lower(),
+                  f"{prefix+path} remains non-indexable")
+        status,headers,_=fetch(prefix+"/not-found-v125-release")
+        check(status==404 and "noindex" in headers.get("X-Robots-Tag","").lower(),
+              f"{prefix or '/'} missing page has HTTP 404")
+    for path in ("/sitemap-zh.xml","/feed-en.xml","/feed-zh.xml"):
+        status,_,body=fetch(path)
+        try:
+            document=ET.fromstring(body)
+            valid=len(document)>0
+        except ET.ParseError:
+            valid=False
+        check(status==200 and valid,f"{path} returns parseable nonempty XML")
+    for path in ("/llms-en.txt","/llms-zh.txt"):
+        status,_,body=fetch(path)
+        check(status==200 and b"/websites" in body,f"{path} exposes public research")
+    status,headers,body=fetch("/assets/responsive-media-v116.json")
+    manifest=as_json(body)
+    check(status==200 and bool(manifest) and "no-cache" in headers.get("Cache-Control",""),
+          "responsive media manifest is available and revalidated")
+    sample=next((variant.get("url") for entry in manifest.values() if isinstance(entry,dict)
+                 for variant in entry.get("variants",[]) if isinstance(variant,dict)
+                 and re.fullmatch(r"/screenshots/responsive/(sites|modules)/[a-zA-Z0-9_-]+-[0-9a-f]{16}-(480|800|1280)\.webp",str(variant.get("url","")))),None)
+    check(bool(sample),"manifest contains a valid hashed derivative")
+    if sample:
+        status,headers,body=fetch(sample)
+        check(status==200 and body[:4]==b"RIFF" and body[8:12]==b"WEBP"
+              and "max-age=604800" in headers.get("Cache-Control",""),
+              "responsive WebP is served with the expected cache policy")
+    status,headers,_=fetch("/screenshots/sites/vast.webp")
+    check(status==200 and "no-cache" in headers.get("Cache-Control",""),
+          "mutable original screenshot is revalidated")
+
     failures = sum(not ok for ok, _ in RESULTS)
     print(f"Live smoke: {len(RESULTS)-failures}/{len(RESULTS)} checks passed.")
     return 1 if failures else 0
@@ -236,6 +289,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (TimeoutError, URLError, OSError) as exc:
+    except (TimeoutError, URLError, OSError, ValueError) as exc:
         print(f"::error::Could not reach live preview: {type(exc).__name__}: {exc}")
         sys.exit(1)
