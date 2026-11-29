@@ -7,14 +7,16 @@ from app import seo_routes, locale_content
 
 ROUTES={"websites","sections","patterns","insights","account","collections","discover","board","login","register","forgot-password","reset-password","compare","topics","directory","methodology"}
 EN_PAGES={
- "":("B2B Atlas · B2B Design Research Library","Explore real industrial, technology and enterprise websites, interface sections and design patterns."),
- "websites":("Websites · B2B Design References","Explore real B2B websites, visual styles and conversion design."),
+ "":("B2B Atlas · B2B Website Design Inspiration","Discover real B2B website design inspiration across industry and technology, with website examples, interface sections, visual styles and reusable UX patterns."),
+ "websites":("B2B Website Design Examples","Browse real B2B website examples by industry, visual style and layout. Study industrial product presentation and conversion journeys."),
  "sections":("Website Section Design Inspiration","Explore real B2B website sections, from hero and product presentations to case studies and trust signals. Study layout and information hierarchy."),
  "patterns":("B2B UX Design Patterns","Study reusable UX patterns from industrial and technology websites, including product navigation, quotation paths, technical evidence and visual storytelling."),
  "insights":("B2B Website Design Research","Read original B2B website design analysis based on real cases, covering industrial product pages, information architecture, visual systems and RFQ journeys.")
 }
 EN_KEYWORDS={
-    "sections":"website section design inspiration, B2B hero section examples, product presentation sections, trust signals",
+    "":"B2B website design inspiration, B2B design inspiration, enterprise website inspiration",
+    "websites":"B2B website design examples, B2B website examples, B2B website gallery",
+    "sections":"website section design inspiration, B2B interface sections, product presentation sections, trust signals",
     "patterns":"B2B UX design patterns, product navigation, quotation paths, technical evidence",
     "insights":"B2B website design research, industrial product pages, information architecture, RFQ journeys",
 }
