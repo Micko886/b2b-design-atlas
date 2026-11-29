@@ -38,15 +38,35 @@ def complete(kind,item,lang):
     if not isinstance(alt,dict):return False
     need=set(REQUIRED[kind])|{k for k in FIELDS[kind] if item.get(k)}
     return all(alt.get(k) and isinstance(alt[k],list if k in ("sections","tags","takeaways","design_strengths") else str) for k in need) and (kind!="article" or equivalent_sections(item.get("sections"),alt.get("sections")))
+def detail_keywords(kind,item):
+    """Localized fallback for genuine source records, never a measured query list."""
+    if kind not in ("site","module") or "seo_keywords" in item:return item
+    lang=item.get("_content_locale")
+    if lang not in ("en","zh"):return item
+    label=item.get("name" if kind=="site" else "title")
+    if not isinstance(label,str) or not label.strip() or len(label.strip())>100:return item
+    label=label.strip()
+    if kind=="site":
+        terms=[label+(" website design" if lang=="en" else " 网站设计"),item.get("focus"),item.get("visual_style")]
+    else:
+        terms=[label, "B2B website section study" if lang=="en" else "B2B网页模块研究"]
+    unique=[]
+    for term in terms:
+        if not isinstance(term,str):continue
+        term=term.strip()
+        if not term or len(term)>100 or (lang=="en" and re.search(r"[\u3400-\u9fff]",term)):continue
+        if term.casefold() in {v.casefold() for v in unique}:continue
+        if len(", ".join(unique+[term]))<=240:unique.append(term)
+    return {**item,"seo_keywords":", ".join(unique)} if unique else item
 def project(kind,item,lang):
     source=source_locale(kind,item)
     result={**item,"_directory_sort":item.get("name") if kind=="site" else item.get("title"),"_content_locale":source,"_translation_complete":complete(kind,item,lang),"_paired":complete(kind,item,"en") and complete(kind,item,"zh")}
-    if lang==source or not result["_translation_complete"]:return result
+    if lang==source or not result["_translation_complete"]:return detail_keywords(kind,result)
     alt=item["translations"][lang]
     for key in FIELDS[kind]+SEO:
         if key in alt:result[key]=alt[key]
         elif key in SEO:result.pop(key,None)
     result["_content_locale"]=lang
-    return result
+    return detail_keywords(kind,result)
 def project_catalog(catalog,lang):
     return {key:{slug:project(KIND[key],item,lang) for slug,item in rows.items()} if key in KIND else rows for key,rows in catalog.items()}
