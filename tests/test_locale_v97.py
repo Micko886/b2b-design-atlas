@@ -43,4 +43,36 @@ class LocaleTests(unittest.TestCase):
         self.assertIn("Editorial content may be shown",en.body.decode())
         self.assertEqual(zh.headers["x-robots-tag"],"noindex")
         self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+'/insights/'+slug+'"',zh.body.decode())
+    def test_k06_collection_metadata_and_approved_overrides(self):
+        import json,re
+        expected={
+            "sections":("Website Section Design Inspiration","网页模块设计灵感"),
+            "patterns":("B2B UX Design Patterns","B2B UX 设计模式"),
+            "insights":("B2B Website Design Research","B2B 网站设计研究"),
+        }
+        for path,(en_title,zh_title) in expected.items():
+            with patch.object(seo_routes,"read_page_seo",return_value={}):
+                for prefix,title in (("",en_title),("zh/",zh_title)):
+                    with self.subTest(path=prefix+path):
+                        page=locale_routes.localized_document(prefix+path)
+                        self.assertEqual(page.status_code,200)
+                        body=page.body.decode()
+                        self.assertIn("<title>"+title,body)
+                        match=re.search(r'<script id="atlas-seo-schema" type="application/ld\+json">(.*?)</script>',body,re.S)
+                        self.assertIsNotNone(match)
+                        self.assertTrue(json.loads(match[1]).get("keywords"))
+        override={"sections":{"seo_title":"Approved section headline","seo_description":"Approved section description","seo_keywords":"approved keyword"}}
+        with patch.object(seo_routes,"read_page_seo",return_value=override):
+            page=locale_routes.localized_document("sections").body.decode()
+            self.assertIn("<title>Approved section headline",page)
+            self.assertIn("Approved section description",page)
+            self.assertIn('"keywords": "approved keyword"',page)
+    def test_k06_industry_topic_translation_matches_record(self):
+        from app import seo_topics,seo_standalone_locale
+        for slug,info in seo_topics.TOPICS.items():
+            with self.subTest(slug=slug):
+                translated=seo_standalone_locale.record_en({"kind":"topic","topic":slug,"path":"/topics/"+slug,"title":info["title"],"description":info["description"]},{})
+                self.assertEqual(translated["title"],seo_standalone_locale.TOPIC_EN[slug]["title"])
+                self.assertEqual(translated["description"],seo_standalone_locale.TOPIC_EN[slug]["description"])
+                self.assertTrue(translated["keywords"])
 if __name__=="__main__":unittest.main()
