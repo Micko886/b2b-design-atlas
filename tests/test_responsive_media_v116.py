@@ -8,6 +8,28 @@ class ResponsiveMediaTests(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest=json.loads((BASE/"static/assets/responsive-media-v116.json").read_text())
         cls.audit=json.loads((BASE/"reports/media-quality-v79.json").read_text())
+    def test_recapture_queue_matches_audit_defects(self):
+        from urllib.parse import urlsplit
+        expected={}
+        for kind,rows in self.audit["images"].items():
+            for row in rows:
+                reasons=[]
+                if row["status"]!="present":reasons.append(row["status"])
+                if row["low_pixels"]:reasons.append("low_pixels")
+                if reasons:expected[(kind,row["id"])]=reasons
+        queue=self.audit["capture_queue"]
+        self.assertEqual(len(queue),len(expected))
+        self.assertEqual({(x["kind"],x["id"]):x["reasons"] for x in queue},expected)
+        for row in queue:
+            self.assertEqual(row["action"],"reviewed_native_recapture")
+            self.assertEqual(row["minimum_size"],[1080,650] if row["kind"]=="site" else [750,330])
+            if row["source_url"]:
+                url=urlsplit(row["source_url"])
+                self.assertIn(url.scheme,("http","https"))
+                self.assertTrue(url.hostname)
+                self.assertIsNone(url.username)
+                self.assertIsNone(url.password)
+        self.assertEqual(queue,sorted(queue,key=lambda x:(0 if "missing" in x["reasons"] or "invalid" in x["reasons"] else 1,x["kind"],x["id"])))
     def test_manifest_only_contains_verified_present_originals(self):
         expected={r["path"] for rows in self.audit["images"].values() for r in rows if r["status"]=="present"}
         self.assertEqual(set(self.manifest),expected)
