@@ -215,6 +215,46 @@ async function logoutCms(){
    location.assign('/login?next=%2Fadmin%2Fcontent');
  }catch(err){btn.disabled=false;message('退出失败：'+err.message,false)}
 }
+let keywordOffset=0,keywordRequest=0,keywordRows=[],keywordQuery=null;
+const keywordLevels={core:'核心词',secondary:'关联词',long_tail:'长尾词',stretch:'长期竞争词'};
+const keywordStates={mapped_draft:'映射草案',unmapped_research:'待映射',mixed_intent_review:'混合意图待复核',previous_hint_review:'原映射待复核',long_term_research:'长期研究'};
+async function refreshKeywordResearch(offset=0,reset=false){
+ const dialog=$('#cms-keyword-dialog'),status=$('#cms-keyword-status');
+ if(!dialog.open||!can('view'))return;
+ if(reset||!keywordQuery)keywordQuery=Object.fromEntries(['q','language','level','state','priority','formula','evidence'].map(k=>[k,$('#cms-keyword-'+k).value]));
+ const request=++keywordRequest;
+ const params=new URLSearchParams({...keywordQuery,offset:String(offset),limit:'25'});
+ keywordRows=[];$('#cms-keyword-rows').textContent='';status.textContent='正在读取关键词研究数据…';
+ for(const id of ['prev','next','copy'])$('#cms-keyword-'+id).disabled=true;
+ try{
+  const data=await api('/api/admin/seo/keywords?'+params);
+  if(request!==keywordRequest||!dialog.open)return;
+  keywordOffset=data.offset;keywordRows=data.items||[];
+  const sum=data.summary||{};
+  $('#cms-keyword-summary').textContent='候选词 '+data.total+' · 映射草案 '+sum.mapped+' · 同市场参考 '+sum.market_references+' · 直接数据验证 '+sum.direct_verified+' · 长期竞争词 '+sum.stretch;
+  const formula=$('#cms-keyword-formula'),selected=keywordQuery.formula;
+  formula.innerHTML='<option value="all">全部</option>'+(data.filters?.formula||[]).map(v=>'<option value="'+h(v)+'">'+h(v)+'</option>').join('');
+  formula.value=selected;
+  status.textContent='匹配 '+data.matched+' 条'+(keywordRows.length?' · 第 '+(keywordOffset+1)+'–'+(keywordOffset+keywordRows.length)+' 条':'')+'。所有词仍需真实搜索数据验证。';
+  $('#cms-keyword-rows').innerHTML=keywordRows.map(r=>{
+   const observations=(r.evidence||[]).map(m=>{
+    const url=typeof m.url==='string'&&/^https:\/\//i.test(m.url)?m.url:'';
+    return '<div class="cms-keyword-evidence"><strong>'+h(m.provider||'公开来源')+' · '+h(m.market||'未知市场')+'</strong><p>月搜索量：'+h(m.volume??'未提供')+' · KD：'+h(m.kd??'未提供')+' · CPC：'+h(m.cpc??'未提供')+' '+h(m.currency||'')+' · 广告竞争度：'+h(m.paid_competition_pct??'未提供')+'</p><p>'+h(m.period||'统计时间未披露')+' · 公开历史参考，非直接验证'+(m.market===r.market?'':' · 市场不匹配')+'</p><p>'+h(m.note||'')+(url?' <a href="'+h(url)+'" target="_blank" rel="noopener noreferrer">查看来源</a>':'')+'</p></div>';
+   }).join('');
+   return '<article class="cms-keyword-row"><div><strong>'+h(r.keyword)+'</strong><small>'+h(r.language.toUpperCase())+' · '+h(r.market)+' · '+h(keywordLevels[r.level]||r.level)+' · '+h(r.priority)+' · '+h(r.formula)+'</small></div><p>'+h(keywordStates[r.state]||r.state)+' · '+h(r.role||'未分配')+' · '+h(r.target_url||'未分配目标页面')+'</p><small>'+h(r.cluster)+' · '+h(r.intent)+' · '+(r.serp_sample?'已有搜索结果抽样':'搜索结果待复核')+'</small>'+(observations||'<p>搜索量 / KD：待验证</p>')+'</article>';
+  }).join('');
+  $('#cms-keyword-prev').disabled=keywordOffset===0;
+  $('#cms-keyword-next').disabled=keywordOffset+keywordRows.length>=data.matched;
+  $('#cms-keyword-copy').disabled=!keywordRows.length;
+ }catch(err){if(request===keywordRequest&&dialog.open)status.textContent='读取失败：'+err.message;}
+}
+function openKeywordResearch(){
+ if(!can('view'))return;
+ const settings=$('#cms-settings-dialog');if(settings.open)settings.close();
+ const dialog=$('#cms-keyword-dialog');if(!dialog.open)dialog.showModal();
+ refreshKeywordResearch(0,true);
+}
+
 function setCmsRole(){
  const title={owner:'最高管理员',editor:'内容编辑',reviewer:'审核员'}[state.role]||'未授权';
  $('#cms-role').textContent=(state.user?.display_name||'Atlas')+' · '+title;
@@ -222,6 +262,7 @@ function setCmsRole(){
  $('#cms-tools-menu').hidden=!can('view');
  $('#cms-settings-open').hidden=!can('view');
  $('#cms-page-seo-open').hidden=!can('view');
+ $('#cms-keyword-open').hidden=!can('view');
  $$('[data-owner-only]').forEach(el=>el.hidden=!can('team'));
  $('#cms-new').hidden=!can('edit');
  $('#cms-export').hidden=!can('export');
@@ -3361,6 +3402,14 @@ function boot(){
  $('#cms-review-refresh').addEventListener('click',refreshReviewQueue);
  $('#cms-settings-open').addEventListener('click',openSettingsHub);
  $('#cms-page-seo-open').addEventListener('click',openSiteSeo);
+ $('#cms-keyword-open').addEventListener('click',openKeywordResearch);
+ $('#cms-keyword-close').addEventListener('click',()=>$('#cms-keyword-dialog').close());
+ $('#cms-keyword-dialog').addEventListener('close',()=>{keywordRequest++;keywordRows=[];$('#cms-keyword-rows').textContent='';});
+ $('#cms-keyword-form').addEventListener('submit',event=>{event.preventDefault();refreshKeywordResearch(0,true);});
+ $('#cms-keyword-prev').addEventListener('click',()=>refreshKeywordResearch(Math.max(0,keywordOffset-25)));
+ $('#cms-keyword-next').addEventListener('click',()=>refreshKeywordResearch(keywordOffset+25));
+ $('#cms-keyword-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(keywordRows.map(r=>r.keyword).join('\n'));message('已复制本页关键词。')}catch(err){message('复制失败，请手动选择关键词。',false)}});
+
  $('#cms-page-seo-close').addEventListener('click',()=>{
    if(siteSeoDirty&&!confirm('SEO 设置尚未保存，确定放弃修改吗？'))return;
    siteSeoDirty=false;$('#cms-page-seo-dialog').close();
