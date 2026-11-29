@@ -142,5 +142,60 @@ class K10KeywordResearchTests(unittest.TestCase):
             with self.assertRaises(HTTPException) as err:endpoint(object(),limit=101)
             self.assertEqual(err.exception.status_code,422)
 
+class K12KeywordImportTests(unittest.TestCase):
+    def sample(self,**overrides):
+        from app import keyword_imports as k
+        import csv,io
+        row=dict(zip(k.FIELDS,("b2b website design","en","US","Google","Example provider","2026-01-01","0","10","","","","https://example.org/report")))
+        row.update(overrides)
+        out=io.StringIO()
+        writer=csv.DictWriter(out,fieldnames=k.FIELDS)
+        writer.writeheader();writer.writerow(row)
+        return out.getvalue()
+    def test_validation_rejects_invalid_metrics_and_preserves_zero(self):
+        from app import keyword_imports as k
+        rows=k.parse_import(self.sample())
+        self.assertEqual(rows[0]["volume"],0)
+        self.assertIsNone(rows[0]["cpc"])
+        self.assertEqual(rows[0]["confidence"],"imported_unverified")
+        for invalid in ({"kd":"101"},{"market":"UNKNOWN"},{"cpc":"2.50"},{"source_url":"http://example.org"},{"observed_at":"2999-01-01"},{"keyword":"nonexistent-unknown-phrase-xxxx"},{"search_volume":"-1"},{"search_volume":"1.5"},{"paid_competition_pct":"101"}):
+            with self.subTest(invalid=invalid),self.assertRaises(ValueError):
+                k.parse_import(self.sample(**invalid))
+        raw=self.sample()
+        with self.assertRaises(ValueError):k.parse_import(raw+raw.splitlines()[1]+"\n")
+    def test_import_review_roundtrip_and_permissions(self):
+        import tempfile,json
+        from pathlib import Path
+        from unittest.mock import patch
+        from fastapi import FastAPI,HTTPException
+        from app import cms_routes as c,user_auth
+        app=FastAPI();c.register_cms_routes(app)
+        routes={(r.path,m):r.endpoint for r in app.routes for m in (r.methods or set())}
+        base="/api/admin/seo/keyword-imports"
+        data=c.KeywordImportData(csv=self.sample())
+        save=routes[(base,"POST")]
+        with patch.object(c,"require_admin",side_effect=HTTPException(403,"Forbidden")),patch.object(c,"ensure_cms") as ensure:
+            with self.assertRaises(HTTPException):save(data,object())
+            ensure.assert_not_called()
+        with tempfile.TemporaryDirectory() as tmp,patch.object(user_auth,"PG_URL",""),patch.object(user_auth,"SQLITE_DEMO",True),patch.object(user_auth,"SQLITE_FILE",str(Path(tmp)/"test.db")),patch.object(c,"ensure_cms"),patch.object(c,"require_admin",return_value={"user_id":"test"}) as auth:
+            with user_auth.db() as db:
+                for sql in c.SCHEMA:
+                    if "atlas_keyword_import_batches" in sql:db.execute(sql)
+            preview=routes[(base+"/validate","POST")](data,object())
+            self.assertEqual(preview["status"],"validation_only")
+            self.assertEqual(json.loads(routes[(base,"GET")](object()).body)["items"],[])
+            batch=save(data,object())
+            self.assertEqual(batch["status"],"pending")
+            with self.assertRaises(HTTPException) as error:save(data,object())
+            self.assertEqual(error.exception.status_code,409)
+            review=routes[(base+"/{batch_id}/review","POST")]
+            review(batch["id"],c.KeywordReviewData(status="reviewed",note="Checked the supplied source"),object())
+            self.assertEqual(auth.call_args.kwargs["permission"],"review")
+            detail=json.loads(routes[(base+"/{batch_id}","GET")](batch["id"],object()).body)
+            self.assertEqual(detail["status"],"reviewed")
+            self.assertEqual(detail["items"][0]["confidence"],"imported_unverified")
+            with self.assertRaises(HTTPException) as error:review(batch["id"],c.KeywordReviewData(status="rejected",note="Repeated review"),object())
+            self.assertEqual(error.exception.status_code,409)
+
 if __name__=="__main__":
     unittest.main()
