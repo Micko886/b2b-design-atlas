@@ -9,24 +9,24 @@ TOPICS={
     "manufacturing":{
         "article":"industry-manufacturing-web-experience",
         "name":"制造业",
-        "title":"制造业 B2B 官网设计与询价路径研究",
-        "description":"从制造能力、技术约束、质量依据到 RFQ 询价流程，研究制造业网站怎样组织采购与工程人员需要的信息。",
+        "title":"制造业网站设计案例与询价路径研究",
+        "description":"通过真实制造业网站案例，研究加工能力、技术约束、质量证据与 RFQ 询价流程的信息组织。",
         "lead":"制造业官网不只是设备展示册。工程团队关心工艺、材料、公差与质量，采购团队还需要报价步骤、交期说明以及可核对的服务边界。",
         "questions":["客户能否快速确认工艺与材料是否适配？","报价前需准备的文件和规格是否明确？","验证材料能否对应具体生产能力与业务场景？"]
     },
     "robotics":{
         "article":"industry-robotics-web-experience",
         "name":"机器人",
-        "title":"机器人 B2B 官网设计与能力证据研究",
-        "description":"研究机器人网站如何区分演示镜头、产品能力、应用任务与部署限制，并将硬件、软件和场景内容连接起来。",
+        "title":"机器人网站设计案例与能力证据研究",
+        "description":"浏览真实机器人网站案例，研究产品演示、能力边界、应用任务以及硬件与软件信息的组织方式。",
         "lead":"机器人官网常以动态演示抓住注意力，但视频展示的动作、已公开的产品能力与实际部署条件并不等价。阅读网站时应同时寻找场景边界和出处。",
         "questions":["演示对应的任务条件和适用边界是否清晰？","硬件、软件、场景与部署信息能否互相印证？","视觉表达是否区分演示与可核验事实？"]
     },
     "automation":{
         "article":"industry-automation-web-experience",
         "name":"工业自动化",
-        "title":"工业自动化官网设计与设备选型研究",
-        "description":"研究工业自动化网站如何同时支持设备型号、工程任务与系统架构的浏览路径，并解释集成和部署信息。",
+        "title":"工业自动化网站设计与设备选型研究",
+        "description":"通过工业自动化网站案例，研究设备选型、工程任务、系统架构以及集成部署信息的浏览路径。",
         "lead":"自动化设备的选型可能从型号、系统兼容性或目标任务开始。有效的网站结构应让不同角色找到同一个方案的组成关系，而非只看到漂亮的产品图。",
         "questions":["能否按设备、应用任务与系统架构进入？","产品规格、兼容性及集成步骤是否可交叉查找？","方案说明是否明确来源与适用边界？"]
     }
@@ -130,7 +130,7 @@ def record(parts,collection):
     info=TOPICS[slug]
     return {"title":info["title"],"description":info["description"],
             "path":"/topics/"+slug,"indexed":True,"kind":"topic",
-            "keywords":info["name"]+" B2B 官网, 设计研究",
+            "keywords":{"manufacturing":"制造业网站设计案例, 制造业官网, RFQ询价, 加工能力","robotics":"机器人网站设计案例, 产品演示, 能力边界, 机器人官网","automation":"工业自动化网站设计, 设备选型, 系统架构, 系统集成"}[slug],
             "topic":slug}
 
 
@@ -167,6 +167,7 @@ def schema(record,collection,origin):
     data={"@context":"https://schema.org","@type":"CollectionPage",
           "name":record["title"],"url":origin+path,
           "description":record["description"],"inLanguage":"zh-CN"}
+    if record.get("keywords"):data["keywords"]=record["keywords"]
     if path=="/topics":
         links=[{"name":info["title"],"path":"/topics/"+slug} for slug,info in live_topics(collection)]
     else:
