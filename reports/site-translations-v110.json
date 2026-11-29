@@ -1,0 +1,1843 @@
+{
+  "schema": "atlas-site-translations-v110",
+  "source_inventory_run": 46219082334,
+  "records": {
+    "vast": {
+      "source": {
+        "id": "vast",
+        "name": "Vast",
+        "summary": "Human spaceflight and commercial orbital infrastructure described through cinematic engineering imagery.",
+        "focus": "Commercial space infrastructure",
+        "model": "Space station systems",
+        "takeaway": "Use a visually commanding technical mission to orient enterprise and institutional partners.",
+        "visual_style": "Cinematic aerospace manufacturing",
+        "design_strengths": [
+          "full-bleed spacecraft factory photography",
+          "oversized white type",
+          "strong engineering identity"
+        ]
+      },
+      "zh": {
+        "name": "Vast",
+        "summary": "以电影感工程影像讲述载人航天与商业轨道基础设施。",
+        "focus": "商业航天基础设施",
+        "model": "空间站系统",
+        "takeaway": "用具有视觉统领力的技术使命定位，帮助企业及机构合作伙伴理解业务。",
+        "visual_style": "电影感航天制造",
+        "design_strengths": [
+          "满版航天器工厂摄影",
+          "超大白色字体",
+          "鲜明工程品牌识别"
+        ]
+      }
+    },
+    "figure-robotics": {
+      "source": {
+        "id": "figure-robotics",
+        "name": "Figure",
+        "summary": "Humanoid robots with motion-focused product presentations and physical design storytelling.",
+        "focus": "General-purpose humanoid robotics",
+        "model": "Humanoid robots and autonomy",
+        "takeaway": "Demonstrate hardware design and embodied capability with expressive product footage.",
+        "visual_style": "Humanoid product art direction",
+        "design_strengths": [
+          "minimal product macro footage",
+          "dark contrast",
+          "hardware-first storytelling"
+        ]
+      },
+      "zh": {
+        "name": "Figure",
+        "summary": "以运动表现和实体产品叙事介绍人形机器人。",
+        "focus": "通用人形机器人",
+        "model": "人形机器人与自主系统",
+        "takeaway": "通过富有表现力的产品影像展示硬件设计和具身能力。",
+        "visual_style": "人形机器人产品视觉",
+        "design_strengths": [
+          "极简产品特写影像",
+          "深色对比",
+          "硬件主导的叙事"
+        ]
+      }
+    },
+    "skydio": {
+      "source": {
+        "id": "skydio",
+        "name": "Skydio",
+        "summary": "Autonomous drones for infrastructure inspection and enterprise operations.",
+        "focus": "Enterprise autonomous drone systems",
+        "model": "Drone hardware and software",
+        "takeaway": "Present an integrated hardware-plus-software product system with vivid application footage.",
+        "visual_style": "Enterprise drone product narrative",
+        "design_strengths": [
+          "drone hardware as hero",
+          "specific model entry",
+          "professional application photography"
+        ]
+      },
+      "zh": {
+        "name": "Skydio",
+        "summary": "面向基础设施巡检和企业运营的自主无人机。",
+        "focus": "企业级自主无人机系统",
+        "model": "无人机硬件与软件",
+        "takeaway": "借助生动的应用影像展示整合硬件与软件的产品体系。",
+        "visual_style": "企业无人机产品叙事",
+        "design_strengths": [
+          "无人机硬件首屏",
+          "明确的型号入口",
+          "专业应用摄影"
+        ]
+      }
+    },
+    "helion": {
+      "source": {
+        "id": "helion",
+        "name": "Helion",
+        "summary": "Fusion energy development supported by scientific visuals and manufacturing documentation.",
+        "focus": "Commercial fusion energy",
+        "model": "Fusion energy systems",
+        "takeaway": "Tie visionary R&D to clear technology descriptions and real manufacturing proof.",
+        "visual_style": "Fusion technology in context",
+        "design_strengths": [
+          "actual lab and machine imagery",
+          "mission-driven typography",
+          "process-based explanation"
+        ]
+      },
+      "zh": {
+        "name": "Helion",
+        "summary": "用科学视觉和制造资料介绍聚变能源研发。",
+        "focus": "商业聚变能源",
+        "model": "聚变能源系统",
+        "takeaway": "把前沿研发愿景与清晰技术描述及实际制造证据联系起来。",
+        "visual_style": "结合应用背景的聚变技术视觉",
+        "design_strengths": [
+          "真实实验室和设备影像",
+          "使命导向的排版",
+          "按过程解释技术"
+        ]
+      }
+    },
+    "cfs-energy": {
+      "source": {
+        "id": "cfs-energy",
+        "name": "Commonwealth Fusion Systems",
+        "summary": "Magnet and fusion reactor engineering backed by large physical hardware and lab photography.",
+        "focus": "Fusion energy infrastructure",
+        "model": "Tokamak fusion systems",
+        "takeaway": "Use actual engineering systems as the main brand visual and explain scientific milestones.",
+        "visual_style": "Macro industrial fusion identity",
+        "design_strengths": [
+          "close-up engineered materials",
+          "precision typography",
+          "credible technical storytelling"
+        ]
+      },
+      "zh": {
+        "name": "Commonwealth Fusion Systems",
+        "summary": "用大型实体硬件与实验室摄影介绍磁体和聚变反应堆工程。",
+        "focus": "聚变能源基础设施",
+        "model": "托卡马克聚变系统",
+        "takeaway": "以真实工程系统作为主要品牌视觉，并解释科学里程碑。",
+        "visual_style": "工业聚变工程特写",
+        "design_strengths": [
+          "工程材料近景",
+          "精准排版",
+          "技术叙事强调可信依据"
+        ]
+      }
+    },
+    "saronic": {
+      "source": {
+        "id": "saronic",
+        "name": "Saronic",
+        "summary": "Autonomous marine engineering platform with hardware photography and technical specifications.",
+        "focus": "Autonomous maritime vessels",
+        "model": "Autonomous ships",
+        "takeaway": "Make complex maritime autonomy readable through product system visuals.",
+        "visual_style": "Autonomous vessel product display",
+        "design_strengths": [
+          "oversized marine hardware hero",
+          "dark water photography",
+          "direct technology narrative"
+        ]
+      },
+      "zh": {
+        "name": "Saronic",
+        "summary": "以硬件摄影和技术规格介绍自主船舶工程平台。",
+        "focus": "自主船舶",
+        "model": "自主船艇",
+        "takeaway": "用产品系统视觉帮助用户理解复杂的海上自主技术。",
+        "visual_style": "自主船艇产品展示",
+        "design_strengths": [
+          "大型船艇首屏",
+          "深色水域摄影",
+          "直接的技术叙事"
+        ]
+      }
+    },
+    "prima-power": {
+      "source": {
+        "id": "prima-power",
+        "name": "Prima Power",
+        "summary": "Industrial sheet-metal machinery and flexible manufacturing systems for plant operators.",
+        "focus": "Sheet metal production automation",
+        "model": "CNC machinery and production lines",
+        "takeaway": "Balance machine photography, automation scope and application-led factory examples.",
+        "visual_style": "Integrated production line storytelling",
+        "design_strengths": [
+          "industrial workflow imagery",
+          "practical category navigation",
+          "automation proof"
+        ]
+      },
+      "zh": {
+        "name": "Prima Power",
+        "summary": "为工厂运营人员展示工业钣金设备和柔性制造系统。",
+        "focus": "钣金生产自动化",
+        "model": "CNC 设备与生产线",
+        "takeaway": "平衡机器摄影、自动化范围和以应用为导向的工厂案例。",
+        "visual_style": "集成生产线叙事",
+        "design_strengths": [
+          "工业工作流程影像",
+          "实用分类导航",
+          "自动化相关证据"
+        ]
+      }
+    },
+    "rosler": {
+      "source": {
+        "id": "rosler",
+        "name": "Rösler",
+        "summary": "Metal surface finishing machinery and process systems, covering process, machine and materials.",
+        "focus": "Industrial finishing technology",
+        "model": "Mass finishing and shot blasting",
+        "takeaway": "Translate manufacturing systems through product and process navigation.",
+        "visual_style": "Dark finishing machinery gallery",
+        "design_strengths": [
+          "studio-lit industrial equipment",
+          "clear surface-process product framing",
+          "premium contrast"
+        ]
+      },
+      "zh": {
+        "name": "Rösler",
+        "summary": "涵盖工艺、设备和材料的金属表面处理机械与工艺系统。",
+        "focus": "工业表面处理技术",
+        "model": "光饰与抛丸处理",
+        "takeaway": "通过产品与工艺导航解释制造系统。",
+        "visual_style": "深色表面处理设备展示",
+        "design_strengths": [
+          "棚拍工业设备",
+          "明确的表面处理工艺分类",
+          "精致对比"
+        ]
+      }
+    },
+    "tekna-machines": {
+      "source": {
+        "id": "tekna-machines",
+        "name": "Tekna",
+        "summary": "Aluminum, PVC and steel profile machining systems presented through machine-led visual navigation.",
+        "focus": "Profile machining centres",
+        "model": "CNC machining systems",
+        "takeaway": "Display complex factory hardware with disciplined photography and industry-specific product discovery.",
+        "visual_style": "Cinematic CNC machine presentation",
+        "design_strengths": [
+          "black machine showcase",
+          "precise product lighting",
+          "orderly technical hierarchy"
+        ]
+      },
+      "zh": {
+        "name": "Tekna",
+        "summary": "通过设备主导的视觉导航呈现铝、PVC 和钢型材加工系统。",
+        "focus": "型材加工中心",
+        "model": "CNC 加工系统",
+        "takeaway": "用严谨摄影及行业专属的产品查找方式展示复杂工厂设备。",
+        "visual_style": "电影感 CNC 设备展示",
+        "design_strengths": [
+          "黑色设备展示",
+          "精确产品布光",
+          "有序技术层级"
+        ]
+      }
+    },
+    "aixtron": {
+      "source": {
+        "id": "aixtron",
+        "name": "AIXTRON",
+        "summary": "Semiconductor epitaxy machines and technical materials systems for complex manufacturing.",
+        "focus": "Semiconductor deposition systems",
+        "model": "Advanced materials equipment",
+        "takeaway": "Organize high-complexity scientific equipment with technology and product families.",
+        "visual_style": "Scientific industrial product branding",
+        "design_strengths": [
+          "minimal semiconductor technology imagery",
+          "clear technical sections",
+          "specialist product taxonomy"
+        ]
+      },
+      "zh": {
+        "name": "AIXTRON",
+        "summary": "面向复杂制造的半导体外延设备和技术材料系统。",
+        "focus": "半导体沉积系统",
+        "model": "先进材料设备",
+        "takeaway": "按照技术与产品家族组织高复杂度科研设备。",
+        "visual_style": "科学工业产品品牌",
+        "design_strengths": [
+          "极简半导体技术影像",
+          "清晰技术章节",
+          "专业产品分类"
+        ]
+      }
+    },
+    "cly-del": {
+      "source": {
+        "id": "cly-del",
+        "name": "Cly-Del",
+        "summary": "Precision drawn and stamped parts explained through light engineering illustration and craft.",
+        "focus": "Precision metal stamping",
+        "model": "Deep drawing and tooling",
+        "takeaway": "Balance reassuring manufacturing heritage with distinctive illustrative art direction.",
+        "visual_style": "Technical illustration minimalism",
+        "design_strengths": [
+          "oversized typography",
+          "precision engineering illustrations",
+          "warm neutral canvas"
+        ]
+      },
+      "zh": {
+        "name": "Cly-Del",
+        "summary": "通过浅色工程插画与工艺表达介绍精密拉伸和冲压零件。",
+        "focus": "精密金属冲压",
+        "model": "深拉伸与模具",
+        "takeaway": "将令人信赖的制造积淀与独特插画视觉相结合。",
+        "visual_style": "技术插画极简风格",
+        "design_strengths": [
+          "超大字体",
+          "精密工程插画",
+          "暖色中性背景"
+        ]
+      }
+    },
+    "intrepid-automation": {
+      "source": {
+        "id": "intrepid-automation",
+        "name": "Intrepid Automation",
+        "summary": "Advanced casting machines with high-contrast industrial photography and a strong technology narrative.",
+        "focus": "Digital casting technology",
+        "model": "Automated manufacturing",
+        "takeaway": "Make manufacturing machinery feel cinematic without hiding production use.",
+        "visual_style": "Cinematic industrial identity",
+        "design_strengths": [
+          "machine photography",
+          "dark visual rhythm",
+          "red production lighting"
+        ]
+      },
+      "zh": {
+        "name": "Intrepid Automation",
+        "summary": "以高对比工业摄影和鲜明技术叙事介绍先进铸造设备。",
+        "focus": "数字铸造技术",
+        "model": "自动化制造",
+        "takeaway": "在不掩盖生产用途的情况下赋予制造设备电影感。",
+        "visual_style": "电影感工业品牌",
+        "design_strengths": [
+          "设备摄影",
+          "深色视觉节奏",
+          "红色生产灯光"
+        ]
+      }
+    },
+    "terminal-industries": {
+      "source": {
+        "id": "terminal-industries",
+        "name": "Terminal Industries",
+        "summary": "Computer vision and yard automation explained through interactive logistics workflows.",
+        "focus": "AI-native yard operating system",
+        "model": "Enterprise logistics platform",
+        "takeaway": "Turn invisible industrial software into an engaging visual system.",
+        "visual_style": "Full-bleed operational storytelling",
+        "design_strengths": [
+          "logistics imagery",
+          "system-level narrative",
+          "high contrast"
+        ]
+      },
+      "zh": {
+        "name": "Terminal Industries",
+        "summary": "通过交互式物流工作流解释计算机视觉与场站自动化。",
+        "focus": "原生 AI 场站操作系统",
+        "model": "企业物流平台",
+        "takeaway": "将不易感知的工业软件转化为具有吸引力的视觉系统。",
+        "visual_style": "满版运营场景叙事",
+        "design_strengths": [
+          "物流影像",
+          "系统级叙事",
+          "高对比"
+        ]
+      }
+    },
+    "lumafield": {
+      "source": {
+        "id": "lumafield",
+        "name": "Lumafield",
+        "summary": "CT scanners and 3D inspection software with object-slice imagery and bold product visuals.",
+        "focus": "Industrial CT and inspection",
+        "model": "Engineering inspection platform",
+        "takeaway": "Use the product's own data visualization as the brand's graphic language.",
+        "visual_style": "Data as brand visualization",
+        "design_strengths": [
+          "CT inspection software",
+          "bold type",
+          "product imagery"
+        ]
+      },
+      "zh": {
+        "name": "Lumafield",
+        "summary": "以物体断层影像和鲜明产品视觉展示 CT 扫描设备及三维检测软件。",
+        "focus": "工业 CT 与检测",
+        "model": "工程检测平台",
+        "takeaway": "以产品自身的数据可视化作为品牌图形语言。",
+        "visual_style": "数据即品牌视觉",
+        "design_strengths": [
+          "CT 检测软件",
+          "醒目排版",
+          "产品影像"
+        ]
+      }
+    },
+    "caracol-am": {
+      "source": {
+        "id": "caracol-am",
+        "name": "Caracol AM",
+        "summary": "Large-format robotic 3D printing uses strong typography, dark imagery and physical scale.",
+        "focus": "Large-format robotic additive manufacturing",
+        "model": "Robotic advanced manufacturing",
+        "takeaway": "Use industrial-scale process imagery as a confident visual signature.",
+        "visual_style": "Bold industrial editorial",
+        "design_strengths": [
+          "massive typography",
+          "dark manufacturing photography",
+          "strong typography"
+        ]
+      },
+      "zh": {
+        "name": "Caracol AM",
+        "summary": "以大字排版、深色影像和实体尺度呈现大尺寸机器人三维打印。",
+        "focus": "大尺寸机器人增材制造",
+        "model": "机器人先进制造",
+        "takeaway": "以工业尺度的工艺影像建立鲜明视觉识别。",
+        "visual_style": "大胆工业编辑风格",
+        "design_strengths": [
+          "巨幅排版",
+          "深色制造摄影",
+          "强烈字体层级"
+        ]
+      }
+    },
+    "hadrian": {
+      "source": {
+        "id": "hadrian",
+        "name": "Hadrian",
+        "summary": "Factory automation and high-precision manufacturing introduced through bold type and industrial footage.",
+        "focus": "Advanced automated precision factories",
+        "model": "Aerospace manufacturing",
+        "takeaway": "Strong photographic rhythm can convey modern production confidence.",
+        "visual_style": "Engineered minimalism",
+        "design_strengths": [
+          "navy product system",
+          "industrial geometry",
+          "restrained layout"
+        ]
+      },
+      "zh": {
+        "name": "Hadrian",
+        "summary": "以醒目字体和工业影像介绍工厂自动化与高精度制造。",
+        "focus": "先进自动化精密工厂",
+        "model": "航天制造",
+        "takeaway": "强烈的摄影节奏可以表达现代生产的专业形象。",
+        "visual_style": "工程极简风格",
+        "design_strengths": [
+          "深蓝产品视觉体系",
+          "工业几何",
+          "克制布局"
+        ]
+      }
+    },
+    "vention": {
+      "source": {
+        "id": "vention",
+        "name": "Vention",
+        "summary": "Industrial automation hardware, programming and simulation presented as a product platform.",
+        "focus": "Modular automation platform",
+        "model": "Robot cell design platform",
+        "takeaway": "Let interactive software and physical product visuals explain one system.",
+        "visual_style": "Robot software-hardware product",
+        "design_strengths": [
+          "product UI demonstration",
+          "machine configurator framing",
+          "blue industrial color"
+        ]
+      },
+      "zh": {
+        "name": "Vention",
+        "summary": "将工业自动化硬件、编程和仿真呈现为一个产品平台。",
+        "focus": "模块化自动化平台",
+        "model": "机器人工作单元设计平台",
+        "takeaway": "让交互软件与实体产品视觉共同解释一个系统。",
+        "visual_style": "机器人软硬件产品视觉",
+        "design_strengths": [
+          "产品界面演示",
+          "设备配置器构图",
+          "工业蓝色"
+        ]
+      }
+    },
+    "machina-labs": {
+      "source": {
+        "id": "machina-labs",
+        "name": "Machina Labs",
+        "summary": "Robotic metal shaping uses industrial video and visually striking metal forms.",
+        "focus": "AI-guided robotic metal forming",
+        "model": "Advanced production cells",
+        "takeaway": "Use process visuals rather than generic technology promises.",
+        "visual_style": "Robotics process storytelling",
+        "design_strengths": [
+          "factory footage",
+          "robot imagery",
+          "bold typography"
+        ]
+      },
+      "zh": {
+        "name": "Machina Labs",
+        "summary": "通过工业视频和有视觉冲击力的金属形态展示机器人金属成形。",
+        "focus": "AI 引导机器人金属成形",
+        "model": "先进生产单元",
+        "takeaway": "用工艺视觉代替泛泛的技术承诺。",
+        "visual_style": "机器人过程叙事",
+        "design_strengths": [
+          "工厂影像",
+          "机器人影像",
+          "醒目排版"
+        ]
+      }
+    },
+    "carbon3d": {
+      "source": {
+        "id": "carbon3d",
+        "name": "Carbon",
+        "summary": "Advanced 3D printing uses design-led consumer products to prove industrial relevance.",
+        "focus": "Digital light synthesis 3D printing",
+        "model": "Additive manufacturing platform",
+        "takeaway": "Concrete manufactured outcomes demonstrate what the process enables.",
+        "visual_style": "Materials innovation with color",
+        "design_strengths": [
+          "3D printed outcomes",
+          "gradient accents",
+          "product demonstrations"
+        ]
+      },
+      "zh": {
+        "name": "Carbon",
+        "summary": "借助设计导向的消费产品展示先进三维打印的工业相关性。",
+        "focus": "数字光合成三维打印",
+        "model": "增材制造平台",
+        "takeaway": "用具体制造成果解释工艺可以实现什么。",
+        "visual_style": "彩色材料创新视觉",
+        "design_strengths": [
+          "三维打印成果",
+          "渐变强调色",
+          "产品演示"
+        ]
+      }
+    },
+    "biomason": {
+      "source": {
+        "id": "biomason",
+        "name": "Biomason",
+        "summary": "Biocement production and biotechnology introduced through tactile material photography.",
+        "focus": "Biofabricated cement",
+        "model": "Sustainable materials",
+        "takeaway": "Use material texture as the emotional proof of a climate technology.",
+        "visual_style": "Tactile biomaterial identity",
+        "design_strengths": [
+          "monochrome materials photography",
+          "scientific process",
+          "environmental framing"
+        ]
+      },
+      "zh": {
+        "name": "Biomason",
+        "summary": "以触感鲜明的材料摄影介绍生物水泥生产和生物技术。",
+        "focus": "生物制造水泥",
+        "model": "可持续材料",
+        "takeaway": "用材料纹理传递气候技术的感知价值。",
+        "visual_style": "触感生物材料品牌",
+        "design_strengths": [
+          "单色材料摄影",
+          "科学过程",
+          "环境语境"
+        ]
+      }
+    },
+    "zahner": {
+      "source": {
+        "id": "zahner",
+        "name": "Zahner",
+        "summary": "Architectural metalwork shown through monumental project photography and detailed engineering.",
+        "focus": "Custom architectural metal engineering",
+        "model": "Architecture fabrication",
+        "takeaway": "Combine a project-led portfolio with material-specification depth.",
+        "visual_style": "Architectural fabrication editorial",
+        "design_strengths": [
+          "building photography",
+          "dramatic scale",
+          "project-led proof"
+        ]
+      },
+      "zh": {
+        "name": "Zahner",
+        "summary": "以宏大的项目摄影和细致工程内容呈现建筑金属加工。",
+        "focus": "定制建筑金属工程",
+        "model": "建筑加工服务",
+        "takeaway": "将项目主导的作品集与材料规格深度结合。",
+        "visual_style": "建筑加工编辑风格",
+        "design_strengths": [
+          "建筑摄影",
+          "戏剧化尺度",
+          "项目主导的证据"
+        ]
+      }
+    },
+    "novanta-photonics": {
+      "source": {
+        "id": "novanta-photonics",
+        "name": "Novanta Photonics",
+        "summary": "Lasers and photonics hardware organized by technology and industrial application.",
+        "focus": "Photonics and laser components",
+        "model": "Precision laser manufacturing",
+        "takeaway": "Balance high-end scientific imagery with precise technical navigation.",
+        "visual_style": "Precision technology hero",
+        "design_strengths": [
+          "macro circuit photography",
+          "high-contrast colored components",
+          "clear CTA"
+        ]
+      },
+      "zh": {
+        "name": "Novanta Photonics",
+        "summary": "按技术与工业应用组织激光和光子硬件。",
+        "focus": "光子与激光部件",
+        "model": "精密激光制造",
+        "takeaway": "平衡高端科学影像与精准技术导航。",
+        "visual_style": "精密技术首屏",
+        "design_strengths": [
+          "微距电路摄影",
+          "高对比彩色部件",
+          "明确行动入口"
+        ]
+      }
+    },
+    "oneprom": {
+      "source": {
+        "id": "oneprom",
+        "name": "OnePROM",
+        "summary": "Industrial engineering brand known for motion-led typography and storytelling.",
+        "focus": "Industrial engineering in motion",
+        "model": "Engineering services",
+        "takeaway": "Use large type and movement to give heavy industry a distinctive identity.",
+        "visual_style": "Industrial engineering motion",
+        "design_strengths": [
+          "giant typography",
+          "technical rendering",
+          "industrial composition"
+        ]
+      },
+      "zh": {
+        "name": "OnePROM",
+        "summary": "以运动排版与叙事为特色的工业工程品牌。",
+        "focus": "动态工业工程",
+        "model": "工程服务",
+        "takeaway": "使用大字和动效赋予重工业鲜明识别。",
+        "visual_style": "动态工业工程视觉",
+        "design_strengths": [
+          "巨幅排版",
+          "技术渲染",
+          "工业构图"
+        ]
+      }
+    },
+    "sopo": {
+      "source": {
+        "id": "sopo",
+        "name": "SOPO",
+        "summary": "Dark red industrial identity features a hero graphic built from winding components.",
+        "focus": "Wound rotor and stator components",
+        "model": "Electromechanical manufacturing",
+        "takeaway": "Let a real manufactured component define the visual brand.",
+        "visual_style": "Macro component-driven graphic identity",
+        "design_strengths": [
+          "electromagnetic coil photography",
+          "red-black branding",
+          "strong hero typography"
+        ]
+      },
+      "zh": {
+        "name": "SOPO",
+        "summary": "深红工业视觉以绕组部件构成首屏图形。",
+        "focus": "绕线转子与定子部件",
+        "model": "机电制造",
+        "takeaway": "让真实制造部件定义品牌视觉。",
+        "visual_style": "部件微距驱动的图形识别",
+        "design_strengths": [
+          "电磁线圈摄影",
+          "红黑品牌色",
+          "强烈首屏排版"
+        ]
+      }
+    },
+    "kovo-haken": {
+      "source": {
+        "id": "kovo-haken",
+        "name": "Kovo Haken",
+        "summary": "Award-listed manufacturing site with a strong contemporary metalworking identity.",
+        "focus": "Metalworking and fabrication",
+        "model": "Metal manufacturing",
+        "takeaway": "Express specialist fabrication through a differentiated visual identity.",
+        "visual_style": "Graphic dark industrial",
+        "design_strengths": [
+          "bold sans typography",
+          "blue accent",
+          "technical imagery"
+        ]
+      },
+      "zh": {
+        "name": "Kovo Haken",
+        "summary": "具有鲜明当代金属加工识别的获奖名录制造业网站。",
+        "focus": "金属加工与制造",
+        "model": "金属制造",
+        "takeaway": "通过差异化视觉识别表达专业加工能力。",
+        "visual_style": "深色图形工业风格",
+        "design_strengths": [
+          "粗体无衬线字体",
+          "蓝色强调色",
+          "技术影像"
+        ]
+      }
+    },
+    "magon-sistemi": {
+      "source": {
+        "id": "magon-sistemi",
+        "name": "Magon Sistemi",
+        "summary": "Construction systems presented with unusually refined architectural art direction.",
+        "focus": "Architectural construction systems",
+        "model": "Building systems manufacturer",
+        "takeaway": "Give building components a clear design-oriented showcase.",
+        "visual_style": "Architecture-led fabrication",
+        "design_strengths": [
+          "built-environment photography",
+          "large overlaid type",
+          "project documentation"
+        ]
+      },
+      "zh": {
+        "name": "Magon Sistemi",
+        "summary": "以精致建筑视觉呈现建筑施工系统。",
+        "focus": "建筑施工系统",
+        "model": "建筑系统制造商",
+        "takeaway": "为建筑部件建立设计导向的清晰展示。",
+        "visual_style": "建筑主导的制造视觉",
+        "design_strengths": [
+          "建成环境摄影",
+          "大字叠加",
+          "项目资料"
+        ]
+      }
+    },
+    "kvadrat": {
+      "source": {
+        "id": "kvadrat",
+        "name": "Kvadrat",
+        "summary": "High-performance textiles, color studies and collaborations with designers.",
+        "focus": "Architectural textiles and acoustics",
+        "model": "Contract textiles manufacturer",
+        "takeaway": "Use texture, color and photography as a sophisticated product-search language.",
+        "visual_style": "Material photography and color",
+        "design_strengths": [
+          "textile texture",
+          "creative object direction",
+          "editorial crop"
+        ]
+      },
+      "zh": {
+        "name": "Kvadrat",
+        "summary": "展示高性能纺织品、色彩研究及设计师合作。",
+        "focus": "建筑纺织品与声学",
+        "model": "商用纺织品制造",
+        "takeaway": "将纹理、色彩和摄影作为精细产品搜索语言。",
+        "visual_style": "材料摄影与色彩",
+        "design_strengths": [
+          "纺织纹理",
+          "创意物件视觉",
+          "编辑式裁切"
+        ]
+      }
+    },
+    "snohetta": {
+      "source": {
+        "id": "snohetta",
+        "name": "Snøhetta",
+        "summary": "Architecture, landscape, interiors and industrial design communicated through iconic projects.",
+        "focus": "Transdisciplinary architecture and design",
+        "model": "Design consultancy",
+        "takeaway": "Project-led, editorial composition can replace generic agency claims.",
+        "visual_style": "Asymmetric architecture portfolio",
+        "design_strengths": [
+          "project-led grid",
+          "large whitespace",
+          "editorial layout"
+        ]
+      },
+      "zh": {
+        "name": "Snøhetta",
+        "summary": "通过标志性项目传达建筑、景观、室内及工业设计。",
+        "focus": "跨学科建筑与设计",
+        "model": "设计咨询",
+        "takeaway": "项目主导的编辑构图可以替代泛泛的事务所宣传。",
+        "visual_style": "非对称建筑作品集",
+        "design_strengths": [
+          "项目主导网格",
+          "大量留白",
+          "编辑式布局"
+        ]
+      }
+    },
+    "layer-design": {
+      "source": {
+        "id": "layer-design",
+        "name": "LAYER",
+        "summary": "High-concept physical product design presented as immersive portfolio work.",
+        "focus": "Industrial design studio",
+        "model": "Product design consultancy",
+        "takeaway": "Use close-up product photography to differentiate a design consultancy.",
+        "visual_style": "Object-focused product portfolio",
+        "design_strengths": [
+          "premium product photography",
+          "art direction",
+          "inventive product arrangement"
+        ]
+      },
+      "zh": {
+        "name": "LAYER",
+        "summary": "以沉浸式作品集呈现具有鲜明概念的实体产品设计。",
+        "focus": "工业设计工作室",
+        "model": "产品设计咨询",
+        "takeaway": "借助产品特写摄影建立设计咨询的差异化。",
+        "visual_style": "物件主导的产品作品集",
+        "design_strengths": [
+          "高品质产品摄影",
+          "艺术指导",
+          "创新产品编排"
+        ]
+      }
+    },
+    "mercury": {
+      "source": {
+        "id": "mercury",
+        "name": "Mercury",
+        "summary": "Business finance product with editorial graphic language and polished app previews.",
+        "focus": "Business banking platform",
+        "model": "Fintech B2B",
+        "takeaway": "Make a serious financial product approachable without sacrificing trust.",
+        "visual_style": "Editorial business fintech",
+        "design_strengths": [
+          "atmospheric photography",
+          "soft product UI",
+          "refined hierarchy"
+        ]
+      },
+      "zh": {
+        "name": "Mercury",
+        "summary": "以编辑式图形语言和精致应用预览呈现企业金融产品。",
+        "focus": "企业银行平台",
+        "model": "B2B 金融科技",
+        "takeaway": "让严肃金融产品更易接近，同时保持可信表达。",
+        "visual_style": "编辑式企业金融科技",
+        "design_strengths": [
+          "氛围摄影",
+          "柔和产品界面",
+          "精细信息层级"
+        ]
+      }
+    },
+    "ramp": {
+      "source": {
+        "id": "ramp",
+        "name": "Ramp",
+        "summary": "Spend management product uses balanced layout, expressive data and clear value propositions.",
+        "focus": "Corporate finance operations",
+        "model": "Fintech B2B",
+        "takeaway": "Connect a strong product identity to measurable operational outcomes.",
+        "visual_style": "Polished finance product interface",
+        "design_strengths": [
+          "clean app previews",
+          "tight typography",
+          "focused CTAs"
+        ]
+      },
+      "zh": {
+        "name": "Ramp",
+        "summary": "通过平衡布局、表现性数据和清晰价值主张呈现支出管理产品。",
+        "focus": "企业财务运营",
+        "model": "B2B 金融科技",
+        "takeaway": "把鲜明产品识别与可衡量的运营结果联系起来。",
+        "visual_style": "精致金融产品界面",
+        "design_strengths": [
+          "清晰应用预览",
+          "紧凑排版",
+          "聚焦行动入口"
+        ]
+      }
+    },
+    "retool": {
+      "source": {
+        "id": "retool",
+        "name": "Retool",
+        "summary": "Developer tool product visuals with a direct, compositionally varied enterprise site.",
+        "focus": "Internal tools and workflow software",
+        "model": "Developer platform",
+        "takeaway": "Mix real interface captures with technical use cases and proof.",
+        "visual_style": "Developer product in motion",
+        "design_strengths": [
+          "interface hero",
+          "dark software environment",
+          "technical product story"
+        ]
+      },
+      "zh": {
+        "name": "Retool",
+        "summary": "以直接且多样的构图呈现开发者工具及企业软件。",
+        "focus": "内部工具与工作流软件",
+        "model": "开发者平台",
+        "takeaway": "把真实界面截图与技术应用案例和证据结合。",
+        "visual_style": "动态开发者产品视觉",
+        "design_strengths": [
+          "界面首屏",
+          "深色软件环境",
+          "技术产品叙事"
+        ]
+      }
+    },
+    "fictiv": {
+      "source": {
+        "id": "fictiv",
+        "name": "Fictiv",
+        "summary": "Digital sourcing and manufacturing services, connecting prototyping, production and factory capabilities.",
+        "focus": "Digital manufacturing",
+        "model": "On-demand manufacturing",
+        "takeaway": "Follow the buyer from manufacturing process selection to quote and production planning."
+      },
+      "zh": {
+        "name": "Fictiv",
+        "summary": "连接原型、生产和工厂能力的数字化采购与制造服务。",
+        "focus": "数字制造",
+        "model": "按需制造",
+        "takeaway": "沿着采购者从工艺选择到报价和生产规划的路径组织信息。"
+      }
+    },
+    "protolabs": {
+      "source": {
+        "id": "protolabs",
+        "name": "Protolabs",
+        "summary": "Digital manufacturing services across CNC machining, injection molding and additive manufacturing.",
+        "focus": "Rapid prototyping",
+        "model": "Manufacturing services",
+        "takeaway": "Give engineers direct pathways to process information and service selection."
+      },
+      "zh": {
+        "name": "Protolabs",
+        "summary": "覆盖 CNC 加工、注塑及增材制造的数字制造服务。",
+        "focus": "快速原型",
+        "model": "制造服务",
+        "takeaway": "为工程师提供直达工艺信息和服务选择的路径。"
+      }
+    },
+    "formlabs": {
+      "source": {
+        "id": "formlabs",
+        "name": "Formlabs",
+        "summary": "Professional 3D-printing equipment, materials, industries and applications.",
+        "focus": "Additive manufacturing",
+        "model": "Equipment & materials",
+        "takeaway": "Connect physical products to specific applications and material decisions."
+      },
+      "zh": {
+        "name": "Formlabs",
+        "summary": "专业三维打印设备、材料、行业与应用。",
+        "focus": "增材制造",
+        "model": "设备与材料",
+        "takeaway": "将实体产品与具体应用和材料决策连接。"
+      }
+    },
+    "sandvik-coromant": {
+      "source": {
+        "id": "sandvik-coromant",
+        "name": "Sandvik Coromant",
+        "summary": "Machining solutions, tooling categories and manufacturing knowledge for industrial engineers.",
+        "focus": "Metal cutting tools",
+        "model": "Industrial tools",
+        "takeaway": "Deep product taxonomies can coexist with application and knowledge pathways."
+      },
+      "zh": {
+        "name": "Sandvik Coromant",
+        "summary": "面向工业工程师的加工方案、刀具分类与制造知识。",
+        "focus": "金属切削刀具",
+        "model": "工业工具",
+        "takeaway": "深层产品分类可以与应用及知识入口并行。"
+      }
+    },
+    "kuka": {
+      "source": {
+        "id": "kuka",
+        "name": "KUKA",
+        "summary": "Robotics product families and automation systems arranged around industry use cases.",
+        "focus": "Robotics & automation",
+        "model": "Equipment & solutions",
+        "takeaway": "Translate a complex automation portfolio into discoverable product families."
+      },
+      "zh": {
+        "name": "KUKA",
+        "summary": "按行业应用组织机器人产品家族和自动化系统。",
+        "focus": "机器人与自动化",
+        "model": "设备与解决方案",
+        "takeaway": "把复杂自动化产品组合转化为易查找的产品家族。"
+      }
+    },
+    "molex": {
+      "source": {
+        "id": "molex",
+        "name": "Molex",
+        "summary": "Rugged industrial interconnect, cable, power and automation solutions.",
+        "focus": "Industrial connectivity",
+        "model": "Components & systems",
+        "takeaway": "Balance engineering specifications, environment requirements and system-level context."
+      },
+      "zh": {
+        "name": "Molex",
+        "summary": "耐用工业互连、电缆、供电和自动化解决方案。",
+        "focus": "工业连接",
+        "model": "部件与系统",
+        "takeaway": "平衡工程规格、环境要求和系统级语境。"
+      }
+    },
+    "festo": {
+      "source": {
+        "id": "festo",
+        "name": "Festo",
+        "summary": "Factory automation, pneumatic and control technology with a broad product catalog.",
+        "focus": "Factory automation",
+        "model": "Components & training",
+        "takeaway": "Product findability matters when catalogs span thousands of technical components."
+      },
+      "zh": {
+        "name": "Festo",
+        "summary": "具有广泛产品目录的工厂自动化、气动与控制技术。",
+        "focus": "工厂自动化",
+        "model": "部件与培训",
+        "takeaway": "目录涵盖成千上万技术部件时，产品可发现性尤为重要。"
+      }
+    },
+    "gensler": {
+      "source": {
+        "id": "gensler",
+        "name": "Gensler",
+        "summary": "Architecture and design practice organized through projects, expertise and research.",
+        "focus": "Architecture & design",
+        "model": "Project-based services",
+        "takeaway": "Use project evidence and editorial storytelling to demonstrate capability."
+      },
+      "zh": {
+        "name": "Gensler",
+        "summary": "通过项目、专业能力与研究组织建筑设计业务。",
+        "focus": "建筑与设计",
+        "model": "项目型服务",
+        "takeaway": "利用项目证据与编辑叙事展示能力。"
+      }
+    },
+    "hexagon": {
+      "source": {
+        "id": "hexagon",
+        "name": "Hexagon",
+        "summary": "Manufacturing software, measurement hardware and quality-management solutions.",
+        "focus": "Manufacturing intelligence",
+        "model": "Hardware & software",
+        "takeaway": "Group a multifaceted technology offering by product stage and buyer need."
+      },
+      "zh": {
+        "name": "Hexagon",
+        "summary": "制造软件、测量硬件及质量管理解决方案。",
+        "focus": "制造智能",
+        "model": "硬件与软件",
+        "takeaway": "按照产品阶段和采购需求组织多维技术业务。"
+      }
+    },
+    "arburg": {
+      "source": {
+        "id": "arburg",
+        "name": "ARBURG",
+        "summary": "Injection molding machines, robotics, additive manufacturing and digitalization.",
+        "focus": "Injection molding systems",
+        "model": "Machinery manufacturer",
+        "takeaway": "Combine machinery groups with practical applications and engineering support."
+      },
+      "zh": {
+        "name": "ARBURG",
+        "summary": "注塑机、机器人、增材制造及数字化。",
+        "focus": "注塑系统",
+        "model": "机械设备制造商",
+        "takeaway": "将设备分组与实际应用和工程支持结合。"
+      }
+    },
+    "igus": {
+      "source": {
+        "id": "igus",
+        "name": "igus",
+        "summary": "Engineered motion plastics, bearing systems, energy chains and application tools.",
+        "focus": "Motion plastics",
+        "model": "Industrial components",
+        "takeaway": "Product selection tools and CAD workflows can become primary navigation."
+      },
+      "zh": {
+        "name": "igus",
+        "summary": "工程运动塑料、轴承系统、拖链和应用工具。",
+        "focus": "运动塑料",
+        "model": "工业部件",
+        "takeaway": "产品选型工具与 CAD 工作流可以成为主要导航。"
+      }
+    },
+    "xometry": {
+      "source": {
+        "id": "xometry",
+        "name": "Xometry",
+        "summary": "Manufacturing services from CNC machining to sheet metal and injection molding.",
+        "focus": "Manufacturing marketplace",
+        "model": "On-demand manufacturing",
+        "takeaway": "Offer fast browsing across processes without losing technical detail."
+      },
+      "zh": {
+        "name": "Xometry",
+        "summary": "覆盖 CNC 加工、钣金及注塑等工艺的制造服务。",
+        "focus": "制造服务市场",
+        "model": "按需制造",
+        "takeaway": "在保留技术细节的同时，支持快速浏览不同工艺。"
+      }
+    },
+    "oshcut": {
+      "source": {
+        "id": "oshcut",
+        "name": "OSH Cut",
+        "summary": "CAD upload, pricing and manufacturing capabilities are connected to an early buyer action.",
+        "focus": "Instant metal-part quoting",
+        "model": "Quote-first machining",
+        "takeaway": "Make the immediate quoting route visible without hiding capabilities."
+      },
+      "zh": {
+        "name": "OSH Cut",
+        "summary": "将 CAD 上传、定价和制造能力连接至较早的采购行动。",
+        "focus": "即时金属零件报价",
+        "model": "报价优先的加工服务",
+        "takeaway": "让即时询价路径清晰可见，同时保留能力说明。"
+      }
+    },
+    "fathom": {
+      "source": {
+        "id": "fathom",
+        "name": "Fathom",
+        "summary": "A multi-process manufacturing supplier covering prototypes through industrial production.",
+        "focus": "Advanced production capabilities",
+        "model": "Digital manufacturing",
+        "takeaway": "Turn a wide service catalog into a findable buying path."
+      },
+      "zh": {
+        "name": "Fathom",
+        "summary": "覆盖原型到工业生产的多工艺制造供应商。",
+        "focus": "先进生产能力",
+        "model": "数字制造",
+        "takeaway": "把广泛服务目录整理成易查找的采购路径。"
+      }
+    },
+    "materialise": {
+      "source": {
+        "id": "materialise",
+        "name": "Materialise",
+        "summary": "Industrial manufacturing, software, and healthcare audiences receive distinct paths.",
+        "focus": "Industrial additive manufacturing",
+        "model": "3D printing platforms",
+        "takeaway": "Separate complex B2B audience needs before deep technical exploration."
+      },
+      "zh": {
+        "name": "Materialise",
+        "summary": "为工业制造、软件及医疗领域的不同受众提供独立路径。",
+        "focus": "工业增材制造",
+        "model": "三维打印平台",
+        "takeaway": "深入技术探索前，先区分复杂 B2B 受众需求。"
+      }
+    },
+    "weerg": {
+      "source": {
+        "id": "weerg",
+        "name": "Weerg",
+        "summary": "Online manufacturing with a material-led service navigation and an order path.",
+        "focus": "3D printing and CNC",
+        "model": "On-demand manufacturing",
+        "takeaway": "Expose materials and services without burying the conversion path."
+      },
+      "zh": {
+        "name": "Weerg",
+        "summary": "以材料为导向的服务导航和订单路径连接在线制造。",
+        "focus": "三维打印与 CNC",
+        "model": "按需制造",
+        "takeaway": "清晰展示材料与服务，不隐藏转化路径。"
+      }
+    },
+    "stratasys": {
+      "source": {
+        "id": "stratasys",
+        "name": "Stratasys",
+        "summary": "Industrial 3D printer portfolio with application and material pathways.",
+        "focus": "Industrial 3D printers",
+        "model": "Additive manufacturing hardware",
+        "takeaway": "Make complex hardware easy to enter by industry or production use case."
+      },
+      "zh": {
+        "name": "Stratasys",
+        "summary": "具有应用和材料入口的工业三维打印机产品组合。",
+        "focus": "工业三维打印机",
+        "model": "增材制造硬件",
+        "takeaway": "让复杂硬件可以按行业或生产应用快速进入。"
+      }
+    },
+    "sgw-designworks": {
+      "source": {
+        "id": "sgw-designworks",
+        "name": "SGW Designworks",
+        "summary": "Product development combines design, engineering, prototyping and manufacturing preparation.",
+        "focus": "Engineering to production",
+        "model": "Product development services",
+        "takeaway": "Show the delivery chain rather than only a list of specialties."
+      },
+      "zh": {
+        "name": "SGW Designworks",
+        "summary": "结合设计、工程、原型及生产准备的产品开发服务。",
+        "focus": "从工程到生产",
+        "model": "产品开发服务",
+        "takeaway": "展示完整交付链条，而非仅列专业领域。"
+      }
+    },
+    "design1st": {
+      "source": {
+        "id": "design1st",
+        "name": "Design 1st",
+        "summary": "Product strategy, industrial design, electronics and mechanical engineering under one service system.",
+        "focus": "Product design to delivery",
+        "model": "Industrial product development",
+        "takeaway": "Translate a large service tree into buyer-oriented navigation."
+      },
+      "zh": {
+        "name": "Design 1st",
+        "summary": "在统一服务体系中组织产品策略、工业设计、电子与机械工程。",
+        "focus": "从产品设计到交付",
+        "model": "工业产品开发",
+        "takeaway": "将复杂服务树转换为面向买家的导航。"
+      }
+    },
+    "studiored": {
+      "source": {
+        "id": "studiored",
+        "name": "StudioRed",
+        "summary": "Design, engineering, UX and prototyping presented as complementary practices.",
+        "focus": "Product design and engineering",
+        "model": "Product innovation consulting",
+        "takeaway": "Connect creative case studies with technical delivery proof."
+      },
+      "zh": {
+        "name": "StudioRed",
+        "summary": "将设计、工程、用户体验与原型作为互补业务呈现。",
+        "focus": "产品设计与工程",
+        "model": "产品创新咨询",
+        "takeaway": "将创意案例与技术交付证据连接。"
+      }
+    },
+    "ideo": {
+      "source": {
+        "id": "ideo",
+        "name": "IDEO",
+        "summary": "Design-led innovation, business transformation and featured project evidence.",
+        "focus": "Human-centered design",
+        "model": "Design consultancy",
+        "takeaway": "Use typography and cases to explain an abstract consulting proposition."
+      },
+      "zh": {
+        "name": "IDEO",
+        "summary": "设计主导的创新、业务转型和精选项目证据。",
+        "focus": "以人为本的设计",
+        "model": "设计咨询",
+        "takeaway": "利用排版和案例解释抽象的咨询价值。"
+      }
+    },
+    "ptc": {
+      "source": {
+        "id": "ptc",
+        "name": "PTC",
+        "summary": "Product data, PLM and connected engineering tools for enterprise manufacturers.",
+        "focus": "Industrial product lifecycle software",
+        "model": "Enterprise engineering SaaS",
+        "takeaway": "Keep complex enterprise software legible through workflow framing."
+      },
+      "zh": {
+        "name": "PTC",
+        "summary": "面向企业制造商的产品数据、PLM 和互联工程工具。",
+        "focus": "工业产品生命周期软件",
+        "model": "企业工程 SaaS",
+        "takeaway": "以工作流框架让复杂企业软件易于理解。"
+      }
+    },
+    "flexport": {
+      "source": {
+        "id": "flexport",
+        "name": "Flexport",
+        "summary": "Shipping, customs and supply-chain software in one B2B service interface.",
+        "focus": "Global freight and trade platform",
+        "model": "Digital freight forwarding",
+        "takeaway": "Balance operational utility with a clear enterprise conversion path."
+      },
+      "zh": {
+        "name": "Flexport",
+        "summary": "在一个 B2B 服务界面中组织运输、海关与供应链软件。",
+        "focus": "全球货运与贸易平台",
+        "model": "数字货运代理",
+        "takeaway": "平衡运营工具与清晰的企业转化路径。"
+      }
+    },
+    "project44": {
+      "source": {
+        "id": "project44",
+        "name": "project44",
+        "summary": "Shipment visibility, transportation, yard and analytics products under a common platform.",
+        "focus": "Supply chain intelligence",
+        "model": "Enterprise logistics software",
+        "takeaway": "Present enterprise modules through clear buyer jobs and entry points."
+      },
+      "zh": {
+        "name": "project44",
+        "summary": "在统一平台中组织货运可视性、运输、场站和分析产品。",
+        "focus": "供应链智能",
+        "model": "企业物流软件",
+        "takeaway": "通过清楚的采购者任务和入口介绍企业模块。"
+      }
+    },
+    "fourkites": {
+      "source": {
+        "id": "fourkites",
+        "name": "FourKites",
+        "summary": "AI-enabled exception handling, visibility, and execution outcomes in logistics.",
+        "focus": "Autonomous supply chain execution",
+        "model": "Logistics automation software",
+        "takeaway": "Distinguish platform promise, evidence and quantified outcomes."
+      },
+      "zh": {
+        "name": "FourKites",
+        "summary": "物流中的 AI 异常处理、可视性及执行成果。",
+        "focus": "自主供应链执行",
+        "model": "物流自动化软件",
+        "takeaway": "区分平台承诺、证据和量化结果。"
+      }
+    },
+    "freightos": {
+      "source": {
+        "id": "freightos",
+        "name": "Freightos",
+        "summary": "Digital freight rate comparison and purchasing tools for shippers and forwarders.",
+        "focus": "Freight booking marketplace",
+        "model": "Logistics marketplace",
+        "takeaway": "Orient multiple user types before asking them to book freight."
+      },
+      "zh": {
+        "name": "Freightos",
+        "summary": "面向托运人和货代的数字货运比价及采购工具。",
+        "focus": "货运预订市场",
+        "model": "物流交易平台",
+        "takeaway": "在要求预订货运之前先帮助不同用户明确路径。"
+      }
+    },
+    "shipbob": {
+      "source": {
+        "id": "shipbob",
+        "name": "ShipBob",
+        "summary": "Fulfillment services, integrations, case studies, and quote entry points.",
+        "focus": "Ecommerce fulfillment solutions",
+        "model": "Third-party logistics",
+        "takeaway": "Communicate operational scope before conversion."
+      },
+      "zh": {
+        "name": "ShipBob",
+        "summary": "履约服务、系统集成、案例研究及报价入口。",
+        "focus": "电商履约解决方案",
+        "model": "第三方物流",
+        "takeaway": "在转化前说明运营服务范围。"
+      }
+    },
+    "quickparts": {
+      "source": {
+        "id": "quickparts",
+        "name": "Quickparts",
+        "summary": "CNC, additive processes and production sourcing with two quote pathways.",
+        "focus": "Prototyping to production",
+        "model": "On-demand production",
+        "takeaway": "Split rapid prototyping RFQ from high-volume production inquiries."
+      },
+      "zh": {
+        "name": "Quickparts",
+        "summary": "提供两种报价路径的 CNC、增材工艺及生产采购。",
+        "focus": "从原型到生产",
+        "model": "按需生产",
+        "takeaway": "区分快速原型询价与大批量生产咨询。"
+      }
+    },
+    "keyence": {
+      "source": {
+        "id": "keyence",
+        "name": "KEYENCE",
+        "summary": "Engineering products organized as deep technical categories and solutions.",
+        "focus": "Industrial sensing and vision",
+        "model": "Industrial components distribution",
+        "takeaway": "Design for repeat buyers who need highly specific product navigation."
+      },
+      "zh": {
+        "name": "KEYENCE",
+        "summary": "以深入的技术分类和解决方案组织工程产品。",
+        "focus": "工业传感与视觉",
+        "model": "工业部件分销",
+        "takeaway": "为需要精确产品导航的重复采购者设计。"
+      }
+    },
+    "hatch": {
+      "source": {
+        "id": "hatch",
+        "name": "Hatch",
+        "summary": "Engineering, energy and infrastructure project implementation with issue-based messaging.",
+        "focus": "Engineering and project implementation",
+        "model": "Engineering consultancy",
+        "takeaway": "Show industry relevance through varied project narratives."
+      },
+      "zh": {
+        "name": "Hatch",
+        "summary": "以问题为导向介绍工程、能源及基础设施项目实施。",
+        "focus": "工程与项目实施",
+        "model": "工程咨询",
+        "takeaway": "通过不同项目叙事展示行业相关性。"
+      }
+    },
+    "3dsystems": {
+      "source": {
+        "id": "3dsystems",
+        "name": "3D Systems",
+        "summary": "Industrial 3D printers, material systems and industry use cases.",
+        "focus": "Additive manufacturing systems",
+        "model": "3D printers and materials",
+        "takeaway": "Help engineers navigate from manufacturing use cases into hardware."
+      },
+      "zh": {
+        "name": "3D Systems",
+        "summary": "工业三维打印机、材料系统和行业应用。",
+        "focus": "增材制造系统",
+        "model": "三维打印机与材料",
+        "takeaway": "帮助工程师从制造应用进入硬件选择。"
+      }
+    },
+    "boston-dynamics": {
+      "source": {
+        "id": "boston-dynamics",
+        "name": "Boston Dynamics",
+        "summary": "Mobile robots for industrial inspection, materials handling, and automation.",
+        "focus": "Mobile industrial robotics",
+        "model": "Robotics systems",
+        "takeaway": "Use product storytelling and demonstrated real-world applications to clarify novel hardware."
+      },
+      "zh": {
+        "name": "Boston Dynamics",
+        "summary": "用于工业巡检、物料搬运与自动化的移动机器人。",
+        "focus": "移动工业机器人",
+        "model": "机器人系统",
+        "takeaway": "用产品叙事及展示的实际应用解释新型硬件。"
+      }
+    },
+    "universal-robots": {
+      "source": {
+        "id": "universal-robots",
+        "name": "Universal Robots",
+        "summary": "Collaborative robot arms and supporting applications for manufacturing automation.",
+        "focus": "Collaborative robotic arms",
+        "model": "Robotics hardware",
+        "takeaway": "Lead buyers from a robot family to applications and system integration."
+      },
+      "zh": {
+        "name": "Universal Robots",
+        "summary": "用于制造自动化的协作机械臂及配套应用。",
+        "focus": "协作机械臂",
+        "model": "机器人硬件",
+        "takeaway": "引导买家从机器人家族了解应用与系统集成。"
+      }
+    },
+    "beckhoff": {
+      "source": {
+        "id": "beckhoff",
+        "name": "Beckhoff",
+        "summary": "Industrial PCs, EtherCAT, control software and motion systems.",
+        "focus": "PC-based machine control",
+        "model": "Industrial automation components",
+        "takeaway": "Organize highly technical products by system architecture and engineering role."
+      },
+      "zh": {
+        "name": "Beckhoff",
+        "summary": "工业 PC、EtherCAT、控制软件及运动控制系统。",
+        "focus": "基于 PC 的机器控制",
+        "model": "工业自动化部件",
+        "takeaway": "按系统架构和工程角色组织高技术产品。"
+      }
+    },
+    "sick": {
+      "source": {
+        "id": "sick",
+        "name": "SICK",
+        "summary": "Industrial sensors and safety systems for automation.",
+        "focus": "Industrial sensing",
+        "model": "Sensor manufacturer",
+        "takeaway": "Offer a direct path into complex industrial sensor families."
+      },
+      "zh": {
+        "name": "SICK",
+        "summary": "用于自动化的工业传感器和安全系统。",
+        "focus": "工业传感",
+        "model": "传感器制造商",
+        "takeaway": "为复杂工业传感器家族提供直接入口。"
+      }
+    },
+    "ifm": {
+      "source": {
+        "id": "ifm",
+        "name": "ifm",
+        "summary": "Industrial sensors, IO-Link systems and automation software.",
+        "focus": "Sensors and industrial IO-Link",
+        "model": "Industrial automation components",
+        "takeaway": "Use compact product taxonomy to reduce time-to-specification."
+      },
+      "zh": {
+        "name": "ifm",
+        "summary": "工业传感器、IO-Link 系统和自动化软件。",
+        "focus": "传感器与工业 IO-Link",
+        "model": "工业自动化部件",
+        "takeaway": "使用紧凑产品分类缩短找到规格的路径。"
+      }
+    },
+    "jabil": {
+      "source": {
+        "id": "jabil",
+        "name": "Jabil",
+        "summary": "Engineering and advanced manufacturing services for global hardware businesses.",
+        "focus": "Product design and manufacturing",
+        "model": "Electronics manufacturing services",
+        "takeaway": "Make large manufacturing capabilities feel like a coherent service offering."
+      },
+      "zh": {
+        "name": "Jabil",
+        "summary": "面向全球硬件企业的工程与先进制造服务。",
+        "focus": "产品设计与制造",
+        "model": "电子制造服务",
+        "takeaway": "将大型制造能力呈现为连贯服务体系。"
+      }
+    },
+    "flex-manufacturing": {
+      "source": {
+        "id": "flex-manufacturing",
+        "name": "Flex",
+        "summary": "Product design, engineering, production and supply chain services.",
+        "focus": "Integrated manufacturing and supply chain",
+        "model": "Manufacturing services",
+        "takeaway": "Tell a cross-industry engineering-to-delivery story without overwhelming buyers."
+      },
+      "zh": {
+        "name": "Flex",
+        "summary": "产品设计、工程、生产及供应链服务。",
+        "focus": "集成制造与供应链",
+        "model": "制造服务",
+        "takeaway": "跨行业讲述从工程到交付的故事，同时避免信息过载。"
+      }
+    },
+    "eastman": {
+      "source": {
+        "id": "eastman",
+        "name": "Eastman",
+        "summary": "Specialty materials, performance chemicals and manufacturing applications.",
+        "focus": "Specialty materials innovation",
+        "model": "Chemical materials manufacturer",
+        "takeaway": "Connect material properties to buyer outcomes, brands and application sectors."
+      },
+      "zh": {
+        "name": "Eastman",
+        "summary": "特种材料、功能化学品及制造应用。",
+        "focus": "特种材料创新",
+        "model": "化学材料制造商",
+        "takeaway": "将材料性能与采购成果、品牌及应用领域联系起来。"
+      }
+    },
+    "ge-healthcare": {
+      "source": {
+        "id": "ge-healthcare",
+        "name": "GE HealthCare",
+        "summary": "Medical imaging and healthcare technology for clinical enterprises.",
+        "focus": "Clinical imaging and devices",
+        "model": "Medical equipment manufacturing",
+        "takeaway": "Present clinically complex products with clear modality paths."
+      },
+      "zh": {
+        "name": "GE HealthCare",
+        "summary": "面向临床机构的医学影像与医疗技术。",
+        "focus": "临床影像与设备",
+        "model": "医疗设备制造",
+        "takeaway": "通过清晰的影像类别入口呈现复杂临床产品。"
+      }
+    },
+    "siemens-healthineers": {
+      "source": {
+        "id": "siemens-healthineers",
+        "name": "Siemens Healthineers",
+        "summary": "Medical imaging, diagnostics and healthcare enterprise services.",
+        "focus": "Medical imaging and diagnostics",
+        "model": "Healthcare equipment and diagnostics",
+        "takeaway": "Separate medical modalities and enterprise workflows with clinical clarity."
+      },
+      "zh": {
+        "name": "Siemens Healthineers",
+        "summary": "医学影像、诊断与医疗机构服务。",
+        "focus": "医学影像与诊断",
+        "model": "医疗设备与诊断",
+        "takeaway": "清晰区分医疗技术类别和机构工作流程。"
+      }
+    },
+    "medtronic": {
+      "source": {
+        "id": "medtronic",
+        "name": "Medtronic",
+        "summary": "Medical devices, clinical specialty solutions and professional resources.",
+        "focus": "Medical technology systems",
+        "model": "Medical device manufacturer",
+        "takeaway": "Support distinct provider audiences and device selection."
+      },
+      "zh": {
+        "name": "Medtronic",
+        "summary": "医疗器械、临床专科解决方案及专业资源。",
+        "focus": "医疗技术系统",
+        "model": "医疗器械制造商",
+        "takeaway": "支持不同医疗服务提供者及器械选择任务。"
+      }
+    },
+    "ge-vernova": {
+      "source": {
+        "id": "ge-vernova",
+        "name": "GE Vernova",
+        "summary": "Power generation, electrification, wind and grid infrastructure technology.",
+        "focus": "Power and grid technology",
+        "model": "Energy systems manufacturer",
+        "takeaway": "Separate massive industrial business units with a coherent navigation layer."
+      },
+      "zh": {
+        "name": "GE Vernova",
+        "summary": "发电、电气化、风电及电网基础设施技术。",
+        "focus": "电力与电网技术",
+        "model": "能源系统制造商",
+        "takeaway": "用统一导航分隔规模庞大的工业业务单元。"
+      }
+    },
+    "schneider-electric": {
+      "source": {
+        "id": "schneider-electric",
+        "name": "Schneider Electric",
+        "summary": "Electrical distribution, energy management and industrial automation.",
+        "focus": "Electrical automation and energy management",
+        "model": "Electrification technology",
+        "takeaway": "Combine commerce-focused product discovery with solution navigation."
+      },
+      "zh": {
+        "name": "Schneider Electric",
+        "summary": "配电、能源管理与工业自动化。",
+        "focus": "电气自动化与能源管理",
+        "model": "电气化技术",
+        "takeaway": "将面向采购的产品发现与解决方案导航结合。"
+      }
+    },
+    "hitachi-energy": {
+      "source": {
+        "id": "hitachi-energy",
+        "name": "Hitachi Energy",
+        "summary": "Grid equipment, HVDC, transformers and power systems.",
+        "focus": "Grid technology and transformers",
+        "model": "Power infrastructure supplier",
+        "takeaway": "Communicate technical infrastructure outcomes with project proof."
+      },
+      "zh": {
+        "name": "Hitachi Energy",
+        "summary": "电网设备、高压直流输电、变压器及电力系统。",
+        "focus": "电网技术与变压器",
+        "model": "电力基础设施供应商",
+        "takeaway": "用项目证据表达技术基础设施成果。"
+      }
+    },
+    "vestas": {
+      "source": {
+        "id": "vestas",
+        "name": "Vestas",
+        "summary": "Wind turbine manufacturing and related service solutions.",
+        "focus": "Wind turbine platforms",
+        "model": "Renewable energy equipment",
+        "takeaway": "Present large physical products through visual proof and product architecture."
+      },
+      "zh": {
+        "name": "Vestas",
+        "summary": "风力发电机制造及相关服务方案。",
+        "focus": "风力发电机平台",
+        "model": "可再生能源设备",
+        "takeaway": "通过视觉证据与产品架构呈现大型实体产品。"
+      }
+    },
+    "fluence-energy": {
+      "source": {
+        "id": "fluence-energy",
+        "name": "Fluence",
+        "summary": "Grid-scale energy storage, software and managed operations.",
+        "focus": "Grid-scale battery energy storage",
+        "model": "Energy storage systems",
+        "takeaway": "Differentiate hardware, service and software in one energy system."
+      },
+      "zh": {
+        "name": "Fluence",
+        "summary": "电网级储能、软件与托管运营。",
+        "focus": "电网级电池储能",
+        "model": "储能系统",
+        "takeaway": "在统一能源系统中区分硬件、服务与软件。"
+      }
+    },
+    "onshape": {
+      "source": {
+        "id": "onshape",
+        "name": "Onshape",
+        "summary": "Cloud CAD, product data and engineering collaboration.",
+        "focus": "Cloud-native product design software",
+        "model": "Engineering CAD SaaS",
+        "takeaway": "Explain collaboration benefits through concrete product UI and engineering jobs."
+      },
+      "zh": {
+        "name": "Onshape",
+        "summary": "云端 CAD、产品数据及工程协作。",
+        "focus": "云原生产品设计软件",
+        "model": "工程 CAD SaaS",
+        "takeaway": "用具体产品界面和工程任务解释协作价值。"
+      }
+    },
+    "celonis": {
+      "source": {
+        "id": "celonis",
+        "name": "Celonis",
+        "summary": "Process intelligence platform for operational optimization.",
+        "focus": "Process intelligence and mining",
+        "model": "Enterprise process software",
+        "takeaway": "Show an abstract enterprise platform through outcomes and real interfaces."
+      },
+      "zh": {
+        "name": "Celonis",
+        "summary": "用于运营优化的流程智能平台。",
+        "focus": "流程智能与流程挖掘",
+        "model": "企业流程软件",
+        "takeaway": "用成果与真实界面展示抽象企业平台。"
+      }
+    },
+    "datadog": {
+      "source": {
+        "id": "datadog",
+        "name": "Datadog",
+        "summary": "Cloud observability, infrastructure monitoring and application security.",
+        "focus": "Observability and application security",
+        "model": "Developer SaaS",
+        "takeaway": "Make a broad technical platform navigable without diluting key products."
+      },
+      "zh": {
+        "name": "Datadog",
+        "summary": "云可观测性、基础设施监控及应用安全。",
+        "focus": "可观测性与应用安全",
+        "model": "开发者 SaaS",
+        "takeaway": "在不削弱关键产品定位的情况下让大型技术平台易于导航。"
+      }
+    },
+    "hilti": {
+      "source": {
+        "id": "hilti",
+        "name": "Hilti",
+        "summary": "Professional power tools, industrial fastening and field services.",
+        "focus": "Professional tools and construction technology",
+        "model": "Construction equipment",
+        "takeaway": "Combine product catalog commerce with contractor service relationships."
+      },
+      "zh": {
+        "name": "Hilti",
+        "summary": "专业电动工具、工业紧固及现场服务。",
+        "focus": "专业工具与建筑技术",
+        "model": "建筑设备",
+        "takeaway": "将产品目录采购与承包商服务关系结合。"
+      }
+    },
+    "mcmaster-carr": {
+      "source": {
+        "id": "mcmaster-carr",
+        "name": "McMaster-Carr",
+        "summary": "Technical industrial components and MRO procurement catalog.",
+        "focus": "Industrial supplies catalog",
+        "model": "Industrial parts ecommerce",
+        "takeaway": "Study extreme search-first, specification-heavy industrial product UX."
+      },
+      "zh": {
+        "name": "McMaster-Carr",
+        "summary": "技术工业部件及 MRO 采购目录。",
+        "focus": "工业用品目录",
+        "model": "工业零件电商",
+        "takeaway": "研究高度搜索优先、规格密集的工业产品体验。"
+      }
+    },
+    "danfoss": {
+      "source": {
+        "id": "danfoss",
+        "name": "Danfoss",
+        "summary": "Drives, cooling, hydraulics and power electronics.",
+        "focus": "Drives, controls and energy efficiency",
+        "model": "Industrial engineering equipment",
+        "takeaway": "Unify industrial equipment families under coherent application routes."
+      },
+      "zh": {
+        "name": "Danfoss",
+        "summary": "驱动、制冷、液压及电力电子技术。",
+        "focus": "驱动、控制与能效",
+        "model": "工业工程设备",
+        "takeaway": "通过一致的应用路径整合工业设备家族。"
+      }
+    }
+  },
+  "revised_summary_en": {
+    "sick": "SICK's published portfolio covers industrial sensors and machine-safety systems. This case focuses on how technical buyers move from automation applications to sensor categories, specific specifications, safety-related resources and consultation. It is an editorial observation about information architecture, not independent verification of performance or certification scope.",
+    "vestas": "Vestas describes wind turbines and related services. The study examines how large-equipment websites connect physical scale, model families, application environments and support so procurement or project teams can locate specific product documentation. Equipment imagery can explain context but cannot establish generation efficiency or project outcomes.",
+    "onshape": "Onshape provides cloud CAD, product data and collaboration workflows for engineering teams. The study examines how software websites use real interfaces and tasks to explain relationships between modeling, version management and collaboration. Verify features against product documentation; abstract efficiency claims are not tested benefits.",
+    "molex": "Molex's industrial solutions include connectors, cables, power and automation components. This study examines specification-intensive catalogues: professional buyers need to narrow options by applications, connection methods and technical conditions, then obtain product documentation. The analysis concerns discoverability, not inferred compatibility or environmental ratings.",
+    "mcmaster-carr": "McMaster-Carr's website centers on industrial components and maintenance, repair and operations procurement. The study examines search-first organization, specification filters and short paths from requirements to specific parts. Findability depends on clear categories and parameters; screenshots do not establish inventory, delivery speed or procurement conversion performance.",
+    "quickparts": "Quickparts publicly describes CNC, additive manufacturing and manufacturing needs from prototypes to production. This case compares two visitor paths: teams with technical inputs ready to submit manufacturing requirements, and teams still evaluating processes and quantity fit. The study focuses on connecting service information and quotation entry, not inferred actual prices or lead times."
+  }
+}
