@@ -231,7 +231,7 @@ async function refreshKeywordResearch(offset=0,reset=false){
   if(request!==keywordRequest||!dialog.open)return;
   keywordOffset=data.offset;keywordRows=data.items||[];
   const sum=data.summary||{};
-  $('#cms-keyword-summary').textContent='候选词 '+data.total+' · 映射草案 '+sum.mapped+' · 同市场参考 '+sum.market_references+' · 直接数据验证 '+sum.direct_verified+' · 长期竞争词 '+sum.stretch;
+  $('#cms-keyword-summary').textContent='候选词 '+data.total+' · 映射草案 '+sum.mapped+' · 同市场公开参考 '+sum.market_references+' · 已审核词 '+(sum.reviewed_keywords??0)+' · 已审核观测 '+(sum.reviewed_observations??0)+' · 直接数据验证 '+sum.direct_verified+' · 长期竞争词 '+sum.stretch;
   const formula=$('#cms-keyword-formula'),selected=keywordQuery.formula;
   formula.innerHTML='<option value="all">全部</option>'+(data.filters?.formula||[]).map(v=>'<option value="'+h(v)+'">'+h(v)+'</option>').join('');
   formula.value=selected;
@@ -239,14 +239,30 @@ async function refreshKeywordResearch(offset=0,reset=false){
   $('#cms-keyword-rows').innerHTML=keywordRows.map(r=>{
    const observations=(r.evidence||[]).map(m=>{
     const url=typeof m.url==='string'&&/^https:\/\//i.test(m.url)?m.url:'';
-    return '<div class="cms-keyword-evidence"><strong>'+h(m.provider||'公开来源')+' · '+h(m.market||'未知市场')+'</strong><p>月搜索量：'+h(m.volume??'未提供')+' · KD：'+h(m.kd??'未提供')+' · CPC：'+h(m.cpc??'未提供')+' '+h(m.currency||'')+' · 广告竞争度：'+h(m.paid_competition_pct??'未提供')+'</p><p>'+h(m.period||'统计时间未披露')+' · 公开历史参考，非直接验证'+(m.market===r.market?'':' · 市场不匹配')+'</p><p>'+h(m.note||'')+(url?' <a href="'+h(url)+'" target="_blank" rel="noopener noreferrer">查看来源</a>':'')+'</p></div>';
+    return '<div class="cms-keyword-evidence"><strong>'+h(m.provider||'公开来源')+' · '+h(m.market||'未知市场')+'</strong><p>月搜索量：'+h(m.volume??'未提供')+' · KD：'+h(m.kd??'未提供')+' · CPC：'+h(m.cpc??'未提供')+' '+h(m.currency||'')+' · 广告竞争度：'+h(m.paid_competition_pct??'未提供')+'</p><p>'+h(m.observed_at||m.period||'统计时间未披露')+' · '+(m.confidence==='reviewed_import_unverified'?'已审核导入，非独立验证':'公开历史参考，非直接验证')+(m.market===r.market?'':' · 市场不匹配')+'</p><p>'+h(m.note||'')+(url?' <a href="'+h(url)+'" target="_blank" rel="noopener noreferrer">查看来源</a>':'')+'</p></div>';
    }).join('');
-   return '<article class="cms-keyword-row"><div><strong>'+h(r.keyword)+'</strong><small>'+h(r.language.toUpperCase())+' · '+h(r.market)+' · '+h(keywordLevels[r.level]||r.level)+' · '+h(r.priority)+' · '+h(r.formula)+'</small></div><p>'+h(keywordStates[r.state]||r.state)+' · '+h(r.role||'未分配')+' · '+h(r.target_url||'未分配目标页面')+'</p><small>'+h(r.cluster)+' · '+h(r.intent)+' · '+(r.serp_sample?'已有搜索结果抽样':'搜索结果待复核')+'</small>'+(observations||'<p>搜索量 / KD：待验证</p>')+'</article>';
+   return '<article class="cms-keyword-row"><div><strong>'+h(r.keyword)+'</strong><small>'+h(r.language.toUpperCase())+' · '+h(r.market)+' · '+h(keywordLevels[r.level]||r.level)+' · '+h(r.priority)+' · '+h(r.formula)+'</small></div><p>'+h(keywordStates[r.state]||r.state)+' · '+h(r.role||'未分配')+' · '+h(r.target_url||'未分配目标页面')+'</p><small>'+h(r.cluster)+' · '+h(r.intent)+' · '+(r.serp_sample?'已有搜索结果抽样':'搜索结果待复核')+'</small>'+(observations||'<p>搜索量 / KD：待验证</p>')+(r.has_reviewed?'<details class="cms-keyword-evidence" data-keyword-metrics="'+h(r.keyword)+'" data-metric-language="'+h(r.language)+'"><summary>历史指标对比（'+h(r.reviewed_count)+' 条已审核观测）</summary><div data-metric-results></div></details>':'')+'</article>';
   }).join('');
   $('#cms-keyword-prev').disabled=keywordOffset===0;
   $('#cms-keyword-next').disabled=keywordOffset+keywordRows.length>=data.matched;
   $('#cms-keyword-copy').disabled=!keywordRows.length;
  }catch(err){if(request===keywordRequest&&dialog.open)status.textContent='读取失败：'+err.message;}
+}
+
+
+async function loadKeywordMetrics(el){
+ if(!el.open||el.dataset.loaded==='yes'||el.dataset.loaded==='loading')return;
+ const out=el.querySelector('[data-metric-results]');if(!out)return;
+ el.dataset.loaded='loading';out.textContent='正在读取历史指标…';
+ try{
+  const params=new URLSearchParams({keyword:el.dataset.keywordMetrics,language:el.dataset.metricLanguage});
+  const r=await api('/api/admin/seo/keyword-metrics?'+params);
+  if(!el.isConnected)return;
+  const fmt=x=>x===null||x===undefined?'未知':h(x);
+  const delta=x=>x===null||x===undefined?'不可比较':h((x>0?'+':'')+x);
+  out.innerHTML=(r.series||[]).map(s=>'<section class="cms-keyword-evidence"><strong>'+h(s.market)+' · '+h(s.engine)+' · '+h(s.provider)+' · '+h(s.currency||'无币种')+'</strong><p>最新观测 '+h(s.latest.date)+'：'+(s.latest.conflict?'同日数据冲突，暂不采用':'搜索量 '+fmt(s.latest.volume)+' · KD '+fmt(s.latest.kd)+' · CPC '+fmt(s.latest.cpc))+'</p>'+(s.previous?'<p>较 '+h(s.previous.date)+'：搜索量 '+delta(s.delta.volume)+' · KD '+delta(s.delta.kd)+' · CPC '+delta(s.delta.cpc)+'</p>':'<p>仅一期数据，无法比较。</p>')+'<details><summary>全部日期记录（'+s.points.length+' 期）</summary>'+s.points.map(p=>'<p>'+h(p.date)+' · '+(p.conflict?'同日冲突':'搜索量 '+fmt(p.volume)+' · KD '+fmt(p.kd)+' · CPC '+fmt(p.cpc)+' · 广告竞争度 '+fmt(p.paid_competition_pct))+'</p>').join('')+'</details></section>').join('')||'<p>暂无可比较的审核记录。</p>';
+  el.dataset.loaded='yes';
+ }catch(err){if(el.isConnected){out.textContent='读取失败：'+err.message+'；关闭后重新展开可重试。';el.dataset.loaded='';}}
 }
 
 let keywordValidated=null,keywordImportBusy=false,keywordImportGeneration=0;
@@ -302,7 +318,7 @@ async function reviewKeywordBatch(id,status){
   await api(keywordImportBase+'/'+encodeURIComponent(id)+'/review',{method:'POST',body:JSON.stringify({status,note})});
   if(gen!==keywordImportGeneration)return;
   keywordImportStatus('审核状态已记录，不会修改线上 SEO。');
-  await refreshKeywordHistory();await showKeywordBatch(id);
+  await refreshKeywordHistory();await showKeywordBatch(id);await refreshKeywordResearch(keywordOffset);
  }catch(err){if(gen===keywordImportGeneration)keywordImportStatus(err.message)}
  finally{keywordImportBusy=false;}
 }
@@ -3463,6 +3479,7 @@ function boot(){
  $('#cms-settings-open').addEventListener('click',openSettingsHub);
  $('#cms-page-seo-open').addEventListener('click',openSiteSeo);
  $('#cms-keyword-open').addEventListener('click',openKeywordResearch);
+ $('#cms-keyword-rows').addEventListener('toggle',event=>{if(event.target.matches('details[data-keyword-metrics]'))loadKeywordMetrics(event.target);},true);
  $('#cms-keyword-import-panel').addEventListener('toggle',()=>{if($('#cms-keyword-import-panel').open)refreshKeywordHistory();});
  $('#cms-keyword-history-refresh').addEventListener('click',refreshKeywordHistory);
  $('#cms-keyword-csv').addEventListener('input',resetKeywordValidation);
