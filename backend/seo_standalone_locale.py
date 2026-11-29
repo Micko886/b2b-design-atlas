@@ -31,22 +31,22 @@ LABELS={
   "下一页 →": "Next page →",
   "目录仅包含公开发布的资源；可从标题进入完整研究页面。": "The directory includes only published resources. Open any title for the full study.",
   "制造业": "Manufacturing",
-  "制造业 B2B 官网设计与询价路径研究": "Manufacturing B2B website design and RFQ research",
-  "从制造能力、技术约束、质量依据到 RFQ 询价流程，研究制造业网站怎样组织采购与工程人员需要的信息。": "Study how manufacturing websites organize information for procurement and engineering teams, from process capabilities and technical constraints to quality evidence and RFQ workflows.",
+  "制造业网站设计案例与询价路径研究": "Manufacturing Website Design Examples and RFQ Research",
+  "通过真实制造业网站案例，研究加工能力、技术约束、质量证据与 RFQ 询价流程的信息组织。": "Explore real manufacturing website design examples and study how process capabilities, technical constraints, quality evidence and RFQ workflows are presented.",
   "制造业官网不只是设备展示册。工程团队关心工艺、材料、公差与质量，采购团队还需要报价步骤、交期说明以及可核对的服务边界。": "A manufacturing website is more than a machinery catalogue. Engineers need process, material, tolerance and quality information; buyers also need quotation steps, lead-time context and verifiable service boundaries.",
   "客户能否快速确认工艺与材料是否适配？": "Can buyers quickly determine whether a process and material are suitable?",
   "报价前需准备的文件和规格是否明确？": "Are the files and specifications required for a quotation clear?",
   "验证材料能否对应具体生产能力与业务场景？": "Does evidence correspond to specific production capabilities and business tasks?",
   "机器人": "Robotics",
-  "机器人 B2B 官网设计与能力证据研究": "Robotics B2B website design and capability evidence",
-  "研究机器人网站如何区分演示镜头、产品能力、应用任务与部署限制，并将硬件、软件和场景内容连接起来。": "Study how robotics websites distinguish demonstrations, product capabilities, application tasks and deployment constraints while connecting hardware, software and use cases.",
+  "机器人网站设计案例与能力证据研究": "Robotics Website Design Examples and Capability Evidence",
+  "浏览真实机器人网站案例，研究产品演示、能力边界、应用任务以及硬件与软件信息的组织方式。": "Explore real robotics website design examples and study product demonstrations, capability boundaries, application tasks and hardware and software information.",
   "机器人官网常以动态演示抓住注意力，但视频展示的动作、已公开的产品能力与实际部署条件并不等价。阅读网站时应同时寻找场景边界和出处。": "Robotics websites often attract attention through dynamic demonstrations, but demonstrated actions, published product capabilities and actual deployment conditions are not equivalent. Look for context, limitations and sources.",
   "演示对应的任务条件和适用边界是否清晰？": "Are the task conditions and applicability boundaries of demonstrations clear?",
   "硬件、软件、场景与部署信息能否互相印证？": "Do hardware, software, applications and deployment information corroborate one another?",
   "视觉表达是否区分演示与可核验事实？": "Does the visual narrative distinguish demonstrations from verifiable facts?",
   "工业自动化": "Industrial automation",
-  "工业自动化官网设计与设备选型研究": "Industrial automation website design and equipment selection",
-  "研究工业自动化网站如何同时支持设备型号、工程任务与系统架构的浏览路径，并解释集成和部署信息。": "Study how automation websites support discovery by equipment model, engineering task and system architecture, while explaining integration and deployment.",
+  "工业自动化网站设计与设备选型研究": "Industrial Automation Website Design and Equipment Selection",
+  "通过工业自动化网站案例，研究设备选型、工程任务、系统架构以及集成部署信息的浏览路径。": "Study industrial automation website design through real cases, focusing on equipment selection, engineering tasks, system architecture and integration information.",
   "自动化设备的选型可能从型号、系统兼容性或目标任务开始。有效的网站结构应让不同角色找到同一个方案的组成关系，而非只看到漂亮的产品图。": "Automation equipment selection may begin with a model, system compatibility or a target task. A useful website helps different roles understand the same solution's components and relationships rather than merely displaying attractive products.",
   "能否按设备、应用任务与系统架构进入？": "Can visitors start with equipment, application tasks or system architecture?",
   "产品规格、兼容性及集成步骤是否可交叉查找？": "Can specifications, compatibility and integration steps be cross-referenced?",
@@ -71,8 +71,8 @@ KINDS={"websites":"Website studies","sections":"Interface sections","patterns":"
 TOPIC_EN={
   "manufacturing": {
     "name": "Manufacturing",
-    "title": "Manufacturing B2B website design and RFQ research",
-    "description": "Study how manufacturing websites organize information for procurement and engineering teams, from process capabilities and technical constraints to quality evidence and RFQ workflows.",
+    "title": "Manufacturing Website Design Examples and RFQ Research",
+    "description": "Explore real manufacturing website design examples and study how process capabilities, technical constraints, quality evidence and RFQ workflows are presented.",
     "lead": "A manufacturing website is more than a machinery catalogue. Engineers need process, material, tolerance and quality information; buyers also need quotation steps, lead-time context and verifiable service boundaries.",
     "questions": [
       "Can buyers quickly determine whether a process and material are suitable?",
@@ -82,8 +82,8 @@ TOPIC_EN={
   },
   "robotics": {
     "name": "Robotics",
-    "title": "Robotics B2B website design and capability evidence",
-    "description": "Study how robotics websites distinguish demonstrations, product capabilities, application tasks and deployment constraints while connecting hardware, software and use cases.",
+    "title": "Robotics Website Design Examples and Capability Evidence",
+    "description": "Explore real robotics website design examples and study product demonstrations, capability boundaries, application tasks and hardware and software information.",
     "lead": "Robotics websites often attract attention through dynamic demonstrations, but demonstrated actions, published product capabilities and actual deployment conditions are not equivalent. Look for context, limitations and sources.",
     "questions": [
       "Are the task conditions and applicability boundaries of demonstrations clear?",
@@ -93,8 +93,8 @@ TOPIC_EN={
   },
   "automation": {
     "name": "Industrial automation",
-    "title": "Industrial automation website design and equipment selection",
-    "description": "Study how automation websites support discovery by equipment model, engineering task and system architecture, while explaining integration and deployment.",
+    "title": "Industrial Automation Website Design and Equipment Selection",
+    "description": "Study industrial automation website design through real cases, focusing on equipment selection, engineering tasks, system architecture and integration information.",
     "lead": "Automation equipment selection may begin with a model, system compatibility or a target task. A useful website helps different roles understand the same solution's components and relationships rather than merely displaying attractive products.",
     "questions": [
       "Can visitors start with equipment, application tasks or system architecture?",
@@ -115,7 +115,7 @@ def record_en(record,collection):
         for k in ("title","description"):
             out[k]=LABELS.get(record[k],record[k])
     if record.get("topic"):
-        out["keywords"]=TOPIC_EN[record["topic"]]["name"]+", B2B website design, design research"
+        out["keywords"]={"manufacturing":"manufacturing website design examples, manufacturing websites, RFQ, process capabilities","robotics":"robotics website design examples, product demonstrations, capability evidence, robotics websites","automation":"industrial automation website design, equipment selection, system architecture, system integration"}[record["topic"]]
     return out
 def body_en(body):
     # Translate the exact known editorial shell labels. All resource titles and
