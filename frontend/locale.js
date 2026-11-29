@@ -2,6 +2,9 @@
 (function(){
 'use strict';
 const dict={
+  "用户中心仅对登录用户开放，你的收藏和研究板会按账户隔离。": "Sign in to access your account. Saved references and research boards are kept separate for each account.",
+  "登录后可查看并管理你的个人收藏，收藏内容不会公开。": "Sign in to manage your saved references. Your collection is private.",
+  "研究板是账户专属空间。登录后可以整理案例、填写笔记并导出。": "Your research board is private to your account. Sign in to organize references, write notes and export your research.",
   "跳转到主要内容": "Skip to main content",
   "首页": "Home",
   "研究板": "Research board",
@@ -531,6 +534,14 @@ const dict={
   "⇄ 加入对比": "⇄ Add to comparison"
 };
 const zhDict={
+  "Try again": "重试",
+  "Original source ↗": "原始来源 ↗",
+  "404 · Page not found": "404 · 页面未找到",
+  "ERROR 404": "错误 404",
+  "LOST REFERENCE": "参考资料未找到",
+  "NO MATCH FOUND": "未找到匹配内容",
+  "REFERENCE NOT AVAILABLE": "参考资料暂不可用",
+  "INDEX STATUS": "索引状态",
   "Layout & composition": "布局与构图",
   "Visual identity": "视觉识别",
   "Typography": "字体排版",
@@ -870,7 +881,7 @@ function apply(root){
  {
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest('script,style,textarea,[contenteditable],[data-user-content]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   while(walker.nextNode())translateNode(walker.currentNode);
-  root.querySelectorAll('[title],[aria-label],[placeholder]').forEach(el=>{if(!el.closest('[data-user-content]'))['title','aria-label','placeholder'].forEach(k=>{if(el.hasAttribute(k))el.setAttribute(k,text(el.getAttribute(k)))})});
+  root.querySelectorAll('[title],[aria-label],[placeholder],img[alt]').forEach(el=>{if(!el.closest('[data-user-content]'))['title','aria-label','placeholder','alt'].forEach(k=>{if(el.hasAttribute(k))el.setAttribute(k,text(el.getAttribute(k)))})});
  }
  root.querySelectorAll('a[href]:not([data-language])').forEach(a=>{
   const value=a.getAttribute('href');if(!value||a.target==='_blank')return;
