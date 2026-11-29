@@ -2165,6 +2165,24 @@ function mediaReferenceLinks(item){
   '<a href="/admin/content?kind='+encodeURIComponent(ref.kind)+'&edit='+encodeURIComponent(ref.slug)+'" target="_blank" rel="noopener noreferrer">'
    +h(kinds[ref.kind]?.title||ref.kind)+' · '+h(ref.slug)+'</a>').join('')+'</div>';
 }
+// V121: derive displayed dimensions from the loaded original, not its CSS thumbnail.
+function bindMediaImageQuality(grid){
+ for(const card of grid.querySelectorAll('[data-media-id]')){
+  const photo=card.querySelector('.cms-v532-photo img'),label=card.querySelector('[data-media-quality]');
+  if(!photo||!label)continue;
+  const failed=()=>{label.textContent='图片无法读取 · 请核查原文件';label.dataset.status='error'};
+  const loaded=()=>{
+   const w=photo.naturalWidth,h=photo.naturalHeight;
+   if(!w||!h){failed();return}
+   const small=w<1080||h<330;
+   label.textContent=w+' × '+h+' px'+(small?' · 截图尺寸偏小':'');
+   label.dataset.status=small?'warning':'ready';
+  };
+  photo.addEventListener('load',loaded,{once:true});
+  photo.addEventListener('error',failed,{once:true});
+  if(photo.complete){if(photo.naturalWidth)loaded();else if(photo.getAttribute('src'))failed()}
+ }
+}
 function renderMediaCards(){
  const grid=$('#cms-media-grid'),items=state.mediaRecords||[];
  const visibleIds=new Set(items.filter(x=>!x.usage_count).map(x=>x.id));
@@ -2176,6 +2194,7 @@ function renderMediaCards(){
    +'<label class="cms-v532-select"><input type="checkbox" data-media-check="'+h(item.id)+'"'+(isSelected?' checked':'')+(used?' disabled':'')+' aria-label="选择 '+h(item.file_name)+' 以批量删除"><span>选择</span></label></div>'
    +'<strong title="'+h(item.file_name)+'">'+h(item.file_name)+'</strong>'
    +'<small>'+Math.round(Number(item.byte_size||0)/1024)+' KB · '+h(String(item.mime_type||'').replace('image/','').toUpperCase())+' · '+h(String(item.created_at||'').slice(0,10))+'</small>'
+   +'<small data-media-quality aria-live="polite">图片尺寸待检测</small>'
    +(state.mediaTarget?'<button type="button" class="cms-v550-select-photo" data-v513-use-inline="'+h(item.url)+'">插入这张图片</button>'
      :state.mediaField?'<button type="button" class="cms-v550-select-photo" data-v51-use-media="'+h(item.url)+'">'+(state.mediaField==='field-gallery'?'添加这张截图':'使用这张图片')+'</button>':'')
    +'<div class="cms-v532-state"><span data-media-seo-status="'+(alt.trim()?'ready':'missing')+'">'+(alt.trim()?'已填写 ALT':'待补 ALT')+'</span><span>'+(used?'引用 '+used+' 条内容':'未引用')+'</span></div>'
@@ -2192,6 +2211,7 @@ function renderMediaCards(){
    +(can('media')?'<button type="button" data-v51-delete-media="'+h(item.id)+'" class="cms-v51-delete"'+(used?' disabled title="被内容引用，不能删除"':'')+'>'+(used?'引用中 · 不可删除':'删除图片')+'</button>':'')
    +'</article>';
  }).join(''):'<p class="cms-loading">没有匹配的媒体。可以修改筛选条件，或上传新图片。</p>';
+ bindMediaImageQuality(grid);
  const total=$('#cms-media-total');if(total)total.textContent='找到 '+mediaWorkbench.total+' 张 · 本页 '+items.length+' 张';
  const missing=items.filter(item=>!String(item.alt_text||'').trim()).length;
  const audit=$('#cms-v557-media-audit'),auditText=$('#cms-v557-alt-count'),auditButton=$('#cms-v557-show-missing');
@@ -2372,7 +2392,10 @@ async function uploadMedia(files){
      lastUrl=saved.url||'';
      if(lastUrl)uploadedUrls.push(lastUrl);
      uploaded++;
-     message((file!==original?'已优化并上传：':'媒体已保存：')+file.name);
+     const q=saved.quality;
+     const dimensions=q&&q.width&&q.height?' · '+q.width+' × '+q.height+' px':'';
+     const small=Array.isArray(q?.warnings)&&q.warnings.includes('low_pixels');
+     message((file!==original?'已优化并上传：':'媒体已保存：')+file.name+dimensions+(small?' · 截图尺寸偏小，建议核对用途':''));
    }catch(err){failed++;console.error('[CMS] media upload failed',err);message(original.name+' 上传失败：'+err.message,false)}
  }
  picker.disabled=false;dropzone.disabled=false;
