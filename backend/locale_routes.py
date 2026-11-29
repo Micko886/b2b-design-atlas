@@ -69,7 +69,9 @@ def standalone_pair(path,collection):
     parts=path.strip("/").split("/")
     if parts[0]=="directory":
         from app import seo_directory
-        if not seo_directory.record(parts,collection):return False
+        record=seo_directory.record(parts,collection)
+        if not record:return False
+        if record.get("aggregate"):return True  # aggregate_rows already requires complete bilingual pairs
         return collection_pair("/" if len(parts)==1 else "/"+parts[1],collection)
     if parts[0]=="topics":
         from app import seo_topics
