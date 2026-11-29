@@ -105,6 +105,12 @@ TOPIC_EN={
 }
 def record_en(record,collection):
     out=dict(record)
+    if record.get("kind")=="directory":out["language"]="en"
+    if record.get("aggregate"):
+        from app import seo_directory
+        title,desc,lead,keywords=seo_directory.AGGREGATES[tuple(record["path"].strip("/").split("/")[1:])]["en"]
+        out.update(title=title,description=desc,lead=lead,keywords=keywords)
+        return out
     if record.get("kind")=="directory" and record["path"]!="/directory":
         from app import seo_directory
         _,kind,n=record["path"].strip("/").split("/")
