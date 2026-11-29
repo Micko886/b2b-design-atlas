@@ -1,0 +1,2224 @@
+{
+  "schema": "atlas-module-translations-v111",
+  "source_inventory_run": 46219438710,
+  "records": {
+    "vast-hero": {
+      "source": {
+        "id": "vast-hero",
+        "site_id": "vast",
+        "title": "Commercial space mission opening",
+        "summary": "Human spaceflight and commercial orbital infrastructure described through cinematic engineering imagery.",
+        "lesson": "Large-scale space systems imagery introduces the platform and mission."
+      },
+      "zh": {
+        "title": "商业航天任务首屏",
+        "summary": "以电影感工程影像讲述载人航天与商业轨道基础设施。",
+        "lesson": "大型航天系统影像介绍平台及使命。"
+      }
+    },
+    "vast-detail": {
+      "source": {
+        "id": "vast-detail",
+        "site_id": "vast",
+        "title": "Orbital infrastructure visual story",
+        "summary": "Human spaceflight and commercial orbital infrastructure described through cinematic engineering imagery.",
+        "lesson": "Detailed visuals help translate aerospace engineering into credible programs."
+      },
+      "zh": {
+        "title": "轨道基础设施视觉叙事",
+        "summary": "以电影感工程影像讲述载人航天与商业轨道基础设施。",
+        "lesson": "细致视觉帮助用户理解航天工程及其项目背景。"
+      }
+    },
+    "figure-robotics-hero": {
+      "source": {
+        "id": "figure-robotics-hero",
+        "site_id": "figure-robotics",
+        "title": "Humanoid robot as hero object",
+        "summary": "Humanoid robots with motion-focused product presentations and physical design storytelling.",
+        "lesson": "Physical hardware is the recognizable brand centerpiece."
+      },
+      "zh": {
+        "title": "人形机器人作为首屏主角",
+        "summary": "以运动表现和实体产品叙事介绍人形机器人。",
+        "lesson": "实体硬件是易于辨认的品牌视觉中心。"
+      }
+    },
+    "figure-robotics-detail": {
+      "source": {
+        "id": "figure-robotics-detail",
+        "site_id": "figure-robotics",
+        "title": "Humanoid hardware and autonomous abilities",
+        "summary": "Humanoid robots with motion-focused product presentations and physical design storytelling.",
+        "lesson": "Specific robotics capabilities explain the product beyond novelty."
+      },
+      "zh": {
+        "title": "人形硬件与自主能力",
+        "summary": "以运动表现和实体产品叙事介绍人形机器人。",
+        "lesson": "具体机器人能力说明使产品介绍不局限于新奇感。"
+      }
+    },
+    "skydio-hero": {
+      "source": {
+        "id": "skydio-hero",
+        "site_id": "skydio",
+        "title": "Enterprise autonomy drone introduction",
+        "summary": "Autonomous drones for infrastructure inspection and enterprise operations.",
+        "lesson": "The product system is anchored in real operational imagery."
+      },
+      "zh": {
+        "title": "企业级自主无人机介绍",
+        "summary": "面向基础设施巡检和企业运营的自主无人机。",
+        "lesson": "用真实运营场景影像呈现产品体系。"
+      }
+    },
+    "skydio-detail": {
+      "source": {
+        "id": "skydio-detail",
+        "site_id": "skydio",
+        "title": "Drone platform family",
+        "summary": "Autonomous drones for infrastructure inspection and enterprise operations.",
+        "lesson": "Multiple enterprise drones and software modules are organized for evaluation."
+      },
+      "zh": {
+        "title": "无人机平台家族",
+        "summary": "面向基础设施巡检和企业运营的自主无人机。",
+        "lesson": "组织多款企业无人机及软件模块，支持评估。"
+      }
+    },
+    "helion-hero": {
+      "source": {
+        "id": "helion-hero",
+        "site_id": "helion",
+        "title": "Fusion power mission introduction",
+        "summary": "Fusion energy development supported by scientific visuals and manufacturing documentation.",
+        "lesson": "An ambitious technical proposition is grounded in a distinct energy identity."
+      },
+      "zh": {
+        "title": "聚变能源使命介绍",
+        "summary": "用科学视觉和制造资料介绍聚变能源研发。",
+        "lesson": "以独特的能源品牌识别承载前沿技术主张。"
+      }
+    },
+    "helion-detail": {
+      "source": {
+        "id": "helion-detail",
+        "site_id": "helion",
+        "title": "Fusion machine explanation",
+        "summary": "Fusion energy development supported by scientific visuals and manufacturing documentation.",
+        "lesson": "Real technology stages help explain a difficult scientific product."
+      },
+      "zh": {
+        "title": "聚变设备原理说明",
+        "summary": "用科学视觉和制造资料介绍聚变能源研发。",
+        "lesson": "真实技术阶段有助于解释复杂的科学产品。"
+      }
+    },
+    "cfs-energy-hero": {
+      "source": {
+        "id": "cfs-energy-hero",
+        "site_id": "cfs-energy",
+        "title": "High-energy fusion hardware introduction",
+        "summary": "Magnet and fusion reactor engineering backed by large physical hardware and lab photography.",
+        "lesson": "Real prototype imagery grounds futuristic technical claims."
+      },
+      "zh": {
+        "title": "高能聚变硬件介绍",
+        "summary": "用大型实体硬件与实验室摄影介绍磁体和聚变反应堆工程。",
+        "lesson": "真实原型影像为前沿技术叙述提供具体背景。"
+      }
+    },
+    "cfs-energy-detail": {
+      "source": {
+        "id": "cfs-energy-detail",
+        "site_id": "cfs-energy",
+        "title": "Fusion reactor system overview",
+        "summary": "Magnet and fusion reactor engineering backed by large physical hardware and lab photography.",
+        "lesson": "The path from scientific infrastructure to a product is made visible."
+      },
+      "zh": {
+        "title": "聚变反应堆系统概览",
+        "summary": "用大型实体硬件与实验室摄影介绍磁体和聚变反应堆工程。",
+        "lesson": "使从科研基础设施到产品的路径更易理解。"
+      }
+    },
+    "saronic-hero": {
+      "source": {
+        "id": "saronic-hero",
+        "site_id": "saronic",
+        "title": "Autonomous maritime product statement",
+        "summary": "Autonomous marine engineering platform with hardware photography and technical specifications.",
+        "lesson": "Watercraft imagery provides immediate engineering context."
+      },
+      "zh": {
+        "title": "自主海事产品主张",
+        "summary": "以硬件摄影和技术规格介绍自主船舶工程平台。",
+        "lesson": "船艇影像直接提供工程语境。"
+      }
+    },
+    "saronic-detail": {
+      "source": {
+        "id": "saronic-detail",
+        "site_id": "saronic",
+        "title": "Vessel product family",
+        "summary": "Autonomous marine engineering platform with hardware photography and technical specifications.",
+        "lesson": "The product range organizes technical capability by vessel class."
+      },
+      "zh": {
+        "title": "船艇产品家族",
+        "summary": "以硬件摄影和技术规格介绍自主船舶工程平台。",
+        "lesson": "按照船艇类别组织产品及技术能力。"
+      }
+    },
+    "prima-power-hero": {
+      "source": {
+        "id": "prima-power-hero",
+        "site_id": "prima-power",
+        "title": "Industrial machine automation introduction",
+        "summary": "Industrial sheet-metal machinery and flexible manufacturing systems for plant operators.",
+        "lesson": "Manufacturing line photography makes the offering immediately legible."
+      },
+      "zh": {
+        "title": "工业设备自动化介绍",
+        "summary": "为工厂运营人员展示工业钣金设备和柔性制造系统。",
+        "lesson": "制造产线摄影让业务内容直观可辨。"
+      }
+    },
+    "prima-power-detail": {
+      "source": {
+        "id": "prima-power-detail",
+        "site_id": "prima-power",
+        "title": "Factory automation capability",
+        "summary": "Industrial sheet-metal machinery and flexible manufacturing systems for plant operators.",
+        "lesson": "Large machinery systems are organized by production objective."
+      },
+      "zh": {
+        "title": "工厂自动化能力",
+        "summary": "为工厂运营人员展示工业钣金设备和柔性制造系统。",
+        "lesson": "按照生产目标组织大型机械系统。"
+      }
+    },
+    "rosler-hero": {
+      "source": {
+        "id": "rosler-hero",
+        "site_id": "rosler",
+        "title": "Mass finishing manufacturing technology",
+        "summary": "Metal surface finishing machinery and process systems, covering process, machine and materials.",
+        "lesson": "Equipment and material process examples define industrial relevance."
+      },
+      "zh": {
+        "title": "光饰加工制造技术",
+        "summary": "涵盖工艺、设备和材料的金属表面处理机械与工艺系统。",
+        "lesson": "用设备和材料处理案例明确工业应用背景。"
+      }
+    },
+    "tekna-machines-hero": {
+      "source": {
+        "id": "tekna-machines-hero",
+        "site_id": "tekna-machines",
+        "title": "CNC profile machining machines",
+        "summary": "Aluminum, PVC and steel profile machining systems presented through machine-led visual navigation.",
+        "lesson": "Product imagery and production needs establish an immediate buyer context."
+      },
+      "zh": {
+        "title": "CNC 型材加工设备",
+        "summary": "通过设备主导的视觉导航呈现铝、PVC 和钢型材加工系统。",
+        "lesson": "产品影像与生产需求共同建立采购语境。"
+      }
+    },
+    "tekna-machines-detail": {
+      "source": {
+        "id": "tekna-machines-detail",
+        "site_id": "tekna-machines",
+        "title": "Machining centre range",
+        "summary": "Aluminum, PVC and steel profile machining systems presented through machine-led visual navigation.",
+        "lesson": "A structured CNC lineup supports specification-led evaluation."
+      },
+      "zh": {
+        "title": "加工中心系列",
+        "summary": "通过设备主导的视觉导航呈现铝、PVC 和钢型材加工系统。",
+        "lesson": "有序的 CNC 产品系列支持按规格进行评估。"
+      }
+    },
+    "aixtron-hero": {
+      "source": {
+        "id": "aixtron-hero",
+        "site_id": "aixtron",
+        "title": "Semiconductor equipment brand promise",
+        "summary": "Semiconductor epitaxy machines and technical materials systems for complex manufacturing.",
+        "lesson": "Scientific industrial photography builds authority in advanced materials."
+      },
+      "zh": {
+        "title": "半导体设备品牌主张",
+        "summary": "面向复杂制造的半导体外延设备和技术材料系统。",
+        "lesson": "科研工业摄影传递先进材料领域的专业形象。"
+      }
+    },
+    "aixtron-detail": {
+      "source": {
+        "id": "aixtron-detail",
+        "site_id": "aixtron",
+        "title": "Semiconductor machine product taxonomy",
+        "summary": "Semiconductor epitaxy machines and technical materials systems for complex manufacturing.",
+        "lesson": "Highly technical equipment becomes navigable by technology."
+      },
+      "zh": {
+        "title": "半导体设备产品分类",
+        "summary": "面向复杂制造的半导体外延设备和技术材料系统。",
+        "lesson": "按照技术类别组织复杂专业设备导航。"
+      }
+    },
+    "snohetta-architecture-discipline": {
+      "source": {
+        "id": "snohetta-architecture-discipline",
+        "site_id": "snohetta",
+        "title": "Architecture discipline introduction",
+        "summary": "Architecture discipline introduction",
+        "lesson": "Practices explain how work and philosophy connect."
+      },
+      "zh": {
+        "title": "建筑专业领域介绍",
+        "summary": "建筑专业领域介绍",
+        "lesson": "用专业实践解释作品与设计理念的关系。"
+      }
+    },
+    "cly-del-hero": {
+      "source": {
+        "id": "cly-del-hero",
+        "site_id": "cly-del",
+        "title": "Technical illustration-driven hero",
+        "summary": "Precision drawn and stamped parts explained through light engineering illustration and craft.",
+        "lesson": "A restrained visual language gives tiny industrial components prominence."
+      },
+      "zh": {
+        "title": "技术插画驱动的首屏",
+        "summary": "通过浅色工程插画与工艺表达介绍精密拉伸和冲压零件。",
+        "lesson": "克制的视觉语言突出微小工业部件。"
+      }
+    },
+    "cly-del-detail": {
+      "source": {
+        "id": "cly-del-detail",
+        "site_id": "cly-del",
+        "title": "High-precision manufacturing proof",
+        "summary": "Precision drawn and stamped parts explained through light engineering illustration and craft.",
+        "lesson": "Detailed production capabilities support technical confidence."
+      },
+      "zh": {
+        "title": "高精度制造证据",
+        "summary": "通过浅色工程插画与工艺表达介绍精密拉伸和冲压零件。",
+        "lesson": "详细的生产能力信息支持技术信任判断。"
+      }
+    },
+    "intrepid-automation-hero": {
+      "source": {
+        "id": "intrepid-automation-hero",
+        "site_id": "intrepid-automation",
+        "title": "Dark cinematic industrial hardware",
+        "summary": "Advanced casting machines with high-contrast industrial photography and a strong technology narrative.",
+        "lesson": "Large machinery imagery establishes a clear first impression."
+      },
+      "zh": {
+        "title": "深色电影感工业硬件",
+        "summary": "以高对比工业摄影和鲜明技术叙事介绍先进铸造设备。",
+        "lesson": "大型设备影像形成明确第一印象。"
+      }
+    },
+    "intrepid-automation-detail": {
+      "source": {
+        "id": "intrepid-automation-detail",
+        "site_id": "intrepid-automation",
+        "title": "Digital casting solutions",
+        "summary": "Advanced casting machines with high-contrast industrial photography and a strong technology narrative.",
+        "lesson": "Technology storytelling builds demand for a new manufacturing process."
+      },
+      "zh": {
+        "title": "数字铸造解决方案",
+        "summary": "以高对比工业摄影和鲜明技术叙事介绍先进铸造设备。",
+        "lesson": "技术叙事帮助用户理解新制造工艺的需求与价值。"
+      }
+    },
+    "terminal-industries-hero": {
+      "source": {
+        "id": "terminal-industries-hero",
+        "site_id": "terminal-industries",
+        "title": "Operational software storytelling",
+        "summary": "Computer vision and yard automation explained through interactive logistics workflows.",
+        "lesson": "A bold technical product concept makes yard automation tangible."
+      },
+      "zh": {
+        "title": "运营软件叙事",
+        "summary": "通过交互式物流工作流解释计算机视觉与场站自动化。",
+        "lesson": "鲜明技术概念让场站自动化更易感知。"
+      }
+    },
+    "terminal-industries-detail": {
+      "source": {
+        "id": "terminal-industries-detail",
+        "site_id": "terminal-industries",
+        "title": "Gate-to-dock workflow narrative",
+        "summary": "Computer vision and yard automation explained through interactive logistics workflows.",
+        "lesson": "Real logistics workflow steps connect digital features to operations."
+      },
+      "zh": {
+        "title": "从大门到货台的工作流",
+        "summary": "通过交互式物流工作流解释计算机视觉与场站自动化。",
+        "lesson": "真实物流步骤将数字功能与实际运营连接。"
+      }
+    },
+    "lumafield-hero": {
+      "source": {
+        "id": "lumafield-hero",
+        "site_id": "lumafield",
+        "title": "CT scanning as brand art direction",
+        "summary": "CT scanners and 3D inspection software with object-slice imagery and bold product visuals.",
+        "lesson": "Industrial scan imagery communicates invisible product insight."
+      },
+      "zh": {
+        "title": "CT 扫描作为品牌视觉",
+        "summary": "以物体断层影像和鲜明产品视觉展示 CT 扫描设备及三维检测软件。",
+        "lesson": "工业扫描影像揭示肉眼难以观察的产品信息。"
+      }
+    },
+    "lumafield-detail": {
+      "source": {
+        "id": "lumafield-detail",
+        "site_id": "lumafield",
+        "title": "Scanner and platform architecture",
+        "summary": "CT scanners and 3D inspection software with object-slice imagery and bold product visuals.",
+        "lesson": "Hardware and browser-based analysis are clearly separated."
+      },
+      "zh": {
+        "title": "扫描设备与平台架构",
+        "summary": "以物体断层影像和鲜明产品视觉展示 CT 扫描设备及三维检测软件。",
+        "lesson": "明确区分硬件与浏览器端分析功能。"
+      }
+    },
+    "caracol-am-hero": {
+      "source": {
+        "id": "caracol-am-hero",
+        "site_id": "caracol-am",
+        "title": "Large-format industrial production",
+        "summary": "Large-format robotic 3D printing uses strong typography, dark imagery and physical scale.",
+        "lesson": "Product scale and bold words communicate process differentiation."
+      },
+      "zh": {
+        "title": "大尺寸工业生产",
+        "summary": "以大字排版、深色影像和实体尺度呈现大尺寸机器人三维打印。",
+        "lesson": "产品尺度与醒目文案表达工艺差异。"
+      }
+    },
+    "caracol-am-detail": {
+      "source": {
+        "id": "caracol-am-detail",
+        "site_id": "caracol-am",
+        "title": "Advanced manufacturing applications",
+        "summary": "Large-format robotic 3D printing uses strong typography, dark imagery and physical scale.",
+        "lesson": "Sector-led examples connect complex technology to real use."
+      },
+      "zh": {
+        "title": "先进制造应用",
+        "summary": "以大字排版、深色影像和实体尺度呈现大尺寸机器人三维打印。",
+        "lesson": "按行业展示案例，将复杂技术连接到实际用途。"
+      }
+    },
+    "hadrian-hero": {
+      "source": {
+        "id": "hadrian-hero",
+        "site_id": "hadrian",
+        "title": "Future of factories brand statement",
+        "summary": "Factory automation and high-precision manufacturing introduced through bold type and industrial footage.",
+        "lesson": "A bold manufacturing mission sets the tone."
+      },
+      "zh": {
+        "title": "未来工厂品牌主张",
+        "summary": "以醒目字体和工业影像介绍工厂自动化与高精度制造。",
+        "lesson": "鲜明制造使命奠定整体表达基调。"
+      }
+    },
+    "hadrian-detail": {
+      "source": {
+        "id": "hadrian-detail",
+        "site_id": "hadrian",
+        "title": "Digital factory operations",
+        "summary": "Factory automation and high-precision manufacturing introduced through bold type and industrial footage.",
+        "lesson": "Factory process demonstrations substantiate the claim."
+      },
+      "zh": {
+        "title": "数字工厂运营",
+        "summary": "以醒目字体和工业影像介绍工厂自动化与高精度制造。",
+        "lesson": "工厂流程演示为相关业务主张提供具体材料。"
+      }
+    },
+    "vention-hero": {
+      "source": {
+        "id": "vention-hero",
+        "site_id": "vention",
+        "title": "Robot cell design platform",
+        "summary": "Industrial automation hardware, programming and simulation presented as a product platform.",
+        "lesson": "Hardware and software are presented together as a usable product."
+      },
+      "zh": {
+        "title": "机器人工作单元设计平台",
+        "summary": "将工业自动化硬件、编程和仿真呈现为一个产品平台。",
+        "lesson": "将硬件和软件呈现为可使用的整体产品。"
+      }
+    },
+    "vention-detail": {
+      "source": {
+        "id": "vention-detail",
+        "site_id": "vention",
+        "title": "Robotics product ecosystem",
+        "summary": "Industrial automation hardware, programming and simulation presented as a product platform.",
+        "lesson": "Buyers browse cells and hardware by deployment need."
+      },
+      "zh": {
+        "title": "机器人产品生态",
+        "summary": "将工业自动化硬件、编程和仿真呈现为一个产品平台。",
+        "lesson": "买家按部署需求浏览工作单元和硬件。"
+      }
+    },
+    "machina-labs-hero": {
+      "source": {
+        "id": "machina-labs-hero",
+        "site_id": "machina-labs",
+        "title": "Robotic metal fabrication",
+        "summary": "Robotic metal shaping uses industrial video and visually striking metal forms.",
+        "lesson": "Industrial motion communicates new production capacity."
+      },
+      "zh": {
+        "title": "机器人金属加工",
+        "summary": "通过工业视频和有视觉冲击力的金属形态展示机器人金属成形。",
+        "lesson": "工业动效表达新的生产能力。"
+      }
+    },
+    "machina-labs-detail": {
+      "source": {
+        "id": "machina-labs-detail",
+        "site_id": "machina-labs",
+        "title": "Robotics manufacturing workflow",
+        "summary": "Robotic metal shaping uses industrial video and visually striking metal forms.",
+        "lesson": "Process explanation ties new technology to deliverable parts."
+      },
+      "zh": {
+        "title": "机器人制造工作流",
+        "summary": "通过工业视频和有视觉冲击力的金属形态展示机器人金属成形。",
+        "lesson": "工艺说明将新技术与可交付零件连接。"
+      }
+    },
+    "carbon3d-hero": {
+      "source": {
+        "id": "carbon3d-hero",
+        "site_id": "carbon3d",
+        "title": "Additive technology hero",
+        "summary": "Advanced 3D printing uses design-led consumer products to prove industrial relevance.",
+        "lesson": "Production product photography reduces process abstraction."
+      },
+      "zh": {
+        "title": "增材技术首屏",
+        "summary": "借助设计导向的消费产品展示先进三维打印的工业相关性。",
+        "lesson": "实际生产产品摄影减少工艺表达的抽象感。"
+      }
+    },
+    "carbon3d-detail": {
+      "source": {
+        "id": "carbon3d-detail",
+        "site_id": "carbon3d",
+        "title": "Hardware materials software system",
+        "summary": "Advanced 3D printing uses design-led consumer products to prove industrial relevance.",
+        "lesson": "The technical stack becomes legible through product navigation."
+      },
+      "zh": {
+        "title": "硬件、材料与软件体系",
+        "summary": "借助设计导向的消费产品展示先进三维打印的工业相关性。",
+        "lesson": "用产品导航让技术体系易于理解。"
+      }
+    },
+    "biomason-hero": {
+      "source": {
+        "id": "biomason-hero",
+        "site_id": "biomason",
+        "title": "Biomaterial storytelling",
+        "summary": "Biocement production and biotechnology introduced through tactile material photography.",
+        "lesson": "Physical material textures express a new manufacturing process."
+      },
+      "zh": {
+        "title": "生物材料叙事",
+        "summary": "以触感鲜明的材料摄影介绍生物水泥生产和生物技术。",
+        "lesson": "实体材料纹理传达新型制造过程。"
+      }
+    },
+    "biomason-detail": {
+      "source": {
+        "id": "biomason-detail",
+        "site_id": "biomason",
+        "title": "Biocement production",
+        "summary": "Biocement production and biotechnology introduced through tactile material photography.",
+        "lesson": "Explained process stages show how biology becomes a material."
+      },
+      "zh": {
+        "title": "生物水泥生产",
+        "summary": "以触感鲜明的材料摄影介绍生物水泥生产和生物技术。",
+        "lesson": "解释各工艺阶段如何将生物技术转化为材料。"
+      }
+    },
+    "zahner-hero": {
+      "source": {
+        "id": "zahner-hero",
+        "site_id": "zahner",
+        "title": "Architectural metal showcase",
+        "summary": "Architectural metalwork shown through monumental project photography and detailed engineering.",
+        "lesson": "Fabrication photography elevates technical materials into design."
+      },
+      "zh": {
+        "title": "建筑金属展示",
+        "summary": "以宏大的项目摄影和细致工程内容呈现建筑金属加工。",
+        "lesson": "加工摄影将技术材料与设计表达联系起来。"
+      }
+    },
+    "zahner-detail": {
+      "source": {
+        "id": "zahner-detail",
+        "site_id": "zahner",
+        "title": "Custom engineered metal systems",
+        "summary": "Architectural metalwork shown through monumental project photography and detailed engineering.",
+        "lesson": "Capabilities turn aesthetic ambition into buildable detail."
+      },
+      "zh": {
+        "title": "定制工程金属系统",
+        "summary": "以宏大的项目摄影和细致工程内容呈现建筑金属加工。",
+        "lesson": "能力说明将审美目标连接到可施工的细节。"
+      }
+    },
+    "novanta-photonics-hero": {
+      "source": {
+        "id": "novanta-photonics-hero",
+        "site_id": "novanta-photonics",
+        "title": "Photonics innovation introduction",
+        "summary": "Lasers and photonics hardware organized by technology and industrial application.",
+        "lesson": "Precision optics provide distinctive brand imagery."
+      },
+      "zh": {
+        "title": "光子技术创新介绍",
+        "summary": "按技术与工业应用组织激光和光子硬件。",
+        "lesson": "精密光学元件构成独特品牌影像。"
+      }
+    },
+    "novanta-photonics-detail": {
+      "source": {
+        "id": "novanta-photonics-detail",
+        "site_id": "novanta-photonics",
+        "title": "Laser system families",
+        "summary": "Lasers and photonics hardware organized by technology and industrial application.",
+        "lesson": "Engineer-facing product architecture supports specification research."
+      },
+      "zh": {
+        "title": "激光系统家族",
+        "summary": "按技术与工业应用组织激光和光子硬件。",
+        "lesson": "面向工程师的产品结构支持规格研究。"
+      }
+    },
+    "oneprom-hero": {
+      "source": {
+        "id": "oneprom-hero",
+        "site_id": "oneprom",
+        "title": "Industrial engineering motion system",
+        "summary": "Industrial engineering brand known for motion-led typography and storytelling.",
+        "lesson": "Typographic movement communicates the industrial personality."
+      },
+      "zh": {
+        "title": "动态工业工程视觉体系",
+        "summary": "以运动排版与叙事为特色的工业工程品牌。",
+        "lesson": "字体动效传达工业品牌个性。"
+      }
+    },
+    "oneprom-detail": {
+      "source": {
+        "id": "oneprom-detail",
+        "site_id": "oneprom",
+        "title": "Engineering production narrative",
+        "summary": "Industrial engineering brand known for motion-led typography and storytelling.",
+        "lesson": "Operational capabilities retain hierarchy under art direction."
+      },
+      "zh": {
+        "title": "工程生产叙事",
+        "summary": "以运动排版与叙事为特色的工业工程品牌。",
+        "lesson": "在艺术指导下保留运营能力的信息层级。"
+      }
+    },
+    "sopo-hero": {
+      "source": {
+        "id": "sopo-hero",
+        "site_id": "sopo",
+        "title": "Electromechanical component hero",
+        "summary": "Dark red industrial identity features a hero graphic built from winding components.",
+        "lesson": "One industrial object creates a strong graphic opening."
+      },
+      "zh": {
+        "title": "机电部件首屏",
+        "summary": "深红工业视觉以绕组部件构成首屏图形。",
+        "lesson": "单个工业物件构成鲜明的图形开场。"
+      }
+    },
+    "sopo-detail": {
+      "source": {
+        "id": "sopo-detail",
+        "site_id": "sopo",
+        "title": "Rotors and coils product structure",
+        "summary": "Dark red industrial identity features a hero graphic built from winding components.",
+        "lesson": "Engineering component families guide technical procurement."
+      },
+      "zh": {
+        "title": "转子与线圈产品结构",
+        "summary": "深红工业视觉以绕组部件构成首屏图形。",
+        "lesson": "工程部件家族引导技术采购。"
+      }
+    },
+    "kovo-haken-hero": {
+      "source": {
+        "id": "kovo-haken-hero",
+        "site_id": "kovo-haken",
+        "title": "Steel fabrication positioning",
+        "summary": "Award-listed manufacturing site with a strong contemporary metalworking identity.",
+        "lesson": "Metalworking identity combines craft and industrial rigor."
+      },
+      "zh": {
+        "title": "钢材加工定位",
+        "summary": "具有鲜明当代金属加工识别的获奖名录制造业网站。",
+        "lesson": "金属加工识别结合工艺感与工业严谨性。"
+      }
+    },
+    "kovo-haken-detail": {
+      "source": {
+        "id": "kovo-haken-detail",
+        "site_id": "kovo-haken",
+        "title": "Fabrication services",
+        "summary": "Award-listed manufacturing site with a strong contemporary metalworking identity.",
+        "lesson": "Capability structure leads to buyer qualification."
+      },
+      "zh": {
+        "title": "加工服务",
+        "summary": "具有鲜明当代金属加工识别的获奖名录制造业网站。",
+        "lesson": "能力结构帮助采购者判断服务匹配度。"
+      }
+    },
+    "magon-sistemi-hero": {
+      "source": {
+        "id": "magon-sistemi-hero",
+        "site_id": "magon-sistemi",
+        "title": "Architectural building systems",
+        "summary": "Construction systems presented with unusually refined architectural art direction.",
+        "lesson": "Product-as-architecture imagery establishes relevance."
+      },
+      "zh": {
+        "title": "建筑系统",
+        "summary": "以精致建筑视觉呈现建筑施工系统。",
+        "lesson": "以产品构成建筑的影像建立业务关联。"
+      }
+    },
+    "magon-sistemi-detail": {
+      "source": {
+        "id": "magon-sistemi-detail",
+        "site_id": "magon-sistemi",
+        "title": "Construction systems discovery",
+        "summary": "Construction systems presented with unusually refined architectural art direction.",
+        "lesson": "A design-led product taxonomy supports specifiers."
+      },
+      "zh": {
+        "title": "施工系统探索",
+        "summary": "以精致建筑视觉呈现建筑施工系统。",
+        "lesson": "设计导向的产品分类支持规格制定人员。"
+      }
+    },
+    "kvadrat-hero": {
+      "source": {
+        "id": "kvadrat-hero",
+        "site_id": "kvadrat",
+        "title": "Premium textile art direction",
+        "summary": "High-performance textiles, color studies and collaborations with designers.",
+        "lesson": "Product texture creates a memorable brand language."
+      },
+      "zh": {
+        "title": "高端纺织品视觉指导",
+        "summary": "展示高性能纺织品、色彩研究及设计师合作。",
+        "lesson": "产品纹理形成令人印象深刻的品牌语言。"
+      }
+    },
+    "kvadrat-detail": {
+      "source": {
+        "id": "kvadrat-detail",
+        "site_id": "kvadrat",
+        "title": "Commercial textile discovery",
+        "summary": "High-performance textiles, color studies and collaborations with designers.",
+        "lesson": "Material browsing serves architects and specifiers."
+      },
+      "zh": {
+        "title": "商用纺织品探索",
+        "summary": "展示高性能纺织品、色彩研究及设计师合作。",
+        "lesson": "材料浏览服务于建筑师和规格制定人员。"
+      }
+    },
+    "snohetta-hero": {
+      "source": {
+        "id": "snohetta-hero",
+        "site_id": "snohetta",
+        "title": "Architecture and landscape visual archive",
+        "summary": "Architecture, landscape, interiors and industrial design communicated through iconic projects.",
+        "lesson": "Large projects express the studio's capabilities."
+      },
+      "zh": {
+        "title": "建筑与景观视觉档案",
+        "summary": "通过标志性项目传达建筑、景观、室内及工业设计。",
+        "lesson": "大型项目表达工作室的专业能力。"
+      }
+    },
+    "snohetta-detail": {
+      "source": {
+        "id": "snohetta-detail",
+        "site_id": "snohetta",
+        "title": "Transdisciplinary design approach",
+        "summary": "Architecture, landscape, interiors and industrial design communicated through iconic projects.",
+        "lesson": "The studio's services make sense through client outcomes."
+      },
+      "zh": {
+        "title": "跨学科设计方法",
+        "summary": "通过标志性项目传达建筑、景观、室内及工业设计。",
+        "lesson": "通过客户项目成果说明工作室服务。"
+      }
+    },
+    "layer-design-hero": {
+      "source": {
+        "id": "layer-design-hero",
+        "site_id": "layer-design",
+        "title": "Industrial design portfolio",
+        "summary": "High-concept physical product design presented as immersive portfolio work.",
+        "lesson": "Products are treated as hero objects."
+      },
+      "zh": {
+        "title": "工业设计作品集",
+        "summary": "以沉浸式作品集呈现具有鲜明概念的实体产品设计。",
+        "lesson": "让实体产品成为首屏视觉主角。"
+      }
+    },
+    "layer-design-detail": {
+      "source": {
+        "id": "layer-design-detail",
+        "site_id": "layer-design",
+        "title": "Product strategy and industrial design",
+        "summary": "High-concept physical product design presented as immersive portfolio work.",
+        "lesson": "A clear service proposition sits beneath striking objects."
+      },
+      "zh": {
+        "title": "产品策略与工业设计",
+        "summary": "以沉浸式作品集呈现具有鲜明概念的实体产品设计。",
+        "lesson": "醒目物件下方承接清晰的服务主张。"
+      }
+    },
+    "mercury-hero": {
+      "source": {
+        "id": "mercury-hero",
+        "site_id": "mercury",
+        "title": "Finance interface as brand",
+        "summary": "Business finance product with editorial graphic language and polished app previews.",
+        "lesson": "A distinct graphic language introduces business workflows."
+      },
+      "zh": {
+        "title": "金融界面作为品牌视觉",
+        "summary": "以编辑式图形语言和精致应用预览呈现企业金融产品。",
+        "lesson": "独特图形语言介绍企业业务工作流。"
+      }
+    },
+    "mercury-detail": {
+      "source": {
+        "id": "mercury-detail",
+        "site_id": "mercury",
+        "title": "Financial product system",
+        "summary": "Business finance product with editorial graphic language and polished app previews.",
+        "lesson": "Product UI and trust proof guide business buyers."
+      },
+      "zh": {
+        "title": "金融产品体系",
+        "summary": "以编辑式图形语言和精致应用预览呈现企业金融产品。",
+        "lesson": "产品界面与信任证据引导企业买家。"
+      }
+    },
+    "ramp-hero": {
+      "source": {
+        "id": "ramp-hero",
+        "site_id": "ramp",
+        "title": "Spend management product intro",
+        "summary": "Spend management product uses balanced layout, expressive data and clear value propositions.",
+        "lesson": "Interface-led proof grounds the financial proposition."
+      },
+      "zh": {
+        "title": "支出管理产品介绍",
+        "summary": "通过平衡布局、表现性数据和清晰价值主张呈现支出管理产品。",
+        "lesson": "以界面证据为金融价值主张提供具体背景。"
+      }
+    },
+    "ramp-detail": {
+      "source": {
+        "id": "ramp-detail",
+        "site_id": "ramp",
+        "title": "Financial operations platform",
+        "summary": "Spend management product uses balanced layout, expressive data and clear value propositions.",
+        "lesson": "A multi-product system is grouped around practical tasks."
+      },
+      "zh": {
+        "title": "财务运营平台",
+        "summary": "通过平衡布局、表现性数据和清晰价值主张呈现支出管理产品。",
+        "lesson": "围绕实际任务组织多产品体系。"
+      }
+    },
+    "retool-hero": {
+      "source": {
+        "id": "retool-hero",
+        "site_id": "retool",
+        "title": "Internal tool builder proposition",
+        "summary": "Developer tool product visuals with a direct, compositionally varied enterprise site.",
+        "lesson": "The product itself anchors the pitch."
+      },
+      "zh": {
+        "title": "内部工具构建器主张",
+        "summary": "以直接且多样的构图呈现开发者工具及企业软件。",
+        "lesson": "以产品本身支撑价值表达。"
+      }
+    },
+    "retool-detail": {
+      "source": {
+        "id": "retool-detail",
+        "site_id": "retool",
+        "title": "App building modules",
+        "summary": "Developer tool product visuals with a direct, compositionally varied enterprise site.",
+        "lesson": "Developers find product functions by workflow."
+      },
+      "zh": {
+        "title": "应用构建模块",
+        "summary": "以直接且多样的构图呈现开发者工具及企业软件。",
+        "lesson": "开发者按照工作流查找产品功能。"
+      }
+    },
+    "fictiv-capability-hero": {
+      "source": {
+        "id": "fictiv-capability-hero",
+        "site_id": "fictiv",
+        "title": "Capability-first hero",
+        "summary": "Side-by-side process selection helps buyers evaluate CNC, molding and 3D printing.",
+        "lesson": "Technical capabilities are named before the quote action. The visual turns a complicated service set into a legible entry point."
+      },
+      "zh": {
+        "title": "能力优先的首屏",
+        "summary": "并列工艺选择帮助买家评估 CNC、成型与三维打印。",
+        "lesson": "在报价行动之前说明技术能力，视觉将复杂服务整理为易理解的入口。"
+      }
+    },
+    "fictiv-process-intro": {
+      "source": {
+        "id": "fictiv-process-intro",
+        "site_id": "fictiv",
+        "title": "Process explainer",
+        "summary": "The service journey explains how CAD review and sourcing connect to the final part.",
+        "lesson": "One simple proposition, a staged delivery illustration, and a clear next step."
+      },
+      "zh": {
+        "title": "流程说明",
+        "summary": "服务路径解释 CAD 审核与采购如何连接到最终零件。",
+        "lesson": "以简明主张、分阶段交付示意和明确下一步组织页面。"
+      }
+    },
+    "protolabs-service-intro": {
+      "source": {
+        "id": "protolabs-service-intro",
+        "site_id": "protolabs",
+        "title": "Manufacturing services hero",
+        "summary": "Process-by-process information lets engineers compare materials and expected timing.",
+        "lesson": "Broad service promise with real manufacturing parts and a technical qualification cue."
+      },
+      "zh": {
+        "title": "制造服务首屏",
+        "summary": "逐项工艺信息帮助工程师比较材料和预期时间。",
+        "lesson": "广泛服务主张与真实加工零件及技术适配提示相结合。"
+      }
+    },
+    "protolabs-service-grid": {
+      "source": {
+        "id": "protolabs-service-grid",
+        "site_id": "protolabs",
+        "title": "Manufacturing process grid",
+        "summary": "Process-by-process information lets engineers compare materials and expected timing.",
+        "lesson": "Four parallel service choices let engineers orient quickly before reading details."
+      },
+      "zh": {
+        "title": "制造工艺网格",
+        "summary": "逐项工艺信息帮助工程师比较材料和预期时间。",
+        "lesson": "四个并列服务选项帮助工程师在阅读详情前快速定位。"
+      }
+    },
+    "formlabs-applications-hero": {
+      "source": {
+        "id": "formlabs-applications-hero",
+        "site_id": "formlabs",
+        "title": "Application-led hero",
+        "summary": "Applications demonstrate how printers and materials solve specific production problems.",
+        "lesson": "The introduction pairs a use-case description with motion/product imagery and a sample request."
+      },
+      "zh": {
+        "title": "应用导向首屏",
+        "summary": "应用展示打印机及材料如何解决具体生产问题。",
+        "lesson": "开场结合应用说明、动态或产品影像和样品申请。"
+      }
+    },
+    "formlabs-application-story": {
+      "source": {
+        "id": "formlabs-application-story",
+        "site_id": "formlabs",
+        "title": "Rapid prototyping feature",
+        "summary": "Applications demonstrate how printers and materials solve specific production problems.",
+        "lesson": "A technical use case is given its own editorial image-and-text composition."
+      },
+      "zh": {
+        "title": "快速原型应用展示",
+        "summary": "应用展示打印机及材料如何解决具体生产问题。",
+        "lesson": "使用独立的图文编辑构图表达技术应用。"
+      }
+    },
+    "gensler-project-gallery": {
+      "source": {
+        "id": "gensler-project-gallery",
+        "site_id": "gensler",
+        "title": "Project portfolio grid",
+        "summary": "Project evidence is organized for visitors researching relevant built work.",
+        "lesson": "Large photographs and minimal labels let completed client work lead the story."
+      },
+      "zh": {
+        "title": "项目作品集网格",
+        "summary": "项目证据为研究相关建成项目的访客进行组织。",
+        "lesson": "大幅照片与精简标签让完成的客户项目主导叙事。"
+      }
+    },
+    "kuka-robot-hero": {
+      "source": {
+        "id": "kuka-robot-hero",
+        "site_id": "kuka",
+        "title": "Industrial robot range",
+        "summary": "Industrial robots are introduced by use and capabilities.",
+        "lesson": "A product-family entry point built around scale and visual product continuity."
+      },
+      "zh": {
+        "title": "工业机器人系列",
+        "summary": "按照用途和能力介绍工业机器人。",
+        "lesson": "围绕尺度和产品视觉连续性建立家族入口。"
+      }
+    },
+    "sandvik-product-launch": {
+      "source": {
+        "id": "sandvik-product-launch",
+        "site_id": "sandvik-coromant",
+        "title": "Cutting tools launch",
+        "summary": "Multiple tooling families require clear category and task-oriented navigation.",
+        "lesson": "Product photography has the stage while the text remains disciplined and searchable."
+      },
+      "zh": {
+        "title": "切削刀具产品发布",
+        "summary": "多种刀具系列需要明确的类别与任务导向导航。",
+        "lesson": "产品摄影占据主视觉，文案保持严谨且易于查找。"
+      }
+    },
+    "xometry-capabilities": {
+      "source": {
+        "id": "xometry-capabilities",
+        "site_id": "xometry",
+        "title": "Capabilities navigator",
+        "summary": "A manufacturing marketplace helps buyers choose methods across a broad network.",
+        "lesson": "An industrial service catalog is organized around what the buyer needs to make."
+      },
+      "zh": {
+        "title": "能力导航",
+        "summary": "制造服务市场帮助买家在广泛网络中选择工艺。",
+        "lesson": "按照买家需要制造的对象组织工业服务目录。"
+      }
+    },
+    "igus-product-family": {
+      "source": {
+        "id": "igus-product-family",
+        "site_id": "igus",
+        "title": "Motion systems overview",
+        "summary": "Products and services are grouped around motion applications and engineering tasks.",
+        "lesson": "The introductory section makes a diverse set of parts feel like one clear family."
+      },
+      "zh": {
+        "title": "运动系统概览",
+        "summary": "围绕运动应用与工程任务组织产品和服务。",
+        "lesson": "介绍模块使多样化零件呈现为清晰的产品家族。"
+      }
+    },
+    "formlabs-industry-usecases": {
+      "source": {
+        "id": "formlabs-industry-usecases",
+        "site_id": "formlabs",
+        "title": "Industrial use-case story",
+        "summary": "Industry landing content can translate product value into the buyer’s own context.",
+        "lesson": "An application-oriented path bridges product specifications and buyer context."
+      },
+      "zh": {
+        "title": "工业应用叙事",
+        "summary": "行业页面可以将产品价值转换为买家自己的应用语境。",
+        "lesson": "应用导向路径连接产品规格与买家需求语境。"
+      }
+    },
+    "oshcut-hero": {
+      "source": {
+        "id": "oshcut-hero",
+        "site_id": "oshcut",
+        "title": "Instant-pricing entry point",
+        "summary": "CAD upload, pricing and manufacturing capabilities are connected to an early buyer action.",
+        "lesson": "A direct pricing path is supported by manufacturing specificity."
+      },
+      "zh": {
+        "title": "即时报价入口",
+        "summary": "将 CAD 上传、定价和制造能力连接至较早的采购行动。",
+        "lesson": "用具体制造信息支撑直接报价路径。"
+      }
+    },
+    "oshcut-detail": {
+      "source": {
+        "id": "oshcut-detail",
+        "site_id": "oshcut",
+        "title": "Manufacturing proof and process",
+        "summary": "CAD upload, pricing and manufacturing capabilities are connected to an early buyer action.",
+        "lesson": "The page explains why an instant-quote service is credible."
+      },
+      "zh": {
+        "title": "制造证据与流程",
+        "summary": "将 CAD 上传、定价和制造能力连接至较早的采购行动。",
+        "lesson": "页面解释即时报价服务的可信依据。"
+      }
+    },
+    "fathom-hero": {
+      "source": {
+        "id": "fathom-hero",
+        "site_id": "fathom",
+        "title": "Advanced manufacturing offer",
+        "summary": "A multi-process manufacturing supplier covering prototypes through industrial production.",
+        "lesson": "A broad capability set is introduced without losing the path to request work."
+      },
+      "zh": {
+        "title": "先进制造服务主张",
+        "summary": "覆盖原型到工业生产的多工艺制造供应商。",
+        "lesson": "介绍广泛能力的同时保留需求提交路径。"
+      }
+    },
+    "fathom-detail": {
+      "source": {
+        "id": "fathom-detail",
+        "site_id": "fathom",
+        "title": "Manufacturing capability discovery",
+        "summary": "A multi-process manufacturing supplier covering prototypes through industrial production.",
+        "lesson": "Multiple manufacturing processes are connected to buyer needs."
+      },
+      "zh": {
+        "title": "制造能力探索",
+        "summary": "覆盖原型到工业生产的多工艺制造供应商。",
+        "lesson": "将多种制造工艺与采购需求连接。"
+      }
+    },
+    "materialise-hero": {
+      "source": {
+        "id": "materialise-hero",
+        "site_id": "materialise",
+        "title": "Audience-led opening",
+        "summary": "Industrial manufacturing, software, and healthcare audiences receive distinct paths.",
+        "lesson": "The entry narrative introduces an industrial technology portfolio."
+      },
+      "zh": {
+        "title": "受众导向的开场",
+        "summary": "为工业制造、软件及医疗领域的不同受众提供独立路径。",
+        "lesson": "入口叙事介绍工业技术产品组合。"
+      }
+    },
+    "materialise-detail": {
+      "source": {
+        "id": "materialise-detail",
+        "site_id": "materialise",
+        "title": "Industrial versus healthcare paths",
+        "summary": "Industrial manufacturing, software, and healthcare audiences receive distinct paths.",
+        "lesson": "Multiple audiences are organized without mixing product use cases."
+      },
+      "zh": {
+        "title": "工业与医疗受众路径",
+        "summary": "为工业制造、软件及医疗领域的不同受众提供独立路径。",
+        "lesson": "组织多类受众，避免混淆产品应用。"
+      }
+    },
+    "weerg-hero": {
+      "source": {
+        "id": "weerg-hero",
+        "site_id": "weerg",
+        "title": "Online manufacturing entry",
+        "summary": "Online manufacturing with a material-led service navigation and an order path.",
+        "lesson": "Production processes and the next buying step are introduced together."
+      },
+      "zh": {
+        "title": "在线制造入口",
+        "summary": "以材料为导向的服务导航和订单路径连接在线制造。",
+        "lesson": "共同介绍生产工艺与下一采购步骤。"
+      }
+    },
+    "weerg-detail": {
+      "source": {
+        "id": "weerg-detail",
+        "site_id": "weerg",
+        "title": "Material and process navigation",
+        "summary": "Online manufacturing with a material-led service navigation and an order path.",
+        "lesson": "Materials and manufacturing methods help buyers shortlist quickly."
+      },
+      "zh": {
+        "title": "材料与工艺导航",
+        "summary": "以材料为导向的服务导航和订单路径连接在线制造。",
+        "lesson": "材料及制造方法帮助买家快速缩小范围。"
+      }
+    },
+    "stratasys-hero": {
+      "source": {
+        "id": "stratasys-hero",
+        "site_id": "stratasys",
+        "title": "Industrial printing proposition",
+        "summary": "Industrial 3D printer portfolio with application and material pathways.",
+        "lesson": "Use-case-led technology presentation gives context before product details."
+      },
+      "zh": {
+        "title": "工业打印主张",
+        "summary": "具有应用和材料入口的工业三维打印机产品组合。",
+        "lesson": "先通过应用场景介绍技术，再提供产品细节。"
+      }
+    },
+    "stratasys-detail": {
+      "source": {
+        "id": "stratasys-detail",
+        "site_id": "stratasys",
+        "title": "Printer family navigation",
+        "summary": "Industrial 3D printer portfolio with application and material pathways.",
+        "lesson": "The hardware portfolio supports comparison across technologies."
+      },
+      "zh": {
+        "title": "打印机家族导航",
+        "summary": "具有应用和材料入口的工业三维打印机产品组合。",
+        "lesson": "硬件产品组合支持不同技术间的比较。"
+      }
+    },
+    "sgw-designworks-hero": {
+      "source": {
+        "id": "sgw-designworks-hero",
+        "site_id": "sgw-designworks",
+        "title": "Integrated product design pitch",
+        "summary": "Product development combines design, engineering, prototyping and manufacturing preparation.",
+        "lesson": "Explains the overlap of engineering and manufacturing readiness."
+      },
+      "zh": {
+        "title": "集成产品设计主张",
+        "summary": "结合设计、工程、原型及生产准备的产品开发服务。",
+        "lesson": "解释工程设计与制造准备之间的交集。"
+      }
+    },
+    "sgw-designworks-detail": {
+      "source": {
+        "id": "sgw-designworks-detail",
+        "site_id": "sgw-designworks",
+        "title": "End-to-end service narrative",
+        "summary": "Product development combines design, engineering, prototyping and manufacturing preparation.",
+        "lesson": "Linked disciplines make the scope of engagement easier to judge."
+      },
+      "zh": {
+        "title": "端到端服务叙事",
+        "summary": "结合设计、工程、原型及生产准备的产品开发服务。",
+        "lesson": "互相关联的专业领域让合作范围更易判断。"
+      }
+    },
+    "design1st-hero": {
+      "source": {
+        "id": "design1st-hero",
+        "site_id": "design1st",
+        "title": "Design and engineering architecture",
+        "summary": "Product strategy, industrial design, electronics and mechanical engineering under one service system.",
+        "lesson": "An extensive interdisciplinary offer becomes navigable."
+      },
+      "zh": {
+        "title": "设计与工程架构",
+        "summary": "在统一服务体系中组织产品策略、工业设计、电子与机械工程。",
+        "lesson": "将广泛跨学科服务整理为易导航的体系。"
+      }
+    },
+    "design1st-detail": {
+      "source": {
+        "id": "design1st-detail",
+        "site_id": "design1st",
+        "title": "Product development stages",
+        "summary": "Product strategy, industrial design, electronics and mechanical engineering under one service system.",
+        "lesson": "Design, engineering and delivery reinforce the end-to-end proposition."
+      },
+      "zh": {
+        "title": "产品开发阶段",
+        "summary": "在统一服务体系中组织产品策略、工业设计、电子与机械工程。",
+        "lesson": "设计、工程与交付共同强化端到端服务主张。"
+      }
+    },
+    "studiored-hero": {
+      "source": {
+        "id": "studiored-hero",
+        "site_id": "studiored",
+        "title": "Product innovation positioning",
+        "summary": "Design, engineering, UX and prototyping presented as complementary practices.",
+        "lesson": "Visual work is connected to engineering services."
+      },
+      "zh": {
+        "title": "产品创新定位",
+        "summary": "将设计、工程、用户体验与原型作为互补业务呈现。",
+        "lesson": "将视觉作品与工程服务联系起来。"
+      }
+    },
+    "studiored-detail": {
+      "source": {
+        "id": "studiored-detail",
+        "site_id": "studiored",
+        "title": "Case-study-first portfolio",
+        "summary": "Design, engineering, UX and prototyping presented as complementary practices.",
+        "lesson": "Project proof helps qualify the consulting relationship."
+      },
+      "zh": {
+        "title": "案例优先的作品集",
+        "summary": "将设计、工程、用户体验与原型作为互补业务呈现。",
+        "lesson": "项目证据帮助客户判断咨询合作是否匹配。"
+      }
+    },
+    "ideo-hero": {
+      "source": {
+        "id": "ideo-hero",
+        "site_id": "ideo",
+        "title": "Expressive consulting intro",
+        "summary": "Design-led innovation, business transformation and featured project evidence.",
+        "lesson": "Type hierarchy establishes a memorable value proposition."
+      },
+      "zh": {
+        "title": "表现力鲜明的咨询介绍",
+        "summary": "设计主导的创新、业务转型和精选项目证据。",
+        "lesson": "字体层级构建令人印象深刻的价值主张。"
+      }
+    },
+    "ideo-detail": {
+      "source": {
+        "id": "ideo-detail",
+        "site_id": "ideo",
+        "title": "Case-study storytelling",
+        "summary": "Design-led innovation, business transformation and featured project evidence.",
+        "lesson": "Client work translates abstract expertise into tangible outcomes."
+      },
+      "zh": {
+        "title": "案例研究叙事",
+        "summary": "设计主导的创新、业务转型和精选项目证据。",
+        "lesson": "客户项目将抽象专业能力转化为可感知成果。"
+      }
+    },
+    "ptc-hero": {
+      "source": {
+        "id": "ptc-hero",
+        "site_id": "ptc",
+        "title": "Connected engineering promise",
+        "summary": "Product data, PLM and connected engineering tools for enterprise manufacturers.",
+        "lesson": "A technical proposition is framed as an operational outcome."
+      },
+      "zh": {
+        "title": "互联工程主张",
+        "summary": "面向企业制造商的产品数据、PLM 和互联工程工具。",
+        "lesson": "用运营结果框定技术价值主张。"
+      }
+    },
+    "ptc-detail": {
+      "source": {
+        "id": "ptc-detail",
+        "site_id": "ptc",
+        "title": "Industrial software architecture",
+        "summary": "Product data, PLM and connected engineering tools for enterprise manufacturers.",
+        "lesson": "Product routes turn enterprise complexity into a usable taxonomy."
+      },
+      "zh": {
+        "title": "工业软件架构",
+        "summary": "面向企业制造商的产品数据、PLM 和互联工程工具。",
+        "lesson": "产品路径将复杂企业软件转化为可使用的分类体系。"
+      }
+    },
+    "flexport-hero": {
+      "source": {
+        "id": "flexport-hero",
+        "site_id": "flexport",
+        "title": "Global trade platform intro",
+        "summary": "Shipping, customs and supply-chain software in one B2B service interface.",
+        "lesson": "A broad logistics platform is introduced through buyer outcomes."
+      },
+      "zh": {
+        "title": "全球贸易平台介绍",
+        "summary": "在一个 B2B 服务界面中组织运输、海关与供应链软件。",
+        "lesson": "通过买家关注的成果介绍广泛物流平台。"
+      }
+    },
+    "flexport-detail": {
+      "source": {
+        "id": "flexport-detail",
+        "site_id": "flexport",
+        "title": "Service and platform architecture",
+        "summary": "Shipping, customs and supply-chain software in one B2B service interface.",
+        "lesson": "Freight services and software functions stay distinguishable."
+      },
+      "zh": {
+        "title": "服务与平台架构",
+        "summary": "在一个 B2B 服务界面中组织运输、海关与供应链软件。",
+        "lesson": "保持货运服务与软件功能的清晰区分。"
+      }
+    },
+    "project44-hero": {
+      "source": {
+        "id": "project44-hero",
+        "site_id": "project44",
+        "title": "Supply chain intelligence hero",
+        "summary": "Shipment visibility, transportation, yard and analytics products under a common platform.",
+        "lesson": "Operational intelligence is connected to practical buying goals."
+      },
+      "zh": {
+        "title": "供应链智能首屏",
+        "summary": "在统一平台中组织货运可视性、运输、场站和分析产品。",
+        "lesson": "将运营智能与实际采购目标联系起来。"
+      }
+    },
+    "project44-detail": {
+      "source": {
+        "id": "project44-detail",
+        "site_id": "project44",
+        "title": "Platform modules",
+        "summary": "Shipment visibility, transportation, yard and analytics products under a common platform.",
+        "lesson": "Complex logistics features are grouped in understandable routes."
+      },
+      "zh": {
+        "title": "平台模块",
+        "summary": "在统一平台中组织货运可视性、运输、场站和分析产品。",
+        "lesson": "复杂物流功能按易理解的路径分组。"
+      }
+    },
+    "fourkites-hero": {
+      "source": {
+        "id": "fourkites-hero",
+        "site_id": "fourkites",
+        "title": "Outcome-led enterprise messaging",
+        "summary": "AI-enabled exception handling, visibility, and execution outcomes in logistics.",
+        "lesson": "Operational value takes priority over a generic feature list."
+      },
+      "zh": {
+        "title": "成果导向的企业表达",
+        "summary": "物流中的 AI 异常处理、可视性及执行成果。",
+        "lesson": "运营价值优先于泛泛的功能列表。"
+      }
+    },
+    "fourkites-detail": {
+      "source": {
+        "id": "fourkites-detail",
+        "site_id": "fourkites",
+        "title": "Results and platform proof",
+        "summary": "AI-enabled exception handling, visibility, and execution outcomes in logistics.",
+        "lesson": "Numerical outcomes support enterprise credibility."
+      },
+      "zh": {
+        "title": "结果与平台证据",
+        "summary": "物流中的 AI 异常处理、可视性及执行成果。",
+        "lesson": "量化成果可以为企业可信度提供依据，仍需核实来源。"
+      }
+    },
+    "freightos-hero": {
+      "source": {
+        "id": "freightos-hero",
+        "site_id": "freightos",
+        "title": "Freight buying entry point",
+        "summary": "Digital freight rate comparison and purchasing tools for shippers and forwarders.",
+        "lesson": "A clear marketplace proposition gives the visitor a fast path."
+      },
+      "zh": {
+        "title": "货运采购入口",
+        "summary": "面向托运人和货代的数字货运比价及采购工具。",
+        "lesson": "明确市场平台主张，为访客提供快速路径。"
+      }
+    },
+    "freightos-detail": {
+      "source": {
+        "id": "freightos-detail",
+        "site_id": "freightos",
+        "title": "Freight marketplace journey",
+        "summary": "Digital freight rate comparison and purchasing tools for shippers and forwarders.",
+        "lesson": "Rate discovery and booking form a coherent buyer sequence."
+      },
+      "zh": {
+        "title": "货运交易平台路径",
+        "summary": "面向托运人和货代的数字货运比价及采购工具。",
+        "lesson": "费率查询与预订构成连贯采购顺序。"
+      }
+    },
+    "shipbob-hero": {
+      "source": {
+        "id": "shipbob-hero",
+        "site_id": "shipbob",
+        "title": "Fulfillment offer",
+        "summary": "Fulfillment services, integrations, case studies, and quote entry points.",
+        "lesson": "The value proposition positions logistics as a growth enabler."
+      },
+      "zh": {
+        "title": "履约服务主张",
+        "summary": "履约服务、系统集成、案例研究及报价入口。",
+        "lesson": "将物流定位为业务增长支持能力。"
+      }
+    },
+    "shipbob-detail": {
+      "source": {
+        "id": "shipbob-detail",
+        "site_id": "shipbob",
+        "title": "Fulfillment network proof",
+        "summary": "Fulfillment services, integrations, case studies, and quote entry points.",
+        "lesson": "Operational scale and cases support a B2B buying decision."
+      },
+      "zh": {
+        "title": "履约网络证据",
+        "summary": "履约服务、系统集成、案例研究及报价入口。",
+        "lesson": "运营规模及案例支持 B2B 采购判断。"
+      }
+    },
+    "quickparts-hero": {
+      "source": {
+        "id": "quickparts-hero",
+        "site_id": "quickparts",
+        "title": "Two-track quote architecture",
+        "summary": "CNC, additive processes and production sourcing with two quote pathways.",
+        "lesson": "Prototyping and production visitors get separate next steps."
+      },
+      "zh": {
+        "title": "双路径报价架构",
+        "summary": "提供两种报价路径的 CNC、增材工艺及生产采购。",
+        "lesson": "为原型和生产需求的访客分别提供下一步。"
+      }
+    },
+    "quickparts-detail": {
+      "source": {
+        "id": "quickparts-detail",
+        "site_id": "quickparts",
+        "title": "Process selection menu",
+        "summary": "CNC, additive processes and production sourcing with two quote pathways.",
+        "lesson": "Technology offerings support findability across manufacturing needs."
+      },
+      "zh": {
+        "title": "工艺选择菜单",
+        "summary": "提供两种报价路径的 CNC、增材工艺及生产采购。",
+        "lesson": "技术服务组织支持不同制造需求的可发现性。"
+      }
+    },
+    "keyence-hero": {
+      "source": {
+        "id": "keyence-hero",
+        "site_id": "keyence",
+        "title": "Industrial product taxonomy",
+        "summary": "Engineering products organized as deep technical categories and solutions.",
+        "lesson": "Dense technical categories are prioritized for engineered-component lookup."
+      },
+      "zh": {
+        "title": "工业产品分类体系",
+        "summary": "以深入的技术分类和解决方案组织工程产品。",
+        "lesson": "优先安排密集技术类别，支持工程部件查询。"
+      }
+    },
+    "keyence-detail": {
+      "source": {
+        "id": "keyence-detail",
+        "site_id": "keyence",
+        "title": "Application discovery",
+        "summary": "Engineering products organized as deep technical categories and solutions.",
+        "lesson": "Product category depth supports complex procurement research."
+      },
+      "zh": {
+        "title": "应用探索",
+        "summary": "以深入的技术分类和解决方案组织工程产品。",
+        "lesson": "产品类别深度支持复杂采购研究。"
+      }
+    },
+    "hatch-hero": {
+      "source": {
+        "id": "hatch-hero",
+        "site_id": "hatch",
+        "title": "Engineering outlook and projects",
+        "summary": "Engineering, energy and infrastructure project implementation with issue-based messaging.",
+        "lesson": "Project-led storytelling connects technical expertise with outcomes."
+      },
+      "zh": {
+        "title": "工程愿景与项目",
+        "summary": "以问题为导向介绍工程、能源及基础设施项目实施。",
+        "lesson": "项目导向叙事连接技术专业能力和成果。"
+      }
+    },
+    "hatch-detail": {
+      "source": {
+        "id": "hatch-detail",
+        "site_id": "hatch",
+        "title": "Industry and project narrative",
+        "summary": "Engineering, energy and infrastructure project implementation with issue-based messaging.",
+        "lesson": "Proof is anchored in engineering delivery examples."
+      },
+      "zh": {
+        "title": "行业与项目叙事",
+        "summary": "以问题为导向介绍工程、能源及基础设施项目实施。",
+        "lesson": "以工程交付示例作为证据。"
+      }
+    },
+    "3dsystems-hero": {
+      "source": {
+        "id": "3dsystems-hero",
+        "site_id": "3dsystems",
+        "title": "Additive systems positioning",
+        "summary": "Industrial 3D printers, material systems and industry use cases.",
+        "lesson": "Technical audiences can enter through outcomes and applications."
+      },
+      "zh": {
+        "title": "增材系统定位",
+        "summary": "工业三维打印机、材料系统和行业应用。",
+        "lesson": "技术受众可以从成果和应用进入。"
+      }
+    },
+    "3dsystems-detail": {
+      "source": {
+        "id": "3dsystems-detail",
+        "site_id": "3dsystems",
+        "title": "Technology family navigation",
+        "summary": "Industrial 3D printers, material systems and industry use cases.",
+        "lesson": "Hardware and use cases form a navigable system."
+      },
+      "zh": {
+        "title": "技术家族导航",
+        "summary": "工业三维打印机、材料系统和行业应用。",
+        "lesson": "将硬件与应用组织成可导航体系。"
+      }
+    },
+    "boston-dynamics-hero": {
+      "source": {
+        "id": "boston-dynamics-hero",
+        "site_id": "boston-dynamics",
+        "title": "Robotics-first product introduction",
+        "summary": "Mobile robots for industrial inspection, materials handling, and automation.",
+        "lesson": "Product footage and technology claims orient industrial buyers."
+      },
+      "zh": {
+        "title": "机器人优先的产品介绍",
+        "summary": "用于工业巡检、物料搬运与自动化的移动机器人。",
+        "lesson": "产品影像与技术主张帮助工业买家建立初步认识。"
+      }
+    },
+    "boston-dynamics-detail": {
+      "source": {
+        "id": "boston-dynamics-detail",
+        "site_id": "boston-dynamics",
+        "title": "Robot use-case discovery",
+        "summary": "Mobile robots for industrial inspection, materials handling, and automation.",
+        "lesson": "Industrial use cases make emerging robotics easier to evaluate."
+      },
+      "zh": {
+        "title": "机器人应用探索",
+        "summary": "用于工业巡检、物料搬运与自动化的移动机器人。",
+        "lesson": "工业应用案例让新兴机器人更易评估。"
+      }
+    },
+    "universal-robots-hero": {
+      "source": {
+        "id": "universal-robots-hero",
+        "site_id": "universal-robots",
+        "title": "Collaborative robot proposition",
+        "summary": "Collaborative robot arms and supporting applications for manufacturing automation.",
+        "lesson": "Robot hardware and benefits anchor an applications-first entry."
+      },
+      "zh": {
+        "title": "协作机器人主张",
+        "summary": "用于制造自动化的协作机械臂及配套应用。",
+        "lesson": "硬件及其价值构成应用优先的入口。"
+      }
+    },
+    "universal-robots-detail": {
+      "source": {
+        "id": "universal-robots-detail",
+        "site_id": "universal-robots",
+        "title": "Robot deployment use cases",
+        "summary": "Collaborative robot arms and supporting applications for manufacturing automation.",
+        "lesson": "Manufacturing scenarios make automation buying decisions concrete."
+      },
+      "zh": {
+        "title": "机器人部署应用",
+        "summary": "用于制造自动化的协作机械臂及配套应用。",
+        "lesson": "制造场景使自动化采购判断更具体。"
+      }
+    },
+    "beckhoff-hero": {
+      "source": {
+        "id": "beckhoff-hero",
+        "site_id": "beckhoff",
+        "title": "Control platform product families",
+        "summary": "Industrial PCs, EtherCAT, control software and motion systems.",
+        "lesson": "Component-oriented navigation supports technical buyers."
+      },
+      "zh": {
+        "title": "控制平台产品家族",
+        "summary": "工业 PC、EtherCAT、控制软件及运动控制系统。",
+        "lesson": "部件导向导航服务于技术采购者。"
+      }
+    },
+    "beckhoff-detail": {
+      "source": {
+        "id": "beckhoff-detail",
+        "site_id": "beckhoff",
+        "title": "Automation platform integration",
+        "summary": "Industrial PCs, EtherCAT, control software and motion systems.",
+        "lesson": "System-level relationships connect devices and software."
+      },
+      "zh": {
+        "title": "自动化平台集成",
+        "summary": "工业 PC、EtherCAT、控制软件及运动控制系统。",
+        "lesson": "系统层级关系连接设备与软件。"
+      }
+    },
+    "sick-hero": {
+      "source": {
+        "id": "sick-hero",
+        "site_id": "sick",
+        "title": "Industrial sensor navigation",
+        "summary": "Industrial sensors and safety systems for automation.",
+        "lesson": "Sensor categories support precise engineering lookup."
+      },
+      "zh": {
+        "title": "工业传感器导航",
+        "summary": "用于自动化的工业传感器和安全系统。",
+        "lesson": "传感器类别支持精确工程查询。"
+      }
+    },
+    "sick-detail": {
+      "source": {
+        "id": "sick-detail",
+        "site_id": "sick",
+        "title": "Sensing applications",
+        "summary": "Industrial sensors and safety systems for automation.",
+        "lesson": "Application selection helps buyers interpret component performance."
+      },
+      "zh": {
+        "title": "传感应用",
+        "summary": "用于自动化的工业传感器和安全系统。",
+        "lesson": "应用选择帮助买家理解部件性能信息。"
+      }
+    },
+    "ifm-hero": {
+      "source": {
+        "id": "ifm-hero",
+        "site_id": "ifm",
+        "title": "Sensors and IO-Link product catalog",
+        "summary": "Industrial sensors, IO-Link systems and automation software.",
+        "lesson": "Product grouping reflects procurement and engineering tasks."
+      },
+      "zh": {
+        "title": "传感器与 IO-Link 产品目录",
+        "summary": "工业传感器、IO-Link 系统和自动化软件。",
+        "lesson": "产品分组反映采购和工程任务。"
+      }
+    },
+    "ifm-detail": {
+      "source": {
+        "id": "ifm-detail",
+        "site_id": "ifm",
+        "title": "Automation system capabilities",
+        "summary": "Industrial sensors, IO-Link systems and automation software.",
+        "lesson": "Industrial application context helps qualify hardware."
+      },
+      "zh": {
+        "title": "自动化系统能力",
+        "summary": "工业传感器、IO-Link 系统和自动化软件。",
+        "lesson": "工业应用语境帮助判断硬件适配性。"
+      }
+    },
+    "jabil-hero": {
+      "source": {
+        "id": "jabil-hero",
+        "site_id": "jabil",
+        "title": "Global manufacturing proposition",
+        "summary": "Engineering and advanced manufacturing services for global hardware businesses.",
+        "lesson": "Position engineering and production scale together."
+      },
+      "zh": {
+        "title": "全球制造主张",
+        "summary": "面向全球硬件企业的工程与先进制造服务。",
+        "lesson": "共同定位工程与生产规模。"
+      }
+    },
+    "jabil-detail": {
+      "source": {
+        "id": "jabil-detail",
+        "site_id": "jabil",
+        "title": "Manufacturing service breadth",
+        "summary": "Engineering and advanced manufacturing services for global hardware businesses.",
+        "lesson": "Capability navigation communicates how complex products get built."
+      },
+      "zh": {
+        "title": "制造服务广度",
+        "summary": "面向全球硬件企业的工程与先进制造服务。",
+        "lesson": "能力导航解释复杂产品如何制造。"
+      }
+    },
+    "flex-manufacturing-hero": {
+      "source": {
+        "id": "flex-manufacturing-hero",
+        "site_id": "flex-manufacturing",
+        "title": "Engineering and manufacturing introduction",
+        "summary": "Product design, engineering, production and supply chain services.",
+        "lesson": "A large manufacturing business becomes understandable through outcomes."
+      },
+      "zh": {
+        "title": "工程与制造介绍",
+        "summary": "产品设计、工程、生产及供应链服务。",
+        "lesson": "通过成果表达让大型制造业务易于理解。"
+      }
+    },
+    "flex-manufacturing-detail": {
+      "source": {
+        "id": "flex-manufacturing-detail",
+        "site_id": "flex-manufacturing",
+        "title": "Design-to-delivery workflow",
+        "summary": "Product design, engineering, production and supply chain services.",
+        "lesson": "Service stages support a multi-discipline procurement journey."
+      },
+      "zh": {
+        "title": "从设计到交付的工作流",
+        "summary": "产品设计、工程、生产及供应链服务。",
+        "lesson": "服务阶段支持多专业采购路径。"
+      }
+    },
+    "eastman-hero": {
+      "source": {
+        "id": "eastman-hero",
+        "site_id": "eastman",
+        "title": "Material innovation narrative",
+        "summary": "Specialty materials, performance chemicals and manufacturing applications.",
+        "lesson": "Applications position an otherwise complex portfolio."
+      },
+      "zh": {
+        "title": "材料创新叙事",
+        "summary": "特种材料、功能化学品及制造应用。",
+        "lesson": "用应用定位复杂材料产品组合。"
+      }
+    },
+    "eastman-detail": {
+      "source": {
+        "id": "eastman-detail",
+        "site_id": "eastman",
+        "title": "Specialty material product discovery",
+        "summary": "Specialty materials, performance chemicals and manufacturing applications.",
+        "lesson": "Product taxonomy supports application-specific sourcing."
+      },
+      "zh": {
+        "title": "特种材料产品探索",
+        "summary": "特种材料、功能化学品及制造应用。",
+        "lesson": "产品分类支持按具体应用采购。"
+      }
+    },
+    "ge-healthcare-hero": {
+      "source": {
+        "id": "ge-healthcare-hero",
+        "site_id": "ge-healthcare",
+        "title": "Clinical imaging equipment categories",
+        "summary": "Medical imaging and healthcare technology for clinical enterprises.",
+        "lesson": "Large equipment ranges require disciplined information grouping."
+      },
+      "zh": {
+        "title": "临床影像设备分类",
+        "summary": "面向临床机构的医学影像与医疗技术。",
+        "lesson": "广泛设备系列需要严谨信息分组。"
+      }
+    },
+    "ge-healthcare-detail": {
+      "source": {
+        "id": "ge-healthcare-detail",
+        "site_id": "ge-healthcare",
+        "title": "Healthcare technology platform",
+        "summary": "Medical imaging and healthcare technology for clinical enterprises.",
+        "lesson": "Clinical workflows provide context for hardware procurement."
+      },
+      "zh": {
+        "title": "医疗技术平台",
+        "summary": "面向临床机构的医学影像与医疗技术。",
+        "lesson": "临床工作流为硬件采购提供背景。"
+      }
+    },
+    "siemens-healthineers-hero": {
+      "source": {
+        "id": "siemens-healthineers-hero",
+        "site_id": "siemens-healthineers",
+        "title": "Healthcare technology proposition",
+        "summary": "Medical imaging, diagnostics and healthcare enterprise services.",
+        "lesson": "The opening explains technical innovation through clinical value."
+      },
+      "zh": {
+        "title": "医疗技术主张",
+        "summary": "医学影像、诊断与医疗机构服务。",
+        "lesson": "通过临床价值解释技术创新。"
+      }
+    },
+    "siemens-healthineers-detail": {
+      "source": {
+        "id": "siemens-healthineers-detail",
+        "site_id": "siemens-healthineers",
+        "title": "Medical diagnostic systems",
+        "summary": "Medical imaging, diagnostics and healthcare enterprise services.",
+        "lesson": "Modality-first organization supports specialist research."
+      },
+      "zh": {
+        "title": "医疗诊断系统",
+        "summary": "医学影像、诊断与医疗机构服务。",
+        "lesson": "技术类别优先的组织方式支持专业研究。"
+      }
+    },
+    "medtronic-hero": {
+      "source": {
+        "id": "medtronic-hero",
+        "site_id": "medtronic",
+        "title": "Medical technology introduction",
+        "summary": "Medical devices, clinical specialty solutions and professional resources.",
+        "lesson": "Clinical themes guide a broad device company."
+      },
+      "zh": {
+        "title": "医疗技术介绍",
+        "summary": "医疗器械、临床专科解决方案及专业资源。",
+        "lesson": "临床主题引导访客理解广泛器械业务。"
+      }
+    },
+    "medtronic-detail": {
+      "source": {
+        "id": "medtronic-detail",
+        "site_id": "medtronic",
+        "title": "Medical device category hierarchy",
+        "summary": "Medical devices, clinical specialty solutions and professional resources.",
+        "lesson": "Specialties help clinicians reach relevant products."
+      },
+      "zh": {
+        "title": "医疗器械分类层级",
+        "summary": "医疗器械、临床专科解决方案及专业资源。",
+        "lesson": "临床专科帮助专业人员找到相关产品。"
+      }
+    },
+    "ge-vernova-hero": {
+      "source": {
+        "id": "ge-vernova-hero",
+        "site_id": "ge-vernova",
+        "title": "Energy transition and power technologies",
+        "summary": "Power generation, electrification, wind and grid infrastructure technology.",
+        "lesson": "Infrastructure-scale technology is positioned through outcomes."
+      },
+      "zh": {
+        "title": "能源转型与电力技术",
+        "summary": "发电、电气化、风电及电网基础设施技术。",
+        "lesson": "通过成果语境定位基础设施级技术。"
+      }
+    },
+    "ge-vernova-detail": {
+      "source": {
+        "id": "ge-vernova-detail",
+        "site_id": "ge-vernova",
+        "title": "Energy technology portfolio",
+        "summary": "Power generation, electrification, wind and grid infrastructure technology.",
+        "lesson": "Industrial energy offerings are grouped by application."
+      },
+      "zh": {
+        "title": "能源技术产品组合",
+        "summary": "发电、电气化、风电及电网基础设施技术。",
+        "lesson": "按应用组织工业能源产品。"
+      }
+    },
+    "schneider-electric-hero": {
+      "source": {
+        "id": "schneider-electric-hero",
+        "site_id": "schneider-electric",
+        "title": "Electrical product categories",
+        "summary": "Electrical distribution, energy management and industrial automation.",
+        "lesson": "Business and engineering users can find exact device families."
+      },
+      "zh": {
+        "title": "电气产品分类",
+        "summary": "配电、能源管理与工业自动化。",
+        "lesson": "商业与工程用户可以找到具体设备家族。"
+      }
+    },
+    "schneider-electric-detail": {
+      "source": {
+        "id": "schneider-electric-detail",
+        "site_id": "schneider-electric",
+        "title": "Energy management solutions",
+        "summary": "Electrical distribution, energy management and industrial automation.",
+        "lesson": "Solution framing complements a large product catalog."
+      },
+      "zh": {
+        "title": "能源管理解决方案",
+        "summary": "配电、能源管理与工业自动化。",
+        "lesson": "解决方案表达补充广泛产品目录。"
+      }
+    },
+    "hitachi-energy-hero": {
+      "source": {
+        "id": "hitachi-energy-hero",
+        "site_id": "hitachi-energy",
+        "title": "Power grid technology entry",
+        "summary": "Grid equipment, HVDC, transformers and power systems.",
+        "lesson": "Industrial systems are contextualized with the energy transition."
+      },
+      "zh": {
+        "title": "电网技术入口",
+        "summary": "电网设备、高压直流输电、变压器及电力系统。",
+        "lesson": "在能源转型背景下介绍工业系统。"
+      }
+    },
+    "hitachi-energy-detail": {
+      "source": {
+        "id": "hitachi-energy-detail",
+        "site_id": "hitachi-energy",
+        "title": "Grid infrastructure use cases",
+        "summary": "Grid equipment, HVDC, transformers and power systems.",
+        "lesson": "System projects reinforce credibility beyond catalogs."
+      },
+      "zh": {
+        "title": "电网基础设施应用",
+        "summary": "电网设备、高压直流输电、变压器及电力系统。",
+        "lesson": "系统项目提供超越产品目录的可信依据。"
+      }
+    },
+    "vestas-hero": {
+      "source": {
+        "id": "vestas-hero",
+        "site_id": "vestas",
+        "title": "Wind technology storytelling",
+        "summary": "Wind turbine manufacturing and related service solutions.",
+        "lesson": "Large-scale hardware imagery makes the offering tangible."
+      },
+      "zh": {
+        "title": "风电技术叙事",
+        "summary": "风力发电机制造及相关服务方案。",
+        "lesson": "大型硬件影像使业务内容更具实体感。"
+      }
+    },
+    "vestas-detail": {
+      "source": {
+        "id": "vestas-detail",
+        "site_id": "vestas",
+        "title": "Wind turbine portfolio",
+        "summary": "Wind turbine manufacturing and related service solutions.",
+        "lesson": "Product series and service benefits guide technical buyers."
+      },
+      "zh": {
+        "title": "风力发电机产品组合",
+        "summary": "风力发电机制造及相关服务方案。",
+        "lesson": "产品系列与服务价值引导技术买家。"
+      }
+    },
+    "fluence-energy-hero": {
+      "source": {
+        "id": "fluence-energy-hero",
+        "site_id": "fluence-energy",
+        "title": "Energy storage proposition",
+        "summary": "Grid-scale energy storage, software and managed operations.",
+        "lesson": "Infrastructure outcomes introduce the platform."
+      },
+      "zh": {
+        "title": "储能价值主张",
+        "summary": "电网级储能、软件与托管运营。",
+        "lesson": "通过基础设施应用成果介绍平台。"
+      }
+    },
+    "fluence-energy-detail": {
+      "source": {
+        "id": "fluence-energy-detail",
+        "site_id": "fluence-energy",
+        "title": "Storage product and software system",
+        "summary": "Grid-scale energy storage, software and managed operations.",
+        "lesson": "Integrated energy technology is presented in workable components."
+      },
+      "zh": {
+        "title": "储能产品与软件系统",
+        "summary": "电网级储能、软件与托管运营。",
+        "lesson": "将集成能源技术拆为可理解的组成部分。"
+      }
+    },
+    "onshape-hero": {
+      "source": {
+        "id": "onshape-hero",
+        "site_id": "onshape",
+        "title": "Cloud CAD engineering platform",
+        "summary": "Cloud CAD, product data and engineering collaboration.",
+        "lesson": "Product-led storytelling ties the software to team workflows."
+      },
+      "zh": {
+        "title": "云端 CAD 工程平台",
+        "summary": "云端 CAD、产品数据及工程协作。",
+        "lesson": "产品导向叙事将软件与团队工作流联系起来。"
+      }
+    },
+    "onshape-detail": {
+      "source": {
+        "id": "onshape-detail",
+        "site_id": "onshape",
+        "title": "Product development workflows",
+        "summary": "Cloud CAD, product data and engineering collaboration.",
+        "lesson": "Collaboration and version control become buying criteria."
+      },
+      "zh": {
+        "title": "产品开发工作流",
+        "summary": "云端 CAD、产品数据及工程协作。",
+        "lesson": "协作与版本管理成为采购评估维度。"
+      }
+    },
+    "celonis-hero": {
+      "source": {
+        "id": "celonis-hero",
+        "site_id": "celonis",
+        "title": "Process intelligence proposition",
+        "summary": "Process intelligence platform for operational optimization.",
+        "lesson": "Operational impact leads complex software messaging."
+      },
+      "zh": {
+        "title": "流程智能主张",
+        "summary": "用于运营优化的流程智能平台。",
+        "lesson": "运营影响主导复杂软件的价值表达。"
+      }
+    },
+    "celonis-detail": {
+      "source": {
+        "id": "celonis-detail",
+        "site_id": "celonis",
+        "title": "Business process use cases",
+        "summary": "Process intelligence platform for operational optimization.",
+        "lesson": "Enterprise application scenarios clarify value."
+      },
+      "zh": {
+        "title": "业务流程应用",
+        "summary": "用于运营优化的流程智能平台。",
+        "lesson": "企业应用场景帮助理解产品价值。"
+      }
+    },
+    "datadog-hero": {
+      "source": {
+        "id": "datadog-hero",
+        "site_id": "datadog",
+        "title": "Platform visibility proposition",
+        "summary": "Cloud observability, infrastructure monitoring and application security.",
+        "lesson": "Product UI demonstrates an otherwise abstract technical benefit."
+      },
+      "zh": {
+        "title": "平台可观测性主张",
+        "summary": "云可观测性、基础设施监控及应用安全。",
+        "lesson": "用产品界面解释抽象的技术收益。"
+      }
+    },
+    "datadog-detail": {
+      "source": {
+        "id": "datadog-detail",
+        "site_id": "datadog",
+        "title": "Observability modules",
+        "summary": "Cloud observability, infrastructure monitoring and application security.",
+        "lesson": "Product-family navigation helps technical buyers evaluate scope."
+      },
+      "zh": {
+        "title": "可观测性模块",
+        "summary": "云可观测性、基础设施监控及应用安全。",
+        "lesson": "产品家族导航帮助技术买家评估范围。"
+      }
+    },
+    "hilti-hero": {
+      "source": {
+        "id": "hilti-hero",
+        "site_id": "hilti",
+        "title": "Professional equipment catalog",
+        "summary": "Professional power tools, industrial fastening and field services.",
+        "lesson": "Tool categories support jobsite-oriented buying decisions."
+      },
+      "zh": {
+        "title": "专业设备目录",
+        "summary": "专业电动工具、工业紧固及现场服务。",
+        "lesson": "工具类别支持面向施工现场的采购判断。"
+      }
+    },
+    "hilti-detail": {
+      "source": {
+        "id": "hilti-detail",
+        "site_id": "hilti",
+        "title": "Construction service offering",
+        "summary": "Professional power tools, industrial fastening and field services.",
+        "lesson": "Products and services form one practical workflow."
+      },
+      "zh": {
+        "title": "建筑服务主张",
+        "summary": "专业电动工具、工业紧固及现场服务。",
+        "lesson": "产品与服务形成统一实用工作流。"
+      }
+    },
+    "mcmaster-carr-hero": {
+      "source": {
+        "id": "mcmaster-carr-hero",
+        "site_id": "mcmaster-carr",
+        "title": "Industrial catalog navigation",
+        "summary": "Technical industrial components and MRO procurement catalog.",
+        "lesson": "Procurement speed takes priority over decorative marketing."
+      },
+      "zh": {
+        "title": "工业目录导航",
+        "summary": "技术工业部件及 MRO 采购目录。",
+        "lesson": "采购效率优先于装饰性营销。"
+      }
+    },
+    "danfoss-hero": {
+      "source": {
+        "id": "danfoss-hero",
+        "site_id": "danfoss",
+        "title": "Industrial engineering proposition",
+        "summary": "Drives, cooling, hydraulics and power electronics.",
+        "lesson": "Market challenges contextualize technical products."
+      },
+      "zh": {
+        "title": "工业工程主张",
+        "summary": "驱动、制冷、液压及电力电子技术。",
+        "lesson": "通过市场问题解释技术产品背景。"
+      }
+    },
+    "danfoss-detail": {
+      "source": {
+        "id": "danfoss-detail",
+        "site_id": "danfoss",
+        "title": "Industrial product discovery",
+        "summary": "Drives, cooling, hydraulics and power electronics.",
+        "lesson": "Equipment pathways bridge applications and engineering specifications."
+      },
+      "zh": {
+        "title": "工业产品探索",
+        "summary": "驱动、制冷、液压及电力电子技术。",
+        "lesson": "设备路径连接应用与工程规格。"
+      }
+    }
+  },
+  "curated_title_zh": {
+    "figure-robotics-figure-03": "Figure 人形机器人硬件",
+    "skydio-drone-products": "自主无人机产品组合",
+    "helion-fusion-technology": "聚变技术说明",
+    "cfs-energy-fusion-system": "托卡马克聚变系统",
+    "saronic-autonomous-vessels": "自主船艇产品家族",
+    "prima-power-automation-robotics": "钣金自动化解决方案",
+    "rosler-mass-finishing": "表面处理设备目录",
+    "tekna-machines-cnc-range": "CNC 加工设备系列比较",
+    "aixtron-deposition-products": "半导体沉积设备组合",
+    "formlabs-form4-product": "高端三维打印机产品详情",
+    "xometry-3d-printing-service": "报价入口与工艺证据",
+    "kvadrat-textile-products": "商用纺织材料库",
+    "snohetta-architecture-projects": "建筑项目目录",
+    "prima-power-production-lines": "自动化生产线流程",
+    "fictiv-process-stages": "四阶段生产流程",
+    "xometry-rfq-first": "报价优先的服务首屏",
+    "arburg-product-family": "设备系列介绍",
+    "hexagon-capability": "工程技术能力"
+  }
+}
