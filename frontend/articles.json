@@ -1052,7 +1052,69 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "When should industrial product websites use photography or 3D?",
+          "subtitle": "Choose visual media according to credibility, product complexity and the questions visitors need answered.",
+          "seo_description": "A study of photography, 3D rendering and mixed media for industrial product websites, including applicability, internal structures and clear labeling of evidence.",
+          "tags": [
+            "Product photography",
+            "3D",
+            "Visual design"
+          ],
+          "takeaways": [
+            "Photography establishes tangible presence and application context",
+            "3D is useful for explaining internal structures and abstract processes",
+            "Clearly label the nature of evidence when mixing media"
+          ],
+          "sections": [
+            {
+              "title": "1. Identify the question the visual must answer",
+              "paragraphs": [
+                "Photography, rendering, illustration and video can all be refined, but communicate different information. Real factory and equipment photographs show the operating environment; 3D cutaways explain internal structures invisible to the eye.",
+                "Choose media according to the user's question: do they need to confirm that equipment exists, understand its structure, see its workflow or compare configurations? Define the task before choosing a medium to avoid attractive but unclear visuals."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "2. Photography communicates environment and operating evidence",
+              "paragraphs": [
+                "Where equipment dimensions, operators and operating conditions affect purchasing decisions, photography provides important context. Scale relationships, installation methods and working space often explain more than an isolated render.",
+                "Photography must also account for safety, site cleanliness and information visibility. Excessive retouching or a lack of contextual descriptions can undermine authenticity."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "3. 3D excels at explaining structure and change",
+              "paragraphs": [
+                "For complex structures, internal flow paths, modular components and assembly processes, cutaways, exploded views and rotation communicate what photography struggles to show. Complex animation is not necessary; clearly annotated static views can be equally useful.",
+                "Do not present conceptual design renders as photographs of production equipment. Label prototypes, concepts and illustrations according to their actual nature.",
+                "Alongside Figure's product imagery, examine the collected Intrepid Automation and Machina Labs heroes. Identify what evidence each visual provides: product form, operating environment, process stage or simply a concept. Imagery alone cannot establish deployment, performance or mass production."
+              ],
+              "bullets": [
+                "Photography: scale, environment, people and authenticity",
+                "3D: structure, spatial relationships and internal principles",
+                "Diagrams: process stages, dependencies and delivery phases"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "4. A common mixed-media strategy",
+              "paragraphs": [
+                "Use the medium that best explains core value in the hero, add structural diagrams in product details, use real site photography in application cases, and offer specifications, drawings and manuals in the download center.",
+                "Media can change, but text, labels and actions should remain coherent. Assign a distinct explanatory task to each image rather than pursuing visual uniformity alone."
+              ],
+              "bullets": [],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "b2b-trust-signals",
@@ -1140,7 +1202,69 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Where should trust signals appear on a B2B website?",
+          "subtitle": "Cases, certifications, teams, processes and delivery evidence should answer specific questions along the purchasing journey.",
+          "seo_description": "A framework for placing customer cases, certifications, expert teams, manufacturing processes and delivery evidence where buyers need them, without unverified endorsements.",
+          "tags": [
+            "Trust systems",
+            "Customer cases",
+            "RFQ"
+          ],
+          "takeaways": [
+            "Place evidence where questions arise",
+            "Distinguish brand endorsement, technical proof and delivery evidence",
+            "Do not use unauthorized or unverified logos as customer proof"
+          ],
+          "sections": [
+            {
+              "title": "1. Professional buyers need verifiable evidence",
+              "paragraphs": [
+                "For buyers, whether a company is worth working with is rarely a single judgment. Product suitability, team expertise, delivery reliability and ongoing support can all affect the next step.",
+                "Trust should not consist only of logos or claims of global leadership. It should answer specific questions through project experience, technical documents, equipment photography, process explanations, certifications or customer feedback."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "2. Different stages require different evidence",
+              "paragraphs": [
+                "The homepage can introduce business positioning and representative capabilities. Product and solution pages require more specific technical facts; at quotation stage, delivery scope, confidentiality and communication may matter more.",
+                "Match evidence placement to page tasks rather than repeating proof blocks. Evidence should be accessible for further examination, not merely decorative."
+              ],
+              "bullets": [
+                "Discovery: company and product positioning, representative applications",
+                "Evaluation: specifications, cases, certifications and methods",
+                "Contact: project process, information security and response channels"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "3. Case studies need context and outcomes",
+              "paragraphs": [
+                "Useful customer cases are more than attractive photographs. Explain the business problem, constraints, approach, key deliverables and outcomes. If outcomes cannot be disclosed, describe the methods and challenges instead.",
+                "Check sources for numbers and customer names. Without authorization or reliable evidence, do not invent capacity, conversion rates, partners or performance metrics.",
+                "Examine the collected Hexagon capabilities and AIXTRON deposition equipment modules. Record text, product categories and resource links that help buyers verify capabilities. Technical terminology or equipment imagery does not automatically establish certification, endorsement or delivery guarantees; trust evidence should trace to explicit public information."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "4. Design trust as a continuous journey",
+              "paragraphs": [
+                "Organize evidence into accessible paths for capabilities, processes, projects and teams. Each path needs a stable entry so visitors need not return to the homepage to find proof.",
+                "This is why Websites, Sections and Patterns should connect: research a case's overall visuals and see exactly where its trust content appears."
+              ],
+              "bullets": [],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "website-to-pattern-workflow",
@@ -1228,7 +1352,69 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "From Websites to Patterns: build a B2B design research workflow",
+          "subtitle": "Use a repeatable recording method so references inform actual design decisions.",
+          "seo_description": "A question-driven workflow from website collection and section comparison to design patterns, distinguishing facts, observations and hypotheses and producing verifiable recommendations.",
+          "tags": [
+            "Workflow",
+            "Saved references",
+            "Research notes"
+          ],
+          "takeaways": [
+            "Collect references around questions, not aimless screenshots",
+            "Record facts, observations and hypotheses separately",
+            "Produce at least one testable design recommendation from each study"
+          ],
+          "sections": [
+            {
+              "title": "1. Start with the research question",
+              "paragraphs": [
+                "An inspiration library can easily become a collection of many viewed items and few remembered lessons. The problem is usually not a lack of material but an unclear design question.",
+                "Before research, write one sentence: what complex product must we explain, and which user needs to make what decision? Industry and style searches are starting points; the goal is an explainable content structure."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "2. Select websites, then examine sections",
+              "paragraphs": [
+                "Websites help teams understand brand positioning, narrative sequence and information architecture. Specific design tasks require Sections to examine local decisions such as heroes, capabilities, projects and CTAs.",
+                "Choose two or three modules from a useful case that directly address the goal, and record headline logic, media type, reading sequence and actions.",
+                "Save the Retool and Lumafield heroes, then annotate visual subjects, content structure and actions against the same research question. Connect observations to Patterns only when they explain the conditions under which a design choice works. This preserves the evidence chain from specific pages to abstract methods."
+              ],
+              "bullets": [
+                "Goal: define users and tasks",
+                "Evidence: save relevant sites and sections",
+                "Comparison: explain the conditions behind different choices"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "3. Use Patterns to converge rather than assemble indiscriminately",
+              "paragraphs": [
+                "When multiple cases repeatedly use similar strategies, they can be summarized as design patterns. A pattern needs a problem, method, applicable context and counterexamples, not just an attractive name.",
+                "Judge which methods suit your own business. Technical products do not automatically require cinematic black visuals or 3D; what matters is whether target customers understand them more easily."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "4. Keep notes traceable",
+              "paragraphs": [
+                "Research notes should retain original URLs, capture dates, observations and unknowns. Separate facts from subjective judgments so teammates can review design choices without repeating the entire study.",
+                "Put final conclusions into the project board rather than leaving them in the inspiration library. As business information changes, the team can revisit the same references and refine the solution."
+              ],
+              "bullets": [],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "product-navigation-families",
@@ -1320,7 +1506,69 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-29"
+      "updated_at": "2026-11-29",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "How should B2B websites navigate complex product portfolios?",
+          "subtitle": "Organize entry points by products, capabilities, applications and customer tasks rather than listing every name at once.",
+          "seo_description": "Navigation and information architecture for complex B2B portfolios, including task-oriented categories, comparison entry points and clear naming rather than internal organizational structures.",
+          "tags": [
+            "Navigation design",
+            "Product portfolios",
+            "Information architecture"
+          ],
+          "takeaways": [
+            "Design navigation around user tasks, not internal organizations",
+            "Multi-model products need comparison, filtering and clear naming",
+            "Each navigation category should have a predictable destination"
+          ],
+          "sections": [
+            {
+              "title": "1. The complexity lies in understanding products, not the menu",
+              "paragraphs": [
+                "Equipment manufacturers and industrial software companies often have multiple product families, services and applications. Listing them all in navigation appears comprehensive but requires visitors to understand internal terminology first.",
+                "Effective navigation distinguishes whether users seek solutions by product type, business application or capability. Different entries may lead to the same product, but labels should reflect visitor language."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "2. Give professional users several predictable paths",
+              "paragraphs": [
+                "Engineers who know a model need quick access to specifications; visitors unfamiliar with product names may start with applications; buyers comparing suppliers may seek service scope and delivery processes.",
+                "These paths do not conflict. A mega menu can consolidate them but is not mandatory. Clear two-level navigation is often more reliable than complex hover panels."
+              ],
+              "bullets": [
+                "Products: equipment, materials, software and services",
+                "Applications: industries, tasks and workflows",
+                "Resources: specifications, cases, downloads and support"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "3. Category names should not explain entire product portfolios",
+              "paragraphs": [
+                "Navigation labels should be concise while destination pages provide the full explanation. For unfamiliar terms, add brief secondary descriptions or illustrations and avoid excessive abbreviations.",
+                "On mobile, preserve back navigation between levels rather than forcing visitors to close the entire menu. Very large catalogues may benefit from a dedicated product finder.",
+                "Study ARBURG's product-family module and Tekna's CNC equipment-range module, comparing product-family selection with identifying required processing capabilities. Evaluate whether visitors can locate public specifications, applications and consultation paths. Do not invent model relationships or technical parameters for suppliers."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "4. Validate information architecture through achievable tasks",
+              "paragraphs": [
+                "Give someone unfamiliar with the product a task: locate equipment for an application, find material restrictions or identify documents needed for a quotation. Observing wrong turns is more informative than asking whether a menu looks good.",
+                "Successful navigation does not force visitors to memorize internal company naming. It lets them enter with a question and leave with a clear answer."
+              ],
+              "bullets": [],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "industry-manufacturing-web-experience",
