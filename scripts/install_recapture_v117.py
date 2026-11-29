@@ -1,5 +1,5 @@
 """Replace the Fictiv process module with a verified native-pixel crop only."""
-import hashlib,json
+import hashlib,json,re
 from pathlib import Path
 from PIL import Image
 BASE=Path(__file__).resolve().parent
@@ -12,8 +12,13 @@ def main():
     rows=json.loads(module_path.read_text())
     row=next(r for r in rows if r["id"]==manifest["id"])
     assert row["site_id"]==manifest["site_id"] and row["url"]==manifest["source_url"]
-    expected="/screenshots/modules/"+row["image_file"]
-    assert row["screenshot_url"]==expected and "/" not in row["image_file"] and ".." not in row["image_file"]
+    # Legacy catalog rows may carry image_file but not screenshot_url.
+    # Derive the canonical path, but reject any conflicting explicit URL.
+    name=row["image_file"]
+    assert isinstance(name,str) and re.fullmatch(r"[a-zA-Z0-9_-]+\.webp",name), f"Unsafe module image filename: {name!r}"
+    expected="/screenshots/modules/"+name
+    assert row.get("screenshot_url") in (None,"",expected), "Conflicting module screenshot URL"
+    assert (BASE/expected.lstrip("/")).is_file(), "Original module image missing"
     left,top,right,bottom=manifest["crop_px"]
     with Image.open(source) as im:
         assert list(im.size)==manifest["native_size"] and im.format=="WEBP"
@@ -21,6 +26,7 @@ def main():
         assert right-left>=1080 and bottom-top>=330
         crop=im.crop((left,top,right,bottom)).convert("RGB")
         crop.save(BASE/expected.lstrip("/"),"WEBP",quality=94,method=6)
+    row["screenshot_url"]=expected
     row["source_capture"]="/"+manifest["source_path"]
     row["crop_px"]=manifest["crop_px"]
     module_path.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
