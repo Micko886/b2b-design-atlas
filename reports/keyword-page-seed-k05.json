@@ -1,0 +1,499 @@
+{
+  "schema": 1,
+  "specs": [
+    [
+      "/",
+      "discovery",
+      "B2B website design inspiration",
+      "B2B网站设计灵感",
+      [
+        "B2B web design gallery"
+      ],
+      [
+        "B2B网站设计库"
+      ],
+      "home-vs-websites"
+    ],
+    [
+      "/websites",
+      "examples",
+      "B2B website design examples",
+      "B2B网站设计案例",
+      [
+        "best B2B websites",
+        "B2B website design"
+      ],
+      [
+        "优秀B2B网站",
+        "B2B网站设计"
+      ],
+      "home-vs-websites"
+    ],
+    [
+      "/sections",
+      "module-browse",
+      "website section design inspiration",
+      "网页模块设计灵感",
+      [
+        "B2B hero section examples",
+        "B2B product page examples"
+      ],
+      [
+        "B2B首屏案例",
+        "B2B产品详情页案例"
+      ],
+      "module-aggregation"
+    ],
+    [
+      "/patterns",
+      "pattern-browse",
+      "B2B UX design patterns",
+      "B2B UX设计模式",
+      [],
+      [],
+      ""
+    ],
+    [
+      "/insights",
+      "research-browse",
+      "B2B website design research",
+      "B2B网站设计研究",
+      [],
+      [],
+      ""
+    ],
+    [
+      "/topics/manufacturing",
+      "industry-examples",
+      "manufacturing website design examples",
+      "制造业网站设计案例",
+      [
+        "manufacturing website design inspiration",
+        "best manufacturing websites",
+        "manufacturing website design"
+      ],
+      [
+        "制造业网站设计灵感",
+        "优秀制造业网站",
+        "制造业网站设计"
+      ],
+      "topic-vs-study"
+    ],
+    [
+      "/topics/robotics",
+      "industry-examples",
+      "robotics website design examples",
+      "机器人网站设计案例",
+      [
+        "robotics website design inspiration",
+        "best robotics websites"
+      ],
+      [
+        "机器人网站设计灵感",
+        "优秀机器人网站"
+      ],
+      "topic-vs-study"
+    ],
+    [
+      "/topics/automation",
+      "industry-research",
+      "industrial automation website design",
+      "工业自动化网站设计",
+      [
+        "industrial automation website design examples",
+        "industrial automation website design inspiration"
+      ],
+      [
+        "工业自动化网站设计案例",
+        "工业自动化网站设计灵感"
+      ],
+      "topic-vs-study"
+    ],
+    [
+      "/insights/b2b-homepage-value-proposition",
+      "learn",
+      "B2B homepage value proposition design",
+      "B2B官网首页价值主张设计",
+      [
+        "B2B hero section best practices"
+      ],
+      [
+        "B2B首屏最佳实践"
+      ],
+      "section-vs-guide"
+    ],
+    [
+      "/insights/vast-cinematic-engineering",
+      "case-analysis",
+      "Vast aerospace website design analysis",
+      "Vast航天网站设计分析",
+      [],
+      [],
+      ""
+    ],
+    [
+      "/insights/industrial-rfq-journey",
+      "learn",
+      "manufacturing RFQ conversion journey",
+      "制造业网站询价转化路径",
+      [
+        "industrial RFQ form best practices",
+        "B2B RFQ form best practices"
+      ],
+      [
+        "工业询价表单最佳实践",
+        "B2B询价表单最佳实践"
+      ],
+      "pattern-vs-guide"
+    ],
+    [
+      "/insights/design-palette-beyond-screenshot",
+      "learn",
+      "website color system analysis",
+      "网站色彩系统分析",
+      [],
+      [],
+      ""
+    ],
+    [
+      "/insights/sections-as-research-unit",
+      "learn",
+      "website section design research method",
+      "网页模块设计研究方法",
+      [],
+      [],
+      ""
+    ],
+    [
+      "/insights/technical-spec-content-architecture",
+      "learn",
+      "industrial product specification content architecture",
+      "工业产品技术规格信息架构",
+      [
+        "industrial product specification page best practices",
+        "B2B product specification page best practices"
+      ],
+      [
+        "工业产品参数页最佳实践",
+        "B2B产品参数页最佳实践"
+      ],
+      "pattern-vs-guide"
+    ],
+    [
+      "/insights/industrial-photography-and-3d",
+      "learn",
+      "industrial product photography vs 3D visualization",
+      "工业产品实拍与3D展示",
+      [
+        "industrial product photography best practices",
+        "industrial 3D product visualization best practices"
+      ],
+      [
+        "工业产品摄影最佳实践",
+        "工业产品3D展示最佳实践"
+      ],
+      "pattern-vs-guide"
+    ],
+    [
+      "/insights/b2b-trust-signals",
+      "learn",
+      "B2B website trust signals placement",
+      "B2B网站信任背书布局",
+      [
+        "B2B trust signals best practices"
+      ],
+      [
+        "B2B信任背书最佳实践"
+      ],
+      "pattern-vs-guide"
+    ],
+    [
+      "/insights/website-to-pattern-workflow",
+      "learn",
+      "B2B design research workflow",
+      "B2B设计研究工作流",
+      [],
+      [],
+      ""
+    ],
+    [
+      "/insights/product-navigation-families",
+      "learn",
+      "B2B product portfolio navigation design",
+      "B2B多产品线导航设计",
+      [
+        "B2B website navigation best practices",
+        "industrial website navigation best practices"
+      ],
+      [
+        "B2B网站导航最佳实践",
+        "工业网站导航最佳实践"
+      ],
+      "pattern-vs-guide"
+    ],
+    [
+      "/insights/industry-manufacturing-web-experience",
+      "learn",
+      "manufacturing website information architecture",
+      "制造业官网信息架构",
+      [],
+      [],
+      "topic-vs-study"
+    ],
+    [
+      "/insights/industry-robotics-web-experience",
+      "learn",
+      "robotics website capability evidence",
+      "机器人官网能力证据设计",
+      [],
+      [],
+      "topic-vs-study"
+    ],
+    [
+      "/insights/industry-automation-web-experience",
+      "learn",
+      "industrial automation equipment selection UX",
+      "工业自动化设备选型体验",
+      [],
+      [],
+      "topic-vs-study"
+    ],
+    [
+      "/insights/industrial-technical-download-center",
+      "learn",
+      "industrial website technical download center design",
+      "工业官网技术资料下载中心设计",
+      [
+        "industrial download center best practices",
+        "B2B download center best practices"
+      ],
+      [
+        "工业资料下载中心最佳实践",
+        "B2B资料下载中心最佳实践"
+      ],
+      ""
+    ],
+    [
+      "/insights/industrial-product-model-comparison",
+      "learn",
+      "industrial product model comparison design",
+      "工业产品型号对比设计",
+      [
+        "industrial product comparison page best practices",
+        "B2B product comparison page best practices"
+      ],
+      [
+        "工业产品对比页最佳实践",
+        "B2B产品对比页最佳实践"
+      ],
+      ""
+    ],
+    [
+      "/insights/industrial-quote-price-transparency",
+      "learn",
+      "manufacturing website pricing transparency",
+      "制造业网站报价透明设计",
+      [],
+      [],
+      ""
+    ],
+    [
+      "/patterns/object-first-hero",
+      "pattern-reference",
+      "product-first hero design pattern",
+      "产品主导首屏设计模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/cinematic-engineering",
+      "pattern-reference",
+      "cinematic industrial imagery pattern",
+      "电影感工业影像设计模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/material-as-brand",
+      "pattern-reference",
+      "material-led brand visual pattern",
+      "材料驱动品牌视觉模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/real-interface-storytelling",
+      "pattern-reference",
+      "real product interface storytelling pattern",
+      "真实产品界面叙事模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/specification-first-navigation",
+      "pattern-reference",
+      "specification-first navigation pattern",
+      "参数优先导航模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/equipment-family-system",
+      "pattern-reference",
+      "equipment family navigation pattern",
+      "设备产品族导航模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/service-capability-navigation",
+      "pattern-reference",
+      "manufacturing capability navigation pattern",
+      "制造能力导航模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/applications-over-specs",
+      "pattern-reference",
+      "application-first product discovery pattern",
+      "应用优先产品发现模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/quote-first",
+      "pattern-reference",
+      "quote-first conversion pattern",
+      "询价优先转化模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/service-landing-cta",
+      "pattern-reference",
+      "single service CTA pattern",
+      "单服务行动号召模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/technical-software-conversion",
+      "pattern-reference",
+      "technical SaaS conversion pattern",
+      "技术软件转化模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/multi-audience-entry",
+      "pattern-reference",
+      "multi-audience website entry pattern",
+      "多受众网站入口模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/project-proof",
+      "pattern-reference",
+      "project proof design pattern",
+      "项目证据设计模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/case-study-structure",
+      "pattern-reference",
+      "B2B case study storytelling pattern",
+      "B2B案例叙事模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/scale-and-numbers",
+      "pattern-reference",
+      "operational scale proof pattern",
+      "运营规模证据模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/expert-credibility",
+      "pattern-reference",
+      "engineering expertise credibility pattern",
+      "工程专业可信度模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/step-by-step-process",
+      "pattern-reference",
+      "step-by-step service process pattern",
+      "分步服务流程模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/end-to-end-offer",
+      "pattern-reference",
+      "end-to-end service offer pattern",
+      "端到端服务表达模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/process-as-visual-story",
+      "pattern-reference",
+      "visual process storytelling pattern",
+      "流程视觉叙事模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/point-of-view",
+      "pattern-reference",
+      "brand point of view pattern",
+      "品牌观点表达模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/technical-evidence-boundaries",
+      "pattern-reference",
+      "technical evidence boundaries pattern",
+      "技术能力证据边界模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ],
+    [
+      "/patterns/manufacturing-constraint-guidance",
+      "pattern-reference",
+      "manufacturing constraint guidance pattern",
+      "制造约束引导模式",
+      [],
+      [],
+      "pattern-vs-guide"
+    ]
+  ]
+}
