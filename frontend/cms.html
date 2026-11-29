@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f5f7fb">
 <title>内容管理 · B2B Atlas Control Room</title>
 <link rel="stylesheet" href="/assets/admin.css?v=5300">
-<link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k10">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k10"></script>
+<link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12">
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k12"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -167,6 +167,22 @@
  <div class="cms-dialog-head"><div><span class="section-eyebrow">KEYWORD RESEARCH</span><h2>关键词研究工作台</h2><p>查看词根组合、目标页面和搜索数据依据；研究草案不会改变已发布 SEO。</p></div><button type="button" id="cms-keyword-close" aria-label="关闭关键词工作台">×</button></div>
  <div class="cms-keyword-body">
   <div id="cms-keyword-summary" class="cms-keyword-summary" role="status"></div>
+  <details id="cms-keyword-import-panel"><summary>搜索数据导入与审核历史</summary>
+   <div class="cms-keyword-import">
+    <div id="cms-keyword-import-editor" hidden>
+     <p>下载模板，填入已登记关键词的实际搜索数据。每批最多 250 条；空白指标表示未知。</p>
+     <button id="cms-keyword-template" type="button" class="cms-btn-secondary">下载 CSV 模板</button>
+     <label>选择 CSV 文件<input id="cms-keyword-file" type="file" accept=".csv,text/csv"></label>
+     <label>或粘贴 CSV<textarea id="cms-keyword-csv" rows="5" maxlength="256000" placeholder="粘贴包含表头的 CSV"></textarea></label>
+     <div class="cms-form-actions"><button type="button" id="cms-keyword-validate" class="cms-btn-secondary">校验预览</button><button type="button" id="cms-keyword-save" class="cms-btn-primary" disabled>保存待审核批次</button></div>
+    </div>
+    <p id="cms-keyword-import-status" role="status" aria-live="polite"></p>
+    <div id="cms-keyword-preview"></div>
+    <button type="button" id="cms-keyword-history-refresh" class="cms-btn-secondary">刷新导入历史</button>
+    <div id="cms-keyword-history"></div>
+    <div id="cms-keyword-batch-detail"></div>
+   </div>
+  </details>
   <form id="cms-keyword-form" class="cms-keyword-filters">
    <label>搜索关键词或目标路径<input id="cms-keyword-q" maxlength="180" placeholder="例如 B2B、RFQ、工业"></label>
    <label>语言<select id="cms-keyword-language"><option value="all">全部</option><option value="en">英文</option><option value="zh">中文</option></select></label>
