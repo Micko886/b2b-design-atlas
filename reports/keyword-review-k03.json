@@ -12,7 +12,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": "/patterns"
+      "target_url": "/patterns",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B website design examples",
@@ -20,7 +22,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": "/websites"
+      "target_url": "/websites",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B website design inspiration",
@@ -28,7 +32,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": "/"
+      "target_url": "/",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B website design research",
@@ -36,7 +42,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": "/insights"
+      "target_url": "/insights",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "industrial automation website design",
@@ -44,7 +52,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": "/topics/automation"
+      "target_url": "/topics/automation",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "manufacturing website design examples",
@@ -52,7 +62,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": "/topics/manufacturing"
+      "target_url": "/topics/manufacturing",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "robotics website design examples",
@@ -60,7 +72,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": "/topics/robotics"
+      "target_url": "/topics/robotics",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "website section design inspiration",
@@ -68,7 +82,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": "/sections"
+      "target_url": "/sections",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B UX设计模式",
@@ -76,7 +92,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": "/zh/patterns"
+      "target_url": "/zh/patterns",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B网站设计案例",
@@ -84,7 +102,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": "/zh/websites"
+      "target_url": "/zh/websites",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B网站设计灵感",
@@ -92,7 +112,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": "/zh/"
+      "target_url": "/zh/",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B网站设计研究",
@@ -100,7 +122,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": "/zh/insights"
+      "target_url": "/zh/insights",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "制造业网站设计案例",
@@ -108,7 +132,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": "/zh/topics/manufacturing"
+      "target_url": "/zh/topics/manufacturing",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "工业自动化网站设计",
@@ -116,7 +142,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": "/zh/topics/automation"
+      "target_url": "/zh/topics/automation",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "机器人网站设计案例",
@@ -124,7 +152,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": "/zh/topics/robotics"
+      "target_url": "/zh/topics/robotics",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "网页模块设计灵感",
@@ -132,7 +162,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": "/zh/sections"
+      "target_url": "/zh/sections",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B web design gallery",
@@ -140,7 +172,19 @@
       "market": "US",
       "priority": "P0",
       "level": "secondary",
-      "target_url": "/"
+      "target_url": "/",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "B2B website design",
+      "language": "en",
+      "market": "US",
+      "priority": "P0",
+      "level": "secondary",
+      "target_url": "/websites",
+      "public_reference": true,
+      "direct_verification": "pending"
     },
     {
       "keyword": "industrial website design examples",
@@ -148,7 +192,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "industrial website design inspiration",
@@ -156,7 +202,9 @@
       "market": "US",
       "priority": "P0",
       "level": "core",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B网站设计",
@@ -164,7 +212,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "secondary",
-      "target_url": "/zh/websites"
+      "target_url": "/zh/websites",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B网站设计库",
@@ -172,7 +222,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "secondary",
-      "target_url": "/zh/"
+      "target_url": "/zh/",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "工业网站设计案例",
@@ -180,7 +232,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "工业网站设计灵感",
@@ -188,7 +242,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P0",
       "level": "core",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B 3D product visualization best practices",
@@ -196,7 +252,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-photography-and-3d"
+      "target_url": "/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B 3D product visualization design guide",
@@ -204,7 +262,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-photography-and-3d"
+      "target_url": "/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B download center best practices",
@@ -212,7 +272,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-technical-download-center"
+      "target_url": "/insights/industrial-technical-download-center",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B download center design guide",
@@ -220,7 +282,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-technical-download-center"
+      "target_url": "/insights/industrial-technical-download-center",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B hero section best practices",
@@ -228,7 +292,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/b2b-homepage-value-proposition"
+      "target_url": "/insights/b2b-homepage-value-proposition",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B hero section design guide",
@@ -236,7 +302,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/b2b-homepage-value-proposition"
+      "target_url": "/insights/b2b-homepage-value-proposition",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B pricing page best practices",
@@ -244,7 +312,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-quote-price-transparency"
+      "target_url": "/insights/industrial-quote-price-transparency",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B pricing page design guide",
@@ -252,7 +322,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-quote-price-transparency"
+      "target_url": "/insights/industrial-quote-price-transparency",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B product comparison page best practices",
@@ -260,7 +332,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-product-model-comparison"
+      "target_url": "/insights/industrial-product-model-comparison",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B product comparison page design guide",
@@ -268,7 +342,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-product-model-comparison"
+      "target_url": "/insights/industrial-product-model-comparison",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B product page best practices",
@@ -276,7 +352,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/technical-spec-content-architecture"
+      "target_url": "/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B product page design guide",
@@ -284,7 +362,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/technical-spec-content-architecture"
+      "target_url": "/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B product photography best practices",
@@ -292,7 +372,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-photography-and-3d"
+      "target_url": "/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B product photography design guide",
@@ -300,7 +382,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-photography-and-3d"
+      "target_url": "/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B product specification page best practices",
@@ -308,7 +392,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/technical-spec-content-architecture"
+      "target_url": "/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B product specification page design guide",
@@ -316,7 +402,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/technical-spec-content-architecture"
+      "target_url": "/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B RFQ form best practices",
@@ -324,7 +412,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-rfq-journey"
+      "target_url": "/insights/industrial-rfq-journey",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B RFQ form design guide",
@@ -332,7 +422,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-rfq-journey"
+      "target_url": "/insights/industrial-rfq-journey",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B trust signals best practices",
@@ -340,7 +432,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/b2b-trust-signals"
+      "target_url": "/insights/b2b-trust-signals",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B trust signals design guide",
@@ -348,7 +442,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/b2b-trust-signals"
+      "target_url": "/insights/b2b-trust-signals",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B web design",
@@ -356,7 +452,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B web design examples",
@@ -364,7 +462,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/websites"
+      "target_url": "/websites",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B website navigation best practices",
@@ -372,7 +472,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/product-navigation-families"
+      "target_url": "/insights/product-navigation-families",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B website navigation design guide",
@@ -380,7 +482,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/product-navigation-families"
+      "target_url": "/insights/product-navigation-families",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "best B2B websites",
@@ -388,7 +492,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "best Industrial Automation websites",
@@ -396,7 +502,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "best Manufacturing websites",
@@ -404,7 +512,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "best Robotics websites",
@@ -412,7 +522,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial 3D product visualization best practices",
@@ -420,7 +532,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-photography-and-3d"
+      "target_url": "/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial Automation web design",
@@ -428,7 +542,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial Automation web design examples",
@@ -436,7 +552,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/topics/automation"
+      "target_url": "/topics/automation",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial Automation website design examples",
@@ -444,7 +562,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": "/topics/automation"
+      "target_url": "/topics/automation",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial download center best practices",
@@ -452,7 +572,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-technical-download-center"
+      "target_url": "/insights/industrial-technical-download-center",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial hero section best practices",
@@ -460,7 +582,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/b2b-homepage-value-proposition"
+      "target_url": "/insights/b2b-homepage-value-proposition",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial product comparison page best practices",
@@ -468,7 +592,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-product-model-comparison"
+      "target_url": "/insights/industrial-product-model-comparison",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial product page best practices",
@@ -476,7 +602,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/technical-spec-content-architecture"
+      "target_url": "/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial product photography best practices",
@@ -484,7 +612,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-photography-and-3d"
+      "target_url": "/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial product specification page best practices",
@@ -492,7 +622,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/technical-spec-content-architecture"
+      "target_url": "/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial RFQ form best practices",
@@ -500,7 +632,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-rfq-journey"
+      "target_url": "/insights/industrial-rfq-journey",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial trust signals best practices",
@@ -508,7 +642,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/b2b-trust-signals"
+      "target_url": "/insights/b2b-trust-signals",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Industrial website navigation best practices",
@@ -516,7 +652,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/product-navigation-families"
+      "target_url": "/insights/product-navigation-families",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing 3D product visualization best practices",
@@ -524,7 +662,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-photography-and-3d"
+      "target_url": "/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing download center best practices",
@@ -532,7 +672,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-technical-download-center"
+      "target_url": "/insights/industrial-technical-download-center",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing hero section best practices",
@@ -540,7 +682,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/b2b-homepage-value-proposition"
+      "target_url": "/insights/b2b-homepage-value-proposition",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing pricing page best practices",
@@ -548,7 +692,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-quote-price-transparency"
+      "target_url": "/insights/industrial-quote-price-transparency",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing product comparison page best practices",
@@ -556,7 +702,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-product-model-comparison"
+      "target_url": "/insights/industrial-product-model-comparison",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing product page best practices",
@@ -564,7 +712,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/technical-spec-content-architecture"
+      "target_url": "/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing product photography best practices",
@@ -572,7 +722,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-photography-and-3d"
+      "target_url": "/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing product specification page best practices",
@@ -580,7 +732,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/technical-spec-content-architecture"
+      "target_url": "/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing RFQ form best practices",
@@ -588,7 +742,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/industrial-rfq-journey"
+      "target_url": "/insights/industrial-rfq-journey",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing trust signals best practices",
@@ -596,7 +752,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/b2b-trust-signals"
+      "target_url": "/insights/b2b-trust-signals",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing web design",
@@ -604,7 +762,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing web design examples",
@@ -612,7 +772,19 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/topics/manufacturing"
+      "target_url": "/topics/manufacturing",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "Manufacturing website design",
+      "language": "en",
+      "market": "US",
+      "priority": "P1",
+      "level": "secondary",
+      "target_url": "",
+      "public_reference": true,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Manufacturing website navigation best practices",
@@ -620,7 +792,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/insights/product-navigation-families"
+      "target_url": "/insights/product-navigation-families",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Robotics web design",
@@ -628,7 +802,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Robotics web design examples",
@@ -636,7 +812,9 @@
       "market": "US",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/topics/robotics"
+      "target_url": "/topics/robotics",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "Robotics website design",
@@ -644,7 +822,9 @@
       "market": "US",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B产品3D展示最佳实践",
@@ -652,7 +832,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/industrial-photography-and-3d"
+      "target_url": "/zh/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B产品参数页最佳实践",
@@ -660,7 +842,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/technical-spec-content-architecture"
+      "target_url": "/zh/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B产品对比页最佳实践",
@@ -668,7 +852,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/industrial-product-model-comparison"
+      "target_url": "/zh/insights/industrial-product-model-comparison",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B产品摄影最佳实践",
@@ -676,7 +862,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/industrial-photography-and-3d"
+      "target_url": "/zh/insights/industrial-photography-and-3d",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B产品详情页最佳实践",
@@ -684,7 +872,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/technical-spec-content-architecture"
+      "target_url": "/zh/insights/technical-spec-content-architecture",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B价格页面最佳实践",
@@ -692,7 +882,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/industrial-quote-price-transparency"
+      "target_url": "/zh/insights/industrial-quote-price-transparency",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B信任背书最佳实践",
@@ -700,7 +892,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/b2b-trust-signals"
+      "target_url": "/zh/insights/b2b-trust-signals",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B网站导航最佳实践",
@@ -708,7 +902,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/product-navigation-families"
+      "target_url": "/zh/insights/product-navigation-families",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B网页设计",
@@ -716,7 +912,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B网页设计案例",
@@ -724,7 +922,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/websites"
+      "target_url": "/zh/websites",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B询价表单最佳实践",
@@ -732,7 +932,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/industrial-rfq-journey"
+      "target_url": "/zh/insights/industrial-rfq-journey",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B资料下载中心最佳实践",
@@ -740,7 +942,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/industrial-technical-download-center"
+      "target_url": "/zh/insights/industrial-technical-download-center",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "B2B首屏最佳实践",
@@ -748,7 +952,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "long_tail",
-      "target_url": "/zh/insights/b2b-homepage-value-proposition"
+      "target_url": "/zh/insights/b2b-homepage-value-proposition",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "企业官网设计灵感",
@@ -756,7 +962,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "优秀B2B网站",
@@ -764,7 +972,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "优秀制造业网站",
@@ -772,7 +982,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "优秀国外网站设计案例",
@@ -780,7 +992,9 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
       "keyword": "优秀工业自动化网站",
@@ -788,23 +1002,271 @@
       "market": "ZH_UNSPECIFIED",
       "priority": "P1",
       "level": "secondary",
-      "target_url": ""
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    }
+  ],
+  "stretch_batch": [
+    {
+      "keyword": "best website designs",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
-      "keyword": "优秀机器人网站",
-      "language": "zh",
-      "market": "ZH_UNSPECIFIED",
-      "priority": "P1",
-      "level": "secondary",
-      "target_url": ""
+      "keyword": "homepage design inspiration",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     },
     {
-      "keyword": "制造业产品3D展示最佳实践",
+      "keyword": "landing page examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "landing page inspiration",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "SaaS website inspiration",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "UI design inspiration",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "UX design patterns",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "web design gallery",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "web design inspiration",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "website color palette",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "website design examples",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "website design ideas",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "website design inspiration",
+      "language": "en",
+      "market": "US",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": true,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "SaaS网站设计灵感",
       "language": "zh",
       "market": "ZH_UNSPECIFIED",
-      "priority": "P1",
-      "level": "long_tail",
-      "target_url": "/zh/insights/industrial-photography-and-3d"
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "UI设计灵感",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "UX设计模式",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "优秀网站设计",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "网站设计创意",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "网站设计案例",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "网站设计灵感",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "网站配色",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "网页设计作品库",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "网页设计灵感",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "落地页设计案例",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "落地页设计灵感",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
+    },
+    {
+      "keyword": "首页设计灵感",
+      "language": "zh",
+      "market": "ZH_UNSPECIFIED",
+      "priority": "P3",
+      "level": "stretch",
+      "target_url": "",
+      "public_reference": false,
+      "direct_verification": "pending"
     }
   ],
   "remaining_without_matching_public_reference": 2020,
