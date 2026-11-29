@@ -19,9 +19,15 @@
         "question": "复杂实体部件如何成为最有表现力的视觉元素？",
         "principle": "让真实物件、比例、纹理和技术细节塑造品牌识别。",
         "compare": "比较产品视觉尺度与标题大小、背景和辅助文案的关系。",
-        "when": "适用于工程部件、机械和工业设计作品集。"
+        "when": "适用于工程部件、机械和工业设计作品集。",
+        "seo_title": "产品主导首屏设计模式",
+        "seo_keywords": "产品主导首屏设计模式, B2B UX设计模式",
+        "seo_description": "让真实物件、比例、纹理和技术细节塑造品牌识别。"
       }
-    }
+    },
+    "seo_title": "Product-first hero design pattern",
+    "seo_keywords": "product-first hero design pattern, B2B UX design patterns",
+    "seo_description": "Let real objects, proportions, texture and technical details carry the identity."
   },
   {
     "id": "cinematic-engineering",
@@ -43,9 +49,15 @@
         "question": "工业网站如何在不损害可信度的情况下留下深刻第一印象？",
         "principle": "用真实设备、光线和简洁信息表达，避免装饰性模拟图。",
         "compare": "比较对比度、产品可见性和行动按钮层级。",
-        "when": "适用于机器人、重型设备和先进制造。"
+        "when": "适用于机器人、重型设备和先进制造。",
+        "seo_title": "电影感工业影像设计模式",
+        "seo_keywords": "电影感工业影像设计模式, B2B UX设计模式",
+        "seo_description": "用真实设备、光线和简洁信息表达，避免装饰性模拟图。"
       }
-    }
+    },
+    "seo_title": "Cinematic industrial imagery pattern",
+    "seo_keywords": "cinematic industrial imagery pattern, B2B UX design patterns",
+    "seo_description": "Use real machines and lighting with a simple message; avoid decorative mockups."
   },
   {
     "id": "material-as-brand",
@@ -67,9 +79,15 @@
         "question": "纹理和表面处理如何成为差异化 B2B 视觉系统？",
         "principle": "以实体材料的特性、表面效果和应用环境替代抽象图形。",
         "compare": "比较裁切方式、配色和产品纹理。",
-        "when": "适用于建筑材料、化工、纺织和表面材料。"
+        "when": "适用于建筑材料、化工、纺织和表面材料。",
+        "seo_title": "材料驱动品牌视觉模式",
+        "seo_keywords": "材料驱动品牌视觉模式, B2B UX设计模式",
+        "seo_description": "以实体材料的特性、表面效果和应用环境替代抽象图形。"
       }
-    }
+    },
+    "seo_title": "Material-led brand visual pattern",
+    "seo_keywords": "material-led brand visual pattern, B2B UX design patterns",
+    "seo_description": "Use the physical material's behavior, finish and context instead of abstract graphics."
   },
   {
     "id": "real-interface-storytelling",
@@ -91,9 +109,15 @@
         "question": "软件和技术平台如何在不使用含糊图像的情况下展示价值？",
         "principle": "先展示实际界面、扫描结果或数据体验，再解释采购者能完成什么。",
         "compare": "比较界面可读性、技术深度和视觉叙事。",
-        "when": "适用于工程软件、检测平台和技术 SaaS。"
+        "when": "适用于工程软件、检测平台和技术 SaaS。",
+        "seo_title": "真实产品界面叙事模式",
+        "seo_keywords": "真实产品界面叙事模式, B2B UX设计模式",
+        "seo_description": "先展示实际界面、扫描结果或数据体验，再解释采购者能完成什么。"
       }
-    }
+    },
+    "seo_title": "Real product interface storytelling pattern",
+    "seo_keywords": "real product interface storytelling pattern, B2B UX design patterns",
+    "seo_description": "Lead with an actual UI, scan or data experience, then explain what buyers can do with it."
   },
   {
     "id": "specification-first-navigation",
@@ -115,9 +139,15 @@
         "question": "工程采购者如何在数千种选择中定位准确零件？",
         "principle": "优先呈现分类与规格，减少促销信息干扰。",
         "compare": "比较信息密度、分类层级和产品可发现性。",
-        "when": "适用于工业部件、工具和技术分销。"
+        "when": "适用于工业部件、工具和技术分销。",
+        "seo_title": "参数优先导航模式",
+        "seo_keywords": "参数优先导航模式, B2B UX设计模式",
+        "seo_description": "优先呈现分类与规格，减少促销信息干扰。"
       }
-    }
+    },
+    "seo_title": "Specification-first navigation pattern",
+    "seo_keywords": "specification-first navigation pattern, B2B UX design patterns",
+    "seo_description": "Make categories and specifications primary and minimize promotional interference."
   },
   {
     "id": "equipment-family-system",
@@ -139,9 +169,15 @@
         "question": "如何组织包含多种硬件型号的目录？",
         "principle": "先展示产品家族，再深入具体型号规格。",
         "compare": "比较家族标签、产品图一致性和详情路径。",
-        "when": "适用于机械、机器人和设备。"
+        "when": "适用于机械、机器人和设备。",
+        "seo_title": "设备产品族导航模式",
+        "seo_keywords": "设备产品族导航模式, B2B UX设计模式",
+        "seo_description": "先展示产品家族，再深入具体型号规格。"
       }
-    }
+    },
+    "seo_title": "Equipment family navigation pattern",
+    "seo_keywords": "equipment family navigation pattern, B2B UX design patterns",
+    "seo_description": "Reveal product families before drilling down to model specifications."
   },
   {
     "id": "service-capability-navigation",
@@ -163,9 +199,15 @@
         "question": "采购者如何不必阅读冗长宣传册就理解多工艺工厂？",
         "principle": "按制造任务或工艺归类能力，为每项服务提供独立入口。",
         "compare": "比较真实零件照片、工艺卡片和行动标签。",
-        "when": "适用于合同制造和按需生产。"
+        "when": "适用于合同制造和按需生产。",
+        "seo_title": "制造能力导航模式",
+        "seo_keywords": "制造能力导航模式, B2B UX设计模式",
+        "seo_description": "按制造任务或工艺归类能力，为每项服务提供独立入口。"
       }
-    }
+    },
+    "seo_title": "Manufacturing capability navigation pattern",
+    "seo_keywords": "manufacturing capability navigation pattern, B2B UX design patterns",
+    "seo_description": "Group capabilities by manufacturing job or process, with a distinct route to each service."
   },
   {
     "id": "applications-over-specs",
@@ -187,9 +229,15 @@
         "question": "技术网站如何先回答客户的应用需求？",
         "principle": "让行业与应用入口和产品技术同等突出。",
         "compare": "比较应用摄影、受众表达和下一步行动。",
-        "when": "适用于跨行业设备。"
+        "when": "适用于跨行业设备。",
+        "seo_title": "应用优先产品发现模式",
+        "seo_keywords": "应用优先产品发现模式, B2B UX设计模式",
+        "seo_description": "让行业与应用入口和产品技术同等突出。"
       }
-    }
+    },
+    "seo_title": "Application-first product discovery pattern",
+    "seo_keywords": "application-first product discovery pattern, B2B UX design patterns",
+    "seo_description": "Give industry and application routes equal prominence with product technology."
   },
   {
     "id": "quote-first",
@@ -211,9 +259,15 @@
         "question": "B2B 网站何时应突出即时定价或直接询价？",
         "principle": "让首个转化步骤清晰，同时提供支持性的能力证据。",
         "compare": "比较 CTA、上传提示、表单复杂度和信任信息位置。",
-        "when": "适用于可配置制造或标准化服务。"
+        "when": "适用于可配置制造或标准化服务。",
+        "seo_title": "询价优先转化模式",
+        "seo_keywords": "询价优先转化模式, B2B UX设计模式",
+        "seo_description": "让首个转化步骤清晰，同时提供支持性的能力证据。"
       }
-    }
+    },
+    "seo_title": "Quote-first conversion pattern",
+    "seo_keywords": "quote-first conversion pattern, B2B UX design patterns",
+    "seo_description": "Make the first conversion step unmistakable, while providing supporting capability proof."
   },
   {
     "id": "service-landing-cta",
@@ -235,9 +289,15 @@
         "question": "服务详情页如何帮助客户判断需求并采取行动？",
         "principle": "把技术能力和下一步行动置于同一视觉层级。",
         "compare": "比较 CTA 附近的证据和特定服务价值主张。",
-        "when": "适用于 CNC、3D 打印和设计工程。"
+        "when": "适用于 CNC、3D 打印和设计工程。",
+        "seo_title": "单服务行动号召模式",
+        "seo_keywords": "单服务行动号召模式, B2B UX设计模式",
+        "seo_description": "把技术能力和下一步行动置于同一视觉层级。"
       }
-    }
+    },
+    "seo_title": "Single service CTA pattern",
+    "seo_keywords": "single service CTA pattern, B2B UX design patterns",
+    "seo_description": "Keep technical capability and the next step in the same visual hierarchy."
   },
   {
     "id": "technical-software-conversion",
@@ -259,9 +319,15 @@
         "question": "软件团队如何同时提供演示和自助入口而不互相干扰？",
         "principle": "使用实际产品界面、差异化行动标签和按角色组织的信息。",
         "compare": "比较双 CTA、产品演示和上手提示。",
-        "when": "适用于企业软件和业务运营产品。"
+        "when": "适用于企业软件和业务运营产品。",
+        "seo_title": "技术软件转化模式",
+        "seo_keywords": "技术软件转化模式, B2B UX设计模式",
+        "seo_description": "使用实际产品界面、差异化行动标签和按角色组织的信息。"
       }
-    }
+    },
+    "seo_title": "Technical SaaS conversion pattern",
+    "seo_keywords": "technical SaaS conversion pattern, B2B UX design patterns",
+    "seo_description": "Use actual product interfaces, differentiated action labels and role-based messaging."
   },
   {
     "id": "multi-audience-entry",
@@ -283,9 +349,15 @@
         "question": "平台如何服务需求不同的行业和团队？",
         "principle": "尽早按受众或目标分流，同时保留统一的服务识别。",
         "compare": "比较首屏入口、分类体系和不同转化意图。",
-        "when": "适用于跨行业供应商和平台企业。"
+        "when": "适用于跨行业供应商和平台企业。",
+        "seo_title": "多受众网站入口模式",
+        "seo_keywords": "多受众网站入口模式, B2B UX设计模式",
+        "seo_description": "尽早按受众或目标分流，同时保留统一的服务识别。"
       }
-    }
+    },
+    "seo_title": "Multi-audience website entry pattern",
+    "seo_keywords": "multi-audience website entry pattern, B2B UX design patterns",
+    "seo_description": "Segment by audience or goal early, while preserving a common service identity."
   },
   {
     "id": "project-proof",
@@ -307,9 +379,15 @@
         "question": "真实项目何时可以替代泛泛的可信度声明？",
         "principle": "赋予有记录的成果较强视觉权重，并提供清晰的来源背景。",
         "compare": "比较项目摄影、信息摘要和链接深度。",
-        "when": "适用于建筑、工程和定制项目。"
+        "when": "适用于建筑、工程和定制项目。",
+        "seo_title": "项目证据设计模式",
+        "seo_keywords": "项目证据设计模式, B2B UX设计模式",
+        "seo_description": "赋予有记录的成果较强视觉权重，并提供清晰的来源背景。"
       }
-    }
+    },
+    "seo_title": "Project proof design pattern",
+    "seo_keywords": "project proof design pattern, B2B UX design patterns",
+    "seo_description": "Give documented outcomes strong visual weight and clear source context."
   },
   {
     "id": "case-study-structure",
@@ -331,9 +409,15 @@
         "question": "案例如何将复杂项目变成有说服力的证据？",
         "principle": "将客户挑战、实施方法和最终成果联系起来。",
         "compare": "比较技术细节之前的项目介绍方式。",
-        "when": "适用于工程服务、产品设计和工业咨询。"
+        "when": "适用于工程服务、产品设计和工业咨询。",
+        "seo_title": "B2B案例叙事模式",
+        "seo_keywords": "B2B案例叙事模式, B2B UX设计模式",
+        "seo_description": "将客户挑战、实施方法和最终成果联系起来。"
       }
-    }
+    },
+    "seo_title": "B2B case study storytelling pattern",
+    "seo_keywords": "B2B case study storytelling pattern, B2B UX design patterns",
+    "seo_description": "Link the client's challenge, applied approach and final outcome."
   },
   {
     "id": "scale-and-numbers",
@@ -355,9 +439,15 @@
         "question": "哪些证据能体现实际产能而非空泛承诺？",
         "principle": "将量化成果或网络规模与采购者应用需求联系起来。",
         "compare": "比较证据层级及页面位置。",
-        "when": "适用于物流、制造和基础设施。"
+        "when": "适用于物流、制造和基础设施。",
+        "seo_title": "运营规模证据模式",
+        "seo_keywords": "运营规模证据模式, B2B UX设计模式",
+        "seo_description": "将量化成果或网络规模与采购者应用需求联系起来。"
       }
-    }
+    },
+    "seo_title": "Operational scale proof pattern",
+    "seo_keywords": "operational scale proof pattern, B2B UX design patterns",
+    "seo_description": "Tie quantified outcomes or network scale to the buyer's use case."
   },
   {
     "id": "expert-credibility",
@@ -379,9 +469,15 @@
         "question": "技术要求高的采购者如何判断供应商是否可信？",
         "principle": "展示可追溯的能力、具体应用和产品领域专业知识。",
         "compare": "比较技术具体程度，而非表面徽章数量。",
-        "when": "适用于精密工程、电子和传感器。"
+        "when": "适用于精密工程、电子和传感器。",
+        "seo_title": "工程专业可信度模式",
+        "seo_keywords": "工程专业可信度模式, B2B UX设计模式",
+        "seo_description": "展示可追溯的能力、具体应用和产品领域专业知识。"
       }
-    }
+    },
+    "seo_title": "Engineering expertise credibility pattern",
+    "seo_keywords": "engineering expertise credibility pattern, B2B UX design patterns",
+    "seo_description": "Show traceable capabilities, detailed applications and product-domain expertise."
   },
   {
     "id": "step-by-step-process",
@@ -403,9 +499,15 @@
         "question": "冗长的运营流程如何成为清晰、易扫读的步骤？",
         "principle": "按采购者易理解的顺序呈现步骤、交接和输出物。",
         "compare": "比较时间线、箭头、渐进展示和证据。",
-        "when": "适用于定制制造和产品开发。"
+        "when": "适用于定制制造和产品开发。",
+        "seo_title": "分步服务流程模式",
+        "seo_keywords": "分步服务流程模式, B2B UX设计模式",
+        "seo_description": "按采购者易理解的顺序呈现步骤、交接和输出物。"
       }
-    }
+    },
+    "seo_title": "Step-by-step service process pattern",
+    "seo_keywords": "step-by-step service process pattern, B2B UX design patterns",
+    "seo_description": "Reveal steps, handoffs and output artifacts in a buyer-friendly order."
   },
   {
     "id": "end-to-end-offer",
@@ -427,9 +529,15 @@
         "question": "如何将多学科工作呈现为连贯的合作过程？",
         "principle": "通过连续叙事连接设计、工程、生产和交付。",
         "compare": "比较服务之间的连接方式和流程表达。",
-        "when": "适用于一体化研发、工厂和供应链服务。"
+        "when": "适用于一体化研发、工厂和供应链服务。",
+        "seo_title": "端到端服务表达模式",
+        "seo_keywords": "端到端服务表达模式, B2B UX设计模式",
+        "seo_description": "通过连续叙事连接设计、工程、生产和交付。"
       }
-    }
+    },
+    "seo_title": "End-to-end service offer pattern",
+    "seo_keywords": "end-to-end service offer pattern, B2B UX design patterns",
+    "seo_description": "Connect design, engineering, production and delivery through a continuous narrative."
   },
   {
     "id": "process-as-visual-story",
@@ -451,9 +559,15 @@
         "question": "技术流程何时应该成为视觉叙事主体？",
         "principle": "使用真实生产阶段和工业场景作为证据。",
         "compare": "比较生产图像、说明和顺序框架。",
-        "when": "适用于新材料、自动化和制造创新。"
+        "when": "适用于新材料、自动化和制造创新。",
+        "seo_title": "流程视觉叙事模式",
+        "seo_keywords": "流程视觉叙事模式, B2B UX设计模式",
+        "seo_description": "使用真实生产阶段和工业场景作为证据。"
       }
-    }
+    },
+    "seo_title": "Visual process storytelling pattern",
+    "seo_keywords": "visual process storytelling pattern, B2B UX design patterns",
+    "seo_description": "Use real production stages and industrial context as proof."
   },
   {
     "id": "point-of-view",
@@ -475,9 +589,15 @@
         "question": "B2B 企业如何表达鲜明观点？",
         "principle": "提出明确理念或方法论，并用实际工作支撑。",
         "compare": "比较叙事语气与具体服务信息。",
-        "when": "适用于咨询公司、工作室和技术企业。"
+        "when": "适用于咨询公司、工作室和技术企业。",
+        "seo_title": "品牌观点表达模式",
+        "seo_keywords": "品牌观点表达模式, B2B UX设计模式",
+        "seo_description": "提出明确理念或方法论，并用实际工作支撑。"
       }
-    }
+    },
+    "seo_title": "Brand point of view pattern",
+    "seo_keywords": "brand point of view pattern, B2B UX design patterns",
+    "seo_description": "Use an explicit idea or methodology and support it with actual work."
   },
   {
     "id": "technical-evidence-boundaries",
@@ -499,9 +619,15 @@
         "question": "How can complex hardware and frontier-technology websites explain principles, capabilities and R&D progress without presenting concept imagery, promotional videos or aspirations as verified results?",
         "principle": "Separate product form, principles, actual demonstrations, public tests and deployment conditions. Link important claims to original technical documentation and distinguish published information, unverified conditions and unvalidated goals. Do not infer performance from imagery alone.",
         "compare": "Compare the technical explanations from CFS and Helion with Figure's hardware introduction. Study the organization of principles, product form and evidence links without assuming all three follow these recommendations.",
-        "when": "For robotics, energy equipment, R&D businesses and complex engineering products, especially where ambitions must be distinguished from demonstrated capabilities."
+        "when": "For robotics, energy equipment, R&D businesses and complex engineering products, especially where ambitions must be distinguished from demonstrated capabilities.",
+        "seo_title": "Technical evidence boundaries pattern",
+        "seo_keywords": "technical evidence boundaries pattern, B2B UX design patterns",
+        "seo_description": "Separate product form, principles, actual demonstrations, public tests and deployment conditions. Link important claims to original technical documentation and distinguish published information, unverified conditions and unvalidated goals. Do not infer performance from imagery alone."
       }
-    }
+    },
+    "seo_title": "技术能力证据边界模式",
+    "seo_keywords": "技术能力证据边界模式, B2B UX设计模式",
+    "seo_description": "将产品形态、原理解释、实际演示、公开测试及部署条件分为清晰的信息层级。将关键陈述连接至原始技术说明，标出已公开的信息、待核实的条件与尚未验证的目标；不要仅凭影像推断性能。"
   },
   {
     "id": "manufacturing-constraint-guidance",
@@ -523,8 +649,14 @@
         "question": "When buyers have not selected a machine or process, how can manufacturing service and equipment pages explain materials, tasks, constraints and next steps rather than merely displaying machinery and contact buttons?",
         "principle": "Explain the manufacturing task and scope first, then organize resources by material, process and equipment conditions. Identify unknown parameters and exclusions, and provide separate paths to models, technical documentation and RFQ preparation. Verify actual parameters and capabilities against supplier documentation.",
         "compare": "Compare Xometry's additive manufacturing service, the Formlabs Form 4 product page and Rösler's surface-finishing equipment catalogue. Distinguish service selection, equipment selection and task-oriented information without treating screenshots as proof of capability.",
-        "when": "For digital manufacturing, industrial equipment, material processing and technical services, particularly when engineers need to judge fit before requesting a quotation."
+        "when": "For digital manufacturing, industrial equipment, material processing and technical services, particularly when engineers need to judge fit before requesting a quotation.",
+        "seo_title": "Manufacturing constraint guidance pattern",
+        "seo_keywords": "manufacturing constraint guidance pattern, B2B UX design patterns",
+        "seo_description": "When buyers have not selected a machine or process, how can manufacturing service and equipment pages explain materials, tasks, constraints and next steps rather than merely displaying machinery and contact buttons?"
       }
-    }
+    },
+    "seo_title": "制造约束引导模式",
+    "seo_keywords": "制造约束引导模式, B2B UX设计模式",
+    "seo_description": "先说明加工任务和适用范围，再按材料、工艺与设备条件组织资料。将未知参数与不适用情况明确标注，并为具体型号、技术说明及询价准备资料提供独立入口。所有参数和实际能力需回到供应商公开资料核实。"
   }
 ]
