@@ -121,4 +121,32 @@ class TranslationTests(unittest.TestCase):
             self.assertEqual(feed.findall("./channel/item"),[])
             self.assertNotIn("/insights/"+slug,locale_routes.localized_llms(fixture,lang))
         self.assertNotIn("/zh/insights/"+slug,locale_routes.translated_sitemap(fixture))
+    def test_all_88_website_records_have_complete_language_pairs(self):
+        from pathlib import Path
+        from curate_editorial_v76 import SITES,BASE
+        base=seo_routes.base_catalog()
+        report=json.loads((BASE/"reports"/"site-translations-v110.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(report["records"]),85)
+        self.assertGreaterEqual(len(base["sites"]),88)
+        for slug,row in base["sites"].items():
+            with self.subTest(slug=slug):
+                en=locale_content.project("site",row,"en")
+                zh=locale_content.project("site",row,"zh")
+                self.assertTrue(en["_paired"])
+                self.assertEqual(en["_content_locale"],"en")
+                self.assertEqual(zh["_content_locale"],"zh")
+                self.assertNotEqual(en["summary"],zh["summary"])
+                for field in ("id","url","domain","sector","screenshot_url"):
+                    self.assertEqual(en.get(field),row.get(field))
+                    self.assertEqual(zh.get(field),row.get(field))
+                if slug in SITES:
+                    self.assertEqual(zh["summary"],SITES[slug][1])
+                    self.assertEqual(en["summary"],report["revised_summary_en"][slug])
+        for prefix,expected in (("","English"),("/zh","Chinese")):
+            path=prefix+"/websites/sick"
+            response=locale_routes.localized_document(path)
+            self.assertEqual(response.status_code,200)
+            self.assertEqual(response.headers["x-robots-tag"],"index, follow")
+            self.assertIn('hreflang="zh-CN"',response.body.decode())
+            self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+path+'"',response.body.decode())
 if __name__=="__main__":unittest.main()
