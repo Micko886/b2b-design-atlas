@@ -331,5 +331,45 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
                          self.call("GET","/api/me/library",self.authed(user_a),Response())["saved"])
 
 
+    def test_private_workspace_folder_note_comparison_and_export_isolation(self):
+        a=self.register("workspace-a")
+        b=self.register("workspace-b")
+        key="site:verified-reference"
+        for collection in ("saved","board"):
+            self.call("POST","/api/me/library",user_auth.Item(collection=collection,key=key),self.authed(a,"POST"))
+        note=user_auth.Note(key=key,note="Private research note")
+        self.call("PATCH","/api/me/library/note",note,self.authed(a,"PATCH"))
+        with self.assertRaises(HTTPException) as denied:
+            self.call("PATCH","/api/me/library/note",note,self.authed(b,"PATCH"))
+        self.assertEqual(denied.exception.status_code,404)
+        folder=self.call("POST","/api/me/folders",user_auth.FolderPayload(name="Private folder"),self.authed(a,"POST"))
+        self.call("POST","/api/me/folders/{folder_id}/items",folder["id"],user_auth.FolderItem(key=key),self.authed(a,"POST"))
+        with self.assertRaises(HTTPException) as denied:
+            self.call("DELETE","/api/me/folders/{folder_id}",folder["id"],self.authed(b,"DELETE"))
+        self.assertEqual(denied.exception.status_code,404)
+        annotation=user_auth.Annotation(key=key,note="Private annotation",tags=["research"])
+        self.call("PATCH","/api/me/library/annotation",annotation,self.authed(a,"PATCH"))
+        comparison=self.call("POST","/api/me/comparisons",user_auth.ComparisonPayload(name="Private comparison",site_ids=["vast","fictiv"]),self.authed(a,"POST"))
+        with self.assertRaises(HTTPException) as denied:
+            self.call("DELETE","/api/me/comparisons/{comparison_id}",comparison["id"],self.authed(b,"DELETE"))
+        self.assertEqual(denied.exception.status_code,404)
+        response=Response()
+        exported=self.call("GET","/api/me/export",self.authed(a),response)
+        self.assertEqual(response.headers["Cache-Control"],"no-store")
+        self.assertEqual(exported["library"]["notes"][key],note.note)
+        self.assertIn(key,exported["library"]["folderItems"][folder["id"]])
+        self.assertEqual(exported["library"]["annotations"][key]["note"],annotation.note)
+        self.assertEqual(exported["library"]["comparisons"][0]["id"],comparison["id"])
+        other=self.call("GET","/api/me/export",self.authed(b),Response())["library"]
+        for field in ("saved","board","folders","comparisons"):
+            self.assertEqual(other[field],[])
+        for field in ("notes","annotations","folderItems"):
+            self.assertEqual(other[field],{})
+        self.call("DELETE","/api/me/library/{collection}/{kind}/{slug}","board","site","verified-reference",self.authed(a,"DELETE"))
+        with self.assertRaises(HTTPException) as gone:
+            self.call("PATCH","/api/me/library/note",note,self.authed(a,"PATCH"))
+        self.assertEqual(gone.exception.status_code,404)
+
+
 if __name__=="__main__":
     unittest.main()
