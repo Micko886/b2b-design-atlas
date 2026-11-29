@@ -28,6 +28,25 @@ from pydantic import BaseModel, Field
 
 from app import user_auth, admin_routes, seo_routes, cms_access
 
+def inspect_upload_image(contents:bytes, mime:str):
+    """Inspect decoded pixels, not just magic bytes. Small images remain usable."""
+    from io import BytesIO
+    from PIL import Image
+    formats={"image/png":"PNG","image/jpeg":"JPEG","image/webp":"WEBP"}
+    try:
+        with Image.open(BytesIO(contents)) as im:
+            width,height=im.size
+            if im.format!=formats.get(mime) or not (0<width<=12000 and 0<height<=12000) or width*height>24_000_000:
+                raise ValueError("Invalid format or excessive pixel count")
+            im.verify()
+        with Image.open(BytesIO(contents)) as im:
+            im.load()
+    except (OSError,ValueError,SyntaxError,Image.DecompressionBombError):
+        user_auth.error(422,"图片损坏、格式不符或像素过大（最多 2400 万像素）。")
+    warnings=[]
+    if width<1080 or height<330:warnings.append("low_pixels")
+    return {"width":width,"height":height,"warnings":warnings}
+
 KIND = Literal["site", "module", "pattern", "article"]
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,110}$")
 KIND_CATALOG = {"site":"sites", "module":"modules", "pattern":"patterns", "article":"articles"}
@@ -975,12 +994,13 @@ def register_cms_routes(app: FastAPI):
         )
         if detected!=data.mime:
             user_auth.error(422,"图片格式与文件内容不一致。")
+        quality=inspect_upload_image(contents,detected)
         file_name=re.sub(r"[^a-zA-Z0-9_.-]","_",data.name.split("/")[-1].split(chr(92))[-1])[:160]
         mid=str(uuid.uuid4())
         with user_auth.db() as db:
             db.execute("INSERT INTO atlas_cms_media(id,file_name,mime_type,content_b64,byte_size,sha256,uploaded_by,created_at) VALUES(?,?,?,?,?,?,?,?)",
                        (mid,file_name or "image",detected,data.content,len(contents),hashlib.sha256(contents).hexdigest(),session["user_id"],utc_now()))
-        return {"id":mid,"url":"/api/media/"+mid,"name":file_name,"mime":detected,"size":len(contents)}
+        return {"id":mid,"url":"/api/media/"+mid,"name":file_name,"mime":detected,"size":len(contents),"quality":quality}
 
     @app.put("/api/admin/media/{media_id}/metadata",include_in_schema=False)
     def update_media_metadata(media_id:str,data:MediaMetadata,request:Request):
