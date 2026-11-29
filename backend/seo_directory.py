@@ -36,6 +36,9 @@ STYLE="""<style id="atlas-directory-style">
 .atlas-directory-note{font-size:12px;margin-top:30px}
 .atlas-aggregate-cards img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#eef2f7;border-radius:8px;margin-bottom:10px}
 .atlas-aggregate-cards h3{font-size:17px;line-height:1.4;margin:0}
+.atlas-aggregate-answers{margin-top:32px}
+.atlas-aggregate-answers article{border-top:1px solid #e0e7f2;padding:18px 0}
+.atlas-aggregate-answers h3{font-size:18px;margin:0 0 10px}
 @media(max-width:720px){.atlas-directory{padding:25px 0 50px}
 .atlas-directory-categories,.atlas-directory-entries{grid-template-columns:1fr}
 .atlas-directory-categories li,.atlas-directory-entries li{padding:15px}}
@@ -110,6 +113,58 @@ def aggregate_links(collection,lang):
     heading="Design inspiration collections" if lang=="en" else "设计灵感专题集合"
     return '<section><h2>'+heading+'</h2><ul class="atlas-directory-categories">'+''.join(links)+'</ul></section>'
 
+
+# K09: visible editorial answers, supported by explicitly linked published research.
+# Not FAQPage rich-result markup; no AI citation or ranking guarantee.
+AGGREGATE_ANSWERS=(
+    (("industry","industrial"),"/insights/technical-spec-content-architecture",("What should an industrial website make easy to find?","Make product families and specifications easy to locate. Separate technical specifications, applicability and real applications, and connect navigation to evaluation information."),("工业网站应该让哪些信息容易查找？","先让产品系列和技术规格可定位，再区分参数、适用范围和实际应用，并通过导航连接评估所需资料。")),
+    (("industry","industrial"),"/insights/industrial-photography-and-3d",("When should industrial website design use photography or 3D?","Photography can show physical products and application context. 3D can explain internal structures and abstract processes. Label each medium so an illustration is not mistaken for verified performance."),("工业网站设计什么时候使用实拍或 3D？","实拍适合展示实物和应用场景，3D 适合解释内部结构及抽象过程。应明确标注媒介性质，不能把示意图当作性能验证。")),
+    (("industry","energy"),"/patterns/technical-evidence-boundaries",("How can energy website imagery communicate technical credibility?","Distinguish product imagery, explanations, demonstrations and public test evidence. Link technical claims to original sources and state what remains unverified."),("能源网站的影像如何表达技术可信度？","区分产品影像、原理解释、实际演示和公开测试依据。关键技术陈述应连接原始来源，并标明尚未核实的内容。")),
+    (("industry","energy"),"/insights/b2b-trust-signals",("Where should trust evidence appear on an energy website?","Place relevant evidence near the claim or decision it supports. Distinguish brand endorsement, technical proof and delivery evidence rather than treating a logo or rendering as proof."),("能源网站应在哪里展示可信证据？","在相应陈述或决策位置附近展示证据，区分品牌背书、技术证明和交付证明，不把标志或效果图直接当作证明。")),
+    (("module","hero"),"/insights/b2b-homepage-value-proposition",("What should a B2B hero section communicate?","Explain the business capability, intended audience and next action before expanding into vision or brand personality. Offer a clear next step without crowding every entry into the first screen."),("B2B 网站首屏应该表达什么？","先明确业务能力、目标客户和下一步行动，再展开愿景与品牌个性。提供清楚的下一步，而非将所有入口堆在首屏。")),
+    (("module","hero"),"/patterns/object-first-hero",("When is a product-led hero useful?","When the physical product is the strongest visual explanation, let its proportions, texture and technical details convey identity. The image should support rather than replace an understandable message."),("什么时候适合产品主导型首屏？","当实物是最有解释力的视觉主体时，可用比例、质感和技术细节表达品牌特征。影像应辅助清晰的信息，而不是取代信息。")),
+)
+
+def paired_research(path,collection,lang):
+    from app import locale_content
+    parts=path.strip("/").split("/")
+    if len(parts)!=2:return None
+    groups={"insights":("articles","article"),"patterns":("patterns","pattern")}
+    if parts[0] not in groups:return None
+    group,kind=groups[parts[0]]
+    item=collection.get(group,{}).get(parts[1])
+    if not isinstance(item,dict):return None
+    if not (item.get("_paired") if "_paired" in item else all(locale_content.complete(kind,item,l) for l in ("en","zh"))):return None
+    return item.get("title") or path
+
+def aggregate_answers(parts,collection,lang):
+    from app import seo_routes as seo
+    items=[]
+    for key,path,en,zh in AGGREGATE_ANSWERS:
+        if key!=tuple(parts[1:]):continue
+        title=paired_research(path,collection,lang)
+        if not title:continue
+        q,a=en if lang=="en" else zh
+        items.append('<article><h3>'+seo.safe(q,220)+'</h3>'+seo._paragraph(a,500)
+                     +'<p><a href="'+path+'">'+("Related study: " if lang=="en" else "研究依据：")+seo.safe(title,180)+'</a></p></article>')
+    if not items:return ""
+    return '<section class="atlas-aggregate-answers"><h2>'+("Design questions and answers" if lang=="en" else "设计问题与解答")+'</h2>'+''.join(items)+'</section>'
+
+def aggregate_llms(collection,lang,origin):
+    prefix="" if lang=="en" else "/zh"
+    return ["- ["+info[lang][0]+"]("+origin+prefix+"/directory/"+"/".join(key)+") — "+info[lang][1]
+            for key,info in AGGREGATES.items() if aggregate_rows(["directory",*key],collection)]
+
+def aggregate_backlinks(path,collection,lang):
+    from app import seo_routes as seo
+    links=[]
+    for key,info in AGGREGATES.items():
+        if path not in info["related"] and not any(k==key and source==path for k,source,_,_ in AGGREGATE_ANSWERS):continue
+        if aggregate_rows(["directory",*key],collection):
+            links.append('<li><a href="/directory/'+"/".join(key)+'">'+seo.safe(info[lang][0],180)+'</a></li>')
+    if not links:return ""
+    return '<section><h2>'+("Explore related design collections" if lang=="en" else "探索相关设计案例集合")+'</h2><ul>'+''.join(links)+'</ul></section>'
+
 def aggregate_prerender(parts,record,collection):
     from app import seo_routes as seo
     info=AGGREGATES[tuple(parts[1:])]
@@ -135,6 +190,7 @@ def aggregate_prerender(parts,record,collection):
             +'<p><a href="/directory">'+("Public resource index" if en else "全部公开资源索引")+'</a> · <a href="/'+route+'">'+("Browse all references" if en else "浏览全部参考")+'</a></p></div>'
             +'<section><h2>'+heading+'</h2><ul class="atlas-directory-entries atlas-aggregate-cards">'+''.join(cards)+'</ul></section>'
             +('<section><h2>'+("Related research" if en else "相关研究")+'</h2><ul>'+''.join(related)+'</ul></section>' if related else "")
+            +aggregate_answers(parts,collection,"en" if en else "zh")
             +aggregate_links(collection,"en" if en else "zh")+'</div>')
 
 
