@@ -149,7 +149,7 @@ function go(to){let next=new URL(locale.href(to,locale.current()),location.origi
 function setQuery(k,v){const u=new URL(location.href);if(v)u.searchParams.set(k,v);else u.searchParams.delete(k);history.replaceState({},'',u.pathname+u.search)}
 function decodeFilters(){let u=new URLSearchParams(location.search);state.q=u.get('q')||'';state.sector=u.get('sector')||'';state.category=u.get('category')||'';state.style=u.get('style')||'';state.color=u.get('color')||'';state.sort=u.get('sort')||'curated';state.density=u.get('density')||'standard';for(const k of ['siteType','audienceTerm','structureTerm','styleTag','researchOnly'])state[k]=u.get(k)||''}
 function colorFamily(c){if(!/^#[0-9a-fA-F]{6}$/.test(c||''))return '';let [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;if(max<50)return 'Black';if(min>218)return 'White';if(d<29)return 'Gray';let a=(max===r?(g-b)/d:max===g?2+(b-r)/d:4+(r-g)/d)*60;if(a<0)a+=360;return a<15||a>=345?'Red':a<48?'Orange':a<70?'Yellow':a<165?'Green':a<250?'Blue':a<300?'Purple':'Pink'}
-function styles(s){return [s.visual_style,...(s.design_strengths||[])].filter(Boolean).join(' ').toLowerCase()}
+function styles(s){return (s._style_text||[s.visual_style,...(s.design_strengths||[])].filter(Boolean).join(' ')).toLowerCase()}
 function choices(type){return Array.from(new Set((type==='websites'?state.sites.map(s=>s.sector):state.modules.map(m=>m.category)).filter(Boolean))).sort()}
 function profileOf(x){const s=x?.site_id?site(x.site_id):x;return s?state.profiles[s.id]||null:null}
 function researchSiteTypes(){return Array.from(new Set(Object.values(state.profiles).map(p=>p?.type).filter(Boolean))).sort()}
