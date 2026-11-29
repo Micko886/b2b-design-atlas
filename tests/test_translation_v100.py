@@ -177,4 +177,22 @@ class TranslationTests(unittest.TestCase):
         for group,route in (("sites","websites"),("modules","sections"),("patterns","patterns"),("articles","insights")):
             for slug in base[group]:
                 self.assertIn(seo_routes.ORIGIN+"/zh/"+route+"/"+slug,urls)
+    def test_complete_core_collection_pairs_and_incomplete_collection_guard(self):
+        import xml.etree.ElementTree as ET
+        base=seo_routes.base_catalog()
+        for path in ("/","/websites","/sections","/patterns","/insights"):
+            self.assertTrue(locale_routes.collection_pair(path,base))
+            for prefix in ("","/zh"):
+                response=locale_routes.localized_document(prefix+path)
+                self.assertEqual(response.headers["x-robots-tag"],"index, follow")
+                self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+prefix+path+'"',response.body.decode())
+                self.assertIn('hreflang="zh-CN"',response.body.decode())
+        root=ET.fromstring(locale_routes.translated_sitemap(base))
+        urls={n.text for n in root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        self.assertIn(seo_routes.ORIGIN+"/zh/",urls)
+        self.assertIn(seo_routes.ORIGIN+"/zh/websites",urls)
+        broken={**base,"sites":{"sample":{"id":"sample","name":"Example","summary":"Original only"}}}
+        self.assertFalse(locale_routes.collection_pair("/",broken))
+        self.assertFalse(locale_routes.collection_pair("/websites",broken))
+        self.assertTrue(locale_routes.collection_pair("/insights",broken))
 if __name__=="__main__":unittest.main()

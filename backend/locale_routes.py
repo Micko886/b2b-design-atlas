@@ -53,6 +53,12 @@ def known(path):
 def localized_path(path,lang):
     if not known(path):return path
     return ("/zh"+path) if lang=="zh" else path
+CORE_COLLECTIONS={"websites":"sites","sections":"modules","patterns":"patterns","insights":"articles"}
+def collection_pair(path,collection):
+    if not collection:return False
+    groups=list(CORE_COLLECTIONS.values()) if path=="/" else [CORE_COLLECTIONS[path.strip("/")]] if path.strip("/") in CORE_COLLECTIONS else []
+    return bool(groups and all(collection.get(group) and all(item.get("_paired") if "_paired" in item else all(locale_content.complete(locale_content.KIND[group],item,lang) for lang in ("en","zh")) for item in collection[group].values()) for group in groups))
+
 def localized_document(full_path):
     lang,path=split_path(full_path)
     # Never remap private admin/API paths into the SPA.
@@ -65,7 +71,7 @@ def localized_document(full_path):
     response=seo_routes.seo_document(path,projected)
     body=response.body.decode("utf-8")
     indexed=response.headers.get("X-Robots-Tag")!="noindex" and response.status_code==200
-    paired=bool(indexed and item and item.get("_paired"))
+    paired=bool(indexed and ((item and item.get("_paired")) or (not item and collection_pair(path,projected))))
     body=re.sub(r'<html lang="[^"]*"', '<html lang="'+("zh-CN" if lang=="zh" else "en")+'"',body,count=1)
     for lang_id in ("en","zh"):
         target=localized_path(path,lang_id) if known(path) else ("/zh/" if lang_id=="zh" else "/")
@@ -76,6 +82,12 @@ def localized_document(full_path):
             body=body.replace(">"+old+"<",">"+html.escape(new)+"<")
             body=body.replace('title="'+old+'"','title="'+html.escape(new,quote=True)+'"')
             body=body.replace('aria-label="'+old+'"','aria-label="'+html.escape(new,quote=True)+'"')
+        for route,(english_title,_) in EN_PAGES.items():
+            if not route:continue
+            old=seo_routes.PUBLIC[route][0]
+            body=body.replace(">"+html.escape(old)+"<",">"+html.escape(english_title)+"<")
+        for old,new in (("设计研究目录","Design research directory"),("面包屑","Breadcrumb"),("查看完整公开资源目录","View the full public resource directory"),("网站案例","Website studies"),("页面模块","Interface sections"),("设计模式","Design patterns"),("研究文章","Research articles")):
+            body=body.replace(">"+old+"<",">"+new+"<").replace('aria-label="'+old+'"','aria-label="'+new+'"')
         key=path.strip("/")
         if indexed and key in EN_PAGES:
             title,desc=EN_PAGES[key]
@@ -115,6 +127,10 @@ def localized_document(full_path):
             body=re.sub(r'(<script id="atlas-seo-schema" type="application/ld\+json">)(.*?)(</script>)',schema_en,body,count=1,flags=re.S)
             labels={"研究概述":"Research overview","业务聚焦":"Business focus","商业模式":"Business model","视觉风格":"Visual style","设计启示":"Design takeaway","设计优势":"Design strengths","行业":"Industry","模块分类":"Section category","设计要点":"Design lesson","模块说明":"Section overview","设计类型":"Pattern family","设计问题":"Design problem","核心原则":"Core principle","适用场景":"When to use","比较视角":"Comparison","参考页面模块":"Reference sections","核心观点":"Key takeaways","相关研究与参考资料":"Related research","参考资料与原始来源":"References and original sources","引用此资料的研究文章":"Research citing this reference","此网站的页面模块":"Sections from this website","运用此模块的设计模式":"Patterns using this section"}
             for old,new in labels.items():body=body.replace(">"+old+"<",">"+new+"<")
+            for old,new in (("作者：","Author: "),("发布：","Published: "),("更新：","Updated: "),("原始网站：","Original website: "),("关联案例：","Related case: "),("参考链接：","Reference: ")):
+                body=body.replace("<p>"+old,"<p>"+new)
+            body=body.replace("独立编辑研究；设计建议和第三方技术事实应分别核验。","Independent editorial research; verify design recommendations and third-party technical facts separately. ")
+            body=body.replace(">研究方法与引用说明<",">Research methodology and citations<")
         elif indexed:
             body=body.replace('<main id="app" tabindex="-1">','<main id="app" tabindex="-1"><p class="locale-original-notice">Editorial content may be shown in its original language while translations are being prepared.</p>',1)
     else:
@@ -163,6 +179,10 @@ def localized_document(full_path):
 def translated_sitemap(collection):
     """Independent Chinese sitemap: only published, complete translated detail pairs."""
     nodes=[]
+    for path in ("/","/websites","/sections","/patterns","/insights"):
+        if not collection_pair(path,collection):continue
+        links="".join('<xhtml:link rel="alternate" hreflang="'+code+'" href="'+html.escape(seo_routes.ORIGIN+prefix+path,quote=True)+'"/>' for code,prefix in (("en",""),("zh-CN","/zh"),("x-default","")))
+        nodes.append("<url><loc>"+html.escape(seo_routes.ORIGIN+"/zh"+path)+"</loc>"+links+"</url>")
     for group,route in (("sites","websites"),("modules","sections"),("patterns","patterns"),("articles","insights")):
         for slug,item in sorted(collection.get(group,{}).items()):
             if not seo_routes._SLUG.fullmatch(slug):continue

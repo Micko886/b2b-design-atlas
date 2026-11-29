@@ -16,9 +16,10 @@ class LocaleTests(unittest.TestCase):
         self.assertEqual(en.headers["content-language"],"en")
         self.assertEqual(zh.headers["content-language"],"zh-CN")
         self.assertIn("B2B Design Research Library",en.body.decode())
-        self.assertEqual(zh.headers["x-robots-tag"],"noindex")
+        self.assertEqual(zh.headers["x-robots-tag"],"index, follow")
         self.assertIn('href="/zh/websites"',zh.body.decode())
-        self.assertNotIn('hreflang=',zh.body.decode())
+        self.assertIn('hreflang="zh-CN"',zh.body.decode())
+        self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+'/zh/"',zh.body.decode())
     def test_private_and_invalid_localized_routes(self):
         for url in ("zh/account","zh/login","zh/board"):
             r=locale_routes.localized_document(url)
