@@ -92,8 +92,8 @@ class SeoPrerenderTests(unittest.TestCase):
 
     def test_home_title_does_not_repeat_brand(self):
         body = self.html("")
-        self.assertIn("<title>B2B Atlas · B2B 视觉设计研究库</title>", body)
-        self.assertNotIn("B2B 视觉设计研究库 · B2B Atlas", body)
+        self.assertIn("<title>B2B Atlas · B2B 网站设计灵感库</title>", body)
+        self.assertNotIn("B2B 网站设计灵感库 · B2B Atlas", body)
 
     def test_section_and_pattern_have_cross_links(self):
         self.assertIn('href="/websites/acme"', self.html("sections/acme-hero"))
