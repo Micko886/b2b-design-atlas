@@ -134,7 +134,7 @@ class K10KeywordResearchTests(unittest.TestCase):
             with self.assertRaises(HTTPException) as err:endpoint(object())
             self.assertEqual(err.exception.status_code,403)
             search.assert_not_called()
-        with patch.object(cms_routes,"require_admin",return_value={"user_id":"test"}):
+        with patch.object(cms_routes,"require_admin",return_value={"user_id":"test"}),patch.object(cms_routes,"ensure_cms"),patch.object(cms_routes.user_auth,"db"),patch.object(keyword_research,"reviewed_history",return_value={}):
             response=endpoint(object(),language="zh",limit=5)
             self.assertEqual(response.headers["cache-control"],"private, no-store")
             self.assertEqual(response.headers["x-robots-tag"],"noindex")
@@ -194,8 +194,53 @@ class K12KeywordImportTests(unittest.TestCase):
             detail=json.loads(routes[(base+"/{batch_id}","GET")](batch["id"],object()).body)
             self.assertEqual(detail["status"],"reviewed")
             self.assertEqual(detail["items"][0]["confidence"],"imported_unverified")
+            from app import keyword_research as k
+            with user_auth.db() as db:
+                history=k.reviewed_history(db)
+            data=k.search(q="b2b website design",language="en",evidence="reviewed",history=history)
+            self.assertEqual(data["matched"],1)
+            self.assertEqual(data["summary"]["reviewed_observations"],1)
+            self.assertEqual(data["summary"]["direct_verified"],0)
+            self.assertEqual(data["items"][0]["evidence"][-1]["confidence"],"reviewed_import_unverified")
+            self.assertFalse(any(x.get("confidence")=="reviewed_import_unverified" for r in k.snapshot() for x in r["evidence"]))
+            metrics=json.loads(routes[("/api/admin/seo/keyword-metrics","GET")](object(),"b2b website design","en").body)
+            self.assertEqual(metrics["series"][0]["latest"]["volume"],0)
+            self.assertFalse(metrics["direct_verified"])
+
             with self.assertRaises(HTTPException) as error:review(batch["id"],c.KeywordReviewData(status="rejected",note="Repeated review"),object())
             self.assertEqual(error.exception.status_code,409)
+
+class K122MetricHistoryTests(unittest.TestCase):
+    def test_series_comparisons_separate_markets_providers_currencies_and_conflicts(self):
+        from app import keyword_research as k
+        def obs(day,volume,**changes):
+            return {"market":"US","engine":"Google","provider":"Example","currency":"USD","observed_at":day,"volume":volume,"kd":10,"cpc":2,"paid_competition_pct":None,"confidence":"reviewed_import_unverified",**changes}
+        points=[obs("2026-01-01",0),obs("2026-02-01",100),obs("2026-02-01",100),
+                obs("2026-02-01",99,market="GB"),obs("2026-02-01",88,provider="Other"),
+                obs("2026-02-01",77,currency="EUR"),obs("2026-02-01",66,engine="Bing"),
+                obs("2026-03-01",999,confidence="imported_unverified")]
+        series=k.metric_series(points)
+        self.assertEqual(len(series),5)
+        primary=next(r for r in series if r["market"]=="US" and r["engine"]=="Google" and r["provider"]=="Example" and r["currency"]=="USD")
+        self.assertEqual(primary["latest"]["date"],"2026-02-01")
+        self.assertEqual(primary["latest"]["observations"],2)
+        self.assertEqual(primary["delta"]["volume"],100)
+        self.assertIsNone(primary["delta"]["paid_competition_pct"])
+        points.append(obs("2026-02-01",101))
+        primary=next(r for r in k.metric_series(points) if r["market"]=="US" and r["engine"]=="Google" and r["provider"]=="Example" and r["currency"]=="USD")
+        self.assertTrue(primary["latest"]["conflict"])
+        self.assertIsNone(primary["latest"]["volume"])
+        self.assertIsNone(primary["delta"]["volume"])
+
+    def test_only_reviewed_batches_are_selected(self):
+        from app import keyword_research as k
+        from unittest.mock import Mock
+        import json
+        db=Mock()
+        db.all.return_value=[{"id":"one","reviewed_at":"2026-02-01","rows_json":json.dumps([{"keyword":"B2B website design","language":"en","market":"US"}])}]
+        rows=k.reviewed_history(db)
+        self.assertIn("WHERE status='reviewed'",db.all.call_args.args[0])
+        self.assertEqual(rows[("en","b2b website design")][0]["confidence"],"reviewed_import_unverified")
 
 if __name__=="__main__":
     unittest.main()
