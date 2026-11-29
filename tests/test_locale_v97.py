@@ -27,11 +27,11 @@ class LocaleTests(unittest.TestCase):
         for url in ("zh/admin","zh/api/admin","zh/not-a-page"):
             self.assertEqual(locale_routes.localized_document(url).status_code,404)
     def test_legacy_content_stays_available_and_no_duplicate_index(self):
-        en=locale_routes.localized_document("insights/sections-as-research-unit")
-        zh=locale_routes.localized_document("zh/insights/sections-as-research-unit")
+        en=locale_routes.localized_document("insights/industrial-photography-and-3d")
+        zh=locale_routes.localized_document("zh/insights/industrial-photography-and-3d")
         self.assertEqual(en.status_code,200)
         self.assertEqual(zh.status_code,200)
         self.assertIn("Editorial content may be shown",en.body.decode())
         self.assertEqual(zh.headers["x-robots-tag"],"noindex")
-        self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+'/insights/sections-as-research-unit"',zh.body.decode())
+        self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+'/insights/industrial-photography-and-3d"',zh.body.decode())
 if __name__=="__main__":unittest.main()

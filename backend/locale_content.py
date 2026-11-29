@@ -21,9 +21,14 @@ def equivalent_sections(original,translated):
                 if x.get("type")=="image" and x.get("src")!=y.get("src"):return False
                 for key in ("text","items","rows","alt","caption"):
                     if x.get(key) and not y.get(key):return False
+                for key in ("items","rows"):
+                    if isinstance(x.get(key),list) and (not isinstance(y.get(key),list) or len(x[key])!=len(y[key])):return False
+                if x.get("type")=="table" and any(len(a)!=len(b) for a,b in zip(x.get("rows",[]),y.get("rows",[]))):return False
         else:
             for key in ("paragraphs","bullets","callout","image","image_caption"):
                 if old.get(key) and not new.get(key):return False
+            for key in ("paragraphs","bullets"):
+                if isinstance(old.get(key),list) and (not isinstance(new.get(key),list) or len(old[key])!=len(new[key])):return False
             if old.get("image")!=new.get("image"):return False
     return True
 def complete(kind,item,lang):

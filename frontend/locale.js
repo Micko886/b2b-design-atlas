@@ -475,7 +475,37 @@ const dict={
   "尚未建立已审核的关联模式。": "No reviewed related patterns yet.",
   "文章链接已复制": "Article link copied",
   "复制失败，请从地址栏复制": "Copy failed. Copy the address from your browser.",
-  "请从地址栏复制文章链接": "Copy the article address from your browser."
+  "请从地址栏复制文章链接": "Copy the article address from your browser.",
+  "案例研究": "Case studies",
+  "设计方法": "Design methods",
+  "视觉系统": "Visual systems",
+  "转化策略": "Conversion strategy",
+  "内容策略": "Content strategy",
+  "从真实工业与科技公司网站中观察设计选择": "Design decisions observed in real industrial and technology websites",
+  "可操作的研究框架和页面工作流": "Practical research frameworks and page workflows",
+  "配色、摄影、排版与视觉层级": "Color, photography, typography and visual hierarchy",
+  "围绕询盘、演示与采购决策的体验": "Experiences for RFQs, demos and procurement decisions",
+  "复杂产品的内容组织与导航体系": "Content organization and navigation for complex products",
+  "阅读全文": "Read article",
+  "收藏文章": "Save article",
+  "复制文章链接": "Copy article link",
+  "本文要点": "Key takeaways",
+  "把观察带回设计项目": "Bring observations back to your project",
+  "这些内容是基于收录案例与设计方法整理的编辑性研究，适合用于建立讨论框架。具体到你的项目，仍需结合真实用户、业务内容和产品限制验证。": "This editorial research draws on collected cases and design methods to frame discussion. Validate the approach against your own users, business content and product constraints.",
+  "文章目录": "Contents",
+  "关联研究资源": "Related research references",
+  "← 返回全部文章": "← Back to all articles",
+  "上一篇和下一篇": "Previous and next articles",
+  "← 上一篇": "← Previous article",
+  "下一篇 →": "Next article →",
+  "继续阅读": "Keep reading",
+  "更多关于 B2B 产品、设计方法和网站研究的文章。": "More research on B2B products, design methods and websites.",
+  "全部文章 ↗": "All articles ↗",
+  "更新": "Updated",
+  "分类文章": "Category articles",
+  "阅读：": "Read:",
+  "原始来源": "Original sources",
+  "文章配图": "Article image"
 };
 const routes=new Set(['websites','sections','patterns','insights','account','collections','discover','board','login','register','forgot-password','reset-password','compare','topics','directory','methodology']);
 function split(path){const zh=/^\/zh(?:\/|$)/.test(path);return {locale:zh?'zh':'en',path:zh?(path.slice(3)||'/'):path||'/'}}
@@ -492,7 +522,7 @@ function translateNode(node){
  const original=node.nodeValue,trimmed=original.trim();
  let translated=text(trimmed);
  if(translated===trimmed){
-  const patterns=[[/^探索 (\d+) 个真实案例$/,'Explore $1 real websites'],[/^发现 (\d+) 个页面模块$/,'Discover $1 interface sections'],[/^学习 (\d+) 个设计模式$/,'Study $1 design patterns'],[/^(\d+) 个与真实页面关联的研究主题$/,'$1 research topics linked to real pages'],[/^查看其余 (\d+) 条结果$/,'View $1 more results'],[/^(\d+) 篇$/,'$1 articles'],[/^约 (\d+) 分钟$/,'$1 min read'],[/^当前筛选 · (\d+)$/,'Active filters · $1']];
+  const patterns=[[/^探索 (\d+) 个真实案例$/,'Explore $1 real websites'],[/^发现 (\d+) 个页面模块$/,'Discover $1 interface sections'],[/^学习 (\d+) 个设计模式$/,'Study $1 design patterns'],[/^(\d+) 个与真实页面关联的研究主题$/,'$1 research topics linked to real pages'],[/^查看其余 (\d+) 条结果$/,'View $1 more results'],[/^(\d+) 篇$/,'$1 articles'],[/^约 (\d+) 分钟$/,'$1 min read'],[/^阅读约 (\d+) 分钟$/,'$1 min read'],[/^当前筛选 · (\d+)$/,'Active filters · $1']];
   for(const [pattern,replacement] of patterns){if(pattern.test(trimmed)){translated=trimmed.replace(pattern,replacement);break}}
  }
  if(translated!==trimmed)node.nodeValue=original.replace(trimmed,translated);
@@ -524,8 +554,8 @@ function sourceLocale(kind,item){return ['en','zh'].includes(item.source_locale)
 function equivalentSections(original,translated){
  if(!Array.isArray(original)||!Array.isArray(translated)||original.length!==translated.length)return false;
  return original.every((old,i)=>{const next=translated[i];if(!old||!next?.title)return false;
-  if(Array.isArray(old.blocks))return Array.isArray(next.blocks)&&old.blocks.length===next.blocks.length&&old.blocks.every((b,j)=>{const n=next.blocks[j];return b&&n&&b.type===n.type&&(b.type!=='link'||b.url===n.url)&&(b.type!=='image'||b.src===n.src)&&['text','items','rows','alt','caption'].every(k=>!b[k]?.length||n[k]?.length)});
-  return ['paragraphs','bullets','callout','image','image_caption'].every(k=>!old[k]?.length||next[k]?.length)&&old.image===next.image
+  if(Array.isArray(old.blocks))return Array.isArray(next.blocks)&&old.blocks.length===next.blocks.length&&old.blocks.every((b,j)=>{const n=next.blocks[j];return b&&n&&b.type===n.type&&(b.type!=='link'||b.url===n.url)&&(b.type!=='image'||b.src===n.src)&&['text','items','rows','alt','caption'].every(k=>!b[k]?.length||n[k]?.length)&&['items','rows'].every(k=>!Array.isArray(b[k])||(Array.isArray(n[k])&&b[k].length===n[k].length))&&(b.type!=='table'||(b.rows||[]).every((r,i)=>r.length===n.rows[i]?.length))});
+  return ['paragraphs','bullets','callout','image','image_caption'].every(k=>!old[k]?.length||next[k]?.length)&&['paragraphs','bullets'].every(k=>!Array.isArray(old[k])||(Array.isArray(next[k])&&old[k].length===next[k].length))&&old.image===next.image
  })
 }
 function complete(kind,item,lang){if(lang===sourceLocale(kind,item))return true;const alt=item.translations?.[lang]||{},need=new Set([...required[kind],...fields[kind].filter(k=>item[k]?.length)]);return [...need].every(k=>alt[k]?.length&& (['sections','tags','takeaways','design_strengths'].includes(k)?Array.isArray(alt[k]):typeof alt[k]==='string'))&&(kind!=='article'||equivalentSections(item.sections,alt.sections))}
