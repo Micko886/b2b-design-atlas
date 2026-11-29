@@ -40,7 +40,7 @@ def complete(kind,item,lang):
     return all(alt.get(k) and isinstance(alt[k],list if k in ("sections","tags","takeaways","design_strengths") else str) for k in need) and (kind!="article" or equivalent_sections(item.get("sections"),alt.get("sections")))
 def project(kind,item,lang):
     source=source_locale(kind,item)
-    result={**item,"_content_locale":source,"_translation_complete":complete(kind,item,lang),"_paired":complete(kind,item,"en") and complete(kind,item,"zh")}
+    result={**item,"_directory_sort":item.get("name") if kind=="site" else item.get("title"),"_content_locale":source,"_translation_complete":complete(kind,item,lang),"_paired":complete(kind,item,"en") and complete(kind,item,"zh")}
     if lang==source or not result["_translation_complete"]:return result
     alt=item["translations"][lang]
     for key in FIELDS[kind]+SEO:

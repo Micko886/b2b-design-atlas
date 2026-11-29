@@ -607,7 +607,7 @@ def seo_schema(path,record,collection,canonical,image):
     return {**base,"@graph":[article,breadcrumbs]}
 
 
-def seo_document(full_path,collection_override=None):
+def seo_document(full_path,collection_override=None,language=None):
     clean="/"+full_path.strip("/") if full_path.strip("/") else "/"
     parts=[part for part in clean.strip("/").split("/") if part]
     collection=(collection_override if collection_override is not None else catalog()) if (not parts or parts[0] in PUBLIC or parts[0] in ("directory","topics")) else ({} if parts==["methodology"] else None)
@@ -615,6 +615,10 @@ def seo_document(full_path,collection_override=None):
     record=seo_record(clean,collection,page_overrides)
     found=record is not None
     if not found:record={"title":"404 · 页面未找到","description":"页面不存在或已移动。探索 B2B Atlas 的网站、页面模块和设计文章。","path":clean,"indexed":False}
+    standalone_en=language=="en" and record.get("kind") in ("directory","methodology","topic")
+    if standalone_en:
+        from app import seo_standalone_locale
+        record=seo_standalone_locale.record_en(record,collection)
     canonical=ORIGIN+record["path"]
     title=record["title"] if record["title"].startswith("B2B Atlas") else record["title"]+" · B2B Atlas"
     desc=record["description"]
@@ -647,6 +651,7 @@ def seo_document(full_path,collection_override=None):
         '<meta name="twitter:image" content="'+safe(image,650)+'">'
         '<meta name="twitter:image:alt" content="'+safe(record["title"],220)+'">'
     )
+    if standalone_en:extras=extras.replace('property="og:locale" content="zh_CN"','property="og:locale" content="en_US"')
     if dimensions:
         width,height=dimensions
         mime={"webp":"image/webp","png":"image/png","jpg":"image/jpeg","jpeg":"image/jpeg"}.get(
@@ -657,6 +662,7 @@ def seo_document(full_path,collection_override=None):
     if record["indexed"]:
         extras+=verification_meta_tags()
         data=seo_schema(clean,record,collection,canonical,image)
+        if standalone_en:data=seo_standalone_locale.schema_en(data)
         extras+='<script id="atlas-seo-schema" type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace("<","\\u003c")+'</script>'
     # Hydration must keep title/description/image identical to server response.
     settings_json=json.dumps(page_overrides,ensure_ascii=False).replace("<","\\u003c").replace("&","\\u0026")
@@ -664,6 +670,7 @@ def seo_document(full_path,collection_override=None):
     template=template.replace("</head>",extras+"</head>",1)
     prerender=public_prerender(clean,record,collection)
     if prerender:
+        if standalone_en:prerender=seo_standalone_locale.body_en(prerender)
         template=template.replace('<div class="shell loading">正在加载设计资源…</div>',prerender,1)
     headers={"Cache-Control":"no-cache","X-Robots-Tag":"noindex" if not record["indexed"] else "index, follow"}
     return HTMLResponse(template,status_code=200 if found else 404,headers=headers)

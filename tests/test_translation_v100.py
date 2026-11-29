@@ -195,4 +195,33 @@ class TranslationTests(unittest.TestCase):
         self.assertFalse(locale_routes.collection_pair("/",broken))
         self.assertFalse(locale_routes.collection_pair("/websites",broken))
         self.assertTrue(locale_routes.collection_pair("/insights",broken))
+    def test_standalone_public_pages_have_real_locale_pairs(self):
+        import xml.etree.ElementTree as ET
+        from app import seo_directory,seo_topics
+        base=seo_routes.base_catalog()
+        paths=["/methodology"]+[p for p,_ in seo_directory.sitemap_entries(base)]+[p for p,_ in seo_topics.sitemap_entries(base)]
+        sitemap=ET.fromstring(locale_routes.translated_sitemap(base))
+        urls={n.text for n in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertTrue(locale_routes.standalone_pair(path,base))
+                for prefix,language in (("","en"),("/zh","zh-CN")):
+                    response=locale_routes.localized_document(prefix+path)
+                    body=response.body.decode()
+                    self.assertEqual(response.status_code,200)
+                    self.assertEqual(response.headers["x-robots-tag"],"index, follow")
+                    self.assertEqual(response.headers["content-language"],language)
+                    self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+prefix+path+'"',body)
+                    self.assertIn('hreflang="zh-CN"',body)
+                    self.assertNotIn('Editorial content may be shown',body)
+                    self.assertNotIn('/assets/app.js',body)
+                self.assertIn(seo_routes.ORIGIN+"/zh"+path,urls)
+        self.assertIn("Research methodology and citations",locale_routes.localized_document("methodology").body.decode())
+        self.assertIn("Manufacturing B2B website design and RFQ research",locale_routes.localized_document("topics/manufacturing").body.decode())
+        self.assertIn("Page 1 of",locale_routes.localized_document("directory/sections/1").body.decode())
+        for kind in seo_directory.KINDS:
+            en=seo_directory.entries(locale_content.project_catalog(base,"en"),kind)
+            zh=seo_directory.entries(locale_content.project_catalog(base,"zh"),kind)
+            self.assertEqual([slug for slug,_ in en],[slug for slug,_ in zh])
+        self.assertEqual(locale_routes.localized_document("zh/directory/sections/999").status_code,404)
 if __name__=="__main__":unittest.main()

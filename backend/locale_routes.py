@@ -59,6 +59,30 @@ def collection_pair(path,collection):
     groups=list(CORE_COLLECTIONS.values()) if path=="/" else [CORE_COLLECTIONS[path.strip("/")]] if path.strip("/") in CORE_COLLECTIONS else []
     return bool(groups and all(collection.get(group) and all(item.get("_paired") if "_paired" in item else all(locale_content.complete(locale_content.KIND[group],item,lang) for lang in ("en","zh")) for item in collection[group].values()) for group in groups))
 
+def standalone_pair(path,collection):
+    if path=="/methodology":return True
+    parts=path.strip("/").split("/")
+    if parts[0]=="directory":
+        from app import seo_directory
+        if not seo_directory.record(parts,collection):return False
+        return collection_pair("/" if len(parts)==1 else "/"+parts[1],collection)
+    if parts[0]=="topics":
+        from app import seo_topics
+        if not seo_topics.record(parts,collection):return False
+        # Only linked published studies contribute to the topic's language pair.
+        topics=seo_topics.live_topics(collection) if len(parts)==1 else [(parts[1],seo_topics.TOPICS[parts[1]])]
+        def paired(kind,item):
+            return item.get("_paired") if "_paired" in item else all(locale_content.complete(kind,item,lang) for lang in ("en","zh"))
+        for slug,info in topics:
+            article=seo_topics.study(collection,slug)
+            if not article or not paired("article",article):return False
+            for link in seo_topics._links(collection,article):
+                route,ident=link["path"].strip("/").split("/")
+                group=CORE_COLLECTIONS[route]
+                if not paired(locale_content.KIND[group],collection[group][ident]):return False
+        return bool(topics)
+    return False
+
 def localized_document(full_path):
     lang,path=split_path(full_path)
     # Never remap private admin/API paths into the SPA.
@@ -66,12 +90,12 @@ def localized_document(full_path):
         path="/__unknown_locale_route__"
     parts=path.strip("/").split("/")
     kind={"websites":"sites","sections":"modules","patterns":"patterns","insights":"articles"}.get(parts[0])
-    projected=locale_content.project_catalog(seo_routes.catalog(),lang) if kind or path=="/" else None
+    projected=locale_content.project_catalog(seo_routes.catalog(),lang) if kind or path=="/" or parts[0] in ("directory","topics") else None
     item=projected.get(kind,{}).get(parts[1]) if projected is not None and kind and len(parts)==2 else None
-    response=seo_routes.seo_document(path,projected)
+    response=seo_routes.seo_document(path,projected,lang)
     body=response.body.decode("utf-8")
     indexed=response.headers.get("X-Robots-Tag")!="noindex" and response.status_code==200
-    paired=bool(indexed and ((item and item.get("_paired")) or (not item and collection_pair(path,projected))))
+    paired=bool(indexed and ((item and item.get("_paired")) or (not item and (collection_pair(path,projected) or standalone_pair(path,projected)))))
     body=re.sub(r'<html lang="[^"]*"', '<html lang="'+("zh-CN" if lang=="zh" else "en")+'"',body,count=1)
     for lang_id in ("en","zh"):
         target=localized_path(path,lang_id) if known(path) else ("/zh/" if lang_id=="zh" else "/")
@@ -131,7 +155,7 @@ def localized_document(full_path):
                 body=body.replace("<p>"+old,"<p>"+new)
             body=body.replace("独立编辑研究；设计建议和第三方技术事实应分别核验。","Independent editorial research; verify design recommendations and third-party technical facts separately. ")
             body=body.replace(">研究方法与引用说明<",">Research methodology and citations<")
-        elif indexed:
+        elif indexed and parts[0] not in ("directory","topics","methodology"):
             body=body.replace('<main id="app" tabindex="-1">','<main id="app" tabindex="-1"><p class="locale-original-notice">Editorial content may be shown in its original language while translations are being prepared.</p>',1)
     else:
         # Prefix genuine public/private app navigation only; assets, admin and external links stay untouched.
@@ -179,8 +203,10 @@ def localized_document(full_path):
 def translated_sitemap(collection):
     """Independent Chinese sitemap: only published, complete translated detail pairs."""
     nodes=[]
-    for path in ("/","/websites","/sections","/patterns","/insights"):
-        if not collection_pair(path,collection):continue
+    from app import seo_directory,seo_topics
+    standalone=["/methodology"]+[path for path,_ in seo_directory.sitemap_entries(collection)]+[path for path,_ in seo_topics.sitemap_entries(collection)]
+    for path in ("/","/websites","/sections","/patterns","/insights",*standalone):
+        if not (collection_pair(path,collection) or standalone_pair(path,collection)):continue
         links="".join('<xhtml:link rel="alternate" hreflang="'+code+'" href="'+html.escape(seo_routes.ORIGIN+prefix+path,quote=True)+'"/>' for code,prefix in (("en",""),("zh-CN","/zh"),("x-default","")))
         nodes.append("<url><loc>"+html.escape(seo_routes.ORIGIN+"/zh"+path)+"</loc>"+links+"</url>")
     for group,route in (("sites","websites"),("modules","sections"),("patterns","patterns"),("articles","insights")):

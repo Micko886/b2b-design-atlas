@@ -48,7 +48,7 @@ def entries(collection,kind):
     valid=[(slug,item) for slug,item in rows.items()
            if isinstance(slug,str) and seo._SLUG.fullmatch(slug) and isinstance(item,dict)]
     return sorted(valid,key=lambda pair:(
-        str((pair[1].get("name") if kind=="websites" else pair[1].get("title")) or "").casefold(),pair[0]))
+        str(pair[1].get("_directory_sort") or (pair[1].get("name") if kind=="websites" else pair[1].get("title")) or "").casefold(),pair[0]))
 
 
 def page_count(collection,kind):

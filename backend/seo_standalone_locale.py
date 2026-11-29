@@ -1,0 +1,137 @@
+"""English standalone research pages; preserve source-linked catalog data and stable paging."""
+import re,html
+LABELS={
+  "B2B 行业网站研究专题": "B2B industry website research topics",
+  "按制造业、机器人和工业自动化三个有公开案例和引用依据的研究专题，探索网站信息架构、信任证据和转化路径。": "Explore information architecture, trust evidence and conversion paths through three source-backed research topics: manufacturing, robotics and industrial automation.",
+  "行业专题": "Industry topics",
+  "行业研究": "Industry research",
+  "首页": "Home",
+  "行业研究专题": "Industry research topics",
+  "按真实案例进入行业研究": "Explore industry research through real cases",
+  "研究方法与引用说明": "Research methodology and citations",
+  "全部公开资源目录": "Full public resource directory",
+  "网站案例": "Website studies",
+  "页面模块": "Interface sections",
+  "设计模式": "Design patterns",
+  "延伸研究": "Further research",
+  "研究关注的问题": "Research questions",
+  "完整行业研究": "Full industry study",
+  "研究结论与观察": "Findings and observations",
+  "其他行业专题": "Other industry topics",
+  "第三方产品能力和商业表现需以原始来源为准。": "Consult original sources for third-party product capabilities and business performance. ",
+  "阅读研究方法与引用说明": "Read the research methodology and citations",
+  "全部公开研究资源索引": "Public research resource index",
+  "按栏目和页码查找 B2B Atlas 已发布的网站案例、页面模块、设计模式与研究文章。": "Browse B2B Atlas's published website studies, interface sections, design patterns and research articles by category and page.",
+  "全部公开资源索引": "Public resource index",
+  "研究文章": "Research articles",
+  "按栏目浏览": "Browse by category",
+  "此目录仅收录正式发布的公开资料，不包括审核中的草稿和个人内容。": "This directory contains published public resources only, not drafts or personal content.",
+  "资源目录分页": "Resource directory pagination",
+  "← 上一页": "← Previous page",
+  "下一页 →": "Next page →",
+  "目录仅包含公开发布的资源；可从标题进入完整研究页面。": "The directory includes only published resources. Open any title for the full study.",
+  "制造业": "Manufacturing",
+  "制造业 B2B 官网设计与询价路径研究": "Manufacturing B2B website design and RFQ research",
+  "从制造能力、技术约束、质量依据到 RFQ 询价流程，研究制造业网站怎样组织采购与工程人员需要的信息。": "Study how manufacturing websites organize information for procurement and engineering teams, from process capabilities and technical constraints to quality evidence and RFQ workflows.",
+  "制造业官网不只是设备展示册。工程团队关心工艺、材料、公差与质量，采购团队还需要报价步骤、交期说明以及可核对的服务边界。": "A manufacturing website is more than a machinery catalogue. Engineers need process, material, tolerance and quality information; buyers also need quotation steps, lead-time context and verifiable service boundaries.",
+  "客户能否快速确认工艺与材料是否适配？": "Can buyers quickly determine whether a process and material are suitable?",
+  "报价前需准备的文件和规格是否明确？": "Are the files and specifications required for a quotation clear?",
+  "验证材料能否对应具体生产能力与业务场景？": "Does evidence correspond to specific production capabilities and business tasks?",
+  "机器人": "Robotics",
+  "机器人 B2B 官网设计与能力证据研究": "Robotics B2B website design and capability evidence",
+  "研究机器人网站如何区分演示镜头、产品能力、应用任务与部署限制，并将硬件、软件和场景内容连接起来。": "Study how robotics websites distinguish demonstrations, product capabilities, application tasks and deployment constraints while connecting hardware, software and use cases.",
+  "机器人官网常以动态演示抓住注意力，但视频展示的动作、已公开的产品能力与实际部署条件并不等价。阅读网站时应同时寻找场景边界和出处。": "Robotics websites often attract attention through dynamic demonstrations, but demonstrated actions, published product capabilities and actual deployment conditions are not equivalent. Look for context, limitations and sources.",
+  "演示对应的任务条件和适用边界是否清晰？": "Are the task conditions and applicability boundaries of demonstrations clear?",
+  "硬件、软件、场景与部署信息能否互相印证？": "Do hardware, software, applications and deployment information corroborate one another?",
+  "视觉表达是否区分演示与可核验事实？": "Does the visual narrative distinguish demonstrations from verifiable facts?",
+  "工业自动化": "Industrial automation",
+  "工业自动化官网设计与设备选型研究": "Industrial automation website design and equipment selection",
+  "研究工业自动化网站如何同时支持设备型号、工程任务与系统架构的浏览路径，并解释集成和部署信息。": "Study how automation websites support discovery by equipment model, engineering task and system architecture, while explaining integration and deployment.",
+  "自动化设备的选型可能从型号、系统兼容性或目标任务开始。有效的网站结构应让不同角色找到同一个方案的组成关系，而非只看到漂亮的产品图。": "Automation equipment selection may begin with a model, system compatibility or a target task. A useful website helps different roles understand the same solution's components and relationships rather than merely displaying attractive products.",
+  "能否按设备、应用任务与系统架构进入？": "Can visitors start with equipment, application tasks or system architecture?",
+  "产品规格、兼容性及集成步骤是否可交叉查找？": "Can specifications, compatibility and integration steps be cross-referenced?",
+  "方案说明是否明确来源与适用边界？": "Do solution explanations identify sources and applicability boundaries?",
+  "了解 B2B Atlas 如何展示第三方网站截图、文章来源、编辑观察及资料的验证边界。": "Learn how B2B Atlas presents third-party website captures, article sources, editorial observations and the limits of verification.",
+  "B2B Atlas 整理公开 B2B 网站、页面模块和设计模式，帮助读者观察信息层级、视觉选择与产品叙事。我们区分“可以从页面直接观察的内容”和“需要独立核验的事实”。": "B2B Atlas organizes public B2B websites, interface sections and design patterns to study information hierarchy, visual choices and product narratives. We distinguish directly observable page content from facts requiring independent verification.",
+  "资料是什么": "What these resources contain",
+  "网站案例记录的是第三方公开页面的视觉与内容表现。案例页面中可提供原始网站链接，文章也会在相关位置列出公开参考来源。网站、商标、产品及其内容归各自权利人所有。": "Website studies document visual and content presentation on third-party public pages. Case pages may link to the original website, and articles list public references where relevant. Websites, trademarks, products and their content belong to their respective rights holders.",
+  "编辑观察与事实边界": "Editorial observations and factual boundaries",
+  "页面布局、模块顺序、截图色彩和文案呈现可以用于设计研究；这不构成对第三方产品性能、交付质量、安全性、转化率或商业结果的验证。研究观点不是第三方品牌的官方背书。": "Page layouts, section order, screenshot colors and copy presentation can inform design research. They do not verify third-party product performance, delivery quality, safety, conversion rates or business outcomes. Research opinions are not official endorsements by third-party brands.",
+  "如何核对文章引用": "How to check article references",
+  "研究文章中的来源区域列出已关联的公开案例和文章正文提供的外部资料链接。读者可以沿原始链接核对信息；如果没有明确依据，不应把编辑推断当作已核实的产品事实。": "Article source sections list linked public studies and external resources referenced in the text. Follow the original links to verify information; without clear evidence, editorial inference should not be treated as verified product fact.",
+  "发布日期与更新记录": "Publication dates and updates",
+  "文章公开展示的日期来自内容记录。只有存在有效日期时，站点才会在结构化数据和站点地图中呈现日期；不会仅为了搜索排名虚构更新时间。": "Displayed article dates come from content records. Structured data and sitemaps include dates only when valid dates exist; update dates are not fabricated for search rankings.",
+  "公开范围": "Public scope",
+  "仅正式发布的内容进入公开检索页面与资源索引。个人收藏、账户资料、待审核草稿和内部审核记录不属于公开研究内容。": "Only published content enters public search and resource indexes. Personal collections, account information, pending drafts and internal review records are not public research content.",
+  "继续研究": "Continue researching",
+  "查看研究文章": "View research articles",
+  "查看全部公开资源目录": "View the full public resource directory"
+}
+KINDS={"websites":"Website studies","sections":"Interface sections","patterns":"Design patterns","insights":"Research articles"}
+TOPIC_EN={
+  "manufacturing": {
+    "name": "Manufacturing",
+    "title": "Manufacturing B2B website design and RFQ research",
+    "description": "Study how manufacturing websites organize information for procurement and engineering teams, from process capabilities and technical constraints to quality evidence and RFQ workflows.",
+    "lead": "A manufacturing website is more than a machinery catalogue. Engineers need process, material, tolerance and quality information; buyers also need quotation steps, lead-time context and verifiable service boundaries.",
+    "questions": [
+      "Can buyers quickly determine whether a process and material are suitable?",
+      "Are the files and specifications required for a quotation clear?",
+      "Does evidence correspond to specific production capabilities and business tasks?"
+    ]
+  },
+  "robotics": {
+    "name": "Robotics",
+    "title": "Robotics B2B website design and capability evidence",
+    "description": "Study how robotics websites distinguish demonstrations, product capabilities, application tasks and deployment constraints while connecting hardware, software and use cases.",
+    "lead": "Robotics websites often attract attention through dynamic demonstrations, but demonstrated actions, published product capabilities and actual deployment conditions are not equivalent. Look for context, limitations and sources.",
+    "questions": [
+      "Are the task conditions and applicability boundaries of demonstrations clear?",
+      "Do hardware, software, applications and deployment information corroborate one another?",
+      "Does the visual narrative distinguish demonstrations from verifiable facts?"
+    ]
+  },
+  "automation": {
+    "name": "Industrial automation",
+    "title": "Industrial automation website design and equipment selection",
+    "description": "Study how automation websites support discovery by equipment model, engineering task and system architecture, while explaining integration and deployment.",
+    "lead": "Automation equipment selection may begin with a model, system compatibility or a target task. A useful website helps different roles understand the same solution's components and relationships rather than merely displaying attractive products.",
+    "questions": [
+      "Can visitors start with equipment, application tasks or system architecture?",
+      "Can specifications, compatibility and integration steps be cross-referenced?",
+      "Do solution explanations identify sources and applicability boundaries?"
+    ]
+  }
+}
+def record_en(record,collection):
+    out=dict(record)
+    if record.get("kind")=="directory" and record["path"]!="/directory":
+        from app import seo_directory
+        _,kind,n=record["path"].strip("/").split("/")
+        title=KINDS[kind]
+        out["title"]=title+" · Public resource directory · Page "+n
+        out["description"]="Browse published "+title.lower()+". Page "+n+" of "+str(seo_directory.page_count(collection,kind))+". Open each resource for its full study."
+    else:
+        for k in ("title","description"):
+            out[k]=LABELS.get(record[k],record[k])
+    if record.get("topic"):
+        out["keywords"]=TOPIC_EN[record["topic"]]["name"]+", B2B website design, design research"
+    return out
+def body_en(body):
+    # Translate the exact known editorial shell labels. All resource titles and
+    # descriptions have already been projected from the published catalog.
+    for old,new in sorted(LABELS.items(),key=lambda pair:-len(pair[0])):
+        body=body.replace(">"+html.escape(old,quote=False)+"<",">"+html.escape(new,quote=False)+"<")
+        body=body.replace('aria-label="'+html.escape(old,quote=True)+'"','aria-label="'+html.escape(new,quote=True)+'"')
+    body=body.replace(">首页</a> / 行业专题</p>",">Home</a> / Industry topics</p>")
+    body=body.replace(">Home</a> / 行业专题</p>",">Home</a> / Industry topics</p>")
+    body=body.replace(">第三方产品能力和商业表现需以原始来源为准。<",">Consult original sources for third-party product capabilities and business performance. <")
+    body=body.replace("</a>。</p>","</a>.</p>")
+    body=re.sub(r"(\d+) 个已发布来源案例 · (\d+) 篇研究文章",r"\1 published source cases · \2 research articles",body)
+    body=re.sub(r"(\d+) 条已发布资源 · (\d+) 页",r"\1 published resources · \2 pages",body)
+    body=re.sub(r"共 (\d+) 条已发布资料 · 第 (\d+) / (\d+) 页",r"\1 published resources · Page \2 of \3",body)
+    return body
+def schema_en(value):
+    if isinstance(value,list):return [schema_en(x) for x in value]
+    if isinstance(value,dict):return {k:("en" if k=="inLanguage" else schema_en(v)) for k,v in value.items()}
+    return LABELS.get(value,value) if isinstance(value,str) else value

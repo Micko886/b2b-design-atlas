@@ -15,6 +15,7 @@ COPY backend/locale_routes.py /srv/atlas/app/locale_routes.py
 COPY backend/locale_content.py /srv/atlas/app/locale_content.py
 COPY backend/seo_directory.py /srv/atlas/app/seo_directory.py
 COPY backend/seo_methodology.py /srv/atlas/app/seo_methodology.py
+COPY backend/seo_standalone_locale.py /srv/atlas/app/seo_standalone_locale.py
 COPY backend/seo_feed.py /srv/atlas/app/seo_feed.py
 COPY backend/seo_topics.py /srv/atlas/app/seo_topics.py
 COPY backend/seo_readiness.py /srv/atlas/app/seo_readiness.py
