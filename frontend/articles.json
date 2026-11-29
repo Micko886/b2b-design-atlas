@@ -124,7 +124,81 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "What three questions should a B2B homepage answer first?",
+          "subtitle": "Help visitors quickly understand what you do, whom you serve and what they can do next.",
+          "seo_description": "A study of industrial and technology homepages: capabilities, audience and next action, using Fictiv to examine hero copy, imagery, primary and secondary CTAs and buyer needs.",
+          "tags": [
+            "Homepage design",
+            "Hero",
+            "Information hierarchy"
+          ],
+          "takeaways": [
+            "Explain business positioning before vision and brand personality",
+            "Offer a clear next step instead of putting every entry point in the hero",
+            "Provide different depths of information for different buying roles"
+          ],
+          "sections": [
+            {
+              "title": "1. Start with user tasks, not slogans",
+              "paragraphs": [
+                "Corporate homepages often serve procurement, engineering, management and potential partners at once. Visitors usually want to determine quickly whether a company is relevant to their problem, not admire its brand manifesto.",
+                "Start the hero hierarchy with three questions: what capabilities does the company provide, what situations does it address, and where should visitors go to evaluate it further? A precise headline and explanatory sentence are often more useful than abstract statements of vision."
+              ],
+              "bullets": [
+                "Replace vague claims about empowering the future with specific products, services or capabilities",
+                "Name target customers or applications in the subtitle",
+                "Provide a clear next action appropriate to the visitor's stage"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "2. Make visuals explain, not merely decorate",
+              "paragraphs": [
+                "Technical products need explanation, and imagery should participate in the narrative. Physical photography identifies products, real interfaces show how they work, and process diagrams explain delivery stages. The closer imagery is to the actual business, the less interpretation visitors need.",
+                "In manufacturing websites such as Fictiv, the headline, product imagery and capability entry points can form a single information unit. They should answer the same user questions rather than tell unrelated stories."
+              ],
+              "bullets": [
+                "Does the image clearly represent a real product or service?",
+                "Do headline and imagery complement rather than duplicate each other?",
+                "Can visitors identify the industry and business without reading long copy?"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "3. Offer different paths for different stages",
+              "paragraphs": [
+                "First-time visitors may want products and application examples; buyers with established requirements may look directly for quotations, contacts or technical documents. Sending everyone through the same generic learn-more path creates unnecessary browsing.",
+                "Use one primary and one secondary action: the primary connects to the core business action, while the secondary provides deeper information. Let navigation handle complex product and industry routes rather than placing seven or eight equally prominent buttons in the hero.",
+                "Compare the collected Fictiv production-stage module and examine how each stage explains what happens next. A homepage can first state a concise service proposition and direct visitors who need further evaluation to process guidance. This studies information continuity, not a verified conversion improvement."
+              ],
+              "bullets": [
+                "First-time visitors: capabilities and applications",
+                "Evaluation: specifications, cases and quality assurance",
+                "Action: request a quote, book a demo or contact the provider"
+              ],
+              "callout": "Clear page structure is not enough; the destination behind each button must match its promise."
+            },
+            {
+              "title": "4. Review the homepage with a checklist",
+              "paragraphs": [
+                "At review, reduce the hero to an ordinary laptop viewport and ask someone unfamiliar with the business to describe it in one sentence. If they can only say it looks high-tech or impressive without identifying the offering, positioning needs refinement.",
+                "Finally, check mobile. Preserving the logical order of headline, key visual and action is often more valuable than adding animation."
+              ],
+              "bullets": [
+                "Can someone identify the main business within five seconds?",
+                "Can visitors find the primary action without complicated scrolling?",
+                "Does mobile retain the core value proposition?"
+              ],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "vast-cinematic-engineering",
@@ -212,7 +286,73 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "How Vast builds visual credibility for advanced engineering",
+          "subtitle": "How imagery, detail and narrative work together when products are complex and hard to experience directly.",
+          "seo_description": "Study Vast's aerospace website to understand product imagery, scale, engineering narratives and the relationship between aspirations, technical detail and verifiable project information.",
+          "tags": [
+            "Aerospace",
+            "Brand narrative",
+            "Imagery"
+          ],
+          "takeaways": [
+            "Large-scale engineering imagery should reflect real products and technical tasks",
+            "Aspirational content should be supported by verifiable project information",
+            "Specifications and development progress can be part of the visual narrative"
+          ],
+          "sections": [
+            {
+              "title": "1. Complex products need a tangible visual entry point",
+              "paragraphs": [
+                "In commercial spaceflight, products are large and technically complex, with limited opportunities for visitors to experience them offline. A website's first task is to make abstract engineering objectives tangible.",
+                "The collected Vast example uses striking space imagery and a dark background. It offers a useful research entry: visuals communicate project scale first, while subsequent content explains the solution. The important factor is relevance to the business, not darkness itself."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "2. Connect visual expression with evidence",
+              "paragraphs": [
+                "An immersive hero can attract attention but cannot establish trust alone. Professional visitors will look for product components, development progress, mission plans, collaboration capabilities and team background.",
+                "Plan two stages: build interest in why a project matters, then provide evidence explaining why it deserves trust. These complement each other more effectively than an uninterrupted sequence of dramatic images.",
+                "Compare Vast's engineering project imagery with the collected CFS Energy engineering hero. Record the roles of subject scale, headlines and routes to technical resources. Visual impact may clarify the field but cannot substitute for verifiable progress, parameters or sources; this is editorial comparison, not a judgment of performance or commercial results."
+              ],
+              "bullets": [
+                "First stage: mission, positioning and core imagery",
+                "Second stage: projects, technology, progress, capabilities and sources",
+                "Third stage: clear routes to collaboration or further information"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "3. Whitespace and typography support engineering narratives",
+              "paragraphs": [
+                "When a product is already visually complex, the interface does not need equally complex decoration. Concise headlines, clear contrast and generous spacing keep attention on the product.",
+                "Test whether a section still conveys the correct information order after removing brand colors and decoration, using only typographic hierarchy and image selection. If so, the layout has a solid foundation."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "4. Which B2B businesses can learn from this approach?",
+              "paragraphs": [
+                "Advanced manufacturing, robotics, energy equipment and semiconductor machinery also face products that are hard to explain in one sentence. They can learn from real product imagery, cutaways, applications and process photography without copying aerospace's dark aesthetic.",
+                "The key review question is not whether the site resembles Vast, but whether its professional customers can understand products, assess credibility and find their next step."
+              ],
+              "bullets": [
+                "Make real product content the visual protagonist",
+                "Provide traceable sources for important facts where possible",
+                "Do not treat illustrative renderings as verified product capabilities"
+              ],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "industrial-rfq-journey",
@@ -304,7 +444,73 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "From product discovery to RFQ: designing manufacturing conversion journeys",
+          "subtitle": "Connect browsing, specification evaluation, application fit and quotation into a coherent decision process.",
+          "seo_description": "Study manufacturing websites and the journey from product discovery and specification evaluation to RFQs, including action placement, quotation prerequisites and preparation guidance.",
+          "tags": [
+            "RFQ",
+            "Manufacturing",
+            "Conversion journey"
+          ],
+          "takeaways": [
+            "Make quotation entry visible without interrupting initial understanding",
+            "Different products and services require different quotation inputs",
+            "Clear preparation guidance reduces buyer uncertainty"
+          ],
+          "sections": [
+            {
+              "title": "1. Identify the buyer's procurement stage",
+              "paragraphs": [
+                "Manufacturing visitors are not necessarily ready to request a quote. Some research processes, others compare delivery capabilities, and others already have drawings, quantities and material requirements. The same contact-now button may not suit every situation.",
+                "A more reliable strategy divides the journey into understanding capabilities, evaluating fit, confirming conditions and initiating contact, with useful content at each stage."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "2. Product pages should do more than display attractive catalogues",
+              "paragraphs": [
+                "Visitors to a service page want to know whether it solves their problem. Materials, processes, tolerances, quantities, lead-time factors and typical applications often support fit assessment better than vague adjectives.",
+                "Do not crowd everything into the hero. Use anchors, specification tables, application examples and FAQs to organize information and allow professionals to reach relevant details quickly."
+              ],
+              "bullets": [
+                "Capability: what the provider actually does",
+                "Scope: which needs fit and which require discussion",
+                "Process and documentation: how to start and what to prepare"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "3. Place CTAs where they are needed",
+              "paragraphs": [
+                "Repeating a large RFQ button on every screen can make browsing feel pressured. Maintain a stable navigation entry, then offer context-specific quotation actions after explaining service scope and delivery processes.",
+                "After introducing a process, label its action specifically, such as consult about this process or submit project requirements, rather than calling every action start. Labels should match what happens after submission.",
+                "Compare Fictiv's process-stage module and Xometry's RFQ entry module to examine the trade-off between explaining capabilities first and leading with quotation. Record requested inputs and when constraints are explained before choosing an action path for your own business. Do not equate button appearance with inquiry performance."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "4. The RFQ form is part of the user experience",
+              "paragraphs": [
+                "Quotation experience determines whether the preceding design delivers value. Organize fields around essential business information and clearly explain file uploads, material specifications and expected quantities.",
+                "After submission, explain who will handle the request, whether further information may be needed and how the response arrives. Avoid unverified time promises while reducing uncertainty during the wait."
+              ],
+              "bullets": [
+                "Distinguish required and optional conditions",
+                "Explain the purpose and limits of uploaded information",
+                "Explain expected next steps after successful submission"
+              ],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "design-palette-beyond-screenshot",
@@ -388,7 +594,69 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "A website palette is more than three swatches: studying real color systems",
+          "subtitle": "Move from screenshot colors to a complete analysis of brand, functional colors and information hierarchy.",
+          "seo_description": "Understand why common screenshot colors do not represent a full color system. Study brand, background, functional, button and feedback colors with industrial technology examples.",
+          "tags": [
+            "Color",
+            "Design systems",
+            "Visual research"
+          ],
+          "takeaways": [
+            "The largest color area on a screen is not necessarily the primary brand color",
+            "Connect colors to buttons, feedback, backgrounds and content hierarchy",
+            "Distinguish measured observations, screenshot inference and unverified data"
+          ],
+          "sections": [
+            {
+              "title": "1. What screenshot color extraction tells us",
+              "paragraphs": [
+                "Three color swatches in a design library help visitors quickly recognize the visual mood, but describe the image rather than necessarily the site's design system. Photographs, renders and large videos substantially affect pixel distribution.",
+                "Label screenshot extraction as representative image colors. They support visual search and discovery of similar palettes but cannot be called official brand colors."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "2. Examine the actual functions of color",
+              "paragraphs": [
+                "To understand a color system, observe the tasks colors perform. Does darkness establish a technical atmosphere? Are light backgrounds used for reading? Is blue reserved for links and primary actions? Do errors and success have distinct state colors?",
+                "Record at least backgrounds, body text, brand emphasis, functional states and image tones. A sophisticated palette depends less on hex values themselves than on consistent responsibilities within the system."
+              ],
+              "bullets": [
+                "Foundation: background and text contrast",
+                "Brand: identity, accent and supporting colors",
+                "Interaction: buttons, links, focus and state colors"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "3. Obtain brand colors from verifiable sources",
+              "paragraphs": [
+                "Researchers can inspect public CSS variables, primary button styles and brand resources. Where stable evidence is absent, label colors as unverified rather than extracting three swatches and assigning them official brand names.",
+                "Allowing some information to remain unknown improves research credibility. Keep inferred information separate from measured data in filters and comparisons.",
+                "Compare the collected Lumafield hero, recording colors from photography or equipment imagery, text and backgrounds, and button accents separately. These may have different origins. Only colors verifiable through actual page styles or brand resources support design-system conclusions; screenshot pixel distribution is not a brand standard."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "4. Turn color research into design decisions",
+              "paragraphs": [
+                "Research should explain how to reuse lessons rather than merely copy colors. Establish functional hierarchy for your own B2B page, then use color to reinforce reading order and action priority.",
+                "For example, keep large engineering imagery central with restrained interface colors, or use clearer neutral backgrounds on services with dense data and tables so image tones do not interfere with evaluation."
+              ],
+              "bullets": [],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "sections-as-research-unit",
