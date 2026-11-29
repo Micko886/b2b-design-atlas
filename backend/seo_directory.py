@@ -34,10 +34,106 @@ STYLE="""<style id="atlas-directory-style">
 .atlas-directory-pagination a,.atlas-directory-pagination span{padding:9px 12px;border:1px solid #dce4f0;border-radius:8px}
 .atlas-directory-pagination [aria-current]{background:#2155c8;color:#fff;border-color:#2155c8}
 .atlas-directory-note{font-size:12px;margin-top:30px}
+.atlas-aggregate-cards img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#eef2f7;border-radius:8px;margin-bottom:10px}
+.atlas-aggregate-cards h3{font-size:17px;line-height:1.4;margin:0}
 @media(max-width:720px){.atlas-directory{padding:25px 0 50px}
 .atlas-directory-categories,.atlas-directory-entries{grid-template-columns:1fr}
 .atlas-directory-categories li,.atlas-directory-entries li{padding:15px}}
 </style>"""
+
+
+
+# K08: editorially selected collections, not automatically generated keyword pages.
+# Explicit membership is rechecked against the current published catalog on every request.
+AGGREGATES={
+    ("industry","industrial"): {
+        "route":"websites","ids":("prima-power","rosler","tekna-machines","aixtron","lumafield","vention","sandvik-coromant","kuka","arburg","igus","keyence","beckhoff","sick","ifm","mcmaster-carr","danfoss"),
+        "en":("Industrial Website Design Inspiration","Explore real industrial website examples, from equipment families and engineering products to technical navigation and industrial imagery.","Compare how these sites organize equipment, specifications and application pathways. Look for evidence in original sources rather than assuming visual quality proves commercial results.","industrial website design inspiration, industrial website examples, engineering website design"),
+        "zh":("工业网站设计灵感与案例","浏览真实工业官网案例，研究设备系列、工程产品、技术导航和工业影像。","比较设备分类、规格信息与应用场景入口的组织方式。设计观察不代表已验证的商业效果。","工业网站设计灵感, 工业网站设计案例, 工程网站设计"),
+        "related":("/topics/automation","/insights/technical-spec-content-architecture")
+    },
+    ("industry","energy"): {
+        "route":"websites","ids":("helion","cfs-energy","ge-vernova","schneider-electric","hitachi-energy","vestas","fluence-energy"),
+        "en":("Energy Website Design Examples","Explore real energy-sector websites, including fusion, wind, grid infrastructure and energy storage.","Compare how energy companies communicate system scale, technical context and project evidence. Consult the original source for actual performance and deployment claims.","energy website design examples, energy website design inspiration, energy technology websites"),
+        "zh":("能源网站设计案例与灵感","浏览聚变能源、风电、电网基础设施和储能企业的真实网站案例。","比较能源企业如何表达系统尺度、技术背景和项目证据。实际性能与部署情况以原始来源为准。","能源网站设计案例, 能源官网设计灵感, 能源科技网站"),
+        "related":("/insights/vast-cinematic-engineering","/patterns/technical-evidence-boundaries")
+    },
+    ("module","hero"): {
+        "route":"sections","ids":("vast-hero","figure-robotics-hero","skydio-hero","helion-hero","prima-power-hero","lumafield-hero","vention-hero","machina-labs-hero","fictiv-capability-hero","formlabs-applications-hero","oshcut-hero","materialise-hero"),
+        "en":("B2B Hero Section Examples","Study real B2B website hero sections, including product-led imagery, capability statements and audience-specific entry points.","Compare the first-screen message, visual subject and next action. These are captured interface examples, not measured conversion experiments.","B2B hero section examples, website hero design, industrial homepage inspiration"),
+        "zh":("B2B 网站首屏设计案例","研究真实 B2B 网站首屏，包括产品影像、业务能力表达与面向不同受众的入口。","比较首屏信息、视觉主体和下一步行动。截图是界面研究样本，并非转化率实验结果。","B2B首屏设计案例, 网站Hero设计, 工业首页设计灵感"),
+        "related":("/insights/b2b-homepage-value-proposition","/patterns/object-first-hero")
+    }
+}
+MIN_AGGREGATE_SOURCES=4
+
+def aggregate_rows(parts,collection):
+    from app import seo_routes as seo,locale_content
+    if len(parts)!=3 or parts[0]!="directory":return []
+    info=AGGREGATES.get(tuple(parts[1:]))
+    if not info or not isinstance(collection,dict):return []
+    route=info["route"]
+    group,kind=("sites","site") if route=="websites" else ("modules","module")
+    rows=collection.get(group,{})
+    sites=collection.get("sites",{})
+    result=[]
+    sources=set()
+    for slug in info["ids"]:
+        item=rows.get(slug)
+        if not isinstance(item,dict):continue
+        if not (item.get("_paired") if "_paired" in item else all(locale_content.complete(kind,item,lang) for lang in ("en","zh"))):continue
+        source=slug if route=="websites" else item.get("site_id")
+        if not isinstance(source,str) or source not in sites:continue
+        image=seo.content_image(route,item,collection)
+        if not image:continue
+        result.append((slug,item,image))
+        sources.add(source)
+    return result if len(sources)>=MIN_AGGREGATE_SOURCES else []
+
+def aggregate_record(parts,collection):
+    if not aggregate_rows(parts,collection):return None
+    info=AGGREGATES[tuple(parts[1:])]
+    title,desc,lead,keywords=info["zh"]
+    return {"title":title,"description":desc,"lead":lead,"keywords":keywords,"path":"/"+"/".join(parts),
+            "indexed":True,"kind":"directory","aggregate":True,"language":"zh"}
+
+def aggregate_links(collection,lang):
+    from app import seo_routes as seo
+    links=[]
+    for key,info in AGGREGATES.items():
+        parts=["directory",*key]
+        if aggregate_rows(parts,collection):
+            links.append('<li><a href="/'+"/".join(parts)+'">'+seo.safe(info[lang][0],180)+'</a><span>'+seo.safe(info[lang][1],300)+'</span></li>')
+    if not links:return ""
+    heading="Design inspiration collections" if lang=="en" else "设计灵感专题集合"
+    return '<section><h2>'+heading+'</h2><ul class="atlas-directory-categories">'+''.join(links)+'</ul></section>'
+
+def aggregate_prerender(parts,record,collection):
+    from app import seo_routes as seo
+    info=AGGREGATES[tuple(parts[1:])]
+    route=info["route"]
+    en=record.get("language")=="en"
+    cards=[]
+    for slug,item,image in aggregate_rows(parts,collection):
+        name=item.get("name" if route=="websites" else "title") or slug
+        desc=item.get("summary") or item.get("lesson") or ""
+        cards.append('<li><a href="/'+route+'/'+slug+'"><img src="'+seo.safe(image,550)+'" alt="'+seo.safe(name,200)+'" loading="lazy"><h3>'+seo.safe(name,180)+'</h3></a>'+seo._paragraph(desc,250)+'</li>')
+    related=[]
+    for path in info["related"]:
+        rec=seo.seo_record(path,collection,{})
+        if rec and rec.get("indexed"):
+            label=rec["title"]
+            if en and path.startswith("/topics/"):
+                from app import seo_standalone_locale
+                label=seo_standalone_locale.record_en(rec,collection)["title"]
+            related.append('<li><a href="'+path+'">'+seo.safe(label,180)+'</a></li>')
+    heading="Real design references" if en else "真实设计参考"
+    return ('<div class="shell atlas-directory"><div class="atlas-directory-intro"><p class="atlas-directory-eyebrow">DESIGN INSPIRATION / B2B ATLAS</p>'
+            '<h1>'+seo.safe(record["title"],220)+'</h1>'+seo._paragraph(record["description"],300)+seo._paragraph(record["lead"],400)
+            +'<p><a href="/directory">'+("Public resource index" if en else "全部公开资源索引")+'</a> · <a href="/'+route+'">'+("Browse all references" if en else "浏览全部参考")+'</a></p></div>'
+            +'<section><h2>'+heading+'</h2><ul class="atlas-directory-entries atlas-aggregate-cards">'+''.join(cards)+'</ul></section>'
+            +('<section><h2>'+("Related research" if en else "相关研究")+'</h2><ul>'+''.join(related)+'</ul></section>' if related else "")
+            +aggregate_links(collection,"en" if en else "zh")+'</div>')
 
 
 def entries(collection,kind):
@@ -60,6 +156,8 @@ def record(parts,collection):
         return {"title":"全部公开研究资源索引",
                 "description":"按栏目和页码查找 B2B Atlas 已发布的网站案例、页面模块、设计模式与研究文章。",
                 "path":"/directory","indexed":True,"kind":"directory"}
+    if len(parts)==3 and parts[0]=="directory" and tuple(parts[1:]) in AGGREGATES:
+        return aggregate_record(parts,collection)
     if len(parts)!=3 or parts[0]!="directory" or parts[1] not in KINDS:
         return None
     kind,n=parts[1],parts[2]
@@ -73,6 +171,9 @@ def record(parts,collection):
 
 def sitemap_entries(collection):
     yield "/directory",None
+    for key in AGGREGATES:
+        parts=["directory",*key]
+        if aggregate_rows(parts,collection):yield "/"+"/".join(parts),None
     for kind in KINDS:
         for page in range(1,page_count(collection,kind)+1):
             yield "/directory/"+kind+"/"+str(page),None
@@ -81,6 +182,7 @@ def sitemap_entries(collection):
 def prerender(path,record,collection):
     from app import seo_routes as seo
     parts=[part for part in path.strip("/").split("/") if part]
+    if record.get("aggregate"):return aggregate_prerender(parts,record,collection)
     intro=('<div class="shell atlas-directory"><div class="atlas-directory-intro">'
            '<p class="atlas-directory-eyebrow">PUBLIC RESOURCE INDEX / B2B ATLAS</p>'
            '<h1>'+seo.safe(record["title"],220)+'</h1>'
@@ -93,7 +195,7 @@ def prerender(path,record,collection):
             groups.append('<li><a href="/directory/'+kind+'/1">'+seo.safe(label,120)+'</a>'
                           '<span>'+str(len(rows))+' 条已发布资源 · '+str(page_count(collection,kind))+' 页</span></li>')
         return (intro+'<section><h2>按栏目浏览</h2><ul class="atlas-directory-categories">'
-                +''.join(groups)+'</ul></section><p class="atlas-directory-note">'
+                +''.join(groups)+'</ul></section>'+aggregate_links(collection,record.get("language","zh"))+'<p class="atlas-directory-note">'
                 '此目录仅收录正式发布的公开资料，不包括审核中的草稿和个人内容。</p></div>')
     kind,page=parts[1],int(parts[2])
     rows=entries(collection,kind)
