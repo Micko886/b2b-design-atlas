@@ -76,7 +76,7 @@ class LocaleTests(unittest.TestCase):
             for path,primary in (("", "B2B website design inspiration"),("zh/","B2B网站设计灵感")):
                 response=locale_routes.localized_document(path)
                 body=response.body.decode()
-                match=re.search(r'<script id="atlas-seo-schema" type="application/ld\\+json">(.*?)</script>',body,re.S)
+                match=re.search(r'<script id="atlas-seo-schema" type="application/ld\+json">(.*?)</script>',body,re.S)
                 self.assertIsNotNone(match)
                 self.assertEqual(json.loads(match[1])["keywords"].split(",")[0],primary)
             for lang in ("en","zh"):
