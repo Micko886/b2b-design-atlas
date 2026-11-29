@@ -199,7 +199,15 @@ def main():
     updated_notes=0
     for mid,(sid,title,summary,lesson) in MODULES_EDIT.items():
         row=by_id[mid]
-        assert row["site_id"]==sid and row["title"]==title,(mid,"different public module")
+        # V111 may already have applied the reviewed Chinese title. Preserve it
+        # on replay, but accept only the exact recorded counterpart.
+        translated_title=False
+        if row["title"]!=title and row.get("source_locale")=="zh":
+            manifest=BASE/"reports"/"module-translations-v111.json"
+            if manifest.is_file():
+                expected=read(manifest)["curated_title_zh"].get(mid)
+                translated_title=(row["title"]==expected and row.get("translations",{}).get("en",{}).get("title")==title)
+        assert row["site_id"]==sid and (row["title"]==title or translated_title),(mid,"different public module")
         assert row.get("url","").startswith("https://"),mid
         assert len(summary)>=70 and len(lesson)>=32,mid
         assert summary.strip()!=title.strip(),mid
