@@ -8,6 +8,29 @@ class ResponsiveMediaTests(unittest.TestCase):
     def setUpClass(cls):
         cls.manifest=json.loads((BASE/"static/assets/responsive-media-v116.json").read_text())
         cls.audit=json.loads((BASE/"reports/media-quality-v79.json").read_text())
+    def test_public_screenshot_cache_policy(self):
+        from app.seo_routes import screenshot_cache_policy as policy
+        hashed="/screenshots/responsive/sites/fictiv-0123456789abcdef-480.webp"
+        original="/screenshots/sites/fictiv.webp"
+        for status in (200,206,304):
+            self.assertEqual(policy(hashed,"GET",status,"image/webp"),"public, max-age=604800")
+            self.assertEqual(policy(original,"HEAD",status,"image/webp"),"no-cache")
+        self.assertEqual(policy("/assets/responsive-media-v116.json","GET",200,"application/json"),"no-cache")
+        for path,method,status,mime in (
+            (hashed,"GET",404,"image/webp"),(hashed,"GET",200,"text/html"),
+            (hashed,"POST",200,"image/webp"),("/api/media/example","GET",200,"image/webp"),
+            ("/screenshots/responsive/sites/no-hash-480.webp","GET",200,"image/webp"),
+            ("/account","GET",200,"text/html"),
+            ("/assets/responsive-media-v116.json","GET",200,"text/html"),
+        ):
+            with self.subTest(path=path,method=method,status=status,mime=mime):
+                self.assertIsNone(policy(path,method,status,mime))
+    def test_v122_article_and_gallery_use_bounded_fallbacks(self):
+        js=(BASE/"static/assets/app.js").read_text()
+        self.assertIn("86vw, 920px",js)
+        self.assertIn("image.dataset.placeholderRetried",js)
+        self.assertIn("const retry=image.hasAttribute('srcset')",js)
+        self.assertIn(".capture-thumbs,.pattern-media,.insight-cover,.image-modal",js)
     def test_recapture_queue_matches_audit_defects(self):
         from urllib.parse import urlsplit
         expected={}
