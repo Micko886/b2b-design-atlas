@@ -144,7 +144,7 @@ class MediaUploadRoundTrip(unittest.TestCase):
 
     def test_authorized_image_upload_returns_a_reusable_public_url(self):
         # Real transparent 1x1 PNG; upload is intentionally content-addressed by UUID.
-        png=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMBAeKf3UYAAAAASUVORK5CYII=")
+        png=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==")
         data=cms_routes.MediaUpload(name="cover.png",mime="image/png",
                                     content=base64.b64encode(png).decode("ascii"))
         with patch.object(cms_routes,"require_admin",return_value={"user_id":self.uid}),\
