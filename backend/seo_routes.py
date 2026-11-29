@@ -18,15 +18,17 @@ BASE = Path(__file__).resolve().parents[1]
 STATIC = BASE / "static"
 ORIGIN = os.getenv("ATLAS_PUBLIC_ORIGIN","https://b2b-design-atlas-preview.onrender.com").rstrip("/")
 PUBLIC = {
-    "":("B2B Atlas · B2B 视觉设计研究库","工业、科技与企业产品的网站、页面模块和设计模式研究库。"),
-    "websites":("Websites · B2B 网站灵感库","探索真实的工业、科技与企业官网，研究配色、布局与 B2B 转化设计。"),
+    "":("B2B Atlas · B2B 网站设计灵感库","发现真实工业、科技与企业网站设计灵感，浏览网站案例、页面模块、视觉风格和可复用的 UX 设计模式。"),
+    "websites":("B2B 网站设计案例","浏览真实 B2B 网站案例，按行业、视觉风格和布局寻找设计参考，研究工业产品展示与转化路径。"),
     "sections":("网页模块设计灵感 · B2B 页面案例","浏览真实 B2B 网站的首屏、产品展示、案例与信任模块，研究网页布局、信息层级和设计细节。"),
     "patterns":("B2B UX 设计模式 · 真实案例研究","从真实工业与科技网站研究可复用的 UX 设计模式，包括产品导航、询价路径、技术证据和视觉叙事。"),
     "insights":("B2B 网站设计研究 · 原创文章","阅读基于真实案例的 B2B 网站设计分析，研究工业产品页面、信息架构、视觉系统、信任证据与询价转化。")
 }
 # K06 editorial defaults; approved CMS overrides retain precedence.
 PUBLIC_KEYWORDS = {
-    "sections":"网页模块设计灵感, B2B首屏案例, 产品展示模块, 信任背书",
+    "home":"B2B网站设计灵感, 企业官网设计灵感, B2B设计参考",
+    "websites":"B2B网站设计案例, 企业官网案例, B2B网站案例库",
+    "sections":"网页模块设计灵感, B2B页面模块, 产品展示模块, 信任背书",
     "patterns":"B2B UX设计模式, 产品导航, 询价路径, 技术证据",
     "insights":"B2B网站设计研究, 工业产品页面, 信息架构, 询价转化",
 }
@@ -360,7 +362,7 @@ def public_prerender(path, record, collection):
             entries=list(collection[key].items())[:12]
             groups.append('<section><h2><a href="/'+route+'">'+safe(label,120)+'</a></h2><ul>'
                           +''.join(_record_link(route,slug,item) for slug,item in entries)+'</ul></section>')
-        return '<div class="shell listing seo-prerender"><h1>真实 B2B 网站与设计研究资料库</h1>'+_paragraph(record["description"])+nav+''.join(groups)+'</div>'
+        return '<div class="shell listing seo-prerender"><h1>'+safe(record["title"],180)+'</h1>'+_paragraph(record["description"])+nav+''.join(groups)+'</div>'
     kind=parts[0]
     if kind not in sections:return ""
     entries=collection[sections[kind]]
