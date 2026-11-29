@@ -9,9 +9,14 @@ ROUTES={"websites","sections","patterns","insights","account","collections","dis
 EN_PAGES={
  "":("B2B Atlas · B2B Design Research Library","Explore real industrial, technology and enterprise websites, interface sections and design patterns."),
  "websites":("Websites · B2B Design References","Explore real B2B websites, visual styles and conversion design."),
- "sections":("Sections · Interface Design References","Study real B2B website sections, product presentations, cases and trust signals."),
- "patterns":("Patterns · Design Research","Explore reusable design problems, principles and patterns from real cases."),
- "insights":("Insights · Design Research","Read original research on B2B websites, visual systems and content strategy.")
+ "sections":("Website Section Design Inspiration","Explore real B2B website sections, from hero and product presentations to case studies and trust signals. Study layout and information hierarchy."),
+ "patterns":("B2B UX Design Patterns","Study reusable UX patterns from industrial and technology websites, including product navigation, quotation paths, technical evidence and visual storytelling."),
+ "insights":("B2B Website Design Research","Read original B2B website design analysis based on real cases, covering industrial product pages, information architecture, visual systems and RFQ journeys.")
+}
+EN_KEYWORDS={
+    "sections":"website section design inspiration, B2B hero section examples, product presentation sections, trust signals",
+    "patterns":"B2B UX design patterns, product navigation, quotation paths, technical evidence",
+    "insights":"B2B website design research, industrial product pages, information architecture, RFQ journeys",
 }
 SHELL={
   "跳转到主要内容": "Skip to main content",
@@ -128,6 +133,9 @@ def localized_document(full_path):
             body=re.sub(r'(<div class="shell listing seo-prerender"><h1>).*?(</h1>)',lambda m:m[1]+html.escape(title)+m[2],body,count=1,flags=re.S)
             body=re.sub(r'(<div class="shell listing seo-prerender"><h1>.*?</h1><p>).*?(</p>)',lambda m:m[1]+html.escape(desc)+m[2],body,count=1,flags=re.S)
             schema={"@context":"https://schema.org","@type":"WebSite" if not key else "CollectionPage","name":"B2B Atlas" if not key else title,"url":seo_routes.ORIGIN+path,"description":desc,"inLanguage":"en"}
+            keywords=overrides.get("seo_keywords",EN_KEYWORDS.get(key,""))
+            if isinstance(keywords,str) and re.search(r"[\u3400-\u9fff]",keywords):keywords=EN_KEYWORDS.get(key,"")
+            if isinstance(keywords,str) and keywords:schema["keywords"]=keywords
             body=re.sub(r'(<script id="atlas-seo-schema" type="application/ld\+json">).*?(</script>)',lambda m:m[1]+json.dumps(schema,ensure_ascii=False).replace("<","\\u003c")+m[2],body,count=1,flags=re.S)
         elif indexed and item and item["_content_locale"]=="en":
             # Translated detail metadata must match the projected record, not the legacy suffix.
