@@ -74,6 +74,38 @@ class DirectoryV64(unittest.TestCase):
                 self.assertEqual(headers["X-Robots-Tag"],"noindex")
                 self.assertNotIn('rel="canonical"',body)
 
+    def test_k08_aggregate_requires_four_distinct_published_bilingual_sources(self):
+        from app import locale_routes
+        parts=["directory","industry","industrial"]
+        ids=seo_directory.AGGREGATES[("industry","industrial")]["ids"][:4]
+        self.catalog["sites"]={slug:{"id":slug,"name":slug,"summary":"Source study","source_locale":"en",
+            "translations":{"zh":{"name":slug,"summary":"真实案例"}},"screenshot_url":"/screenshots/sites/"+slug+".webp"} for slug in ids}
+        with patch.object(seo_routes,"image_dimensions",return_value=(1200,800)):
+            self.assertEqual(len(seo_directory.aggregate_rows(parts,self.catalog)),4)
+            path="/"+"/".join(parts)
+            self.assertIn(path,[p for p,_ in seo_routes.sitemap_items(self.catalog)])
+            self.assertTrue(locale_routes.standalone_pair(path,self.catalog))
+            for lang,prefix,title in (("en","","Industrial Website Design Inspiration"),("zh","/zh","工业网站设计灵感与案例")):
+                response=locale_routes.localized_document(prefix+path)
+                self.assertEqual(response.status_code,200)
+                body=response.body.decode()
+                self.assertIn(title,body)
+                self.assertIn('"@type": "ItemList"',body)
+                self.assertIn('href="'+prefix+'/websites/'+ids[0]+'"',body)
+                self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+prefix+path+'"',body)
+                self.assertNotIn('src="/assets/app.js',body)
+            self.catalog["sites"].pop(ids[0])
+            self.assertEqual(self.get(path)[0],404)
+            self.assertNotIn(path,[p for p,_ in seo_routes.sitemap_items(self.catalog)])
+
+    def test_k08_actual_catalog_supports_all_curated_collections(self):
+        base=seo_routes.base_catalog()
+        for key in seo_directory.AGGREGATES:
+            with self.subTest(key=key):
+                rows=seo_directory.aggregate_rows(["directory",*key],base)
+                self.assertGreaterEqual(len(rows),seo_directory.MIN_AGGREGATE_SOURCES)
+                self.assertTrue(all(seo_routes.image_dimensions(image) for _,_,image in rows))
+
     def test_catalog_changes_do_not_expose_unpublished_content(self):
         # Published-only caller contract; an item removed from that view
         # must vanish from both HTML and sitemap without redeploy.
