@@ -106,5 +106,41 @@ class V530WorkspaceTests(unittest.TestCase):
             self.assertFalse(re.search(pattern,self.js))
 
 
+class K10KeywordResearchTests(unittest.TestCase):
+    def test_snapshot_preserves_research_status_and_pagination(self):
+        from app import keyword_research as k
+        data=k.search()
+        self.assertEqual(data["total"],2099)
+        self.assertEqual(data["summary"]["direct_verified"],0)
+        self.assertEqual(data["summary"]["market_references"],3)
+        self.assertEqual(len(data["items"]),25)
+        self.assertTrue(data["read_only"])
+        second=k.search(offset=25)
+        self.assertFalse({(r["language"],r["keyword"]) for r in data["items"]}&{(r["language"],r["keyword"]) for r in second["items"]})
+        selected=k.search(language="en",level="stretch",limit=100)
+        self.assertEqual(selected["matched"],13)
+        self.assertTrue(all(r["language"]=="en" and r["level"]=="stretch" for r in selected["items"]))
+        self.assertEqual(k.search(evidence="reference")["matched"],3)
+        self.assertTrue(all(r["validation"]=="pending" for r in k.snapshot()))
+    def test_endpoint_authorization_and_private_response(self):
+        from app import cms_routes,keyword_research
+        from fastapi import FastAPI,HTTPException
+        from unittest.mock import patch
+        import json
+        app=FastAPI()
+        cms_routes.register_cms_routes(app)
+        endpoint=next(r.endpoint for r in app.routes if r.path=="/api/admin/seo/keywords")
+        with patch.object(cms_routes,"require_admin",side_effect=HTTPException(403,"Forbidden")),patch.object(keyword_research,"search") as search:
+            with self.assertRaises(HTTPException) as err:endpoint(object())
+            self.assertEqual(err.exception.status_code,403)
+            search.assert_not_called()
+        with patch.object(cms_routes,"require_admin",return_value={"user_id":"test"}):
+            response=endpoint(object(),language="zh",limit=5)
+            self.assertEqual(response.headers["cache-control"],"private, no-store")
+            self.assertEqual(response.headers["x-robots-tag"],"noindex")
+            self.assertEqual(len(json.loads(response.body)["items"]),5)
+            with self.assertRaises(HTTPException) as err:endpoint(object(),limit=101)
+            self.assertEqual(err.exception.status_code,422)
+
 if __name__=="__main__":
     unittest.main()
