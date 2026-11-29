@@ -24,7 +24,7 @@ STYLE="""<style id="atlas-directory-style">
 .atlas-directory a{color:#2155c8;text-decoration:none}
 .atlas-directory a:hover{text-decoration:underline}
 .atlas-directory-categories,.atlas-directory-entries{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.atlas-directory-categories li,.atlas-directory-entries li{min-width:0;padding:17px 19px;border:1px solid #e0e7f2;border-radius:12px;background:#fff}
+.atlas-directory-categories li,.atlas-directory-entries li{min-width:0;padding:17px 19px;border:1px solid #e0e7f2;border-radius:12px;background:var(--surface,#fff)}
 .atlas-directory-entries li a{font-weight:750}
 .atlas-directory-entries li p{margin:9px 0 0;font-size:13px;color:#69778b;overflow-wrap:anywhere}
 .atlas-directory-categories li a{display:block;font-weight:750}
@@ -34,7 +34,12 @@ STYLE="""<style id="atlas-directory-style">
 .atlas-directory-pagination a,.atlas-directory-pagination span{padding:9px 12px;border:1px solid #dce4f0;border-radius:8px}
 .atlas-directory-pagination [aria-current]{background:#2155c8;color:#fff;border-color:#2155c8}
 .atlas-directory-note{font-size:12px;margin-top:30px}
-.atlas-aggregate-cards img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#eef2f7;border-radius:8px;margin-bottom:10px}
+.atlas-directory:has(.atlas-aggregate-cards){max-width:1320px}
+.atlas-directory-entries.atlas-aggregate-cards{display:block;columns:3;column-gap:16px}
+.atlas-aggregate-cards li{break-inside:avoid;margin:0 0 16px;padding:10px}
+.atlas-aggregate-cards img{display:block;width:100%;height:auto;object-fit:contain;background:var(--surface-2,#eef2f7);border-radius:8px;margin-bottom:10px}
+@media(max-width:1000px){.atlas-directory-entries.atlas-aggregate-cards{columns:2}}
+@media(max-width:600px){.atlas-directory-entries.atlas-aggregate-cards{columns:1}}
 .atlas-aggregate-cards h3{font-size:17px;line-height:1.4;margin:0}
 .atlas-aggregate-answers{margin-top:32px}
 .atlas-aggregate-answers article{border-top:1px solid #e0e7f2;padding:18px 0}
@@ -66,6 +71,25 @@ AGGREGATES={
         "en":("B2B Hero Section Examples","Study real B2B website hero sections, including product-led imagery, capability statements and audience-specific entry points.","Compare the first-screen message, visual subject and next action. These are captured interface examples, not measured conversion experiments.","B2B hero section examples, website hero design, industrial homepage inspiration"),
         "zh":("B2B 网站首屏设计案例","研究真实 B2B 网站首屏，包括产品影像、业务能力表达与面向不同受众的入口。","比较首屏信息、视觉主体和下一步行动。截图是界面研究样本，并非转化率实验结果。","B2B首屏设计案例, 网站Hero设计, 工业首页设计灵感"),
         "related":("/insights/b2b-homepage-value-proposition","/patterns/object-first-hero")
+    }
+
+    ,("industry","additive-manufacturing"): {
+        "route":"websites","ids":("formlabs","carbon3d","caracol-am","materialise","weerg","stratasys","3dsystems"),
+        "en":("3D Printing Website Design Examples","Browse real additive manufacturing websites, including printer systems, materials, production services and applications.","Compare machine selection, process explanations and material navigation. Distinguish equipment vendors from production services and avoid inferring print performance from visual design.","3D printing website design examples, additive manufacturing website design, industrial 3D printing websites"),
+        "zh":("3D 打印网站设计案例","浏览真实增材制造网站，研究打印设备、材料、生产服务及应用场景的组织方式。","比较设备选型、工艺解释和材料导航，区分设备厂商与生产服务，不从视觉设计推断打印性能。","3D打印网站设计案例, 增材制造网站设计, 工业3D打印网站"),
+        "related":("/insights/technical-spec-content-architecture","/insights/industrial-photography-and-3d")
+    },
+    ("industry","logistics"): {
+        "route":"websites","ids":("flexport","project44","fourkites","freightos","shipbob","terminal-industries"),
+        "en":("Logistics Website Design Examples","Explore real logistics websites for freight, fulfillment, supply chain visibility and yard operations.","Compare service categories, workflow diagrams and platform explanations. A service marketplace and a visibility platform answer different buying questions; keep their entry paths distinct.","logistics website design examples, freight website design inspiration, supply chain website examples"),
+        "zh":("物流网站设计案例","浏览货运、履约、供应链可视化和场站运营的真实网站案例。","比较服务分类、流程图与平台能力解释。服务交易平台与供应链可视化平台面向不同采购问题，应提供不同入口。","物流网站设计案例, 货运网站设计灵感, 供应链网站案例"),
+        "related":("/patterns/service-capability-navigation","/patterns/real-interface-storytelling")
+    },
+    ("module","product-navigation"): {
+        "route":"sections","ids":("aixtron-detail","stratasys-detail","3dsystems-detail","sandvik-product-launch","igus-product-family","tekna-machines-detail","danfoss-detail","medtronic-detail","novanta-photonics-detail"),
+        "en":("B2B Product Navigation Examples","Study real product-family navigation and equipment discovery sections from B2B websites.","Compare category labels, equipment families and entry points into evaluation details. Navigation examples are distinct from a complete product detail page or a universal taxonomy.","B2B product navigation examples, product category navigation design, industrial product navigation"),
+        "zh":("B2B 产品导航设计案例","研究真实 B2B 网站的产品系列导航、设备分类与产品发现模块。","比较分类命名、设备系列与评估资料入口。这些导航样本不等于完整产品详情页或通用分类规范。","B2B产品导航设计案例, 产品分类导航设计, 工业产品导航"),
+        "related":("/insights/product-navigation-families","/patterns/equipment-family-system")
     }
 }
 MIN_AGGREGATE_SOURCES=4
@@ -165,6 +189,7 @@ def aggregate_link_map(collection):
         paths=set(info["related"])|{source for k,source,_,_ in AGGREGATE_ANSWERS if k==key}
         paths.update("/"+info["route"]+"/"+slug for slug,_,_ in rows)
         paths.add("/"+info["route"])
+        paths.add("/")
         for path in sorted(paths):result.setdefault(path,[]).append(link)
     return result
 
