@@ -22,7 +22,17 @@ if [[ "${2:-}" == "restore-to-disposable-db" ]]; then
   }
   # Reject production-like DB names BEFORE any restore writes.
   python3 "$(dirname "$0")/guard_restore.py"
-  # Only write after both explicit confirmation and target-name verification.
-  PGDATABASE="$ATLAS_RESTORE_DATABASE_URL" pg_restore --exit-on-error --single-transaction --no-owner --no-privileges "$tmp"
+  # Run from a trusted, isolated migration host; never enable shell xtrace.
+  command -v psql >/dev/null || { echo "Missing psql" >&2; exit 2; }
+  # Remove inherited connection overrides; inspect the actual target before writing.
+  (
+    unset PGHOSTADDR PGSERVICE PGSERVICEFILE PGOPTIONS
+    empty="$(psql -X -w --dbname="$ATLAS_RESTORE_DATABASE_URL" -Atq --set=ON_ERROR_STOP=1 -c "SELECT CASE WHEN current_database() ~ '^(atlas_restore|disposable_atlas)_[a-z0-9_]{1,45}
+fi
+ AND NOT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname NOT IN ('pg_catalog','information_schema') AND n.nspname NOT LIKE 'pg_toast%' AND n.nspname NOT LIKE 'pg_temp%' AND c.relkind IN ('r','p','v','m','S','f')) THEN 'empty' ELSE 'blocked' END")"
+    [[ "$empty" == "empty" ]] || { echo "Restore denied: target is not an empty disposable database" >&2; exit 2; }
+    # Explicit --dbname is required: otherwise pg_restore emits plaintext SQL.
+    pg_restore --dbname="$ATLAS_RESTORE_DATABASE_URL" --no-password --exit-on-error --single-transaction --no-owner --no-privileges "$tmp"
+  )
   echo "Disposable restore complete. Validate counts and app flows before production migration."
 fi
