@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f5f7fb">
 <title>内容管理 · B2B Atlas Control Room</title>
 <link rel="stylesheet" href="/assets/admin.css?v=5300">
-<link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2"></script>
+<link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k10">
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k10"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -153,6 +153,7 @@
 <dialog id="cms-settings-dialog" class="cms-dialog cms-v530-dialog" aria-label="系统设置">
  <div class="cms-dialog-head"><div><span class="section-eyebrow">WORKSPACE SETTINGS</span><h2>系统设置</h2><p>按账号权限显示可管理的项目。不常用的功能统一放在这里。</p></div><button type="button" data-v530-close="settings" aria-label="关闭系统设置">×</button></div>
  <div id="cms-tools-menu" class="cms-v530-settings-tools" hidden>
+  <button id="cms-keyword-open" type="button" class="cms-v530-tool" hidden><strong>关键词研究工作台</strong><span>查看核心词、关联词、长尾词、组合矩阵及数据验证状态</span></button>
   <button id="cms-page-seo-open" type="button" class="cms-v530-tool" hidden><strong>首页与栏目 SEO</strong><span>设置五个公共入口页面的标题、描述与分享图片</span></button>
   <button id="cms-categories-open" type="button" class="cms-v530-tool" hidden><strong>文章分类</strong><span>整理文章栏目与说明</span></button>
   <button id="cms-tags-open" type="button" class="cms-v530-tool" hidden><strong>标签管理</strong><span>维护编辑使用的标签</span></button>
@@ -161,6 +162,25 @@
  </div>
  <p class="cms-v530-settings-foot">所有设置仍由服务器验证角色权限；这里不会向未授权账号开放管理操作。</p>
  <div class="cms-dialog-actions"><button type="button" class="cms-btn-primary" data-v530-close="settings">完成</button></div>
+</dialog>
+<dialog id="cms-keyword-dialog" class="cms-dialog cms-v530-dialog cms-keyword-dialog" aria-label="关键词研究工作台">
+ <div class="cms-dialog-head"><div><span class="section-eyebrow">KEYWORD RESEARCH</span><h2>关键词研究工作台</h2><p>查看词根组合、目标页面和搜索数据依据；研究草案不会改变已发布 SEO。</p></div><button type="button" id="cms-keyword-close" aria-label="关闭关键词工作台">×</button></div>
+ <div class="cms-keyword-body">
+  <div id="cms-keyword-summary" class="cms-keyword-summary" role="status"></div>
+  <form id="cms-keyword-form" class="cms-keyword-filters">
+   <label>搜索关键词或目标路径<input id="cms-keyword-q" maxlength="180" placeholder="例如 B2B、RFQ、工业"></label>
+   <label>语言<select id="cms-keyword-language"><option value="all">全部</option><option value="en">英文</option><option value="zh">中文</option></select></label>
+   <label>词级<select id="cms-keyword-level"><option value="all">全部</option><option value="core">核心词</option><option value="secondary">关联词</option><option value="long_tail">长尾词</option><option value="stretch">长期竞争词</option></select></label>
+   <label>归属状态<select id="cms-keyword-state"><option value="all">全部</option><option value="mapped_draft">映射草案</option><option value="unmapped_research">待映射</option><option value="mixed_intent_review">混合意图</option><option value="previous_hint_review">原映射待复核</option><option value="long_term_research">长期研究</option></select></label>
+   <label>优先级<select id="cms-keyword-priority"><option value="all">全部</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option></select></label>
+   <label>组合方式<select id="cms-keyword-formula"><option value="all">全部</option></select></label>
+   <label>数据依据<select id="cms-keyword-evidence"><option value="all">全部</option><option value="reference">同市场公开参考</option><option value="pending">缺少同市场参考</option></select></label>
+   <button class="cms-btn-primary" type="submit">筛选</button>
+  </form>
+  <p id="cms-keyword-status" role="status" aria-live="polite"></p>
+  <div id="cms-keyword-rows" class="cms-keyword-rows"></div>
+ </div>
+ <div class="cms-dialog-actions"><button type="button" id="cms-keyword-prev" class="cms-btn-secondary" disabled>上一页</button><button type="button" id="cms-keyword-next" class="cms-btn-secondary" disabled>下一页</button><button type="button" id="cms-keyword-copy" class="cms-btn-secondary" disabled>复制本页关键词</button></div>
 </dialog>
 <dialog id="cms-page-seo-dialog" class="cms-dialog cms-v530-dialog cms-page-seo-dialog" aria-label="首页与栏目 SEO 设置">
  <div class="cms-dialog-head"><div><span class="section-eyebrow">PUBLIC PAGE / SEO</span><h2>首页与栏目 SEO</h2><p>默认自动生成；修改先保存草稿，经审核后才更新公开页面。</p></div><button type="button" id="cms-page-seo-close" aria-label="关闭 SEO 设置">×</button></div>
