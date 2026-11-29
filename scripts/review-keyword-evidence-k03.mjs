@@ -22,9 +22,10 @@ function analyze(rows,data){
  }
  const priorities={P0:0,P1:1,P2:2,P3:3};
  const matched=new Set(joined.filter(m=>m.market_match).map(m=>key(m.language,m.keyword)));
- const queue=rows.filter(x=>!matched.has(key(x.language,x.keyword))).sort((a,b)=>(priorities[a.priority]??9)-(priorities[b.priority]??9)||Number(b.role==="primary_proposed")-Number(a.role==="primary_proposed")||(a.language===b.language?0:a.language==="en"?-1:1)||a.keyword.localeCompare(b.keyword,"en"));
+ const queue=rows.slice().sort((a,b)=>(priorities[a.priority]??9)-(priorities[b.priority]??9)||Number(b.role==="primary_proposed")-Number(a.role==="primary_proposed")||(a.language===b.language?0:a.language==="en"?-1:1)||a.keyword.localeCompare(b.keyword,"en"));
+ const brief=({keyword,language,market,priority,level,target_url})=>({keyword,language,market,priority,level,target_url,public_reference:matched.has(key(language,keyword)),direct_verification:"pending"});
  const sampled=data.samples.map(s=>{if(!s.keyword||!Array.isArray(s.urls)||!s.urls.length||s.urls.some(u=>!/^https:\/\//.test(u))||s.sample_type!=="public_web_results_non_ranked")throw Error("invalid sample");return {...s,candidate_match:idx.has(key(s.language,s.keyword))};});
- return {candidates:rows.length,observations:joined.length,candidate_matches:joined.filter(m=>m.candidate_match).length,market_matches:joined.filter(m=>m.market_match).length,direct_provider_verified:0,sample_queries:sampled.length,first_batch:queue.slice(0,100).map(({keyword,language,market,priority,level,target_url})=>({keyword,language,market,priority,level,target_url})),remaining_without_matching_public_reference:queue.length,metrics:joined,samples:sampled};
+ return {candidates:rows.length,observations:joined.length,candidate_matches:joined.filter(m=>m.candidate_match).length,market_matches:joined.filter(m=>m.market_match).length,direct_provider_verified:0,sample_queries:sampled.length,first_batch:queue.slice(0,100).map(brief),stretch_batch:queue.filter(x=>x.level==="stretch").map(brief),remaining_without_matching_public_reference:rows.length-matched.size,metrics:joined,samples:sampled};
 }
 const rows=parseMatrix(readFileSync(new URL("../reports/keyword-candidates-k02.csv",import.meta.url),"utf8"));
 const data=JSON.parse(readFileSync(new URL("../reports/keyword-evidence-k03.json",import.meta.url),"utf8"));
