@@ -250,6 +250,16 @@ def localized_llms(collection,lang):
             title=label(row.get("title") or row.get("name"))
             if not title:continue
             lines.append("- ["+title+"]("+origin+prefix+"/"+route+"/"+slug+")")
+    from app import seo_directory,seo_topics,seo_standalone_locale
+    aggregates=seo_directory.aggregate_llms(collection,lang,origin)
+    if aggregates:lines.extend(["","## "+("Design inspiration collections" if english else "设计灵感专题集合"),*aggregates])
+    topics=[]
+    for slug,info in seo_topics.live_topics(collection):
+        path="/topics/"+slug
+        if not standalone_pair(path,collection):continue
+        title=seo_standalone_locale.TOPIC_EN[slug]["title"] if english else info["title"]
+        topics.append("- ["+label(title)+"]("+origin+prefix+path+")")
+    if topics:lines.extend(["","## "+("Industry research topics" if english else "行业研究专题"),*topics])
     lines.extend(["","## "+("Navigation and feeds" if english else "导航与订阅"),
       "- [English RSS]("+origin+"/feed-en.xml)",
       "- [中文 RSS]("+origin+"/feed-zh.xml)",
