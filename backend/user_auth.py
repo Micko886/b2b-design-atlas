@@ -472,8 +472,10 @@ def register_auth_routes(app:FastAPI):
         kind,slug=KEY.fullmatch(data.key).groups()
         table="atlas_user_items" if kind in ("site","module") else "atlas_user_entities"
         with db() as conn:
-            conn.execute("UPDATE "+table+" SET note=? WHERE user_id=? AND collection='board' AND kind=? AND slug=?",
+            updated=conn.execute("UPDATE "+table+" SET note=? WHERE user_id=? AND collection='board' AND kind=? AND slug=?",
                          (data.note,s["user_id"],kind,slug))
+            if updated.rowcount==0:
+                error(404,"研究板中不存在该资源。")
         return {"ok":True}
 
     @router.post("/me/folders",status_code=201)
