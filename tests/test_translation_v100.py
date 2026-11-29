@@ -149,4 +149,32 @@ class TranslationTests(unittest.TestCase):
             self.assertEqual(response.headers["x-robots-tag"],"index, follow")
             self.assertIn('hreflang="zh-CN"',response.body.decode())
             self.assertIn('rel="canonical" href="'+seo_routes.ORIGIN+path+'"',response.body.decode())
+    def test_all_179_modules_have_complete_language_pairs(self):
+        from curate_editorial_v76 import BASE,MODULES_EDIT
+        base=seo_routes.base_catalog()
+        report=json.loads((BASE/"reports"/"module-translations-v111.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(report["records"]),157)
+        self.assertEqual(set(report["curated_title_zh"]),set(MODULES_EDIT))
+        self.assertGreaterEqual(len(base["modules"]),179)
+        for slug,row in base["modules"].items():
+            with self.subTest(slug=slug):
+                en=locale_content.project("module",row,"en")
+                zh=locale_content.project("module",row,"zh")
+                self.assertTrue(en["_paired"])
+                self.assertEqual(en["_content_locale"],"en")
+                self.assertEqual(zh["_content_locale"],"zh")
+                self.assertNotEqual(en["title"],zh["title"])
+                for field in ("id","url","site_id","screenshot_url","source_capture","crop_px"):
+                    self.assertEqual(en.get(field),row.get(field))
+                    self.assertEqual(zh.get(field),row.get(field))
+                if slug in MODULES_EDIT:
+                    self.assertEqual(en["title"],MODULES_EDIT[slug][1])
+                    self.assertEqual(zh["summary"],MODULES_EDIT[slug][2])
+                    self.assertEqual(zh["lesson"],MODULES_EDIT[slug][3])
+        import xml.etree.ElementTree as ET
+        root=ET.fromstring(locale_routes.translated_sitemap(base))
+        urls={n.text for n in root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        for group,route in (("sites","websites"),("modules","sections"),("patterns","patterns"),("articles","insights")):
+            for slug in base[group]:
+                self.assertIn(seo_routes.ORIGIN+"/zh/"+route+"/"+slug,urls)
 if __name__=="__main__":unittest.main()

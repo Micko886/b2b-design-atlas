@@ -43,7 +43,8 @@ class EditorialSourcesV76(unittest.TestCase):
             with self.subTest(module=mid):
                 row=self.by_id[mid]
                 self.assertEqual(row["site_id"],site)
-                self.assertEqual(row["title"],title)
+                from app import locale_content
+                self.assertEqual(locale_content.project("module",row,"en")["title"],title)
                 self.assertEqual(row["summary"],summary)
                 self.assertEqual(row["lesson"],lesson)
                 self.assertNotEqual(summary.strip(),title.strip())

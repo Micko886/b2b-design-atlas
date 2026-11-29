@@ -50,13 +50,15 @@ COPY frontend/articles.json /srv/atlas/static/assets/articles.json
 COPY enhancements/build_palettes.py /srv/atlas/build_palettes.py
 COPY scripts/curate_editorial_v76.py /srv/atlas/curate_editorial_v76.py
 COPY scripts/install_site_translations_v110.py /srv/atlas/install_site_translations_v110.py
+COPY scripts/install_module_translations_v111.py /srv/atlas/install_module_translations_v111.py
+COPY reports/module-translations-v111.json /srv/atlas/reports/module-translations-v111.json
 COPY reports/site-translations-v110.json /srv/atlas/reports/site-translations-v110.json
 COPY scripts/install_reviewed_v95.py /srv/atlas/install_reviewed_v95.py
 COPY scripts/install_reviewed_v96.py /srv/atlas/install_reviewed_v96.py
 COPY reports/reviewed-captures-v96.json /srv/atlas/reports/reviewed-captures-v96.json
 COPY scripts/audit_media_v79.py /srv/atlas/audit_media_v79.py
 RUN pip install --no-cache-dir -r requirements.txt 'psycopg[binary]>=3.2,<4' && mkdir -p /srv/atlas/data
-RUN python -m py_compile /srv/atlas/app/seo_topics.py /srv/atlas/curate_editorial_v76.py && python create_module_catalog.py && python install_reviewed_v95.py && python install_reviewed_v96.py && python build_palettes.py && python curate_editorial_v76.py && python install_site_translations_v110.py && python audit_media_v79.py
+RUN python -m py_compile /srv/atlas/app/seo_topics.py /srv/atlas/curate_editorial_v76.py && python create_module_catalog.py && python install_reviewed_v95.py && python install_reviewed_v96.py && python build_palettes.py && python curate_editorial_v76.py && python install_site_translations_v110.py && python install_module_translations_v111.py && python audit_media_v79.py
 # Regression gate: prevent archived public resources from resurfacing in drafts.
 COPY scripts/guard_restore.py /srv/atlas/scripts/guard_restore.py
 COPY scripts/verify-preview-smoke.py /srv/atlas/scripts/verify-preview-smoke.py

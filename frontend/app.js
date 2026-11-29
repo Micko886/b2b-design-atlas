@@ -483,7 +483,7 @@ function screenshots(s,mod,p){
     .map(x=>({label:x.label||'页面截图',url:x.url,source:s.url}));
  const legacy=(p&&p.captures&&p.captures.length)
    ?p.captures.map(([slug,label,url])=>({label,url:'/screenshots/research/'+s.id+'-'+slug+'.jpg',source:s.id==='vast'?'https://www.vastspace.com'+url:new URL(url,s.url).href,mobile:slug==='mobile'}))
-   :state.notes.filter(x=>x.site_id===s.id).slice(0,8).map(x=>({label:x.title,url:x.screenshot_url,source:x.url}));
+   :state.notes.filter(x=>x.site_id===s.id).slice(0,8).map(x=>({label:moduleBy(x.id)?.title||x.title,url:x.screenshot_url,source:x.url}));
  if(added.length){
    const cover=safe(s.screenshot_url)?[{label:'案例封面',url:s.screenshot_url,source:s.url}]:[];
    const ordered=[...cover,...added];
