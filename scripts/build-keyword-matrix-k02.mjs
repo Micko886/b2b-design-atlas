@@ -417,13 +417,13 @@ function generate(d){
   add(`${g} ${a} website design ${c}`,`${gz}${z}网站设计${cz}`,"G+A+B+C","style:"+g,intent,"long_tail","P2");
  }
  for(const [a,z] of d.industries.filter(x=>["B2B","Industrial","Manufacturing","Robotics","Industrial Automation","Technology","SaaS"].includes(x[0]))){
-  add(`how to design a ${a} website`,`${z}网站如何设计`,"H+A+B","question","learn","long_tail","P2");
+  add(`how to design ${/^[aeiou]/i.test(a)?"an":"a"} ${a} website`,`${z}网站如何设计`,"H+A+B","question","learn","long_tail","P2");
   add(`what makes a good ${a} website`,`${z}优秀网站有哪些设计特点`,"H+A+B","question","learn","long_tail","P2");
   add(`where to find ${a} website design inspiration`,`${z}网站设计灵感哪里找`,"H+A+B+C","question","inspiration","long_tail","P2");
   add(`${a} website design checklist`,`${z}网站设计检查清单`,"A+B+H","question","learn","long_tail","P2");
  }
  for(const [m,mz,p] of d.modules){
-  add(`how to design a B2B ${m}`,`如何设计B2B${mz}`,"H+A+F","question:"+m,"learn","long_tail",p?"P1":"P2",p,p?"secondary_proposed":"candidate");
+  add(`B2B ${m} design guide`,`如何设计B2B${mz}`,"H+A+F","question:"+m,"learn","long_tail",p?"P1":"P2",p,p?"secondary_proposed":"candidate");
  }
  // Chinese-only search language, independently curated; never assume translation = demand.
  for(const [keyword,intent,cluster] of [["外贸网站设计案例","examples","foreign-trade"],["外贸独立站设计灵感","inspiration","foreign-trade"],["工业品外贸网站案例","examples","foreign-trade"],["国外优秀制造业网站","examples","manufacturing"],["工业企业官网设计案例","examples","industrial"],["企业官网设计灵感","inspiration","enterprise"],["优秀国外网站设计案例","examples","broad"],["机械设备官网设计案例","examples","machinery"],["高端科技感网站设计案例","examples","technology"],["工业网站询盘页面设计","learn","rfq"]]){
