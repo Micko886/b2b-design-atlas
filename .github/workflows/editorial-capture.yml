@@ -19,12 +19,13 @@ jobs:
         run: |
           python -m pip install 'Pillow>=11,<13'
           python - <<'PY'
-          import tarfile,tempfile,os,subprocess,json
+          import tarfile,tempfile,os,subprocess,json,shutil
           from pathlib import Path
           with tempfile.TemporaryDirectory() as directory:
               with tarfile.open("atlas-source-v23.tar.gz") as tar:
                   tar.extractall(directory,filter="data")
               root=Path(directory)
+              shutil.copytree(Path('screenshots'),root/'screenshots',dirs_exist_ok=True)
               # The archived catalog is built exactly as in the production Dockerfile.
               subprocess.run(["python",str(root/"create_module_catalog.py")],cwd=root,check=True)
               rows=json.loads((root/"app/module_catalog.json").read_text())
