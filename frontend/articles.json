@@ -744,7 +744,69 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Why interface sections are better units for learning design than whole-site screenshots",
+          "subtitle": "Discover inspiration at site level, then compare heroes, product presentations, cases and trust sections as individual units.",
+          "seo_description": "Compare whole-site research and section-level analysis, organizing B2B heroes, products, cases and trust modules into comparable references and reusable principles.",
+          "tags": [
+            "Sections",
+            "Design analysis",
+            "Research methods"
+          ],
+          "takeaways": [
+            "Study whole websites for brand logic and sections for specific design tasks",
+            "Compare similar sections under comparable information conditions",
+            "Reuse reasoning and structure, not surface appearance"
+          ],
+          "sections": [
+            {
+              "title": "1. Whole-site screenshots support discovery, not direct reuse",
+              "paragraphs": [
+                "A strong website combines photography, typography, content rhythm and interaction into a cohesive experience, making it easy to be attracted to its overall mood. Yet project teams usually face more specific tasks, such as presenting a technical platform or explaining a service process.",
+                "Breaking a site into individual sections turns abstract preferences into researchable design choices."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "2. Compare examples that address the same problem",
+              "paragraphs": [
+                "When studying product heroes, do not simply select the three most elaborate screenshots. Compare how they handle headlines, product imagery, propositions, specifications and next actions.",
+                "For trust sections, examine how customer cases, documented projects, certifications, teams and process imagery address credibility. The result is not merely attractive pictures but transferable content decisions.",
+                "Compare Retool's software-interface hero with Lumafield's technical-product hero in the same research worksheet. First identify their shared user task, then compare headlines, key visuals, evidence density and next steps. Similar colors alone do not make different products examples of the same reusable method."
+              ],
+              "bullets": [
+                "Define a common task, such as explaining a complex product capability",
+                "Collect sections from different industries that solve the same task",
+                "Record similarities, differences and applicability"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "3. Turn observations into design patterns",
+              "paragraphs": [
+                "A pattern is not a brand's visual template. It is a reusable problem and response. For example, placing the real product at the visual center of a hero works when the product's form can communicate its value.",
+                "Documenting applicability prevents mechanical copying. For businesses centered on services, workflows or software capabilities, physical product imagery may not be the best starting point."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "4. Build a complete research journey",
+              "paragraphs": [
+                "Connect B2B Atlas's three resource layers around one case: use Websites to understand positioning, Sections to examine individual pages, and Patterns to extract methods for your own project.",
+                "Study one task at a time, record two or three explainable observations, and document why you adopt them in your own design instead of assembling every appealing element into one page."
+              ],
+              "bullets": [],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "technical-spec-content-architecture",
@@ -840,7 +902,69 @@
         ]
       ],
       "reading_minutes": 3,
-      "updated_at": "2026-11-29"
+      "updated_at": "2026-11-29",
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "How should product pages organize extensive technical specifications?",
+          "subtitle": "Help professional visitors scan specifications, applications, constraints and related documents.",
+          "seo_description": "A content architecture for specification-rich B2B product pages, covering application context, constraints, documents, navigation, scanning and model comparisons.",
+          "tags": [
+            "Content architecture",
+            "Technical specifications",
+            "Navigation"
+          ],
+          "takeaways": [
+            "Make professional content findable before making it detailed",
+            "Separate specifications, applicability and actual applications",
+            "Use navigation to take visitors directly to evaluation information"
+          ],
+          "sections": [
+            {
+              "title": "1. More technical information is not necessarily better",
+              "paragraphs": [
+                "Advanced equipment, industrial software and manufacturing services often have extensive technical information. Hiding everything inside a PDF forces a download before relevance can be assessed; placing everything in a long web page can make crucial data difficult to locate.",
+                "Organize the product page into decision-friendly layers: core purpose, key capabilities, applications, specifications, supporting resources and contact entry."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "2. Support two reading modes",
+              "paragraphs": [
+                "New visitors read the overview sequentially, while engineers with specific requirements may jump straight to interfaces, materials, dimensions or compatibility. Support clear narrative flow and efficient navigation.",
+                "Section anchors, table headings, grouping and persistent product navigation make precise information accessible. Do not rely solely on chart colors to communicate important differences; include text and units."
+              ],
+              "bullets": [
+                "Overview: describe the main purpose in one sentence",
+                "Details: parameters, constraints, configurations and compatibility",
+                "Verification: actual applications, downloads and support channels"
+              ],
+              "callout": ""
+            },
+            {
+              "title": "3. Do not combine applications and specifications indiscriminately",
+              "paragraphs": [
+                "Applications explain why visitors need a product; specifications help determine whether it meets their conditions. These distinct roles need clear visual separation.",
+                "Organize section entry around specific tasks, show key capabilities within each section and link to the full specification table. For extensive model ranges, comparison tables can reduce page switching.",
+                "Compare the collected ARBURG product-family and Tekna CNC equipment-range modules as two catalogue structures. Examine family names, specification entry points, applications and model comparisons. Record only publicly available parameters and categories; do not infer missing dimensions, precision or compatibility."
+              ],
+              "bullets": [],
+              "callout": ""
+            },
+            {
+              "title": "4. Make the page useful for team collaboration",
+              "paragraphs": [
+                "B2B decisions often involve multiple professional roles. Procurement staff, engineers and managers may share the same page with different colleagues.",
+                "Stable section links, clear version information, downloadable technical documents and contact details support cross-team communication. Do not store essential facts solely in hard-to-copy images."
+              ],
+              "bullets": [],
+              "callout": ""
+            }
+          ],
+          "author": "B2B Atlas Editorial"
+        }
+      }
     },
     {
       "id": "industrial-photography-and-3d",
