@@ -85,7 +85,9 @@ def aggregate_rows(parts,collection):
         source=slug if route=="websites" else item.get("site_id")
         if not isinstance(source,str) or source not in sites:continue
         image=seo.content_image(route,item,collection)
-        if not image:continue
+        # Only packaged, decodable screenshots count toward this gallery gate.
+        # CMS uploads are not assumed to be locally verified captures.
+        if not image or not seo.image_dimensions(image):continue
         result.append((slug,item,image))
         sources.add(source)
     return result if len(sources)>=MIN_AGGREGATE_SOURCES else []
