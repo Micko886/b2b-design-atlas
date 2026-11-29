@@ -1350,3 +1350,21 @@ body{color:var(--ink);background:#fff;font-family:Inter,"Noto Sans CJK SC",ui-sa
  .detail-utilities button,.detail-utilities a{min-height:40px;min-width:40px}
 }
 @media(prefers-reduced-motion:reduce){.capture-thumbs button{transition:none}}
+
+
+/* V126: long account names and comparison controls must fit narrow screens. */
+.board-heading{gap:8px;min-width:0}
+.board-heading>a{min-width:0;overflow-wrap:anywhere}
+.board-heading>button{flex:none}
+.board-item,.board-item label,.board-item textarea{min-width:0}
+.board-item textarea{width:100%}
+.image-modal>div>*{min-width:0;overflow-wrap:anywhere}
+.reference-media .capture-missing-label{position:absolute;inset:auto 8px 8px 8px;pointer-events:none;background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:11px;text-align:center;line-height:1.4}
+@media(max-width:680px){
+ .board-tools,.compare-page-head{flex-wrap:wrap;gap:10px}
+ .board-tools>.primary-button{white-space:normal;min-height:44px}
+ .board-heading>button{min-width:44px;min-height:44px}
+ .compare-page-head>div:first-child{min-width:0;overflow-wrap:anywhere}
+ .image-modal>div{padding:12px;gap:8px}
+ .image-modal>div>a{min-height:44px;display:inline-flex;align-items:center}
+}
