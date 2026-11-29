@@ -687,6 +687,10 @@ def seo_document(full_path,collection_override=None,language=None):
     # Hydration must keep title/description/image identical to server response.
     settings_json=json.dumps(page_overrides,ensure_ascii=False).replace("<","\\u003c").replace("&","\\u0026")
     extras+='<script id="atlas-page-seo-data" type="application/json">'+settings_json+'</script>'
+    if record["indexed"] and collection is not None and not record.get("kind") in ("directory","methodology","topic"):
+        from app import seo_directory
+        link_data=json.dumps(seo_directory.aggregate_link_map(collection),ensure_ascii=False).replace("<","\\u003c").replace("&","\\u0026")
+        extras+='<script id="atlas-collection-links" type="application/json">'+link_data+'</script>'
     template=template.replace("</head>",extras+"</head>",1)
     prerender=public_prerender(clean,record,collection)
     if prerender:
