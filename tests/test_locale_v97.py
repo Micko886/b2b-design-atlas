@@ -15,7 +15,7 @@ class LocaleTests(unittest.TestCase):
         self.assertIn('<html lang="zh-CN">',zh.body.decode())
         self.assertEqual(en.headers["content-language"],"en")
         self.assertEqual(zh.headers["content-language"],"zh-CN")
-        self.assertIn("B2B Design Research Library",en.body.decode())
+        self.assertIn("B2B Website Design Inspiration",en.body.decode())
         self.assertEqual(zh.headers["x-robots-tag"],"index, follow")
         self.assertIn('href="/zh/websites"',zh.body.decode())
         self.assertIn('hreflang="zh-CN"',zh.body.decode())
@@ -46,6 +46,7 @@ class LocaleTests(unittest.TestCase):
     def test_k06_collection_metadata_and_approved_overrides(self):
         import json,re
         expected={
+            "websites":("B2B Website Design Examples","B2B 网站设计案例"),
             "sections":("Website Section Design Inspiration","网页模块设计灵感"),
             "patterns":("B2B UX Design Patterns","B2B UX 设计模式"),
             "insights":("B2B Website Design Research","B2B 网站设计研究"),
@@ -67,6 +68,31 @@ class LocaleTests(unittest.TestCase):
             self.assertIn("<title>Approved section headline",page)
             self.assertIn("Approved section description",page)
             self.assertIn('"keywords": "approved keyword"',page)
+    def test_home_keyword_owner_and_all_published_detail_metadata(self):
+        import json,re
+        from app import locale_content
+        base=seo_routes.base_catalog()
+        with patch.object(seo_routes,"read_page_seo",return_value={}),patch.object(seo_routes,"catalog",return_value=base):
+            for path,primary in (("", "B2B website design inspiration"),("zh/","B2B网站设计灵感")):
+                response=locale_routes.localized_document(path)
+                body=response.body.decode()
+                match=re.search(r'<script id="atlas-seo-schema" type="application/ld\\+json">(.*?)</script>',body,re.S)
+                self.assertIsNotNone(match)
+                self.assertEqual(json.loads(match[1])["keywords"].split(",")[0],primary)
+            for lang in ("en","zh"):
+                catalog=locale_content.project_catalog(base,lang)
+                titles=set()
+                for route,group in locale_routes.CORE_COLLECTIONS.items():
+                    for slug,item in catalog[group].items():
+                        with self.subTest(lang=lang,route=route,slug=slug):
+                            record=seo_routes.seo_record("/"+route+"/"+slug,catalog,{})
+                            self.assertTrue(record["indexed"])
+                            self.assertTrue(record["title"].strip())
+                            self.assertTrue(record["description"].strip())
+                            self.assertTrue(record["keywords"].strip())
+                            normalized=" ".join(record["title"].casefold().split())
+                            self.assertNotIn(normalized,titles)
+                            titles.add(normalized)
     def test_k06_industry_topic_translation_matches_record(self):
         from app import seo_topics,seo_standalone_locale
         for slug,info in seo_topics.TOPICS.items():
