@@ -266,6 +266,11 @@ class TranslationTests(unittest.TestCase):
             self.assertIn(seo_routes.ORIGIN+path,urls["en"])
             self.assertIn(seo_routes.ORIGIN+"/zh"+path,urls["zh"])
             self.assertIn(path,[r["path"] for r in links["/"]])
+            card=next(r for r in links["/"] if r["path"]==path)
+            self.assertEqual(card["count"],len(rows))
+            self.assertEqual(card["image"],rows[0][2])
+            self.assertTrue(seo_routes.image_dimensions(card["image"]))
+
             groups[path]=len(rows)
         print("FRONTEND_SEO_INVENTORY "+json.dumps({"english":len(urls["en"]),"chinese":len(urls["zh"]),"total":sum(len(v) for v in urls.values()),"detail":{k:len(base[k]) for k in ("sites","modules","patterns","articles")},"collections":groups},sort_keys=True),flush=True)
 if __name__=="__main__":unittest.main()
