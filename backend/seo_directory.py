@@ -91,6 +91,19 @@ AGGREGATES={
         "zh":("B2B 产品导航设计案例","研究真实 B2B 网站的产品系列导航、设备分类与产品发现模块。","比较分类命名、设备系列与评估资料入口。这些导航样本不等于完整产品详情页或通用分类规范。","B2B产品导航设计案例, 产品分类导航设计, 工业产品导航"),
         "related":("/insights/product-navigation-families","/patterns/equipment-family-system")
     }
+
+    ,("module","product-presentation"): {
+        "route":"sections","ids":("figure-robotics-detail","saronic-detail","helion-detail","vention-detail","carbon3d-detail","fluence-energy-detail","skydio-detail"),
+        "en":("B2B Product Presentation Design Examples","Study how real B2B websites introduce physical products, connected systems and technical capabilities using imagery and explanatory content.","Compare the visual subject, capability explanation and relationship between hardware and software. Unlike product navigation, this collection focuses on communicating what a product is and how it works.","B2B product presentation design examples, industrial product showcase design, technical product visualization"),
+        "zh":("B2B 产品展示设计案例","研究真实 B2B 网站如何通过影像与解释内容介绍实体产品、系统及技术能力。","比较视觉主体、能力解释以及软硬件关系。不同于产品导航，本专题重点研究如何说明产品是什么及其工作方式。","B2B产品展示设计案例, 工业产品展示设计, 技术产品可视化"),
+        "related":("/insights/industrial-photography-and-3d","/patterns/technical-evidence-boundaries")
+    },
+    ("module","project-proof"): {
+        "route":"sections","ids":("gensler-project-gallery","studiored-detail","ideo-detail","hatch-detail","shipbob-detail","fourkites-detail","cly-del-detail"),
+        "en":("B2B Case Study and Project Proof Examples","Browse real project portfolios, client-work narratives and technical proof sections from design, engineering and business service websites.","Compare how project context, delivered work and evidence are organized. These screenshots illustrate presentation choices, not independently verified client outcomes or conversion rates.","B2B case study design examples, project portfolio website design, B2B project proof sections"),
+        "zh":("B2B 案例展示与项目证据设计","浏览设计、工程和企业服务网站中的真实作品集、客户项目叙事及技术证据模块。","比较项目背景、交付工作及证据的组织方式。截图用于研究信息呈现，并不代表独立核实过的客户成果或转化率。","B2B案例展示设计, 项目作品集网页设计, B2B项目证据模块"),
+        "related":("/patterns/project-proof","/patterns/case-study-structure","/insights/b2b-trust-signals")
+    }
 }
 MIN_AGGREGATE_SOURCES=4
 
@@ -153,6 +166,10 @@ AGGREGATE_ANSWERS=(
     (("industry","logistics"),"/patterns/real-interface-storytelling",("When are software interface previews helpful on logistics websites?","When an interface explains how an operational task is performed, show it in context. Label illustrative screens and do not infer service performance from a product preview."),("物流网站什么时候适合展示软件界面？","当界面能解释运营任务如何完成时，将其放在实际使用情境中展示。标注示意界面，不从产品预览推断服务绩效。")),
     (("module","product-navigation"),"/insights/product-navigation-families",("What makes a B2B product navigation example useful?","A useful example shows how visitors find a product family and move toward evaluation details. Compare category names, the available entry points and whether the next step is clear."),("什么样的 B2B 产品导航案例值得参考？","观察用户如何找到产品系列并继续进入评估资料，比较分类命名、可用入口及下一步是否清晰。")),
     (("module","product-navigation"),"/patterns/equipment-family-system",("How can equipment families be presented in navigation?","Organize the range around understandable product families and their relationships. Use consistent labels and links that lead to more specific information rather than relying on imagery alone."),("设备系列如何在导航中展示？","按可理解的产品系列及其关系组织设备范围，保持命名和跳转逻辑一致，不仅依靠图片传递分类信息。")),
+    (("module","product-presentation"),"/insights/industrial-photography-and-3d",("How should a B2B website introduce a complex product visually?","Use product photography to show real hardware and labeled illustrations to explain internal structures. Keep the purpose and operating context clear before adding visual detail."),("B2B 网站如何用视觉介绍复杂产品？","用实拍展示真实设备，用明确标注的示意图解释内部结构。先讲清产品用途与使用情境，再增加视觉细节。")),
+    (("module","product-presentation"),"/patterns/technical-evidence-boundaries",("How can product visuals support technical claims?","Separate illustrative renders, demonstrations and verifiable technical evidence. Link claims to original documentation and explain what each visual does and does not establish."),("产品影像如何支持技术陈述？","区分示意渲染、实际演示与可核实的技术证据，将关键陈述链接至原始资料，并说明影像能够证明和不能证明的内容。")),
+    (("module","project-proof"),"/patterns/case-study-structure",("What information should a B2B case study section include?","Explain the client context, the work performed and the supporting evidence. Distinguish reported outcomes from visual examples, and give visitors a route to the full project study."),("B2B 案例展示模块应该包含哪些信息？","说明客户背景、实际工作和支持证据。区分报告成果与视觉示例，并为访客提供完整项目研究入口。")),
+    (("module","project-proof"),"/patterns/project-proof",("How should a website present project proof?","Select relevant work and describe the specific capability each example demonstrates. Use photographs and concise labels to make the evidence easier to understand without inventing outcomes."),("网站如何呈现项目证据？","选择相关作品，说明每个项目体现的具体能力。用照片与精简说明帮助理解证据，不虚构项目成果。")),
 )
 
 def paired_research(path,collection,lang):
