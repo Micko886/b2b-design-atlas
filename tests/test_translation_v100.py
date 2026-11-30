@@ -246,4 +246,26 @@ class TranslationTests(unittest.TestCase):
         projected=locale_content.project("site",original,"en")
         self.assertIn("Example website design",projected["seo_keywords"])
         self.assertNotIn("seo_keywords",original)
+    def test_frontend_sitemap_inventory_and_collection_discovery(self):
+        import xml.etree.ElementTree as ET
+        from app import seo_directory
+        base=seo_routes.base_catalog()
+        ns="{http://www.sitemaps.org/schemas/sitemap/0.9}loc"
+        urls={}
+        for lang,xml in (("en",seo_routes.sitemap_xml(base)),("zh",locale_routes.translated_sitemap(base))):
+            items=[node.text for node in ET.fromstring(xml).iter(ns)]
+            self.assertEqual(len(items),len(set(items)))
+            urls[lang]=set(items)
+        self.assertEqual(urls["en"],{seo_routes.ORIGIN+url[len(seo_routes.ORIGIN)+3:] for url in urls["zh"]})
+        groups={}
+        links=seo_directory.aggregate_link_map(base)
+        for key in seo_directory.AGGREGATES:
+            path="/directory/"+"/".join(key)
+            rows=seo_directory.aggregate_rows(["directory",*key],base)
+            self.assertGreaterEqual(len(rows),4)
+            self.assertIn(seo_routes.ORIGIN+path,urls["en"])
+            self.assertIn(seo_routes.ORIGIN+"/zh"+path,urls["zh"])
+            self.assertIn(path,[r["path"] for r in links["/"]])
+            groups[path]=len(rows)
+        print("FRONTEND_SEO_INVENTORY "+json.dumps({"english":len(urls["en"]),"chinese":len(urls["zh"]),"total":sum(len(v) for v in urls.values()),"detail":{k:len(base[k]) for k in ("sites","modules","patterns","articles")},"collections":groups},sort_keys=True),flush=True)
 if __name__=="__main__":unittest.main()
