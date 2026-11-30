@@ -1368,3 +1368,31 @@ body{color:var(--ink);background:#fff;font-family:Inter,"Noto Sans CJK SC",ui-sa
  .image-modal>div{padding:12px;gap:8px}
  .image-modal>div>a{min-height:44px;display:inline-flex;align-items:center}
 }
+
+
+/* Home collection navigation: compact visual cards, two clear editorial groups. */
+.home-collections{padding-block:48px 56px}
+.home-collections>.section-heading{margin-top:0;margin-bottom:26px}
+.home-collection-group+.home-collection-group{margin-top:28px}
+.home-collection-group h3{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:14px;font-weight:740;color:var(--ink)}
+.home-collection-group h3 span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding-inline:5px;border-radius:6px;background:var(--soft);color:var(--muted);font-size:11px;font-weight:650}
+.home-collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-collection-card{display:grid;grid-template-columns:minmax(0,1fr) 20px;grid-template-rows:auto 1fr;align-items:start;gap:10px 8px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:13px;background:var(--paper);transition:border-color .18s,box-shadow .18s,transform .18s}
+.home-collection-card:hover,.home-collection-card:focus-visible{border-color:#a7b9f6;box-shadow:var(--shadow);transform:translateY(-2px)}
+.home-collection-cover{display:block;grid-column:1/-1;aspect-ratio:2.1;overflow:hidden;border-radius:7px;background:var(--soft)}
+.home-collection-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .22s}
+.home-collection-card:hover img{transform:scale(1.025)}
+.home-collection-fallback{display:grid;place-items:center;color:var(--muted);font-size:26px}
+.home-collection-copy{display:grid;gap:5px;padding:2px 4px 5px;min-width:0}
+.home-collection-copy strong{font-size:13px;line-height:1.4;letter-spacing:-.015em;color:var(--ink);font-weight:730;overflow-wrap:anywhere}
+.home-collection-copy small{color:var(--muted);font-size:11px}
+.home-collection-arrow{display:grid;place-items:center;height:23px;width:23px;border-radius:6px;color:var(--muted);font-size:16px;margin:1px 0 0 -4px}
+.home-collection-card:hover .home-collection-arrow{color:var(--blue);background:var(--blue-soft)}
+.related-collections-compact{padding-block:22px 30px}
+.related-collections-compact h2{font-size:19px;margin:0 0 12px}
+.related-collections-compact ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.related-collections-compact a{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:650}
+.related-collections-compact a:hover{color:var(--blue);border-color:var(--blue)}
+@media(max-width:1020px){.home-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.home-collections{padding-block:30px 36px}.home-collections>.section-heading{align-items:flex-start;flex-wrap:wrap;gap:9px;margin-bottom:20px}.home-collection-grid{gap:8px}.home-collection-card{padding:7px;gap:7px 4px;grid-template-columns:minmax(0,1fr) 16px}.home-collection-copy{padding:1px 2px 4px}.home-collection-copy strong{font-size:12px}.home-collection-arrow{width:19px;font-size:13px}.home-collection-group+.home-collection-group{margin-top:22px}}
+@media(max-width:350px){.home-collection-grid{grid-template-columns:1fr}}
