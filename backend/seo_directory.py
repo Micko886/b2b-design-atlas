@@ -208,7 +208,7 @@ def aggregate_link_map(collection):
         rows=aggregate_rows(["directory",*key],collection)
         if not rows:continue
         target="/directory/"+"/".join(key)
-        link={"path":target,"en":info["en"][0],"zh":info["zh"][0]}
+        link={"path":target,"en":info["en"][0],"zh":info["zh"][0],"count":len(rows),"image":rows[0][2]}
         paths=set(info["related"])|{source for k,source,_,_ in AGGREGATE_ANSWERS if k==key}
         paths.update("/"+info["route"]+"/"+slug for slug,_,_ in rows)
         paths.add("/"+info["route"])
