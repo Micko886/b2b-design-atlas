@@ -22,8 +22,8 @@ function relatedCollectionLinks(path){
   const items=valid.filter(x=>x.path.startsWith('/directory/'+kind+'/'));if(!items.length)return '';
   return '<div class="home-collection-group"><h3>'+h(label)+' <span>'+items.length+'</span></h3><div class="home-collection-grid">'+items.map(x=>{
    const title=en()?x.en:x.zh;
-   const image=typeof x.image==='string'&&/^\\/screenshots\\/(sites|modules)\\/[a-z0-9][a-z0-9/_-]*\\.(webp|png|jpe?g)$/i.test(x.image)?x.image:'';
-   const cover=image?'<span class="home-collection-cover"><img src="'+h(img(image))+'"'+responsiveAttrs(image,'(max-width: 600px) 120px, 180px')+' loading="lazy" decoding="async" alt=""></span>':'<span class="home-collection-cover home-collection-fallback" aria-hidden="true">'+(kind==='industry'?'◉':'▱')+'</span>';
+   const image=typeof x.image==='string'&&/^\/screenshots\/(sites|modules)\/[a-z0-9][a-z0-9/_-]*\.(webp|png|jpe?g)$/i.test(x.image)?x.image:'';
+   const cover=image?'<span class="home-collection-cover"><img src="'+h(img(image))+'"'+responsiveAttrs(image,'(max-width: 350px) 90vw, (max-width: 1020px) 45vw, 300px')+' loading="lazy" decoding="async" alt=""></span>':'<span class="home-collection-cover home-collection-fallback" aria-hidden="true">'+(kind==='industry'?'◉':'▱')+'</span>';
    const count=Number.isInteger(x.count)&&x.count>0?'<small>'+x.count+' '+(en()?'references':'个设计参考')+'</small>':'';
    return '<a class="home-collection-card" href="'+h(prefix+x.path)+'">'+cover+'<span class="home-collection-copy"><strong>'+h(title)+'</strong>'+count+'</span><span class="home-collection-arrow" aria-hidden="true">↗</span></a>';
   }).join('')+'</div></div>';
