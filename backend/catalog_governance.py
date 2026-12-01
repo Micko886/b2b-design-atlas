@@ -360,12 +360,75 @@ def record_pair_review(left,right,fingerprint,decision,reason,reviewer_id):
         if result.rowcount!=1:user_auth.error(409,"此版本的复查结论已记录，请刷新")
     return {"ok":True,"decision":decision}
 
+# V143: editorial intake priorities, derived from current catalog and pending drafts.
+# No new content status or arbitrary quality score.
+def editorial_backlog(catalog,content_rows,dossiers):
+    sites={i:v for i,v in catalog.get("sites",{}).items() if isinstance(v,dict)}
+    modules={i:v for i,v in catalog.get("modules",{}).items() if isinstance(v,dict)}
+    patterns={i:v for i,v in catalog.get("patterns",{}).items() if isinstance(v,dict)}
+    published_by_site=defaultdict(list);pending_by_site=defaultdict(list)
+    linked_modules=set();categories=defaultdict(Counter);industries=defaultdict(Counter)
+    for slug,m in modules.items():
+        site=m.get("site_id")
+        if not isinstance(site,str) or site not in sites:continue
+        published_by_site[site].append(slug)
+        category=m.get("category")
+        if isinstance(category,str) and category.strip():
+            sector=sites[site].get("sector")
+            if not isinstance(sector,str) or not sector.strip():sector="(未记录)"
+            categories[sector][category]+=1
+    for row in content_rows:
+        if row["kind"]!="module" or row["status"] not in ("draft","review"):continue
+        try:payload=cms.parse_json(row["draft_json"])
+        except (ValueError,TypeError):continue
+        if not isinstance(payload,dict):continue
+        site=payload.get("site_id")
+        if not isinstance(site,str) or site not in sites:continue
+        pending_by_site[site].append({"id":row["slug"],"status":row["status"]})
+    for p in patterns.values():
+        refs=p.get("modules")
+        if isinstance(refs,list):
+            linked_modules.update(x for x in refs if isinstance(x,str) and x in modules)
+    site_gaps=[];pattern_gaps=[];research_gaps=[]
+    for slug,item in sorted(sites.items()):
+        sector=item.get("sector")
+        if not isinstance(sector,str) or not sector.strip():sector="(未记录)"
+        counts=industries[sector];counts["sites"]+=1
+        published=published_by_site[slug];pending=sorted(pending_by_site[slug],key=lambda x:x["id"])
+        counts["modules"]+=len(published)
+        if not published:
+            counts["without_modules"]+=1
+            counts["pending_module_work"]+=int(bool(pending))
+            site_gaps.append({"id":slug,"title":item.get("name") or slug,"industry":sector,
+                              "pending":pending[:10],"pending_count":len(pending)})
+        research=any(isinstance(item.get(f),str) and item[f].strip() for f in d.research_keys("site"))
+        legacy=isinstance(dossiers,dict) and isinstance(dossiers.get(slug),dict) and bool(dossiers[slug])
+        if not research and not legacy:
+            counts["without_research_record"]+=1
+            research_gaps.append({"id":slug,"title":item.get("name") or slug,"industry":sector})
+    for slug,item in sorted(patterns.items()):
+        refs=item.get("modules")
+        if not isinstance(refs,list) or not any(isinstance(x,str) and x in modules for x in refs):
+            pattern_gaps.append({"id":slug,"title":item.get("title") or slug,"family":item.get("family") or ""})
+    site_gaps.sort(key=lambda x:(bool(x["pending_count"]),x["industry"],x["id"]))
+    industry_rows=[{"industry":sector,**{key:counts[key] for key in ("sites","modules","without_modules","pending_module_work","without_research_record")},
+                    "module_categories":dict(sorted(categories[sector].items()))} for sector,counts in sorted(industries.items())]
+    return {"industries":industry_rows,"site_without_modules":len(site_gaps),
+            "site_without_modules_pending":sum(bool(x["pending_count"]) for x in site_gaps),
+            "pattern_without_valid_module":len(pattern_gaps),"modules_without_pattern":len(set(modules)-linked_modules),
+            "site_without_research_record":len(research_gaps),
+            "site_queue":site_gaps[:100],"pattern_queue":pattern_gaps[:100],"research_queue":research_gaps[:100],
+            "queue_limit":100,
+            "note":"优先补充已有案例，而非盲目增加数量。待审核/草稿模块不会计入公开覆盖，但会提示避免重复创建；已有旧研究档案不列为无研究记录。未关联模式或无研究记录仅是编辑机会，不代表质量缺陷。"}
+
+
 def current_report():
     cms.ensure_cms()
     catalog=cms.seo_routes.catalog()
     dossiers=cms.seo_routes.read_json(cms.seo_routes.STATIC/"assets"/"research.json",{})
     with user_auth.db() as db:
         rows=db.all("SELECT slug,status,approved_json FROM atlas_design_knowledge ORDER BY slug")
+        content_rows=db.all("SELECT kind,slug,status,draft_json FROM atlas_cms_entries WHERE kind='module' AND status IN ('draft','review')")
         db.execute(PAIR_REVIEW_SCHEMA)
         reviews=db.all("SELECT left_slug,right_slug,fingerprint,decision,reason,reviewed_at FROM atlas_knowledge_pair_reviews")
     result=report(catalog,rows,dossiers)
@@ -378,7 +441,8 @@ def current_report():
     result["media"]=media
     result["evidence"]=evidence_report(catalog)
     result["knowledge_candidates"]=knowledge_candidates(rows,reviews)
-    result["version"]="140.10"
+    result["editorial_backlog"]=editorial_backlog(catalog,content_rows,dossiers)
+    result["version"]="143.1"
     result["additional_issue_count"]+=media["issue_count"]
     combined=Counter(result["additional_issue_counts"])
     combined.update(media["issue_counts"])
