@@ -418,5 +418,32 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         p["references"]=[]
         k.check_review(k.clean("rule",p),self.base)
 
+    def test_ai_suggestion_is_opt_in_bounded_and_read_only(self):
+        from app import knowledge_ai as ai
+        owner=self.register("ai-owner");self.owners.add(owner["id"])
+        outsider=self.register("ai-outsider")
+        self.base["sites"]["sample"]={"id":"sample","name":"Sample","summary":"Product overview","secret":"do not send"}
+        root="/api/admin/knowledge-ai"
+        data=ai.SuggestionRequest(kind="site",id="sample",language="en")
+        with self.assertRaises(HTTPException):
+            self.call("GET",root+"/resources",self.authed(outsider))
+        rows=self.call("GET",root+"/resources",self.authed(owner),"site","Sample",0,30)
+        self.assertEqual(rows["items"],[{"kind":"site","id":"sample","title":"Sample"}])
+        with patch.object(ai,"config",return_value=(False,"","",1)),patch.object(ai,"request_model") as model:
+            with self.assertRaises(HTTPException):self.call("POST",root+"/suggest",data,self.authed(owner,"POST"))
+            model.assert_not_called()
+        with patch.object(ai,"config",return_value=(True,"test-only","test-model",1)),patch.object(ai,"request_model",return_value={"title":"Rule","guidance":"Example","type":"rule","domain":"ui-architecture","checks":[]}) as model:
+            with self.assertRaises(HTTPException):self.call("POST",root+"/suggest",data,self.authed(owner,"POST",csrf=False))
+            result=self.call("POST",root+"/suggest",data,self.authed(owner,"POST"))
+            self.assertTrue(result["requires_review"])
+            self.assertNotIn("secret",model.call_args.args[2])
+            self.assertEqual(model.call_args.args[2]["summary"],"Product overview")
+            with self.assertRaises(HTTPException) as capped:self.call("POST",root+"/suggest",data,self.authed(owner,"POST"))
+            self.assertEqual(capped.exception.status_code,429)
+            model.assert_called_once()
+        self.assertEqual(self.call("GET","/api/admin/knowledge",self.authed(owner))["total"],0)
+        sanitized=ai.normalize_suggestion({"title":"Rule","guidance":"Example","type":"rule","domain":"ui-architecture","checks":[],"evidence":[{"url":"https://fake.example"}]})
+        self.assertNotIn("evidence",sanitized)
+
 if __name__=="__main__":
     unittest.main()

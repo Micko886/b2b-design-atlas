@@ -179,8 +179,8 @@ def ensure_cms():
     with CMS_LOCK:
         if CMS_READY:return
         with user_auth.db() as db:
-            from app import knowledge_entries
-            for sql in SCHEMA+knowledge_entries.SCHEMA:
+            from app import knowledge_entries,knowledge_ai
+            for sql in SCHEMA+knowledge_entries.SCHEMA+knowledge_ai.SCHEMA:
                 db.execute(sql)
         CMS_READY = True
 
@@ -754,6 +754,8 @@ class KeywordReviewData(BaseModel):
 def register_cms_routes(app: FastAPI):
     from app import knowledge_entries
     knowledge_entries.register_routes(app)
+    from app import knowledge_ai
+    knowledge_ai.register_routes(app)
     @app.middleware("http")
     async def published_catalog_overlay(request:Request,call_next):
         path=request.url.path
