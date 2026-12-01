@@ -91,6 +91,8 @@ class SeoPrerenderTests(unittest.TestCase):
                 self.assertNotIn('style="display:none"',body)
         self.assertIn('可验证的工业制造案例',self.html("websites"))
         self.assertIn('href="/websites/acme"',self.html(""))
+        self.assertIn('class="hero-area"',self.html(""))
+        self.assertIn('class="shell home-quick-nav"',self.html(""))
 
     def test_site_has_actual_cms_cover_and_original_source(self):
         body = self.html("websites/acme")

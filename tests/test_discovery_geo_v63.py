@@ -46,7 +46,7 @@ class DiscoveryGeoV63(unittest.TestCase):
         with patch.object(seo_routes,"catalog",return_value=self.public),patch.object(seo_routes,"ORIGIN","https://atlas.example.org"):
             response=self.routes["/llms.txt"]()
         body=response.body.decode()
-        self.assertIn("# B2B Atlas",body)
+        self.assertIn("# B2BVisly",body)
         self.assertIn("https://atlas.example.org/insights/published",body)
         self.assertIn("https://atlas.example.org/sitemap.xml",body)
         self.assertNotIn("bad]link",body)

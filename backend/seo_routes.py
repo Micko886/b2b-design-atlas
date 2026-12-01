@@ -375,7 +375,32 @@ def public_prerender(path, record, collection,language=None):
             groups.append('<section><h2><a href="/'+route+'">'+safe(label,120)+'</a></h2><ul>'
                           +''.join(_visual_record_link(route,slug,item,collection,i) for i,(slug,item) in enumerate(entries))+'</ul></section>')
         from app import seo_directory
-        return '<div class="shell listing seo-prerender"><h1>'+safe(record["title"],180)+'</h1>'+_paragraph(record["description"])+nav+seo_directory.aggregate_backlinks(path,collection,language or "zh")+'<div class="ssr-home-catalog">'+''.join(groups)+'</div></div>'
+        # Keep the first viewport in the same visual family as homeView().
+        # All real text and catalog links remain present in the normal document.
+        english=language=="en"
+        sites=collection["sites"]
+        preferred=["vast","figure-robotics","fictiv","skydio","lumafield","helion","saronic","cfs-energy"]
+        featured=[(slug,sites[slug]) for slug in preferred if slug in sites]
+        featured.extend((slug,item) for slug,item in sites.items() if slug not in preferred)
+        previews=[]
+        for slug,item in featured:
+            if not _SLUG.fullmatch(slug):continue
+            cover=content_image("websites",item,collection)
+            if not cover:continue
+            i=len(previews)
+            priority=' fetchpriority="high"' if i==0 else ""
+            previews.append('<a class="hero-preview hero-preview-'+str(i)+'" href="/websites/'+slug+'" aria-label="'+safe(item.get("name") or slug,180)+'"><img src="'+safe(cover,650)+'" alt="" loading="eager"'+priority+' decoding="async"></a>')
+            if len(previews)==3:break
+        heading='B2B Website Design<br><span>Inspiration.</span>' if english else 'B2B 网站设计<br><span>灵感库。</span>'
+        desc=('Discover outstanding websites, interface sections and design methods for industrial, technology and enterprise products. Understand the design behind the reference.' if english else record["description"])
+        searchlabel="Search websites, companies, sections or design patterns" if english else "搜索网站、公司、页面模块或设计模式…"
+        button="Search ↗" if english else "搜索 ↗"
+        quick=[]
+        for route,key,label,zh,en_label in (("websites","sites","Websites","完整网站 · 设计研究档案","Complete website studies"),("sections","modules","Sections","局部页面 · 模块灵感参考","Interface section inspiration"),("patterns","patterns","Patterns","设计方法 · 可复用解决方案","Reusable design methods")):
+            icon={"websites":"◉","sections":"▱","patterns":"✳"}[route]
+            quick.append('<a href="/'+route+'" class="quick-card quick-'+route+'"><span class="quick-icon">'+icon+'</span><span><strong>'+label+'</strong><small>'+safe(en_label if english else zh,100)+'</small><em>'+str(len(collection[key]))+(' references' if english else ' 个设计参考')+'</em></span><b aria-hidden="true">↗</b></a>')
+        hero=('<div class="home-v38 ssr-home"><section class="hero-area"><div class="shell hero-grid"><div class="hero-left"><span class="eyebrow">B2B VISUAL RESEARCH LIBRARY</span><h1>'+heading+'</h1>'+_paragraph(desc)+'<form class="hero-search" action="/websites" method="get"><span aria-hidden="true">⌕</span><input name="q" aria-label="'+safe(searchlabel,160)+'" placeholder="'+safe(searchlabel,160)+'"><button>'+button+'</button></form><div class="hero-popular"><a href="/websites">Websites</a><a href="/sections">Sections</a><a href="/patterns">Patterns</a><a href="/insights">Insights</a></div></div><div class="hero-right"><div class="hero-visual">'+''.join(previews)+'</div><div class="hero-caption"><span>● CURATED REFERENCES</span><strong>'+('Real design references' if english else '真正值得收藏的设计案例')+'</strong></div></div></div></section><section class="shell home-quick-nav">'+''.join(quick)+'</section>')
+        return hero+'<div class="shell listing seo-prerender ssr-home-content">'+nav+seo_directory.aggregate_backlinks(path,collection,language or "zh")+'<div class="ssr-home-catalog">'+''.join(groups)+'</div></div></div>'
     kind=parts[0]
     if kind not in sections:return ""
     entries=collection[sections[kind]]
