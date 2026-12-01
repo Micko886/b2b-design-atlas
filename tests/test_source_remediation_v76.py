@@ -82,6 +82,9 @@ class EditorialSourcesV76(unittest.TestCase):
             "service-landing-cta":"sendcutsend-sheet-cutting",
             "quote-first":"oshcut-detail",
             "equipment-family-system":"novanta-photonics-detail",
+            "specification-first-navigation":"keyence-detail",
+            "applications-over-specs":"sick-detail",
+            "technical-software-conversion":"onshape-detail",
         }
         for slug,mid in expected.items():
             with self.subTest(pattern=slug):
