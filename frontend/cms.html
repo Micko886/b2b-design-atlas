@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/b2bvisly-icon.svg">
 <link rel="stylesheet" href="/assets/admin.css?v=5300-v133">
 <link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v1401-v1408">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141-v1416-v1418-v142-v1432-v1434-v1435"></script>
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141-v1416-v1418-v142-v1432-v1434-v1435-v14310"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -401,7 +401,9 @@
  <div class="cms-knowledge-body">
   <p id="knowledge-status" role="status" aria-live="polite"></p>
   <section id="knowledge-list-pane">
-   <details class="cms-knowledge-usage"><summary>AI 服务状态与调用统计</summary><div class="cms-knowledge-usage-head"><label>统计区间<select id="knowledge-usage-days"><option value="7">最近 7 天</option><option value="30">最近 30 天</option></select></label><button type="button" data-knowledge-usage>刷新统计</button></div><div id="knowledge-usage-result" aria-live="polite">展开后点击刷新，读取实际调用记录。</div></details>
+   <div id="knowledge-related-banner" hidden></div>
+   <div class="cms-knowledge-toolbar"><label>搜索<input id="knowledge-query" placeholder="知识标题或 ID" maxlength="160"></label><label>状态<select id="knowledge-filter"><option value="">全部</option><option value="draft">草稿</option><option value="review">待审核</option><option value="approved">已审核</option><option value="archived">已归档</option></select></label><button type="button" data-knowledge-search>搜索</button><button type="button" data-knowledge-new hidden>＋ 新建知识</button></div>
+   <div id="knowledge-items"></div><div class="cms-dialog-actions"><button type="button" data-knowledge-prev>上一页</button><span id="knowledge-count"></span><button type="button" data-knowledge-next>下一页</button></div>
    <details class="cms-knowledge-usage" id="knowledge-retrieval"><summary>已审核知识检索</summary>
     <p class="cms-gov-note">只读取已审核快照，不搜索草稿或已归档知识。可留空查询词，按领域、类型和关联资源浏览。</p>
     <form id="knowledge-retrieval-form">
@@ -413,6 +415,8 @@
     <p id="kr-status" role="status" aria-live="polite"></p><div id="kr-results"></div>
     <div class="cms-dialog-actions" id="kr-pagination" hidden><button type="button" data-kr-prev>上一页</button><span id="kr-count"></span><button type="button" data-kr-next>下一页</button></div>
    </details>
+   <details class="cms-knowledge-usage"><summary>高级维护工具（非日常操作）</summary>
+   <details class="cms-knowledge-usage"><summary>AI 服务状态与调用统计</summary><div class="cms-knowledge-usage-head"><label>统计区间<select id="knowledge-usage-days"><option value="7">最近 7 天</option><option value="30">最近 30 天</option></select></label><button type="button" data-knowledge-usage>刷新统计</button></div><div id="knowledge-usage-result" aria-live="polite">展开后点击刷新，读取实际调用记录。</div></details>
    <details class="cms-knowledge-usage" id="design-capability-workbench"><summary>高级 · 内部参考检索实验（非日常编辑）</summary>
     <p>使用真实收录资源和已审核知识生成参考清单，不调用大模型，不自动生成设计方案或评估通过结论。</p>
     <form id="design-capability-form">
@@ -420,9 +424,7 @@
      <div class="cms-dialog-actions"><button type="submit">运行设计能力</button></div>
     </form><p id="dc-status" role="status" aria-live="polite"></p><div id="dc-results"></div>
    </details>
-   <div id="knowledge-related-banner" hidden></div>
-   <div class="cms-knowledge-toolbar"><label>搜索<input id="knowledge-query" placeholder="知识标题或 ID" maxlength="160"></label><label>状态<select id="knowledge-filter"><option value="">全部</option><option value="draft">草稿</option><option value="review">待审核</option><option value="approved">已审核</option><option value="archived">已归档</option></select></label><button type="button" data-knowledge-search>搜索</button><button type="button" data-knowledge-new hidden>＋ 新建知识</button></div>
-   <div id="knowledge-items"></div><div class="cms-dialog-actions"><button type="button" data-knowledge-prev>上一页</button><span id="knowledge-count"></span><button type="button" data-knowledge-next>下一页</button></div>
+   </details>
   </section>
   <section id="knowledge-editor-pane" hidden><div id="knowledge-editor"></div></section>
  </div>
