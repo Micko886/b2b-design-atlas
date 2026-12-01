@@ -833,5 +833,45 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         self.assertIsNone(response["averages"])
         self.assertEqual(response["cases"][0]["unavailable_ids"],["missing"])
 
+    def test_design_capabilities_approved_knowledge_and_published_resources(self):
+        from app import design_capabilities as dc, knowledge_entries as k
+        owner=self.register("design-cap-owner");self.owners.add(owner["id"])
+        outsider=self.register("design-cap-outsider")
+        self.base["sites"]["industrial-example"]={"id":"industrial-example","name":"Industrial Example","url":"https://example.com","sector":"Industrial","summary":"Product specifications"}
+        self.base["modules"]["spec-panel"]={"id":"spec-panel","site_id":"industrial-example","title":"Product specifications","category":"Technical details","lesson":"Present product details clearly"}
+        self.base["modules"]["orphan"]={"id":"orphan","site_id":"missing-site","title":"Product specifications","category":"Technical details","lesson":"Orphan module"}
+        p={"title":"Product specifications","type":"rule","domain":"ui-architecture","source_locale":"en",
+           "guidance":"Show specifications clearly.","applicability":"Industrial product detail pages",
+           "checks":["Specifications visible"],"references":[{"kind":"site","id":"industrial-example"}],
+           "evidence":[{"url":"https://example.com","observed_on":"2026-11-01","claim":"Specification panel","type":"official-page"}]}
+        root="/api/admin/knowledge";item=root+"/{slug}";endpoint="/api/admin/design-capabilities/run"
+        for slug,payload in (("spec-rule",p),("draft-marker",{**p,"title":"Unapproved design marker"})):
+            self.call("POST",root,k.Create(slug=slug,payload=payload),self.authed(owner,"POST"))
+        self.call("POST",item+"/submit","spec-rule",cms_routes.Change(expected_revision=1),self.authed(owner,"POST"))
+        self.call("POST",item+"/approve","spec-rule",cms_routes.Change(expected_revision=2),self.authed(owner,"POST"))
+        with self.assertRaises(HTTPException):
+            self.call("POST",endpoint,{"query":"specifications"},self.authed(outsider,"POST"))
+        with self.assertRaises(HTTPException):
+            self.call("POST",endpoint,{"query":"specifications"},self.authed(owner,"POST",csrf=False))
+        result=self.call("POST",endpoint,{"task":"references","query":"specifications","industry":"industrial"},self.authed(owner,"POST"))
+        self.assertEqual(result["resources"]["site"]["items"][0]["id"],"industrial-example")
+        self.assertEqual([x["id"] for x in result["knowledge"]["items"]],["spec-rule"])
+        self.assertEqual(result["knowledge"]["items"][0]["evidence"][0]["claim"],"Specification panel")
+        modules=self.call("POST",endpoint,{"task":"modules","query":"specifications"},self.authed(owner,"POST"))
+        self.assertEqual([x["id"] for x in modules["resources"]["module"]["items"]],["spec-panel"])
+        checks=self.call("POST",endpoint,{"task":"ux-checklist","query":"specifications"},self.authed(owner,"POST"))
+        self.assertEqual(checks["checks"][0]["status"],"not_assessed")
+        self.assertEqual(checks["checks"][0]["knowledge_id"],"spec-rule")
+        self.assertEqual(checks["checks"][0]["snapshot_sha256"],result["knowledge"]["items"][0]["snapshot_sha256"])
+        empty=self.call("POST",endpoint,{"task":"ux-checklist","query":"unmatchedterm"},self.authed(owner,"POST"))
+        self.assertIn("no_matching_approved_knowledge",empty["gaps"])
+        self.assertEqual(empty["checks"],[])
+        for invalid in ({"task":"unknown","query":"specifications"},{"limit":True,"query":"specifications"},{"query":"design website"},{"query":"x","locale":"fr"}):
+            with self.assertRaises(HTTPException):dc.normalize_brief(invalid)
+        self.call("PUT",item,"spec-rule",k.Draft(expected_revision=3,payload={**p,"guidance":"new-draft-only-marker"}),self.authed(owner,"PUT"))
+        self.assertEqual(self.call("POST",endpoint,{"query":"new-draft-only-marker"},self.authed(owner,"POST"))["knowledge"]["matches"],0)
+        self.call("POST",item+"/archive","spec-rule",cms_routes.Change(expected_revision=4),self.authed(owner,"POST"))
+        self.assertEqual(self.call("POST",endpoint,{"query":"specifications"},self.authed(owner,"POST"))["knowledge"]["matches"],0)
+
 if __name__=="__main__":
     unittest.main()
