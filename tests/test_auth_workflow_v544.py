@@ -637,5 +637,43 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         self.assertEqual(result["additional_issue_counts"]["broken_approved_reference"],1)
         self.assertEqual(result["legacy_dossiers"]["linked_published_sites"],1)
 
+
+    def test_capture_governance_actual_bytes(self):
+        from app import catalog_governance as g
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from io import BytesIO
+        from PIL import Image
+        buf=BytesIO()
+        Image.new("RGB",(800,400),"white").save(buf,format="PNG")
+        raw=buf.getvalue()
+        mid="12345678-1234-1234-1234-123456789abc"
+        with TemporaryDirectory() as directory:
+            root=Path(directory)/"screenshots"
+            root.mkdir()
+            (root/"one.png").write_bytes(raw)
+            (root/"two.png").write_bytes(raw)
+            (root/"bad.png").write_bytes(b"not an image")
+            catalog={"sites":{"one":{"screenshot_url":"/screenshots/one.png","gallery":[{"url":"/screenshots/two.png"},{"url":"/screenshots/bad.png"},{"url":"/screenshots/absent.png"}]},
+                              "empty":{},"unsafe":{"screenshot_url":"/screenshots/../private.png"}},
+                     "modules":{"uploaded":{"screenshot_url":"/api/media/"+mid}}}
+            seen=[]
+            def load(media_id):
+                seen.append(media_id)
+                return raw if media_id==mid else None
+            report=g.media_report(catalog,directory,load)
+            self.assertEqual(seen,[mid])
+            self.assertEqual(report["total_references"],7)
+            self.assertEqual(report["status_counts"],{"present":3,"invalid":1,"missing":1,"missing_reference":1,"unsupported_reference":1})
+            self.assertEqual(report["low_pixels"],2)
+            self.assertEqual(report["byte_identical_path_group_count"],1)
+            self.assertEqual(set(report["byte_identical_path_groups"][0]),{"/screenshots/one.png","/screenshots/two.png","/api/media/"+mid})
+            self.assertEqual((root/"one.png").read_bytes(),raw)
+            with patch.object(g,"MEDIA_LIMIT",1):
+                capped=g.media_report(catalog,directory,load)
+            self.assertGreater(capped["status_counts"].get("not_inspected_limit",0),0)
+            self.assertNotIn("capture_not_inspected_limit",capped["issue_counts"])
+
+
 if __name__=="__main__":
     unittest.main()
