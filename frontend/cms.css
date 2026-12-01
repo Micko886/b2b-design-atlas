@@ -1588,3 +1588,23 @@ body.cms-editor-active .cms-edit-quick-actions{display:flex;align-items:center;g
 .cms-keyword-import textarea,.cms-keyword-import input[type=file]{width:100%;max-width:100%;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2);color:var(--ink);padding:10px}
 #cms-keyword-history,#cms-keyword-preview,#cms-keyword-batch-detail{display:grid;gap:8px;max-height:320px;overflow:auto;overflow-wrap:anywhere}
 #cms-keyword-import-editor[hidden]{display:none}
+
+/* V137 — optional research in the existing editor, responsive and theme-aware. */
+.cms-research-panel{margin-block:16px}
+.cms-research-panel>summary{cursor:pointer}
+.cms-research-note{font-size:12px;line-height:1.65;color:var(--muted-strong);margin:10px 0}
+.cms-research-meta,.cms-research-grid,.cms-research-legacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cms-research-meta label,.cms-research-grid label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--ink);min-width:0}
+.cms-research-meta select,.cms-research-grid textarea{width:100%;min-width:0;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;padding:10px;font:inherit}
+.cms-research-grid textarea{resize:vertical;min-height:80px;font-weight:400}
+.cms-research-domains{margin:14px 0;display:grid;gap:8px;font-size:13px}
+.cms-research-domains>div{display:flex;gap:8px 14px;flex-wrap:wrap}
+.cms-research-domains label{display:flex;gap:6px;align-items:center;color:var(--ink)}
+.cms-research-domains input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue)}
+.cms-research-group{padding:14px 0;border-top:1px solid var(--line)}
+.cms-research-group h4{margin:0 0 10px;font-size:14px;color:var(--ink-strong)}
+.cms-research-legacy{padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);overflow-wrap:anywhere}
+.cms-research-legacy summary{cursor:pointer;font-size:13px;font-weight:650}
+.cms-research-legacy-grid{margin-top:12px}
+.cms-research-legacy-grid p,.cms-research-legacy>p{color:var(--muted-strong);font-size:12px;line-height:1.6;margin:5px 0;white-space:pre-wrap}
+@media(max-width:680px){.cms-research-meta,.cms-research-grid,.cms-research-legacy-grid{grid-template-columns:1fr}}

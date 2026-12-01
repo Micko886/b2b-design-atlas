@@ -1205,7 +1205,7 @@ function compareValue(field,value){
 function inlineReviewComparison(item){
  if(item.status!=='review')return '';
  const before=item.published||null,after=item.payload||{};
- const labels={gallery:'页面截图',crop_px:'图片展示区域',modules:'关联页面模块',sections:'文章章节',design_strengths:'设计亮点',...Object.fromEntries((fieldSpecs[item.kind]||[]).map(x=>[x[0],x[1]]))};
+ const labels={gallery:'页面截图',crop_px:'图片展示区域',modules:'关联页面模块',sections:'文章章节',design_strengths:'设计亮点',design_knowledge_meta:'研究元数据',...Object.fromEntries((item.research_fields||[]).map(x=>[x.id,x.zh])),...Object.fromEntries((fieldSpecs[item.kind]||[]).map(x=>[x[0],x[1]]))};
  const fields=before?Array.from(new Set([...Object.keys(before),...Object.keys(after)])).filter(k=>
     JSON.stringify(before[k]??null)!==JSON.stringify(after[k]??null)):[];
  if(!before)return '<div class="cms-review-inline"><h4>首次发布</h4><p>这条内容尚未公开，请使用「发布前预览」检查内容、图片和排版。</p></div>';
@@ -1238,7 +1238,7 @@ function reviewBrief(item){
  const original=item.published||null,current=item.payload||{};
  const changed=original?Array.from(new Set([...Object.keys(original),...Object.keys(current)])).filter(k=>
    JSON.stringify(original[k]??null)!==JSON.stringify(current[k]??null)):[];
- const labels={gallery:'页面截图',crop_px:'图片展示区域',modules:'关联页面模块',sections:'文章章节',design_strengths:'设计亮点',...Object.fromEntries((fieldSpecs[item.kind]||[]).map(x=>[x[0],x[1]]))};
+ const labels={gallery:'页面截图',crop_px:'图片展示区域',modules:'关联页面模块',sections:'文章章节',design_strengths:'设计亮点',design_knowledge_meta:'研究元数据',...Object.fromEntries((item.research_fields||[]).map(x=>[x.id,x.zh])),...Object.fromEntries((fieldSpecs[item.kind]||[]).map(x=>[x[0],x[1]]))};
  return '<div class="cms-review-brief"><div class="cms-review-brief-head"><div><span class="section-eyebrow">REVIEW GATE · v'+item.revision+'</span><h3>审核此内容版本</h3>'
  +'<p>对照公开快照检查字段更改，确认后再正式发布。</p></div><span class="cms-review-state">等待审核</span></div>'
  +(original?'<div class="cms-review-changes"><strong>对比已发布内容 · '+changed.length+' 项字段变化</strong>'
@@ -1367,11 +1367,49 @@ async function runSeoAudit(){
 }
 const translationFields={"site":["name","summary","focus","model","takeaway","visual_style","design_strengths","capture_label"],"module":["title","summary","lesson"],"pattern":["title","question","principle","compare","when"],"article":["title","subtitle","author","tags","takeaways","sections"]},translationSEO=["seo_title","seo_description","seo_keywords"];
 const translationLabels={name:'网站名称',title:'标题',summary:'简介',focus:'业务方向',model:'商业模式',takeaway:'设计启示',visual_style:'视觉风格',design_strengths:'设计优势（每行一条）',capture_label:'截图说明',lesson:'设计方法',question:'设计问题',principle:'核心原则',compare:'比较视角',when:'适用场景',subtitle:'文章摘要',author:'作者',tags:'关键词（每行一条）',takeaways:'核心观点（每行一条）',seo_title:'SEO 标题',seo_description:'SEO 描述',seo_keywords:'SEO 关键词'};
+
+/* V137: one optional research panel, driven by the server's field dictionary. */
+function researchPanel(item,values,editable){
+ const fields=Array.isArray(item.research_fields)?item.research_fields:[];
+ const tax=Array.isArray(item.research_taxonomy)?item.research_taxonomy:[];
+ if(!fields.length)return '';
+ const locked=editable?'':' disabled',meta=values.design_knowledge_meta||{},legacy=item.legacy_research||{};
+ const selected=Array.isArray(meta.domains)?meta.domains:[];
+ const groups=[...new Set(fields.map(f=>f.group))];
+ const labels={audience:'目标用户',style:'视觉风格',fonts:'字体',colors:'色彩',structure:'页面结构',fit:'适用场景',sources:'来源',checked:'研究日期'};
+ const old=Object.entries(legacy).map(([k,v])=>'<div><strong>'+h(labels[k]||k)+'</strong><p>'+h(typeof v==='string'?v:JSON.stringify(v))+'</p></div>').join('');
+ const fieldsHtml=groups.map(g=>'<section class="cms-research-group"><h4>'+h(g)+'</h4><div class="cms-research-grid">'+fields.filter(f=>f.group===g).map(f=>'<label>'+h(f.zh)+'<textarea id="field-'+h(f.id)+'" data-research-field="'+h(f.id)+'" maxlength="1800" rows="3" placeholder="未研究可留空"'+locked+'>'+h(values[f.id]||'')+'</textarea></label>').join('')+'</div></section>').join('');
+ const opts=(arr,current)=>'<option value="">未记录</option>'+arr.map(([id,label])=>'<option value="'+id+'"'+(current===id?' selected':'')+'>'+h(label)+'</option>').join('');
+ const count=fields.filter(f=>typeof values[f.id]==='string'&&values[f.id].trim()).length;
+ return '<details class="cms-easy-advanced cms-research-panel"><summary>专业研究 <span>选填 · '+count+' / '+fields.length+' 个研究字段</span></summary>'
+  +'<p class="cms-research-note">仅填写有依据的观察，不重复基础简介、设计启示和已有研究档案。内容随草稿审核发布，发布后可公开访问；不要填写私密信息。</p>'
+  +(old?'<details class="cms-research-legacy"><summary>已有深度研究档案（只读参考）</summary><div class="cms-research-legacy-grid">'+old+'</div><p>保留原始研究，不自动复制或覆盖。</p></details>':'')
+  +'<div class="cms-research-meta"><label>研究成熟度<select id="cms-research-level"'+locked+'>'+opts([['basic','基础收录'],['structured','结构化研究'],['deep','深度研究']],meta.research_level)+'</select></label>'
+  +'<label>授权声明<select id="cms-research-rights"'+locked+'>'+opts([['unknown','未知'],['restricted','受限制'],['permitted','已声明许可']],meta.rights)+'</select></label></div>'
+  +'<div class="cms-research-domains"><strong>知识领域</strong><div>'+tax.map(t=>'<label><input type="checkbox" id="research-domain-'+h(t.id)+'" data-research-domain="'+h(t.id)+'"'+(selected.includes(t.id)?' checked':'')+locked+'> '+h(t.zh)+'</label>').join('')+'</div></div>'
+  +'<p class="cms-research-note">研究成熟度与审核状态独立；授权声明不是法律授权证明。已有关联证据 '+(Array.isArray(meta.evidence)?meta.evidence.length:0)+' 条，本阶段保留不修改。</p>'+fieldsHtml+'</details>';
+}
+function applyResearchFields(base){
+ const panel=$('.cms-research-panel');
+ if(!panel)return;
+ $$('[data-research-field]',panel).forEach(el=>{const key=el.dataset.researchField,value=el.value.trim();if(value)base[key]=value;else delete base[key]});
+ const level=$('#cms-research-level',panel).value,rights=$('#cms-research-rights',panel).value;
+ const domains=$$('[data-research-domain]:checked',panel).map(el=>el.dataset.researchDomain);
+ if(Object.prototype.hasOwnProperty.call(base,'design_knowledge_meta')||level||rights||domains.length){
+   const meta={...(base.design_knowledge_meta||{}),schema_version:'1.0.0'};
+   if(level)meta.research_level=level;else delete meta.research_level;
+   if(rights)meta.rights=rights;else delete meta.rights;
+   if(domains.length)meta.domains=domains;else delete meta.domains;
+   base.design_knowledge_meta=meta;
+ }
+}
+
 function translationPanel(kind,values,editable){
- const fields=translationFields[kind],source=['en','zh'].includes(values.source_locale)?values.source_locale:/[\u3400-\u9fff]/.test(JSON.stringify(fields.map(k=>values[k]||'')))?'zh':'en',other=source==='en'?'zh':'en',alt=values.translations?.[other]||{},locked=editable?'':' disabled';
+ const optional=(state.selected?.research_fields||[]).filter(f=>values[f.id]||values.translations?.en?.[f.id]||values.translations?.zh?.[f.id]);
+ const fields=[...translationFields[kind],...optional.map(f=>f.id)],source=['en','zh'].includes(values.source_locale)?values.source_locale:/[\u3400-\u9fff]/.test(JSON.stringify(fields.map(k=>values[k]||'')))?'zh':'en',other=source==='en'?'zh':'en',alt=values.translations?.[other]||{},locked=editable?'':' disabled';
  const controls=[...fields.filter(k=>k!=='sections'),...translationSEO].map(key=>{
   const list=['tags','takeaways','design_strengths'].includes(key),value=alt[key],original=values[key],valueText=list?(Array.isArray(value)?value.join('\n'):''):value||'',originalText=Array.isArray(original)?original.join(' · '):original||'';
-  return '<label class="cms-translation-field"><span>'+h(translationLabels[key]||key)+'</span><small lang="'+(source==='zh'?'zh-CN':'en')+'">'+h(originalText||'—')+'</small><textarea rows="'+(list?3:2)+'" data-translation-key="'+h(key)+'" data-translation-list="'+String(list)+'" lang="'+(other==='zh'?'zh-CN':'en')+'" placeholder="填写译文"'+locked+'>'+h(valueText)+'</textarea></label>';
+  return '<label class="cms-translation-field"><span>'+h(translationLabels[key]||optional.find(f=>f.id===key)?.zh||key)+'</span><small lang="'+(source==='zh'?'zh-CN':'en')+'">'+h(originalText||'—')+'</small><textarea rows="'+(list?3:2)+'" data-translation-key="'+h(key)+'" data-translation-list="'+String(list)+'" lang="'+(other==='zh'?'zh-CN':'en')+'" placeholder="填写译文"'+locked+'>'+h(valueText)+'</textarea></label>';
  }).join('');
  return '<details class="cms-translations"><summary>EN / 中文 · 双语内容 <small>原文 '+source.toUpperCase()+' → '+other.toUpperCase()+'</small></summary><p>只翻译文字，图片、URL、分类关系和收藏仍共用。翻译随草稿保存并审核；完整译文才会替换原文。</p><input type="hidden" id="cms-translation-source" value="'+source+'"><div class="cms-translation-grid">'+controls+'</div>'+(kind==='article'?'<p>正文双语块编辑将在后续开放；当前先维护标题、摘要、关键词及 SEO。已有完整正文译文保持不变。</p>':'')+'</details>';
 }
@@ -1413,6 +1451,7 @@ function renderForm(item){
   :'';
  const form='<div class="cms-editor-content"><form id="cms-edit-form" class="cms-form">'
   +(item.kind==='site'?siteEditorForm(values,editable):simpleEditorForm(item.kind,values,editable))
+  +researchPanel(item,values,editable)
   +seoSettings(values,item.kind,editable)
   +translationPanel(item.kind,values,editable)
   +(item.kind==='article'?articleStudio(values,editable):'')
@@ -1552,6 +1591,7 @@ function takeFields(){
    else if(type==='number')base[name]=value===''?null:Number(value);
    else base[name]=value.trim();
  }
+ applyResearchFields(base);
  const source=$('#cms-translation-source')?.value;
  if(source){
    base.source_locale=source;
