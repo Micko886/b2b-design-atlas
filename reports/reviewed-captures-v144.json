@@ -139,6 +139,38 @@
           }
         }
       }
+    },
+    {
+      "id": "robotiq",
+      "source_url": "https://robotiq.com/products/adaptive-grippers",
+      "captured_at": "2026-12-01T06:57:30Z",
+      "source_file": "screenshots/research/robotiq-adaptive-grippers-v144.jpg",
+      "git_blob": "c68a0fe4bad556cfb504a86854a7936daa985a79",
+      "cover": false,
+      "module": {
+        "id": "robotiq-adaptive-grippers-product-hero",
+        "site_id": "robotiq",
+        "title": "Adaptive gripper product hero with contextual photography",
+        "category": "Products",
+        "type": "Product hero",
+        "url": "https://robotiq.com/products/adaptive-grippers",
+        "summary": "A close-up industrial photograph shows the gripper in a machining context. An oversized blue headline is placed inside a translucent light panel on the left. This crop records the product positioning and visual treatment rather than testing performance or conversion.",
+        "lesson": "Use application photography to explain the physical context of an industrial component, and reserve a distinct, readable surface for the product proposition. Check text contrast and CTA visibility across viewport sizes.",
+        "crop_px": [
+          0,
+          130,
+          1584,
+          960
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "自适应夹爪产品首屏与应用场景影像",
+            "summary": "工业现场特写展示夹爪与加工环境，左侧以半透明浅色面板承载大字号蓝色标题。本模块记录产品定位和视觉处理，不代表验证了实际性能或转化效果。",
+            "lesson": "通过应用场景影像说明工业部件的使用语境，并为产品价值主张保留独立可读的文字区域；需在不同屏幕尺寸下检查文字对比度及行动入口的可见性。"
+          }
+        }
+      }
     }
   ]
 }

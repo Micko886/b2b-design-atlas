@@ -36,11 +36,13 @@ def main():
             assert im.format=="JPEG" and list(im.size)==manifest["native_size"],sid
             l,t,r,b=module["crop_px"]
             assert 0<=l<r<=im.width and 0<=t<b<=im.height and r-l>=1080 and b-t>=330
-            im.convert("RGB").save(cover,"WEBP",quality=94,method=6)
+            if item.get("cover",True):
+                im.convert("RGB").save(cover,"WEBP",quality=94,method=6)
             im.crop((l,t,r,b)).convert("RGB").save(crop,"WEBP",quality=94,method=6)
-        row["screenshot_url"]="/screenshots/sites/"+cover.name
-        row["capture_source_url"]=item["source_url"]
-        row["capture_observed_at"]=item["captured_at"]
+        if item.get("cover",True):
+            row["screenshot_url"]="/screenshots/sites/"+cover.name
+            row["capture_source_url"]=item["source_url"]
+            row["capture_observed_at"]=item["captured_at"]
         module["image_file"]=crop.name
         module["screenshot_url"]="/screenshots/modules/"+crop.name
         module["source_capture"]="/"+item["source_file"]
