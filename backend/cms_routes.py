@@ -524,6 +524,11 @@ def cleaned(kind,slug,payload):
     if kind=="pattern" and "modules" in result:
         if not isinstance(result["modules"],list) or len(result["modules"])>30 or any(not isinstance(x,str) or not SLUG.fullmatch(x) for x in result["modules"]):
             user_auth.error(422,"关联模块 ID 格式无效。")
+    from app import design_knowledge
+    try:
+        design_knowledge.validate_metadata(result)
+    except ValueError as exc:
+        user_auth.error(422,str(exc))
     return result
 
 def verify_links(kind,payload):
@@ -978,6 +983,19 @@ def register_cms_routes(app: FastAPI):
             db.execute("INSERT INTO atlas_cms_category_history(id,category_id,action,actor_id,snapshot_json,created_at) VALUES(?,?,?,?,?,?)",
                 (str(uuid.uuid4()),category_id,"delete",session["user_id"],json.dumps({"id":category_id}),now))
         return {"ok":True,"id":category_id}
+
+    @app.get("/api/admin/content/knowledge-schema",include_in_schema=False)
+    def knowledge_schema(request:Request):
+        require_admin(request,permission="view")
+        from app import design_knowledge as knowledge
+        return {"schema":knowledge.metadata_schema(),"taxonomy":knowledge.taxonomy(),
+                "existing_required":knowledge.REQUIRED,"existing_optional":knowledge.OPTIONAL,"field":knowledge.META}
+
+    @app.get("/api/admin/content/knowledge-audit",include_in_schema=False)
+    def knowledge_audit(request:Request):
+        require_admin(request,permission="view")
+        from app import design_knowledge as knowledge
+        return knowledge.audit(seo_routes.catalog())
 
     @app.get("/api/admin/content/taxonomy",include_in_schema=False)
     def taxonomy(request:Request):

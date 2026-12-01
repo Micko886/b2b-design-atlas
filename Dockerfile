@@ -24,6 +24,7 @@ COPY backend/seo_final_audit.py /srv/atlas/app/seo_final_audit.py
 COPY backend/seo_history.py /srv/atlas/app/seo_history.py
 COPY backend/admin_routes.py /srv/atlas/app/admin_routes.py
 COPY backend/cms_routes.py /srv/atlas/app/cms_routes.py
+COPY backend/design_knowledge.py /srv/atlas/app/design_knowledge.py
 COPY backend/keyword_research.py /srv/atlas/app/keyword_research.py
 COPY backend/keyword_imports.py /srv/atlas/app/keyword_imports.py
 COPY reports/keyword-candidates-k02.csv /srv/atlas/reports/keyword-candidates-k02.csv
@@ -82,6 +83,7 @@ COPY tests/test_restore_guard.py /srv/atlas/tests/test_restore_guard.py
 COPY tests/test_admin_guards.py /srv/atlas/tests/test_admin_guards.py
 COPY tests/test_cms_v51.py /srv/atlas/tests/test_cms_v51.py
 COPY tests/test_cms_taxonomy.py /srv/atlas/tests/test_cms_taxonomy.py
+COPY tests/test_design_knowledge_v136.py /srv/atlas/tests/test_design_knowledge_v136.py
 COPY tests/test_analytics.py /srv/atlas/tests/test_analytics.py
 COPY tests/test_analytics_growth.py /srv/atlas/tests/test_analytics_growth.py
 COPY tests/test_cms_studio_v513.py /srv/atlas/tests/test_cms_studio_v513.py
@@ -135,6 +137,7 @@ RUN bash -n /srv/atlas/scripts/backup-postgres.sh /srv/atlas/scripts/verify-post
  && python -m unittest discover -s /srv/atlas/tests -p "test_restore_guard.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_admin_guards.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_cms_v51.py" -v \
+ && python -m unittest discover -s /srv/atlas/tests -p "test_design_knowledge_v136.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_cms_taxonomy.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_analytics.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_analytics_growth.py" -v \
