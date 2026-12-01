@@ -935,5 +935,20 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         separate=self.call("POST",endpoint,cms_routes.MediaUpload(name="third.png",mime="image/png",content=data),self.authed(owner,"POST"))
         self.assertNotEqual(separate["id"],first["id"])
 
+    def test_module_category_dictionary_uses_observed_counts_without_mutation(self):
+        from app import design_knowledge as d
+        source={"a":{"category":"Hero"},"b":{"category":"Hero"},"c":{"category":" hero "},
+                "d":{"category":"ＨＥＲＯ"},"e":{"category":"Product Details"},"f":{"category":"Product Detail"},
+                "g":{"category":None}}
+        result=d.module_category_dictionary(source)
+        self.assertEqual(result["total_categorized"],6)
+        self.assertEqual(result["variant_groups"],1)
+        hero=next(x for x in result["groups"] if x["preferred"]=="Hero")
+        self.assertEqual(hero["count"],4)
+        self.assertEqual(len(hero["variants"]),3)
+        self.assertEqual(source["c"]["category"]," hero ")
+        self.assertEqual(len(result["groups"]),3)
+        self.assertEqual(d.module_category_dictionary({})["groups"],[])
+
 if __name__=="__main__":
     unittest.main()
