@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/b2bvisly-icon.svg">
 <link rel="stylesheet" href="/assets/admin.css?v=5300-v133">
 <link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v1401-v1408">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141"></script>
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141-v1416"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -407,6 +407,7 @@
      <div class="cms-governance-filters"><label>全文查询<input id="kr-q" maxlength="160" placeholder="例如：产品规格、询价、navigation"></label><label>知识领域<select id="kr-domain"><option value="">全部</option></select></label><label>知识类型<select id="kr-kind"><option value="">全部</option></select></label><label>原文语言<select id="kr-locale"><option value="">全部</option><option value="en">English</option><option value="zh">中文</option></select></label><label>关联资源类型<select id="kr-reference-kind"><option value="">全部</option></select></label><label>关联资源 ID（选填）<input id="kr-reference-id" maxlength="111" placeholder="例如 fictiv"></label></div>
      <div class="cms-dialog-actions"><button type="submit">检索已审核知识</button><button type="button" data-kr-related hidden>使用当前关联资源</button></div>
     </form>
+    <details class="cms-gov-section"><summary>可选向量检索 · 管理员配置后启用</summary><p>仅按明确操作调用模型。索引发送已审核知识正文；混合检索发送查询词。请勿输入私人信息。模型调用计入共享 AI 预算。</p><div class="cms-dialog-actions"><button type="button" data-kr-embedding-status>检查向量覆盖</button><button type="button" data-kr-hybrid hidden>混合检索（计费）</button></div><div id="kr-embedding-status" role="status"></div><div id="kr-embedding-items"></div></details>
     <p id="kr-status" role="status" aria-live="polite"></p><div id="kr-results"></div>
     <div class="cms-dialog-actions" id="kr-pagination" hidden><button type="button" data-kr-prev>上一页</button><span id="kr-count"></span><button type="button" data-kr-next>下一页</button></div>
    </details>
