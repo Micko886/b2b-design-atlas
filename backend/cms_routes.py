@@ -754,6 +754,8 @@ class KeywordReviewData(BaseModel):
 def register_cms_routes(app: FastAPI):
     from app import knowledge_entries
     knowledge_entries.register_routes(app)
+    from app import design_capabilities
+    design_capabilities.register_routes(app)
     from app import knowledge_ai
     knowledge_ai.register_routes(app)
     @app.middleware("http")
