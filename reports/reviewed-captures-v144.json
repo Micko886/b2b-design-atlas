@@ -171,6 +171,110 @@
           }
         }
       }
+    },
+    {
+      "id": "exotec",
+      "source_url": "https://www.exotec.com/",
+      "captured_at": "2026-12-01",
+      "source_file": "screenshots/research/exotec-home-v144.jpg",
+      "git_blob": "91ada415db5c94f5f69bd16039f88ffc35692f03",
+      "site": {
+        "id": "exotec",
+        "name": "Exotec",
+        "url": "https://www.exotec.com/",
+        "domain": "exotec.com",
+        "sector": "Logistics Technology",
+        "focus": "Warehouse robotics and integrated automation",
+        "model": "Integrated warehouse automation solutions and technology manufacturing",
+        "summary": "The captured homepage uses a dark warehouse video frame, centered large white proposition and a teal warehouse-tour action. A two-tier header separates corporate links from solutions, systems, industries and resources. The robot product page provides a dedicated two-column technical specification table. This review describes visible public design, not verified warehouse performance or conversion.",
+        "takeaway": "Connect a system-level value proposition to a concrete demonstration route and provide a separate, scannable technical reference for engineering evaluation.",
+        "visual_style": "Dark industrial video, oversized white typography, teal actions and clean white technical layouts",
+        "design_strengths": [
+          "Warehouse-tour entry makes the next action concrete",
+          "Corporate navigation separated from solution discovery",
+          "Technical properties presented in a labeled two-column table"
+        ],
+        "featured": false,
+        "curation_batch": "v144-reviewed",
+        "source_locale": "en",
+        "seo_title": "Exotec website design: warehouse automation and technical specifications",
+        "seo_description": "Real Exotec homepage and warehouse robot product-page captures with analysis of solution navigation, demonstration entry and specification tables.",
+        "seo_keywords": "Exotec, warehouse automation, industrial website design, B2B UX, technical specifications",
+        "translations": {
+          "zh": {
+            "name": "Exotec",
+            "focus": "仓储机器人与集成自动化",
+            "model": "集成仓储自动化解决方案与技术设备制造",
+            "summary": "真实首页以深色仓储视频画面、居中大字号白色标题及青色参观仓库入口表达方案价值。双层导航区分企业信息与解决方案、系统、行业和资源。机器人产品页另设双列技术规格表。本研究描述公开页面设计，不验证仓储性能或转化效果。",
+            "takeaway": "将系统级价值主张衔接到具体演示入口，并为工程评估提供独立、便于扫读的技术参考。",
+            "visual_style": "深色工业视频、大字号白色排版、青色行动按钮及清晰的白底技术布局",
+            "design_strengths": [
+              "参观仓库入口提供明确下一步",
+              "企业导航与解决方案发现分层",
+              "双列规格表清楚呈现技术属性"
+            ],
+            "seo_title": "Exotec 官网设计：仓储自动化与技术规格",
+            "seo_description": "基于 Exotec 首页和仓储机器人产品页真实截图，研究解决方案导航、演示入口及规格表。",
+            "seo_keywords": "Exotec,仓储自动化,工业网站设计,B2B UX,技术规格"
+          }
+        }
+      },
+      "module": {
+        "id": "exotec-warehouse-tour-hero",
+        "site_id": "exotec",
+        "title": "Warehouse solution hero with a concrete demonstration route",
+        "category": "Hero",
+        "type": "Solution hero",
+        "url": "https://www.exotec.com/",
+        "summary": "A warehouse video frame sits behind the centered solution proposition, with a teal warehouse-tour button and a visible pause control. A concise company introduction follows below. The capture is a single observed video frame, not a video usability or tour test.",
+        "lesson": "Make a complex automation offering tangible through an operational scene and a specific next step; keep motion controls visible and ensure the headline remains legible over changing footage.",
+        "crop_px": [
+          0,
+          166,
+          1584,
+          666
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "仓储解决方案首屏与具体演示入口",
+            "summary": "仓储视频画面承载居中的解决方案标题、青色参观仓库按钮及可见的暂停控件，下方衔接企业简介。本次仅记录一个视频画面，未测试完整视频体验或参观流程。",
+            "lesson": "通过运营场景与明确下一步将复杂自动化方案具体化；保留运动内容控制，确保标题在变化的画面上仍可阅读。"
+          }
+        }
+      }
+    },
+    {
+      "id": "exotec",
+      "source_url": "https://www.exotec.com/system/automated-warehouse-robots/",
+      "captured_at": "2026-12-01",
+      "source_file": "screenshots/research/exotec-robot-specs-v144.jpg",
+      "git_blob": "604815d35002c42b553877f9ee74235498bd4c74",
+      "cover": false,
+      "module": {
+        "id": "exotec-robot-technical-specifications",
+        "site_id": "exotec",
+        "title": "Warehouse robot technical specifications table",
+        "category": "Products",
+        "type": "Technical specification table",
+        "url": "https://www.exotec.com/system/automated-warehouse-robots/",
+        "summary": "A dedicated technical specifications heading precedes a two-column characteristic and specification table. Horizontal rules separate rows; metric and imperial units appear together for several properties. The capture documents the information structure, not independent verification of the stated values.",
+        "lesson": "Give technical attributes a dedicated, labeled section with consistent row alignment, units and readable spacing. Distinguish conditions and limits where needed; keep claims tied to original documentation.",
+        "crop_px": [
+          75,
+          100,
+          1510,
+          830
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "仓储机器人技术规格表",
+            "summary": "独立的技术规格标题下方采用属性与规格双列表格，横向细线分隔各行，多个参数并列展示公制与英制单位。截图用于研究信息组织，不代表独立验证参数真实性。",
+            "lesson": "为技术属性提供独立、清晰标注的区域，保持行对齐、单位一致及可读间距；必要时说明适用条件与限制，并关联原始技术资料。"
+          }
+        }
+      }
     }
   ]
 }
