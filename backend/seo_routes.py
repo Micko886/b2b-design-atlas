@@ -1,4 +1,4 @@
-"""Route-aware HTTP status and SEO for B2B Atlas' SPA.
+"""Route-aware HTTP status and SEO for B2BVisly' SPA.
 Only public, published resources receive indexable metadata.
 No user data enters HTML, sitemap or social tags.
 """
@@ -18,7 +18,7 @@ BASE = Path(__file__).resolve().parents[1]
 STATIC = BASE / "static"
 ORIGIN = os.getenv("ATLAS_PUBLIC_ORIGIN","https://b2b-design-atlas-preview.onrender.com").rstrip("/")
 PUBLIC = {
-    "":("B2B Atlas · B2B 网站设计灵感库","发现真实工业、科技与企业网站设计灵感，浏览网站案例、页面模块、视觉风格和可复用的 UX 设计模式。"),
+    "":("B2BVisly · B2B 网站设计灵感库","发现真实工业、科技与企业网站设计灵感，浏览网站案例、页面模块、视觉风格和可复用的 UX 设计模式。"),
     "websites":("B2B 网站设计案例","浏览真实 B2B 网站案例，按行业、视觉风格和布局寻找设计参考，研究工业产品展示与转化路径。"),
     "sections":("网页模块设计灵感 · B2B 页面案例","浏览真实 B2B 网站的首屏、产品展示、案例与信任模块，研究网页布局、信息层级和设计细节。"),
     "patterns":("B2B UX 设计模式 · 真实案例研究","从真实工业与科技网站研究可复用的 UX 设计模式，包括产品导航、询价路径、技术证据和视觉叙事。"),
@@ -37,10 +37,10 @@ PRIVATE = {
     "collections":("我的收藏","你保存的 B2B 设计参考资料。"),
     "discover":("我的收藏","浏览已收藏的设计资源。"),
     "board":("研究工作台","整理设计资料、个人笔记和项目研究。"),
-    "login":("登录账户","登录你的 B2B Atlas 账户。"),
-    "register":("创建账户","创建 B2B Atlas 账户并收藏参考资料。"),
-    "forgot-password":("找回密码","通过一次性安全链接重置 B2B Atlas 账户密码。"),
-    "reset-password":("重置密码","设置新的 B2B Atlas 登录密码。"),
+    "login":("登录账户","登录你的 B2BVisly 账户。"),
+    "register":("创建账户","创建 B2BVisly 账户并收藏参考资料。"),
+    "forgot-password":("找回密码","通过一次性安全链接重置 B2BVisly 账户密码。"),
+    "reset-password":("重置密码","设置新的 B2BVisly 登录密码。"),
     "compare":("网站对比","登录后可保存和管理你的网站横向对比研究。")
 }
 def read_json(path, default):
@@ -147,9 +147,9 @@ def seo_record(path,collection=None,page_overrides=None):
     if category=="insights" and slug in c["articles"]:
         x=c["articles"][slug]
         return {"title":x.get("seo_title") or x.get("title",slug),
-                "description":x.get("seo_description") or x.get("subtitle") or "B2B Atlas 原创设计研究文章",
+                "description":x.get("seo_description") or x.get("subtitle") or "B2BVisly 原创设计研究文章",
                 "path":path,"indexed":True,"kind":"article",
-                "published":x.get("published_at",""),"author":x.get("author","B2B Atlas 编辑部"),
+                "published":x.get("published_at",""),"author":x.get("author","B2BVisly 编辑部"),
                 "image":resource_image(category,x,c),
                 "keywords":x.get("seo_keywords") or ", ".join(t for t in x.get("tags",[]) if isinstance(t,str)) if isinstance(x.get("tags"),list) else x.get("seo_keywords") or ""}
     return None
@@ -529,7 +529,7 @@ def llms_document(collection):
         value=re.sub(r"[\[\]()<>#*\\\r\n]+"," ",str(value or "")[:160])
         return re.sub(r"\s+"," ",value).strip()
     lines=[
-        "# B2B Atlas", "",
+        "# B2BVisly", "",
         "> 工业、科技与企业产品网站的独立视觉设计研究库，整理公开案例、页面模块、设计模式与研究文章。", "",
         "## 公开研究栏目",
         "- [网站案例]("+ORIGIN+"/websites)",
@@ -597,7 +597,7 @@ def seo_schema(path,record,collection,canonical,image):
         return data
     if not parts or len(parts)==1:
         item={"@type":"WebSite" if not parts else "CollectionPage",
-              "name":"B2B Atlas" if not parts else record["title"],
+              "name":"B2BVisly" if not parts else record["title"],
               "url":ORIGIN+"/" if not parts else canonical,
               "description":record["description"],"inLanguage":"zh-CN"}
         if record.get("keywords"):item["keywords"]=record["keywords"]
@@ -614,8 +614,8 @@ def seo_schema(path,record,collection,canonical,image):
         if record.get("keywords"):webpage["keywords"]=record["keywords"]
         return {**base,"@graph":[webpage,breadcrumbs]}
     article={"@type":"Article","headline":record["title"],"description":record["description"],
-             "inLanguage":"zh-CN","author":{"@type":"Organization","name":record.get("author") or "B2B Atlas 编辑部"},
-             "publisher":{"@type":"Organization","name":"B2B Atlas","url":ORIGIN+"/"},
+             "inLanguage":"zh-CN","author":{"@type":"Organization","name":record.get("author") or "B2BVisly 编辑部"},
+             "publisher":{"@type":"Organization","name":"B2BVisly","url":ORIGIN+"/"},
               "isAccessibleForFree":True,
              "mainEntityOfPage":canonical}
     if record.get("image"):article["image"]=image
@@ -638,13 +638,13 @@ def seo_document(full_path,collection_override=None,language=None):
     page_overrides=read_page_seo() if collection is not None else {}
     record=seo_record(clean,collection,page_overrides)
     found=record is not None
-    if not found:record={"title":"404 · 页面未找到","description":"页面不存在或已移动。探索 B2B Atlas 的网站、页面模块和设计文章。","path":clean,"indexed":False}
+    if not found:record={"title":"404 · 页面未找到","description":"页面不存在或已移动。探索 B2BVisly 的网站、页面模块和设计文章。","path":clean,"indexed":False}
     standalone_en=language=="en" and record.get("kind") in ("directory","methodology","topic")
     if standalone_en:
         from app import seo_standalone_locale
         record=seo_standalone_locale.record_en(record,collection)
     canonical=ORIGIN+record["path"]
-    title=record["title"] if record["title"].startswith("B2B Atlas") else record["title"]+" · B2B Atlas"
+    title=record["title"] if record["title"].startswith("B2BVisly") else record["title"]+" · B2BVisly"
     desc=record["description"]
     template=(STATIC/"index.html").read_text(encoding="utf-8")
     if record.get("kind") in ("directory","methodology","topic"):
@@ -662,7 +662,7 @@ def seo_document(full_path,collection_override=None,language=None):
         ('<link rel="canonical" href="'+safe(canonical,650)+'">' if record["indexed"] else '') +
         '<meta name="robots" content="'+("index, follow" if record["indexed"] else "noindex, follow")+'">'
         '<meta property="og:type" content="'+("article" if record.get("kind")=="article" else "website")+'">'
-        '<meta property="og:site_name" content="B2B Atlas">'
+        '<meta property="og:site_name" content="B2BVisly">'
         '<meta property="og:locale" content="zh_CN">'
         '<meta property="og:title" content="'+safe(title,220)+'">'
         '<meta property="og:description" content="'+safe(desc,270)+'">'

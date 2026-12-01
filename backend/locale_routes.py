@@ -7,7 +7,7 @@ from app import seo_routes, locale_content
 
 ROUTES={"websites","sections","patterns","insights","account","collections","discover","board","login","register","forgot-password","reset-password","compare","topics","directory","methodology"}
 EN_PAGES={
- "":("B2B Atlas · B2B Website Design Inspiration","Discover real B2B website design inspiration across industry and technology, with website examples, interface sections, visual styles and reusable UX patterns."),
+ "":("B2BVisly · B2B Website Design Inspiration","Discover real B2B website design inspiration across industry and technology, with website examples, interface sections, visual styles and reusable UX patterns."),
  "websites":("B2B Website Design Examples","Browse real B2B website examples by industry, visual style and layout. Study industrial product presentation and conversion journeys."),
  "sections":("Website Section Design Inspiration","Explore real B2B website sections, from hero and product presentations to case studies and trust signals. Study layout and information hierarchy."),
  "patterns":("B2B UX Design Patterns","Study reusable UX patterns from industrial and technology websites, including product navigation, quotation paths, technical evidence and visual storytelling."),
@@ -130,13 +130,13 @@ def localized_document(full_path):
                 if isinstance(value,str) and value and not re.search(r"[\u3400-\u9fff]",value):
                     if field=="seo_title":title=value
                     else:desc=value
-            full=title if title.startswith("B2B Atlas") else title+" · B2B Atlas"
+            full=title if title.startswith("B2BVisly") else title+" · B2BVisly"
             body=re.sub(r"<title>.*?</title>",lambda _: "<title>"+html.escape(full)+"</title>",body,count=1,flags=re.S)
             for attr,value in (('name="description"',desc),('property="og:title"',full),('property="og:description"',desc),('name="twitter:title"',full),('name="twitter:description"',desc),('property="og:locale"',"en_US")):
                 body=re.sub(r'(<meta '+attr+r' content=")[^"]*(")',lambda m:m[1]+html.escape(value,quote=True)+m[2],body,count=1)
             body=re.sub(r'(<div class="shell listing seo-prerender"><h1>).*?(</h1>)',lambda m:m[1]+html.escape(title)+m[2],body,count=1,flags=re.S)
             body=re.sub(r'(<div class="shell listing seo-prerender"><h1>.*?</h1><p>).*?(</p>)',lambda m:m[1]+html.escape(desc)+m[2],body,count=1,flags=re.S)
-            schema={"@context":"https://schema.org","@type":"WebSite" if not key else "CollectionPage","name":"B2B Atlas" if not key else title,"url":seo_routes.ORIGIN+path,"description":desc,"inLanguage":"en"}
+            schema={"@context":"https://schema.org","@type":"WebSite" if not key else "CollectionPage","name":"B2BVisly" if not key else title,"url":seo_routes.ORIGIN+path,"description":desc,"inLanguage":"en"}
             keywords=overrides.get("seo_keywords",EN_KEYWORDS.get(key,""))
             if isinstance(keywords,str) and re.search(r"[\u3400-\u9fff]",keywords):keywords=EN_KEYWORDS.get(key,"")
             if isinstance(keywords,str) and keywords:schema["keywords"]=keywords
@@ -147,7 +147,7 @@ def localized_document(full_path):
             title=original["title"]
             for old,new in ((" · 网站设计研究"," · Website design study"),(" · 页面模块研究"," · Interface section study"),(" · 设计模式"," · Design pattern")):
                 title=title.replace(old,new)
-            full=title if title.startswith("B2B Atlas") else title+" · B2B Atlas"
+            full=title if title.startswith("B2BVisly") else title+" · B2BVisly"
             body=re.sub(r"<title>.*?</title>",lambda _: "<title>"+html.escape(full)+"</title>",body,count=1,flags=re.S)
             for attr,value in (('property="og:title"',full),('name="twitter:title"',full),('property="og:locale"',"en_US")):
                 body=re.sub(r'(<meta '+attr+r' content=")[^"]*(")',lambda m:m[1]+html.escape(value,quote=True)+m[2],body,count=1)
@@ -204,7 +204,7 @@ def localized_document(full_path):
             body=re.sub(r'<script id="atlas-seo-schema" type="application/ld\+json">.*?</script>',"",body,flags=re.S)
     feed_path="/feed-"+lang+".xml"
     body=body.replace('href="/feed.xml"','href="'+feed_path+'"')
-    body=body.replace('title="B2B Atlas 研究文章"','title="'+("B2B Atlas research articles" if lang=="en" else "B2B Atlas 研究文章")+'"')
+    body=body.replace('title="B2BVisly 研究文章"','title="'+("B2BVisly research articles" if lang=="en" else "B2BVisly 研究文章")+'"')
     if paired:
         alternates="".join('<link rel="alternate" hreflang="'+code+'" href="'+html.escape(seo_routes.ORIGIN+prefix+path,quote=True)+'">' for code,prefix in (("en",""),("zh-CN","/zh"),("x-default","")))
         body=body.replace("</head>",alternates+"</head>",1)
@@ -241,7 +241,7 @@ def localized_llms(collection,lang):
     origin=seo_routes.ORIGIN
     def label(value):
         return re.sub(r"\s+"," ",re.sub(r"[\[\]()<>#*\\\r\n]+"," ",str(value or "")[:240])).strip()
-    lines=["# B2B Atlas","","> "+("Independent design research using real B2B websites and interface captures. Editorial observations are not independent verification of supplier performance." if english else "基于真实 B2B 网站和界面截图的独立设计研究。编辑观察不等于供应商性能的独立验证。"),"",
+    lines=["# B2BVisly","","> "+("Independent design research using real B2B websites and interface captures. Editorial observations are not independent verification of supplier performance." if english else "基于真实 B2B 网站和界面截图的独立设计研究。编辑观察不等于供应商性能的独立验证。"),"",
            "## "+("Available localized research" if english else "已发布的双语研究")]
     for group,route,en_title,zh_title in (("sites","websites","Website studies","网站案例"),("modules","sections","Interface sections","页面模块"),("patterns","patterns","Design patterns","设计模式"),("articles","insights","Research articles","研究文章")):
         lines.extend(["","### "+(en_title if english else zh_title)])

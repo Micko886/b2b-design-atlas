@@ -189,7 +189,7 @@ const dict={
   "留一个专属空间。": "your design inspiration.",
   "登录后把网站和页面参考整理为自己的研究板，留下思路、记录笔记，随时继续。": "Sign in to organize website and section references, record your thoughts and continue your research anytime.",
   "登录后收藏真实 B2B 网站和页面模块。下次打开，继续从自己喜欢的案例出发。": "Sign in to save real B2B websites and sections, and return to your favorite references anytime.",
-  "登录 B2B Atlas，建立自己的设计收藏与研究板。浏览、保存和整理，都由你掌握。": "Sign in to B2B Atlas to build your own reference library and research board.",
+  "登录 B2BVisly，建立自己的设计收藏与研究板。浏览、保存和整理，都由你掌握。": "Sign in to B2BVisly to build your own reference library and research board.",
   "登录并继续": "Sign in to continue",
   "创建免费账户": "Create a free account",
   "已有账户可直接登录；新用户只需要邮箱和密码。": "Already registered? Sign in. New users only need an email and password.",

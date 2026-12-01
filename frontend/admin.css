@@ -529,3 +529,5 @@ html[data-theme=dark] .sector-bar>i{background:linear-gradient(90deg,#5976e7,#9a
 .atlas-v530-nav .cms-v530-count{margin-left:auto;background:var(--surface-2);border-radius:100px;min-width:20px;text-align:center;padding:3px 7px;font-size:10px}
 .atlas-v530-nav .cms-v530-count[hidden]{display:none}
 .atlas-v530-nav .side-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.brand-symbol.brand-symbol-visly{display:block;background:#fff;border-radius:8px;padding:4px;box-shadow:none;transform:none;object-fit:contain}
