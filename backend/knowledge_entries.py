@@ -222,6 +222,27 @@ def register_routes(app:FastAPI):
         cms.require_admin(request,permission="view")
         return search_approved(q,domain,kind,locale,reference_kind,reference_id,offset,limit)
 
+    @app.get("/api/admin/knowledge/embedding-status",include_in_schema=False)
+    def embedding_status(request:Request):
+        cms.require_admin(request,permission="view")
+        from app import knowledge_embeddings as emb
+        return emb.status()
+
+    @app.post("/api/admin/knowledge/embedding-index",include_in_schema=False)
+    def embedding_index(data:dict,request:Request):
+        cms.require_admin(request,mutate=True,permission="edit")
+        from app import knowledge_embeddings as emb
+        if set(data)!={"id"} or not isinstance(data["id"],str):invalid("索引参数无效")
+        return emb.index_one(data["id"])
+
+    @app.post("/api/admin/knowledge/hybrid",include_in_schema=False)
+    def hybrid_search(data:dict,request:Request):
+        cms.require_admin(request,mutate=True,permission="edit")
+        from app import knowledge_embeddings as emb
+        allowed={"q","domain","kind","locale","reference_kind","reference_id"}
+        if set(data)-allowed or any(not isinstance(v,str) for v in data.values()):invalid("检索参数无效")
+        return emb.hybrid(**data) if "q" in data else invalid("请输入查询词")
+
     @app.get("/api/admin/knowledge/schema",include_in_schema=False)
     def schema(request:Request):
         cms.require_admin(request,permission="view")
