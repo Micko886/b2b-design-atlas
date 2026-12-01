@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/b2bvisly-icon.svg">
 <link rel="stylesheet" href="/assets/admin.css?v=5300-v133">
 <link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v1401-v1408">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141-v1416-v1418-v142-v1432"></script>
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141-v1416-v1418-v142-v1432-v1434"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -241,6 +241,7 @@
   <div class="cms-dialog-head"><div><span class="section-eyebrow">CONTENT / NEW DRAFT</span><h2>新建内容</h2><p>填写基本信息即可创建草稿。编辑和审核完成后，内容才会公开。</p></div><button type="button" data-dialog-close aria-label="关闭">×</button></div>
   <label>内容类型<select id="cms-create-kind" name="kind"><option value="site">网站案例</option><option value="module">页面模块</option><option value="pattern">设计模式</option><option value="article">研究文章</option></select></label>
   <div id="cms-create-fields" class="cms-create-fields"></div>
+  <div class="cms-dialog-actions"><button type="button" id="cms-intake-check" class="cms-btn-secondary" hidden>检查是否已收录</button></div><div id="cms-intake-result" class="cms-gov-section" role="status" aria-live="polite" hidden></div>
   <details id="cms-create-advanced" class="cms-v551-advanced">
    <summary>高级选项 · 自定义网址标识 <small>通常无需设置</small></summary>
    <label>网址标识（英文小写、数字或短横线）<input id="cms-create-slug" name="slug" required minlength="2" maxlength="111" pattern="[a-z0-9][a-z0-9-]*" autocomplete="off"></label>
