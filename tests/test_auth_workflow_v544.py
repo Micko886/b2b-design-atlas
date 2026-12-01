@@ -536,5 +536,35 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
             self.assertEqual(self.call("GET",root+"/usage",self.authed(owner),7)["remaining"],0)
         self.assertNotIn("research_layout",self.base["sites"]["sample"])
 
+    def test_translation_only_published_and_shape_preserving(self):
+        from app import knowledge_ai as ai
+        owner=self.register("translation-owner");self.owners.add(owner["id"])
+        self.base["sites"]["sample"]={"id":"sample","name":"Sample","summary":"Tools for engineers","source_locale":"en"}
+        root="/api/admin/knowledge-ai"
+        with patch.object(ai,"config",return_value=(True,"test-key","test-model",1)),patch.object(ai,"request_translation",return_value=("工程师工具",{"input_tokens":10,"output_tokens":5})) as model:
+            with self.assertRaises(HTTPException):
+                self.call("POST",root+"/translate",ai.TranslationRequest(kind="site",id="sample",field="url",language="zh"),self.authed(owner,"POST"))
+            result=self.call("POST",root+"/translate",ai.TranslationRequest(kind="site",id="sample",field="summary",language="zh"),self.authed(owner,"POST"))
+            self.assertEqual(result["source"],"Tools for engineers")
+            self.assertEqual(result["translation"],"工程师工具")
+            self.assertNotIn("translations",self.base["sites"]["sample"])
+            model.assert_called_once()
+        with self.assertRaises(ValueError):ai.normalize_translation("tags",["one","two"],{"translation":["一"]})
+        with self.assertRaises(ValueError):ai.normalize_translation("seo_title","one",{"translation":"x"*101})
+        self.assertEqual(ai.normalize_translation("tags",["one","two"],{"translation":["一","二"]}),["一","二"])
+
+    def test_similarity_candidates_are_read_only_and_excludable(self):
+        from app import knowledge_entries as k
+        owner=self.register("similar-owner");self.owners.add(owner["id"])
+        root="/api/admin/knowledge"
+        p={"title":"Responsive cards","type":"rule","domain":"ui-architecture","source_locale":"en","guidance":"Keep card content visible."}
+        self.call("POST",root,k.Create(slug="responsive",payload=p),self.authed(owner,"POST"))
+        result=self.call("POST",root+"/similar",k.SimilarRequest(title="Responsive cards",guidance=p["guidance"]),self.authed(owner,"POST"))
+        self.assertEqual(result["items"][0]["slug"],"responsive")
+        self.assertTrue(result["items"][0]["exact_title"])
+        result=self.call("POST",root+"/similar",k.SimilarRequest(title="Responsive cards",exclude="responsive"),self.authed(owner,"POST"))
+        self.assertEqual(result["items"],[])
+        self.assertEqual(self.call("GET",root,self.authed(owner))["total"],1)
+
 if __name__=="__main__":
     unittest.main()

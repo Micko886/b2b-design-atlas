@@ -1,5 +1,6 @@
 """V138 internal reviewed design knowledge. Never included in public catalogs."""
 import json
+import re
 from typing import Literal
 from fastapi import FastAPI, Request
 from pydantic import BaseModel, Field
@@ -90,7 +91,49 @@ def get_row(db,slug):
 def check_revision(row,expected):
     if row["revision"]!=expected:user_auth.error(409,"版本已更新，请重新打开")
 
+def similarity(a,b):
+    """Conservative lexical candidates, not semantic equivalence."""
+    def grams(text):
+        text=re.sub(r"[\W_]+","",d.normalized(text))[:4000]
+        return {text[i:i+2] for i in range(len(text)-1)} if len(text)>1 else set()
+    a,b=grams(a),grams(b)
+    return len(a&b)/len(a|b) if a and b else 0.0
+
+def similar_knowledge(payload,reference=None,exclude=None):
+    cms.ensure_cms()
+    with user_auth.db() as db:
+        rows=db.all("SELECT slug,status,draft_json,approved_json FROM atlas_design_knowledge WHERE status<>'archived' ORDER BY updated_at DESC,slug LIMIT 2001")
+    result=[]
+    for row in rows[:2000]:
+        if row["slug"]==exclude:continue
+        variants=[("draft",cms.parse_json(row["draft_json"]))]
+        if row["approved_json"]:variants.append(("approved",cms.parse_json(row["approved_json"])))
+        matches=[]
+        for version,p in variants:
+            title=similarity(payload.get("title",""),p.get("title",""))
+            guidance=similarity(payload.get("guidance",""),p.get("guidance",""))
+            exact=bool(d.normalized(payload.get("title",""))) and d.normalized(payload.get("title",""))==d.normalized(p.get("title",""))
+            shared=bool(reference and reference in p.get("references",[]))
+            if exact or title>=.55 or guidance>=.5 or shared:
+                matches.append({"slug":row["slug"],"title":p["title"],"status":row["status"],"version":version,
+                    "exact_title":exact,"title_similarity":round(title,3),"guidance_similarity":round(guidance,3),"shared_reference":shared})
+        if matches:result.append(max(matches,key=lambda x:(x["exact_title"],max(x["title_similarity"],x["guidance_similarity"]),x["shared_reference"],x["version"]=="approved")))
+    result.sort(key=lambda x:(not x["exact_title"],-max(x["title_similarity"],x["guidance_similarity"]),not x["shared_reference"],x["slug"]))
+    return {"items":result[:8],"truncated":len(rows)>2000,"method":"lexical-bigram-and-reference","note":"仅相似候选，不代表重复；跨语言同义知识可能遗漏。"}
+
+class SimilarRequest(BaseModel):
+    title:str=Field(max_length=160)
+    guidance:str=Field(default="",max_length=4000)
+    exclude:str|None=None
+
 def register_routes(app:FastAPI):
+    @app.post("/api/admin/knowledge/similar",include_in_schema=False)
+    def similar(data:SimilarRequest,request:Request):
+        cms.require_admin(request,mutate=True,permission="edit")
+        if not data.title.strip() and not data.guidance.strip():invalid("请先填写标题或核心知识")
+        if data.exclude and not cms.SLUG.fullmatch(data.exclude):invalid("知识 ID 无效")
+        return similar_knowledge({"title":data.title,"guidance":data.guidance},exclude=data.exclude)
+
     @app.get("/api/admin/knowledge/schema",include_in_schema=False)
     def schema(request:Request):
         cms.require_admin(request,permission="view")
