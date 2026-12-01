@@ -442,7 +442,8 @@ def current_report():
     result["evidence"]=evidence_report(catalog)
     result["knowledge_candidates"]=knowledge_candidates(rows,reviews)
     result["editorial_backlog"]=editorial_backlog(catalog,content_rows,dossiers)
-    result["version"]="143.1"
+    result["module_category_dictionary"]=d.module_category_dictionary(catalog.get("modules",{}))
+    result["version"]="143.6"
     result["additional_issue_count"]+=media["issue_count"]
     combined=Counter(result["additional_issue_counts"])
     combined.update(media["issue_counts"])
