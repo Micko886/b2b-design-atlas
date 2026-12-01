@@ -1101,7 +1101,9 @@ def register_cms_routes(app: FastAPI):
             common_tags=[x["name"] for x in all_editorial_tags()][:40]
         except Exception:
             common_tags=sorted(tag_counts,key=lambda x:(-tag_counts[x],x))[:40]
-        return {"categories":result,"article_tags":common_tags}
+        from app import design_knowledge
+        return {"categories":result,"article_tags":common_tags,
+                "module_category_dictionary":design_knowledge.module_category_dictionary(current["modules"])}
 
     @app.get("/api/admin/media",include_in_schema=False)
     def media_list(request:Request,q:str="",usage:str="all",file_type:str="all",
