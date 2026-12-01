@@ -3967,9 +3967,24 @@ async function runHybridRetrieval(button){
  finally{krEmbeddingBusy=false;button.disabled=false}
 }
 
+async function evaluateKnowledgeRetrieval(button){
+ if(button.disabled||!can('view'))return;
+ const root=$('#kr-eval-result'),q=$('#kr-eval-q').value.trim(),ids=[...new Set($('#kr-eval-ids').value.split(/[,，\s]+/).filter(Boolean))],top_k=Number($('#kr-eval-k').value);
+ if(!q||!ids.length){root.textContent='请填写查询与人工标注相关知识 ID。';return}
+ button.disabled=true;root.textContent='正在评估…';
+ const generation=krEmbeddingGeneration;
+ try{
+   const r=await api(knowledgeRoot+'/retrieval-evaluate',{method:'POST',body:JSON.stringify({cases:[{q,expected_ids:ids}],top_k})});
+   if(generation!==krEmbeddingGeneration||!$('#cms-knowledge-dialog').open)return;
+   const c=r.cases[0],m=c.metrics;
+   root.innerHTML='<p>'+h(r.note)+'</p>'+(m?govTable(['指标','结果'],[['Precision@K',(m.precision_at_k*100).toFixed(1)+'%'],['Recall@K',(m.recall_at_k*100).toFixed(1)+'%'],['MRR',m.reciprocal_rank.toFixed(3)],['nDCG@K',m.ndcg_at_k.toFixed(3)]])+'<p>检索结果：'+h(c.returned_ids.join('、')||'无')+'</p>':'<p>无法评估，当前扫描中不存在：'+h(c.unavailable_ids.join('、'))+'</p>')+(r.scan_truncated?'<p>扫描达到上限。</p>':'');
+ }catch(e){if(generation===krEmbeddingGeneration)root.textContent=e.message}
+ finally{button.disabled=false}
+}
+
 function resetRetrieval(){
  krState.generation++;krEmbeddingGeneration++;krState.offset=0;krState.query=null;
- $('#kr-embedding-items').innerHTML='';$('#kr-embedding-status').textContent='';$('[data-kr-hybrid]').hidden=true;
+ $('#kr-eval-result').innerHTML='';$('#kr-embedding-items').innerHTML='';$('#kr-embedding-status').textContent='';$('[data-kr-hybrid]').hidden=true;
  $('#kr-results').innerHTML='';$('#kr-status').textContent='';$('#kr-pagination').hidden=true;
 }
 function retrievalResult(item){
@@ -4423,6 +4438,7 @@ function installKnowledge(){
    const b=e.target.closest('button');if(!b)return;
    if(b.matches('[data-knowledge-close]')){if(knowledgeCanLeave())dialog.close();return}
    if(b.matches('[data-knowledge-back]')){if(knowledgeCanLeave())knowledgeList();return}
+   if(b.matches('[data-kr-evaluate]')){evaluateKnowledgeRetrieval(b);return}
    if(b.matches('[data-kr-embedding-status]')){loadEmbeddingStatus();return}
    if(b.matches('[data-kr-index]')){indexEmbedding(b);return}
    if(b.matches('[data-kr-hybrid]')){runHybridRetrieval(b);return}
