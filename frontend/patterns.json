@@ -160,7 +160,8 @@
     "modules": [
       "arburg-product-family",
       "stratasys-detail",
-      "tekna-machines-cnc-range"
+      "tekna-machines-cnc-range",
+      "novanta-photonics-detail"
     ],
     "source_locale": "en",
     "translations": {
@@ -190,7 +191,8 @@
     "modules": [
       "protolabs-service-grid",
       "weerg-detail",
-      "fathom-detail"
+      "fathom-detail",
+      "fictiv-capability-hero"
     ],
     "source_locale": "en",
     "translations": {
@@ -250,7 +252,8 @@
     "modules": [
       "xometry-rfq-first",
       "oshcut-hero",
-      "xometry-3d-printing-service"
+      "xometry-3d-printing-service",
+      "oshcut-detail"
     ],
     "source_locale": "en",
     "translations": {
@@ -280,7 +283,8 @@
     "modules": [
       "protolabs-service-intro",
       "xometry-capabilities",
-      "design1st-hero"
+      "design1st-hero",
+      "sendcutsend-sheet-cutting"
     ],
     "source_locale": "en",
     "translations": {
