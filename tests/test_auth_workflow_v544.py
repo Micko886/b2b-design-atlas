@@ -691,5 +691,47 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         self.assertEqual(result["review_items"][0]["field"],"summary")
         self.assertEqual(len(item[d.META]["evidence"]),5)
 
+    def test_approved_pair_review_permissions_and_snapshot_fingerprint(self):
+        from app import catalog_governance as g, knowledge_entries as k
+        owner=self.register("pair-owner");self.owners.add(owner["id"])
+        editor=self.register("pair-editor");self.grant(editor,"editor",owner)
+        outsider=self.register("pair-outsider")
+        root="/api/admin/knowledge";item=root+"/{slug}"
+        endpoint="/api/admin/content/governance/knowledge-pair"
+        p={"title":"Use visible specifications","type":"rule","domain":"ui-architecture","source_locale":"en",
+           "guidance":"Display technical specifications near the product title.","applicability":"Industrial product detail pages",
+           "checks":["Specifications visible"],"evidence":[{"url":"https://example.com","observed_on":"2026-11-01","claim":"Example specification display","type":"official-page"}]}
+        for slug in ("pair-a","pair-b"):
+            self.call("POST",root,k.Create(slug=slug,payload=p),self.authed(owner,"POST"))
+            self.call("POST",item+"/submit",slug,cms_routes.Change(expected_revision=1),self.authed(owner,"POST"))
+            self.call("POST",item+"/approve",slug,cms_routes.Change(expected_revision=2),self.authed(owner,"POST"))
+        self.call("POST",root,k.Create(slug="pair-draft",payload=p),self.authed(owner,"POST"))
+        with self.assertRaises(HTTPException):
+            self.call("GET",endpoint,self.authed(outsider),"pair-a","pair-b")
+        pair=self.call("GET",endpoint,self.authed(owner),"pair-a","pair-b")
+        self.assertEqual(pair["kind"],"exact_guidance")
+        self.assertIsNone(pair["review"])
+        report=self.call("GET","/api/admin/content/governance",self.authed(owner))["knowledge_candidates"]
+        self.assertEqual(report["eligible_snapshots"],2)
+        self.assertEqual(report["candidate_count"],1)
+        data={"left":"pair-a","right":"pair-b","fingerprint":pair["fingerprint"],"decision":"distinct","reason":"Separate usage contexts"}
+        for actor,csrf in ((editor,True),(owner,False)):
+            with self.assertRaises(HTTPException):
+                self.call("POST",endpoint,data,self.authed(actor,"POST",csrf=csrf))
+        self.call("POST",endpoint,data,self.authed(owner,"POST"))
+        with self.assertRaises(HTTPException):
+            self.call("POST",endpoint,data,self.authed(owner,"POST"))
+        self.assertEqual(self.call("GET",endpoint,self.authed(owner),"pair-a","pair-b")["review"]["decision"],"distinct")
+        self.call("PUT",item,"pair-b",k.Draft(expected_revision=3,payload={**p,"limitations":"Not for overview pages"}),self.authed(owner,"PUT"))
+        self.assertEqual(self.call("GET",endpoint,self.authed(owner),"pair-a","pair-b")["fingerprint"],pair["fingerprint"])
+        self.call("POST",item+"/submit","pair-b",cms_routes.Change(expected_revision=4),self.authed(owner,"POST"))
+        self.call("POST",item+"/approve","pair-b",cms_routes.Change(expected_revision=5),self.authed(owner,"POST"))
+        changed=self.call("GET",endpoint,self.authed(owner),"pair-a","pair-b")
+        self.assertNotEqual(changed["fingerprint"],pair["fingerprint"])
+        self.assertIsNone(changed["review"])
+        with self.assertRaises(HTTPException) as stale:
+            self.call("POST",endpoint,data,self.authed(owner,"POST"))
+        self.assertEqual(stale.exception.status_code,409)
+
 if __name__=="__main__":
     unittest.main()
