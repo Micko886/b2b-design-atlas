@@ -1907,9 +1907,28 @@ function createFormError(text){
  const target=$('#cms-create-error');if(!target)return;
  target.hidden=!text;target.textContent=text||'';
 }
+
+let intakeGeneration=0;
+function resetIntakeCheck(){
+ intakeGeneration++;const root=$('#cms-intake-result');if(root){root.innerHTML='';root.hidden=true}
+}
+async function checkIntake(fields,kind){
+ const generation=++intakeGeneration,root=$('#cms-intake-result');
+ if(!['site','module'].includes(kind))return {total:0};
+ const query=new URLSearchParams({kind,name:String(fields.name||''),url:String(fields.url||''),site_id:String(fields.site_id||''),category:String(fields.sector||'')});
+ root.hidden=false;root.textContent='正在检查已有案例及草稿…';
+ const result=await api('/api/admin/content/intake-check?'+query);
+ if(generation!==intakeGeneration||!$('#cms-create-dialog').open)return null;
+ const labels={same_url:'相同网址',same_host:'相同域名',same_title:'相同名称',same_site_title:'同网站同标题'};
+ root.innerHTML=result.total?'<strong>发现 '+h(result.total)+' 个可能重复的条目</strong><p>先核对现有内容；同域名不同页面仍可分别收录。</p>'+result.items.map(x=>'<p><a href="?kind='+encodeURIComponent(kind)+'&amp;edit='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener">'+h(x.title)+'</a> · '+h(x.reasons.map(k=>labels[k]||k).join('、'))+' · '+h(x.status)+'</p>').join(''):'<p>当前未发现匹配候选。此结果不是唯一性保证。</p>';
+ return result;
+}
+
 function updateCreateFields(){
+ resetIntakeCheck();
  const kind=$('#cms-create-kind').value,target=$('#cms-create-fields');
  if(!target)return;
+ $('#cms-intake-check').hidden=!['site','module'].includes(kind);
  const fields=[
   ['name',kind==='site'?'网站名称':kind==='module'?'模块标题':kind==='pattern'?'设计模式名称':'文章标题',true],
   ['sector',kind==='site'?'所属行业':kind==='module'?'模块分类':kind==='pattern'?'模式类别':'文章分类',true],
@@ -1953,6 +1972,13 @@ async function createNew(e){
  const button=form.querySelector('button[type="submit"]');
  form.dataset.submitting='true';button.disabled=true;button.textContent='正在创建草稿…';createFormError('');
  try{
+  if(['site','module'].includes(kind)){
+    const checked=await checkIntake(fields,kind);
+    if(!checked)return;
+    if(checked.total&&!confirm('发现可能重复的资源。确认这是需要单独收录的内容，并继续创建草稿？'))return;
+    const current=Object.fromEntries(new FormData(form).entries());
+    if(JSON.stringify(fields)!==JSON.stringify(current)){createFormError('检查期间内容已修改，请重新提交。');return}
+  }
   await api('/api/admin/content',{method:'POST',body:JSON.stringify({kind,slug,payload})});
   $('#cms-create-dialog').close();form.reset();state.kind=kind;state.selected=null;state.q='';state.status='';state.page=1;
   $('#cms-search').value='';$('#cms-status').value='';
@@ -3649,7 +3675,7 @@ function boot(){
   if($('#cms-create-kind').value===kind)updateCreateFields();
  });
  $('#cms-create-fields').addEventListener('input',e=>{
-  if(e.target.name==='name')syncCreateSlug();
+  resetIntakeCheck();if(e.target.name==='name')syncCreateSlug();
   createFormError('');
  });
  $('#cms-create-slug').addEventListener('input',()=>{
@@ -3852,6 +3878,14 @@ function boot(){
    drawItems();
  });
  $('#cms-create-form').addEventListener('submit',createNew);
+ $('#cms-intake-check').addEventListener('click',async()=>{
+   const form=$('#cms-create-form'),fields=Object.fromEntries(new FormData(form).entries()),button=$('#cms-intake-check');
+   if(!['site','module'].includes(fields.kind))return;
+   button.disabled=true;
+   try{await checkIntake(fields,fields.kind)}catch(err){createFormError(err.message)}
+   finally{button.disabled=false}
+ });
+ $('#cms-create-dialog').addEventListener('close',resetIntakeCheck);
  $('#cms-menu').addEventListener('click',()=>{const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);$('#cms-backdrop').hidden=!open;$('#cms-menu').setAttribute('aria-expanded',String(open))});
  $('#cms-backdrop').addEventListener('click',closeMobile);
  document.addEventListener('keydown',e=>{onEditorTabKeyDown(e);if(e.key==='Escape')closeMobile()});
