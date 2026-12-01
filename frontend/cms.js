@@ -3920,12 +3920,61 @@ const knowledgeEvidenceLabels={'official-page':'官网页面',capture:'截图观
 function knowledgeNote(s){$('#knowledge-status').textContent=s}
 function knowledgeOptions(rows,value){return rows.map(([k,v])=>'<option value="'+h(k)+'"'+(k===value?' selected':'')+'>'+h(v)+'</option>').join('')}
 function knowledgeCanLeave(){return !knowledge.busy&&(!knowledge.dirty||confirm('放弃尚未保存的知识修改？'))}
+
+/* V141: independent approved-only retrieval, separate from draft management. */
+const krState={offset:0,query:null,generation:0};
+const krFields={title:'标题',guidance:'核心知识',applicability:'适用条件',limitations:'局限',implementation:'实施建议',checks:'验收标准',evidence_claims:'证据论点',references:'关联资源',id:'知识 ID'};
+function setupKnowledgeRetrieval(){
+ const setOptions=(id,options)=>{const el=$('#'+id),old=el.value;el.innerHTML='<option value="">全部</option>'+knowledgeOptions(options,old)};
+ setOptions('kr-domain',knowledge.schema.domains.map(x=>[x.id,x.zh]));
+ setOptions('kr-kind',Object.entries(knowledge.schema.types));
+ setOptions('kr-reference-kind',knowledge.schema.reference_kinds.map(k=>[k,knowledgeLabels[k]||k]));
+ $('[data-kr-related]').hidden=!knowledge.related;
+}
+function resetRetrieval(){
+ krState.generation++;krState.offset=0;krState.query=null;
+ $('#kr-results').innerHTML='';$('#kr-status').textContent='';$('#kr-pagination').hidden=true;
+}
+function retrievalResult(item){
+ const refs=item.references.map(ref=>'<li>'+h(knowledgeLabels[ref.kind]||ref.kind)+' · '+h(ref.title)+' · '+(ref.published?'<a href="?kind='+encodeURIComponent(ref.kind)+'&amp;edit='+encodeURIComponent(ref.id)+'" target="_blank" rel="noopener">查看资源</a>':'关联资源不再发布或不存在')+'</li>').join('');
+ const evidence=item.evidence.map(e=>'<li><strong>'+h(knowledgeEvidenceLabels[e.type]||e.type)+'</strong> · '+h(e.observed_on)+'<p>'+h(e.claim)+'</p><p>'+h(e.url)+'</p></li>').join('');
+ return '<details class="cms-gov-section"><summary>'+h(item.title)+' · '+h(item.id)+'</summary>'
+ +'<p>'+h(knowledge.schema.types[item.type]||item.type)+' · '+h(knowledge.schema.domains.find(d=>d.id===item.domain)?.zh||item.domain)+' · '+h(item.source_locale)+' · 匹配分 '+h(item.score)+'</p>'
+ +'<p>命中字段：'+h(item.matched_fields.map(k=>krFields[k]||k).join('、')||'筛选浏览')+'</p>'
+ +Object.entries({guidance:'核心知识',applicability:'适用条件',limitations:'限制与例外',implementation:'实施建议'}).filter(([k])=>item[k]).map(([k,label])=>'<h4>'+label+'</h4><p>'+h(item[k])+'</p>').join('')
+ +(item.checks.length?'<h4>验收标准</h4><ul>'+item.checks.map(v=>'<li>'+h(v)+'</li>').join('')+'</ul>':'')
+ +'<h4>关联资源</h4>'+(refs?'<ul>'+refs+'</ul>':'<p>无关联资源</p>')
+ +'<h4>来源证据</h4>'+(evidence?'<ul>'+evidence+'</ul>':'<p>无有效格式的证据</p>')
+ +'<p>审核时间：'+h(item.approved_at||'未记录')+'</p><p>快照 SHA-256：'+h(item.snapshot_sha256)+'</p>'
+ +'<button type="button" data-knowledge-id="'+h(item.id)+'">进入知识管理（可能含更新草稿）</button></details>';
+}
+async function runKnowledgeRetrieval(fresh=true){
+ if(!can('view')||!knowledge.schema)return;
+ if(fresh){
+   krState.offset=0;
+   krState.query={q:$('#kr-q').value.trim(),domain:$('#kr-domain').value,kind:$('#kr-kind').value,locale:$('#kr-locale').value,reference_kind:$('#kr-reference-kind').value,reference_id:$('#kr-reference-id').value.trim()};
+ }
+ if(!krState.query)return;
+ const generation=++krState.generation,query=new URLSearchParams({...krState.query,offset:String(krState.offset),limit:'10'});
+ const status=$('#kr-status'),root=$('#kr-results');
+ status.textContent='正在检索已审核快照…';root.innerHTML='';$('#kr-pagination').hidden=true;
+ try{
+   const r=await api(knowledgeRoot+'/retrieve?'+query);
+   if(generation!==krState.generation||!$('#cms-knowledge-dialog').open)return;
+   root.innerHTML=r.items.map(retrievalResult).join('')||'<p>没有符合条件的已审核知识；请调整查询词或筛选条件。</p>';
+   status.textContent='本次扫描 '+r.scanned_snapshots+' 条快照 · '+r.note+(r.scan_truncated?' 扫描达到上限，结果并非全量。':'')+(r.invalid_snapshots?' 跳过 '+r.invalid_snapshots+' 条异常快照。':'');
+   $('#kr-count').textContent='本次匹配 '+r.total+' 条 · 第 '+(Math.floor(r.offset/r.limit)+1)+' 页';
+   $('[data-kr-prev]').disabled=r.offset===0;$('[data-kr-next]').disabled=r.offset+r.limit>=r.total;
+   $('#kr-pagination').hidden=r.total===0;
+ }catch(e){if(generation===krState.generation)status.textContent='检索失败：'+e.message}
+}
+
 async function openKnowledge(related=null){
  if(!can('view'))return;
  knowledge.related=related&&related.kind&&related.id?related:null;
  const d=$('#cms-knowledge-dialog');if(!d.open)d.showModal();
  knowledgeNote('正在读取知识中心…');
- try{knowledge.schema=await api(knowledgeRoot+'/schema');knowledge.offset=0;await knowledgeList()}catch(e){knowledgeNote(e.message)}
+ try{knowledge.schema=await api(knowledgeRoot+'/schema');resetRetrieval();setupKnowledgeRetrieval();knowledge.offset=0;await knowledgeList()}catch(e){knowledgeNote(e.message)}
 }
 async function knowledgeList(){
  knowledge.dirty=false;knowledge.item=null;
@@ -3934,6 +3983,7 @@ async function knowledgeList(){
  const banner=$('#knowledge-related-banner');banner.hidden=!related;
  banner.innerHTML=related?'<span>关联资源：'+h(knowledgeLabels[related.kind]||related.kind)+' · '+h(related.id)+'</span><button type="button" data-knowledge-clear-related>查看全部知识</button>':'';
  $('.cms-knowledge-toolbar').hidden=!!related;
+ $('[data-kr-related]').hidden=!related;
  const query=new URLSearchParams(related?{...related,offset:String(knowledge.offset),limit:'30'}:{q:$('#knowledge-query').value.trim(),status:$('#knowledge-filter').value,offset:String(knowledge.offset),limit:'30'});
  knowledgeNote('正在读取知识…');
  try{
@@ -4327,15 +4377,18 @@ function installKnowledge(){
  document.addEventListener('click',e=>{const b=e.target.closest('[data-resource-knowledge]');if(b&&can('view')&&state.selected){openKnowledge({kind:state.selected.kind,id:state.selected.slug});}});
  $('#cms-knowledge-open').addEventListener('click',()=>openKnowledge());
  dialog.addEventListener('cancel',e=>{if(!knowledgeCanLeave())e.preventDefault()});
- dialog.addEventListener('close',()=>{knowledge.listGeneration++;knowledge.related=null;aiWorkspace.generation++;aiWorkspace.result=null;knowledge.dirty=false;knowledge.item=null;$('#knowledge-editor').innerHTML=''});
+ dialog.addEventListener('close',()=>{resetRetrieval();knowledge.listGeneration++;knowledge.related=null;aiWorkspace.generation++;aiWorkspace.result=null;knowledge.dirty=false;knowledge.item=null;$('#knowledge-editor').innerHTML=''});
  dialog.addEventListener('input',e=>{if(e.target.closest('.cms-knowledge-ai'))return;if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
  dialog.addEventListener('change',e=>{if(e.target.id==='knowledge-ai-kind'){aiWorkspace.generation++;aiWorkspace.result=null;$('#knowledge-ai-resource').innerHTML='<option value="">请重新搜索</option>';$('#knowledge-ai-preview').hidden=true;return}if(e.target.closest('.cms-knowledge-ai'))return;if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
- dialog.addEventListener('submit',e=>{if(e.target.id==='knowledge-form'){e.preventDefault();mutateKnowledge('save')}});
+ dialog.addEventListener('submit',e=>{if(e.target.id==='knowledge-form'){e.preventDefault();mutateKnowledge('save')}if(e.target.id==='knowledge-retrieval-form'){e.preventDefault();runKnowledgeRetrieval()}});
  dialog.addEventListener('click',e=>{
    if(knowledge.busy)return;
    const b=e.target.closest('button');if(!b)return;
    if(b.matches('[data-knowledge-close]')){if(knowledgeCanLeave())dialog.close();return}
    if(b.matches('[data-knowledge-back]')){if(knowledgeCanLeave())knowledgeList();return}
+   if(b.matches('[data-kr-related]')&&knowledge.related){$('#kr-reference-kind').value=knowledge.related.kind;$('#kr-reference-id').value=knowledge.related.id;runKnowledgeRetrieval();return}
+   if(b.matches('[data-kr-prev]')){krState.offset=Math.max(0,krState.offset-10);runKnowledgeRetrieval(false);return}
+   if(b.matches('[data-kr-next]')){krState.offset+=10;runKnowledgeRetrieval(false);return}
    if(b.matches('[data-knowledge-usage]')){loadKnowledgeUsage();return}
    if(b.matches('[data-knowledge-diff]')){loadKnowledgeDiff();return}
    if(b.matches('[data-knowledge-clear-related]')){knowledge.related=null;knowledge.offset=0;knowledgeList();return}
