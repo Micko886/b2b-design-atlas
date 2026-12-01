@@ -1684,3 +1684,15 @@ body.cms-editor-active .cms-edit-quick-actions{display:flex;align-items:center;g
 
 /* V139.7–8: choose one research input explicitly. */
 .cms-research-ai-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.cms-research-ai [data-resource-ai-preview]{overflow-wrap:anywhere}
+
+/* V139.9–10 — compact translation and knowledge reuse previews. */
+.cms-translation-ai{padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);overflow-wrap:anywhere}
+.cms-translation-ai p,.cms-knowledge-similar p,.cms-knowledge-similar small{font-size:12px;color:var(--muted-strong);line-height:1.6;white-space:pre-wrap}
+.cms-translation-ai label{display:grid;gap:5px;font-size:12px;margin:8px 0}
+.cms-translation-ai select,.cms-translation-ai button{border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;color:var(--ink);background:var(--surface)}
+.cms-translation-ai-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.cms-translation-ai-compare>div{padding:10px;border:1px solid var(--line);border-radius:8px}
+.cms-knowledge-similar{border:1px solid var(--line);padding:12px;border-radius:8px;margin:10px 0}
+.cms-knowledge-similar>div{display:grid;gap:5px;padding:9px 0;border-top:1px solid var(--line)}
+.cms-knowledge-similar h4,.cms-knowledge-similar p{margin:4px 0}
+@media(max-width:680px){.cms-translation-ai-compare{grid-template-columns:1fr}}

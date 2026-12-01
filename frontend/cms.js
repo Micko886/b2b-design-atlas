@@ -1458,6 +1458,50 @@ function applyResearchFields(base){
  }
 }
 
+
+/* V139.9: one published field per explicit model call, never overwrite an existing translation. */
+const translationAI=new WeakMap();
+function translationControl(panel,key){return $$('[data-translation-key]',panel).find(el=>el.dataset.translationKey===key)}
+function matchingTranslationSource(panel,result){
+ try{
+   const source=$('#cms-translation-source')?.value,current=takeFields()[result.field];
+   return source===result.source_locale&&JSON.stringify(current)===JSON.stringify(result.source);
+ }catch(_){return false}
+}
+async function generateTranslation(panel){
+ const item=state.selected,button=$('[data-translation-ai-generate]',panel),status=$('[data-translation-ai-status]',panel),preview=$('[data-translation-ai-preview]',panel);
+ const field=$('[data-translation-ai-field]',panel).value,control=translationControl(panel,field);
+ if(!item||!can('edit')||!control||button.disabled)return;
+ if(control.value.trim()){status.textContent='该字段已有译文，不会覆盖。请选择空白字段。';return}
+ button.disabled=true;preview.hidden=true;translationAI.delete(panel);status.textContent='正在检查模型配置…';
+ try{
+   const c=await api('/api/admin/knowledge-ai/status');
+   if(!panel.isConnected||state.selected!==item)return;
+   if(!c.enabled){status.textContent='模型尚未启用，可继续手动翻译。';return}
+   if(!confirm('使用 '+c.provider+' / '+c.model+' 翻译所选字段的已发布原文，消耗一次 AI 请求额度。不会发送当前草稿。继续？')){status.textContent='已取消';return}
+   const source=$('#cms-translation-source')?.value,language=source==='zh'?'en':'zh';
+   status.textContent='正在翻译…';
+   const result=await api('/api/admin/knowledge-ai/translate',{method:'POST',body:JSON.stringify({kind:item.kind,id:item.slug,field,language})});
+   if(!panel.isConnected||state.selected!==item)return;
+   const matched=matchingTranslationSource(panel,result);
+   const format=v=>Array.isArray(v)?v.join('\n'):v;
+   translationAI.set(panel,{item,result});
+   preview.innerHTML='<p>'+h(result.note)+'</p><div class="cms-translation-ai-compare"><div><strong>已发布原文</strong><p>'+h(format(result.source))+'</p></div><div><strong>AI 译文建议</strong><p>'+h(format(result.translation))+'</p></div></div>'+(matched?'<button type="button" data-translation-ai-apply>填入空白译文</button>':'<p>当前编辑原文与已发布版本不同，请先核实或手动翻译；不能应用旧原文的译文。</p>');
+   preview.hidden=false;status.textContent='译文已生成，尚未保存。';
+ }catch(e){if(panel.isConnected)status.textContent=e.message}
+ finally{if(button.isConnected)button.disabled=false}
+}
+function applyTranslation(panel){
+ const data=translationAI.get(panel);
+ if(!data||state.selected!==data.item||!can('edit'))return;
+ const {result}=data,control=translationControl(panel,result.field),status=$('[data-translation-ai-status]',panel);
+ if(!control||control.disabled||control.value.trim()||!matchingTranslationSource(panel,result)){status.textContent='原文或译文已变化，不能覆盖，请重新检查。';return}
+ if(!confirm('将已核对的译文填入空白字段并保存草稿？仍需人工审核。'))return;
+ control.value=Array.isArray(result.translation)?result.translation.join('\n'):result.translation;
+ translationAI.delete(panel);$('[data-translation-ai-preview]',panel).hidden=true;status.textContent='已填入译文，请审核后发布。';
+ markDraftDirty();
+}
+
 function translationPanel(kind,values,editable){
  const optional=(state.selected?.research_fields||[]).filter(f=>values[f.id]||values.translations?.en?.[f.id]||values.translations?.zh?.[f.id]);
  const fields=[...translationFields[kind],...optional.map(f=>f.id)],source=['en','zh'].includes(values.source_locale)?values.source_locale:/[\u3400-\u9fff]/.test(JSON.stringify(fields.map(k=>values[k]||'')))?'zh':'en',other=source==='en'?'zh':'en',alt=values.translations?.[other]||{},locked=editable?'':' disabled';
@@ -1465,7 +1509,7 @@ function translationPanel(kind,values,editable){
   const list=['tags','takeaways','design_strengths'].includes(key),value=alt[key],original=values[key],valueText=list?(Array.isArray(value)?value.join('\n'):''):value||'',originalText=Array.isArray(original)?original.join(' · '):original||'';
   return '<label class="cms-translation-field"><span>'+h(translationLabels[key]||optional.find(f=>f.id===key)?.zh||key)+'</span><small lang="'+(source==='zh'?'zh-CN':'en')+'">'+h(originalText||'—')+'</small><textarea rows="'+(list?3:2)+'" data-translation-key="'+h(key)+'" data-translation-list="'+String(list)+'" lang="'+(other==='zh'?'zh-CN':'en')+'" placeholder="填写译文"'+locked+'>'+h(valueText)+'</textarea></label>';
  }).join('');
- return '<details class="cms-translations"><summary>EN / 中文 · 双语内容 <small>原文 '+source.toUpperCase()+' → '+other.toUpperCase()+'</small></summary><p>只翻译文字，图片、URL、分类关系和收藏仍共用。翻译随草稿保存并审核；完整译文才会替换原文。</p><input type="hidden" id="cms-translation-source" value="'+source+'"><div class="cms-translation-grid">'+controls+'</div>'+(kind==='article'?'<p>正文双语块编辑将在后续开放；当前先维护标题、摘要、关键词及 SEO。已有完整正文译文保持不变。</p>':'')+'</details>';
+ return '<details class="cms-translations"><summary>EN / 中文 · 双语内容 <small>原文 '+source.toUpperCase()+' → '+other.toUpperCase()+'</small></summary><p>只翻译文字，图片、URL、分类关系和收藏仍共用。翻译随草稿保存并审核；完整译文才会替换原文。</p><input type="hidden" id="cms-translation-source" value="'+source+'">'+(editable?'<div class="cms-translation-ai"><strong>AI 辅助翻译</strong><p>一次选择一个已发布文字字段，只填空白译文；原文已修改时不允许应用。</p><label>选择字段<select data-translation-ai-field>'+[...fields.filter(k=>k!=='sections'),...translationSEO].map(key=>'<option value="'+h(key)+'">'+h(translationLabels[key]||optional.find(f=>f.id===key)?.zh||key)+'</option>').join('')+'</select></label><button type="button" data-translation-ai-generate>生成译文建议</button><p data-translation-ai-status role="status" aria-live="polite"></p><div data-translation-ai-preview hidden></div></div>':'')+'<div class="cms-translation-grid">'+controls+'</div>'+(kind==='article'?'<p>正文双语块编辑将在后续开放；当前先维护标题、摘要、关键词及 SEO。已有完整正文译文保持不变。</p>':'')+'</details>';
 }
 function renderForm(item){
  const isPreview=mode==='preview',values=item.payload||{},editable=can('edit');
@@ -3864,7 +3908,7 @@ function renderKnowledge(item){
  const history=(item.history||[]).map(v=>'<div><span>v'+h(v.revision)+' · '+h(({create:'新建',save:'修改',submit:'提交审核',approve:'通过审核',reject:'退回',archive:'归档',restore:'恢复'})[v.action]||v.action)+' · '+h(v.created_at)+'</span>'+(v.reason?'<p>'+h(v.reason)+'</p>':'')+(editable?'<button type="button" data-k-restore="'+h(v.revision)+'">恢复为草稿</button>':'')+'</div>').join('');
  $('#knowledge-editor').innerHTML='<button type="button" data-knowledge-back>← 返回知识列表</button><h3>'+h(existing?p.title:'新建知识')+'</h3><p>'+h(existing?(knowledgeStatus[item.status]||item.status)+' · v'+item.revision:'尚未保存')+'</p>'
   +'<form id="knowledge-form" class="cms-knowledge-form"><label>知识 ID<input id="knowledge-slug" value="'+h(item.slug||'')+'" maxlength="111" placeholder="responsive-card"'+(existing||!editable?' disabled':'')+'></label><label>知识标题<input id="knowledge-title" value="'+h(p.title||'')+'" maxlength="160"'+disabled+'></label><div class="cms-knowledge-grid"><label>知识类型<select id="knowledge-type"'+disabled+'>'+knowledgeOptions(Object.entries(knowledge.schema.types),p.type||'rule')+'</select></label><label>领域<select id="knowledge-domain"'+disabled+'>'+knowledgeOptions(knowledge.schema.domains.map(d=>[d.id,d.zh]),p.domain||'ui-architecture')+'</select></label><label>原文语言<select id="knowledge-locale"'+disabled+'>'+knowledgeOptions([['en','English'],['zh','中文']],p.source_locale||'zh')+'</select></label></div>'
-  +field('guidance','核心知识 / 设计指导',4,4000)+field('applicability','适用条件',3,2000)+field('limitations','限制与例外',3,2000)+field('implementation','实现建议',3,3000)
+  +field('guidance','核心知识 / 设计指导',4,4000)+(editable?'<button type="button" data-k-similar>检查相似知识（不消耗 AI 额度）</button><div id="knowledge-similar-result" aria-live="polite"></div>':'')+field('applicability','适用条件',3,2000)+field('limitations','限制与例外',3,2000)+field('implementation','实现建议',3,3000)
   +'<label>验收标准（每行一条）<textarea id="knowledge-checks" rows="3"'+disabled+'>'+h((p.checks||[]).join('\n'))+'</textarea></label>'
   +(editable?aiPanel():'')
   +'<section class="cms-knowledge-section"><h4>关联资源</h4><p>填写现有网站、模块、模式或文章的稳定 ID；提交审核时校验是否存在且已发布。</p><div id="knowledge-refs">'+(p.references||[]).map(r=>knowledgeReferenceRow(r,editable)).join('')+'</div>'+(editable?'<button type="button" data-k-add-ref>＋ 关联资源</button>':'')+'</section>'
@@ -3959,13 +4003,36 @@ async function aiGenerate(){
    if(generation!==aiWorkspace.generation||!panel.isConnected)return;
    aiWorkspace.result=data;
    const labels={title:'标题',guidance:'核心知识',applicability:'适用条件',limitations:'限制与例外',implementation:'实现建议',checks:'验收标准'};
-   preview.innerHTML='<h4>待核实的 AI 建议</h4><p>'+h(data.note)+'</p>'+Object.entries(labels).filter(([key])=>data.suggestion[key]?.length).map(([key,label])=>'<div><strong>'+label+'</strong><p>'+h(Array.isArray(data.suggestion[key])?data.suggestion[key].join('\n'):data.suggestion[key])+'</p></div>').join('')+'<p>建议分类：'+h(knowledge.schema.types[data.suggestion.type]||data.suggestion.type)+' / '+h(knowledge.schema.domains.find(x=>x.id===data.suggestion.domain)?.zh||data.suggestion.domain)+'</p><button type="button" data-ai-apply>填入空白字段并关联来源</button>';
+   preview.innerHTML='<h4>待核实的 AI 建议</h4><p>'+h(data.note)+'</p>'+Object.entries(labels).filter(([key])=>data.suggestion[key]?.length).map(([key,label])=>'<div><strong>'+label+'</strong><p>'+h(Array.isArray(data.suggestion[key])?data.suggestion[key].join('\n'):data.suggestion[key])+'</p></div>').join('')+'<p>建议分类：'+h(knowledge.schema.types[data.suggestion.type]||data.suggestion.type)+' / '+h(knowledge.schema.domains.find(x=>x.id===data.suggestion.domain)?.zh||data.suggestion.domain)+'</p>'+similarKnowledgeHtml(data.similar_knowledge)+'<button type="button" data-ai-apply>填入空白字段并关联来源</button>';
    preview.hidden=false;status.textContent='建议已生成，尚未保存；请逐项核对。';
  }catch(e){if(panel.isConnected)status.textContent=e.message}
  finally{knowledge.busy=false;controls.forEach(([el,old])=>{if(el.isConnected)el.disabled=old})}
 }
+
+function similarKnowledgeHtml(data){
+ if(!data)return '';
+ const rows=data.items||[];
+ return '<section class="cms-knowledge-similar"><h4>相似知识 / 复用候选</h4><p>'+h(data.note)+(data.truncated?' · 检索范围有限':'')+'</p>'+
+ (rows.length?rows.map(x=>'<div><strong>'+h(x.title)+'</strong><small>'+h(x.slug)+' · '+h(x.version==='approved'?'已审核快照':'草稿')+' · '+h(knowledgeStatus[x.status]||x.status)+'</small><p>'+h([x.exact_title?'标题相同':'',x.shared_reference?'同一参考资源':'','标题相似 '+Math.round(x.title_similarity*100)+'%','正文相似 '+Math.round(x.guidance_similarity*100)+'%'].filter(Boolean).join(' · '))+'</p><button type="button" data-k-similar-open="'+h(x.slug)+'">查看已有知识</button></div>').join(''):'<p>本次未发现候选，不代表不存在重复。</p>')+'</section>';
+}
+async function checkSimilarKnowledge(){
+ if(!can('edit')||knowledge.busy||!knowledge.item)return;
+ const item=knowledge.item,root=$('#knowledge-similar-result');
+ if(!root)return;
+ const title=$('#knowledge-title').value.trim(),guidance=$('#knowledge-guidance').value.trim();
+ if(!title&&!guidance){root.textContent='请先填写标题或核心知识。';return}
+ root.textContent='正在本地查重…';
+ try{
+   const data=await api(knowledgeRoot+'/similar',{method:'POST',body:JSON.stringify({title,guidance,exclude:item.slug||null})});
+   if(knowledge.item!==item||!root.isConnected)return;
+   if(title!==$('#knowledge-title').value.trim()||guidance!==$('#knowledge-guidance').value.trim()){root.textContent='知识内容已修改，请重新检查。';return}
+   root.innerHTML=similarKnowledgeHtml(data);
+ }catch(e){if(root.isConnected)root.textContent=e.message}
+}
+
 function aiApply(){
  const result=aiWorkspace.result;if(!result||!can('edit'))return;
+ if(result.similar_knowledge?.items?.length&&!confirm('存在相似知识候选，请先查看是否可以复用。仍要填入当前草稿吗？'))return;
  const wasBlank=!$('#knowledge-title').value.trim(),s=result.suggestion;
  for(const key of ['title','guidance','applicability','limitations','implementation','checks']){
    const el=$('#knowledge-'+key);
@@ -4010,6 +4077,11 @@ async function loadKnowledgeDiff(){
 function installKnowledge(){
  const dialog=$('#cms-knowledge-dialog');
  document.addEventListener('click',e=>{
+   const b=e.target.closest('[data-translation-ai-generate],[data-translation-ai-apply]');if(!b)return;
+   const panel=b.closest('.cms-translations');if(!panel)return;
+   if(b.matches('[data-translation-ai-generate]'))generateTranslation(panel);else applyTranslation(panel);
+ });
+ document.addEventListener('click',e=>{
    const b=e.target.closest('[data-resource-ai-generate],[data-resource-ai-apply]');if(!b)return;
    const panel=b.closest('.cms-research-panel');if(!panel)return;
    if(b.matches('[data-resource-ai-generate]'))generateResourceResearch(panel,b.dataset.resourceAiGenerate||'research');else applyResourceResearch(panel);
@@ -4038,6 +4110,8 @@ function installKnowledge(){
    if(b.matches('[data-ai-link]')){const ref=aiSelected();if(!ref){knowledgeNote('请先搜索并选择资源');return}if(aiAddRef(ref))knowledgeNote('已关联选中资源，尚未保存。');return}
    if(b.matches('[data-ai-generate]')){aiGenerate();return}
    if(b.matches('[data-ai-apply]')){aiApply();return}
+   if(b.matches('[data-k-similar]')){checkSimilarKnowledge();return}
+   if(b.dataset.kSimilarOpen){if(knowledgeCanLeave())selectKnowledge(b.dataset.kSimilarOpen);return}
    if(b.matches('[data-k-add-evidence]')&&can('edit')){if($$('[data-k-evidence]').length>=24){knowledgeNote('最多 24 条证据');return}$('#knowledge-evidence').insertAdjacentHTML('beforeend',knowledgeEvidenceRow());knowledge.dirty=true;return}
    if(b.matches('[data-k-add-ref]')&&can('edit')){if($$('[data-k-reference]').length>=40){knowledgeNote('最多 40 条关联');return}$('#knowledge-refs').insertAdjacentHTML('beforeend',knowledgeReferenceRow());knowledge.dirty=true;return}
    if(b.matches('[data-k-remove]')&&can('edit')){b.closest('[data-k-evidence],[data-k-reference]')?.remove();knowledge.dirty=true;return}
