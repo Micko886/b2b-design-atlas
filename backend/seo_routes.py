@@ -309,6 +309,18 @@ def _record_link(kind, slug, item):
             +_paragraph(description,250)+'</li>')
 
 
+
+def _visual_record_link(kind, slug, item, collection, index=0):
+    """A visible, usable server-rendered reference, using the published record only."""
+    original=_record_link(kind,slug,item)
+    if not original:return ""
+    cover=content_image(kind,item,collection)
+    if not cover:return original.replace("<li>","<li class=\"ssr-reference ssr-reference-text\">",1)
+    name=item.get("name") if kind=="websites" else item.get("title")
+    priority=' loading="eager" fetchpriority="high"' if index==0 else ' loading="lazy"'
+    preview='<a class="ssr-reference-cover" href="/'+kind+'/'+slug+'" aria-label="'+safe(name or slug,180)+'"><img src="'+safe(cover,650)+'" alt=""'+priority+' decoding="async"></a>'
+    return original.replace("<li>",'<li class="ssr-reference">'+preview,1)
+
 def _linked_research(kind, entries, title, limit=8):
     """Cross-link only resources already present in the published catalog."""
     links=[]
@@ -361,9 +373,9 @@ def public_prerender(path, record, collection,language=None):
             label=PUBLIC[route][0]
             entries=list(collection[key].items())[:12]
             groups.append('<section><h2><a href="/'+route+'">'+safe(label,120)+'</a></h2><ul>'
-                          +''.join(_record_link(route,slug,item) for slug,item in entries)+'</ul></section>')
+                          +''.join(_visual_record_link(route,slug,item,collection,i) for i,(slug,item) in enumerate(entries))+'</ul></section>')
         from app import seo_directory
-        return '<div class="shell listing seo-prerender"><h1>'+safe(record["title"],180)+'</h1>'+_paragraph(record["description"])+nav+seo_directory.aggregate_backlinks(path,collection,language or "zh")+''.join(groups)+'</div>'
+        return '<div class="shell listing seo-prerender"><h1>'+safe(record["title"],180)+'</h1>'+_paragraph(record["description"])+nav+seo_directory.aggregate_backlinks(path,collection,language or "zh")+'<div class="ssr-home-catalog">'+''.join(groups)+'</div></div>'
     kind=parts[0]
     if kind not in sections:return ""
     entries=collection[sections[kind]]
@@ -371,7 +383,7 @@ def public_prerender(path, record, collection,language=None):
         from app import seo_directory
         return ('<div class="shell listing seo-prerender"><h1>'+safe(record["title"],180)+'</h1>'
                 +_paragraph(record["description"])+nav+seo_directory.aggregate_backlinks(path,collection,language or "zh")+'<p><a href="/directory">查看完整公开资源目录</a></p><ul>'
-                +''.join(_record_link(kind,slug,item) for slug,item in list(entries.items())[:100])
+                +''.join(_visual_record_link(kind,slug,item,collection,i) for i,(slug,item) in enumerate(list(entries.items())[:100]))
                 +'</ul></div>')
     if len(parts)!=2:return ""
     item=entries.get(parts[1])

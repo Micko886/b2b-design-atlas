@@ -42,7 +42,7 @@ class SeoPrerenderTests(unittest.TestCase):
             "articles": {
                 "sample": {
                     "id": "sample", "title": "研究 B2B 企业官网",
-                    "subtitle": "从真实网站出发", "author": "B2B Atlas 编辑部",
+                    "subtitle": "从真实网站出发", "author": "B2BVisly 编辑部",
                     "cover_site": "acme", "published_at": "2026-11-24",
                     "takeaways": ["先讲清产品价值"],
                     "sections": [
@@ -81,6 +81,17 @@ class SeoPrerenderTests(unittest.TestCase):
                 self.assertIn('application/ld+json', body)
                 self.assertIn('name="robots" content="index, follow"', body)
 
+    def test_public_catalog_has_visible_visual_references_before_javascript(self):
+        for route in ("", "websites", "sections", "patterns", "insights"):
+            with self.subTest(route=route):
+                body=self.html(route)
+                self.assertIn('class="ssr-reference',body)
+                self.assertIn('class="ssr-reference-cover"',body)
+                self.assertIn('<img src="',body)
+                self.assertNotIn('style="display:none"',body)
+        self.assertIn('可验证的工业制造案例',self.html("websites"))
+        self.assertIn('href="/websites/acme"',self.html(""))
+
     def test_site_has_actual_cms_cover_and_original_source(self):
         body = self.html("websites/acme")
         self.assertIn("可验证的工业制造案例", body)
@@ -92,8 +103,8 @@ class SeoPrerenderTests(unittest.TestCase):
 
     def test_home_title_does_not_repeat_brand(self):
         body = self.html("")
-        self.assertIn("<title>B2B Atlas · B2B 网站设计灵感库</title>", body)
-        self.assertNotIn("B2B 网站设计灵感库 · B2B Atlas", body)
+        self.assertIn("<title>B2BVisly · B2B 网站设计灵感库</title>", body)
+        self.assertNotIn("B2B 网站设计灵感库 · B2BVisly", body)
 
     def test_section_and_pattern_have_cross_links(self):
         self.assertIn('href="/websites/acme"', self.html("sections/acme-hero"))
