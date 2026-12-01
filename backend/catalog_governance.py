@@ -111,10 +111,114 @@ def report(catalog,knowledge_rows,dossiers,today=None):
             "additional_issues":issues[:500],"additional_issues_truncated":len(issues)>500,
             "note":"覆盖度为实际分类分布与字段存在率，不是质量评分；选填字段缺失不代表缺陷。重复候选不自动合并。365 天仅为编辑复查阈值；授权声明不是法律证明。已审核知识快照独立于公开资源，草稿不计入已审核分布。"}
 
+# V140.7: inspect published references only, not unreferenced media or drafts.
+# Explicit bounds keep the manual audit suitable for a small Render instance.
+MEDIA_LIMIT=1500
+MAX_IMAGE_BYTES=20_000_000
+MEDIA_MINIMUM={"site":(1080,650),"module":(750,330)}
+
+def inspect_capture(content):
+    import hashlib
+    from io import BytesIO
+    from PIL import Image
+    if len(content)>MAX_IMAGE_BYTES:
+        return {"status":"not_inspected_size"}
+    try:
+        with Image.open(BytesIO(content)) as image:
+            width,height=image.size
+            fmt=image.format
+            if fmt not in ("WEBP","JPEG","PNG"):
+                return {"status":"invalid"}
+            image.verify()
+        return {"status":"present","width":width,"height":height,
+                "bytes":len(content),"format":fmt,"sha256":hashlib.sha256(content).hexdigest()}
+    except (OSError,ValueError,SyntaxError,Image.DecompressionBombError):
+        return {"status":"invalid"}
+
+def media_report(catalog,base,load_uploaded):
+    import re
+    from pathlib import Path
+    root=(Path(base)/"screenshots").resolve()
+    cache={};items=[];issues=[];hashes=defaultdict(set)
+    def inspect(url):
+        if not isinstance(url,str) or not url.strip():
+            return {"status":"missing_reference"}
+        if url in cache:return cache[url]
+        if len(cache)>=MEDIA_LIMIT:return {"status":"not_inspected_limit"}
+        result={"status":"unsupported_reference"}
+        if re.fullmatch(r"/screenshots/[a-zA-Z0-9_./-]{1,200}",url) and ".." not in url:
+            try:
+                p=(root/url[len("/screenshots/"):]).resolve()
+                if not p.is_relative_to(root):
+                    result={"status":"unsupported_reference"}
+                elif not p.is_file():
+                    result={"status":"missing"}
+                elif p.stat().st_size>MAX_IMAGE_BYTES:
+                    result={"status":"not_inspected_size"}
+                else:
+                    with p.open("rb") as f:
+                        result=inspect_capture(f.read(MAX_IMAGE_BYTES+1))
+            except (OSError,RuntimeError,ValueError):
+                result={"status":"unreadable"}
+        elif re.fullmatch(r"/api/media/[0-9a-f-]{36}",url):
+            try:
+                raw=load_uploaded(url.rsplit("/",1)[-1])
+                result=inspect_capture(raw) if raw is not None else {"status":"missing"}
+            except (ValueError,TypeError):
+                result={"status":"invalid"}
+        cache[url]=result
+        return result
+    def add(kind,slug,field,url):
+        info=inspect(url)
+        row={"kind":kind,"id":slug,"field":field,
+             "path":url if isinstance(url,str) and url.startswith(("/screenshots/","/api/media/")) else "",
+             **{k:v for k,v in info.items() if k!="sha256"}}
+        if info["status"]=="present":
+            minimum=MEDIA_MINIMUM[kind]
+            row["low_pixels"]=info["width"]<minimum[0] or info["height"]<minimum[1]
+            if row["low_pixels"]:
+                issues.append({"kind":kind,"id":slug,"field":field,"code":"capture_low_pixels"})
+            hashes[info["sha256"]].add(url)
+        elif not info["status"].startswith("not_inspected"):
+            issues.append({"kind":kind,"id":slug,"field":field,"code":"capture_"+info["status"]})
+        items.append(row)
+    for kind,collection in (("site","sites"),("module","modules")):
+        for slug,item in sorted(catalog.get(collection,{}).items()):
+            if not isinstance(item,dict):continue
+            add(kind,slug,"screenshot_url",item.get("screenshot_url"))
+            if kind=="site" and isinstance(item.get("gallery"),list):
+                for index,shot in enumerate(item["gallery"]):
+                    if isinstance(shot,dict):add(kind,slug,"gallery."+str(index),shot.get("url"))
+    duplicates=sorted(sorted(paths) for paths in hashes.values() if len(paths)>1)
+    counts=dict(Counter(row["status"] for row in items))
+    low=sum(bool(row.get("low_pixels")) for row in items)
+    return {"total_references":len(items),"unique_paths_inspected_or_attempted":len(cache),
+            "status_counts":counts,"low_pixels":low,"minimum_pixels":MEDIA_MINIMUM,
+            "byte_identical_path_group_count":len(duplicates),"byte_identical_path_groups":duplicates[:200],
+            "items":items[:500],"items_truncated":len(items)>500,
+            "issue_count":len(issues),"issue_counts":dict(Counter(x["code"] for x in issues)),
+            "issues":issues[:500],"issues_truncated":len(issues)>500,
+            "note":"仅检查已发布网站及模块截图和网站图集；尺寸阈值沿用 V79，低像素不是模糊判定。SHA-256 相同表示文件字节一致，不代表需要删除。未检查项不计为损坏。不联网、不修改图片。"}
+
 def current_report():
     cms.ensure_cms()
     catalog=cms.seo_routes.catalog()
     dossiers=cms.seo_routes.read_json(cms.seo_routes.STATIC/"assets"/"research.json",{})
     with user_auth.db() as db:
         rows=db.all("SELECT slug,status,approved_json FROM atlas_design_knowledge ORDER BY slug")
-    return report(catalog,rows,dossiers)
+    result=report(catalog,rows,dossiers)
+    import base64
+    def load_uploaded(media_id):
+        row=db.one("SELECT content_b64 FROM atlas_cms_media WHERE id=?",(media_id,))
+        return base64.b64decode(row["content_b64"],validate=True) if row else None
+    with user_auth.db() as db:
+        media=media_report(catalog,cms.seo_routes.BASE,load_uploaded)
+    result["media"]=media
+    result["version"]="140.7"
+    result["additional_issue_count"]+=media["issue_count"]
+    combined=Counter(result["additional_issue_counts"])
+    combined.update(media["issue_counts"])
+    result["additional_issue_counts"]=dict(combined)
+    result["additional_issues_truncated"]=result["additional_issues_truncated"] or media["issues_truncated"] or len(result["additional_issues"])+len(media["issues"])>500
+    result["additional_issues"]=(result["additional_issues"]+media["issues"])[:500]
+    return result
