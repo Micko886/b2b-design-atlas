@@ -3794,6 +3794,7 @@ function knowledgeReferenceRow(r={},editable=true){
  return '<div class="cms-knowledge-ref-row" data-k-reference><label>资源类型<select data-k-kind'+disabled+'>'+knowledgeOptions(knowledge.schema.reference_kinds.map(k=>[k,knowledgeLabels[k]||k]),r.kind||'site')+'</select></label><label>资源 ID<input data-k-id maxlength="111" value="'+h(r.id||'')+'"'+disabled+' placeholder="例如 fictiv"></label>'+(editable?'<button type="button" data-k-remove>移除</button>':'')+'</div>';
 }
 function renderKnowledge(item){
+ aiWorkspace.generation++;aiWorkspace.result=null;aiWorkspace.enabled=false;
  knowledge.item=item;knowledge.dirty=false;
  const p=item.payload||{},editable=can('edit'),disabled=editable?'':' disabled';
  const field=(key,label,rows,max)=>'<label>'+label+'<textarea id="knowledge-'+key+'" rows="'+rows+'" maxlength="'+max+'"'+disabled+'>'+h(p[key]||'')+'</textarea></label>';
@@ -3804,6 +3805,7 @@ function renderKnowledge(item){
   +'<form id="knowledge-form" class="cms-knowledge-form"><label>知识 ID<input id="knowledge-slug" value="'+h(item.slug||'')+'" maxlength="111" placeholder="responsive-card"'+(existing||!editable?' disabled':'')+'></label><label>知识标题<input id="knowledge-title" value="'+h(p.title||'')+'" maxlength="160"'+disabled+'></label><div class="cms-knowledge-grid"><label>知识类型<select id="knowledge-type"'+disabled+'>'+knowledgeOptions(Object.entries(knowledge.schema.types),p.type||'rule')+'</select></label><label>领域<select id="knowledge-domain"'+disabled+'>'+knowledgeOptions(knowledge.schema.domains.map(d=>[d.id,d.zh]),p.domain||'ui-architecture')+'</select></label><label>原文语言<select id="knowledge-locale"'+disabled+'>'+knowledgeOptions([['en','English'],['zh','中文']],p.source_locale||'zh')+'</select></label></div>'
   +field('guidance','核心知识 / 设计指导',4,4000)+field('applicability','适用条件',3,2000)+field('limitations','限制与例外',3,2000)+field('implementation','实现建议',3,3000)
   +'<label>验收标准（每行一条）<textarea id="knowledge-checks" rows="3"'+disabled+'>'+h((p.checks||[]).join('\n'))+'</textarea></label>'
+  +(editable?aiPanel():'')
   +'<section class="cms-knowledge-section"><h4>关联资源</h4><p>填写现有网站、模块、模式或文章的稳定 ID；提交审核时校验是否存在且已发布。</p><div id="knowledge-refs">'+(p.references||[]).map(r=>knowledgeReferenceRow(r,editable)).join('')+'</div>'+(editable?'<button type="button" data-k-add-ref>＋ 关联资源</button>':'')+'</section>'
   +'<section class="cms-knowledge-section"><h4>研究证据</h4><p>至少一条来源与具体论点，审核员需核实真实性；不自动生成证据。</p><div id="knowledge-evidence">'+(p.evidence||[]).map(e=>knowledgeEvidenceRow(e,editable)).join('')+'</div>'+(editable?'<button type="button" data-k-add-evidence>＋ 添加证据</button>':'')+'</section>'
   +'<div class="cms-dialog-actions cms-knowledge-actions">'+(editable?'<button type="submit">保存草稿</button>':'')+(editable&&existing&&item.status==='draft'?'<button type="button" data-k-action="submit">提交审核</button>':'')+(review&&existing&&item.status==='review'?'<button type="button" data-k-action="approve">审核通过</button><button type="button" data-k-action="reject">退回修改</button>':'')+(review&&existing&&item.approved?'<button type="button" data-k-action="archive">归档</button>':'')+'</div></form>'+previous+(history?'<details class="cms-knowledge-history"><summary>版本记录</summary>'+history+'</details>':'');
@@ -3844,13 +3846,86 @@ async function mutateKnowledge(action,revision){
  }catch(e){knowledgeNote((persisted?'保存成功，刷新失败：':'操作未完成：')+e.message)}
  finally{knowledge.busy=false;controls.forEach(([el,old])=>{if(el.isConnected)el.disabled=old})}
 }
+
+/* V139: explicit resource selection and preview-only model suggestion. */
+const aiWorkspace={generation:0,resource:null,result:null,enabled:false};
+function aiPanel(){
+ return '<details class="cms-knowledge-section cms-knowledge-ai"><summary>AI 研究助手 / 资源选择器 <small>选填 · 不自动保存</small></summary><p>搜索已发布案例。可直接关联资源，或在模型已配置时生成草稿建议。仅将所选资源的部分公开文本发送给模型服务，不发送截图、草稿或用户资料。</p><div class="cms-knowledge-grid"><label>资源类型<select id="knowledge-ai-kind">'+knowledgeOptions(Object.entries(knowledgeLabels),'site')+'</select></label><label>搜索资源<input id="knowledge-ai-query" maxlength="160" placeholder="名称或 ID"></label><button type="button" data-ai-search>搜索</button></div><label>选择资源<select id="knowledge-ai-resource"><option value="">先搜索资源</option></select></label><div class="cms-knowledge-actions"><button type="button" data-ai-link>关联选中资源</button><button type="button" data-ai-generate>生成 AI 建议</button></div><p id="knowledge-ai-status" role="status" aria-live="polite">未检查模型配置</p><div id="knowledge-ai-preview" hidden></div></details>';
+}
+async function aiSearch(){
+ const panel=$('.cms-knowledge-ai');if(!panel)return;
+ const generation=++aiWorkspace.generation;
+ aiWorkspace.resource=null;aiWorkspace.result=null;
+ $('#knowledge-ai-preview').hidden=true;
+ const status=$('#knowledge-ai-status'),select=$('#knowledge-ai-resource');
+ status.textContent='搜索中…';select.innerHTML='<option value="">读取中…</option>';
+ const kind=$('#knowledge-ai-kind').value,q=$('#knowledge-ai-query').value.trim();
+ try{
+   const params=new URLSearchParams({kind,q,limit:'50'});
+   const [r,c]=await Promise.all([api('/api/admin/knowledge-ai/resources?'+params),api('/api/admin/knowledge-ai/status')]);
+   if(generation!==aiWorkspace.generation||!panel.isConnected)return;
+   select.innerHTML='<option value="">选择一个资源</option>'+r.items.map(x=>'<option value="'+h(x.id)+'">'+h(x.title)+' · '+h(x.id)+'</option>').join('');
+   select.dataset.kind=kind;
+   aiWorkspace.enabled=c.enabled;
+   status.textContent='找到 '+r.total+' 条'+(r.total>50?'，请缩小搜索范围':'')+'；'+(c.enabled?'模型已启用 · '+c.model:'模型尚未启用，仍可手动关联资源');
+   $('[data-ai-generate]',panel).disabled=!c.enabled;
+ }catch(e){if(generation===aiWorkspace.generation&&panel.isConnected){status.textContent=e.message;select.innerHTML='<option value="">搜索失败</option>';aiWorkspace.enabled=false;}}
+}
+function aiSelected(){
+ const el=$('#knowledge-ai-resource');
+ if(!el||!el.value||!knowledgeLabels[el.dataset.kind])return null;
+ return {kind:el.dataset.kind,id:el.value};
+}
+function aiAddRef(ref){
+ if(!ref)return false;
+ if($$('[data-k-reference]').some(r=>$('[data-k-kind]',r).value===ref.kind&&$('[data-k-id]',r).value.trim()===ref.id))return true;
+ if($$('[data-k-reference]').length>=40){knowledgeNote('最多 40 条关联');return false}
+ $('#knowledge-refs').insertAdjacentHTML('beforeend',knowledgeReferenceRow(ref));knowledge.dirty=true;return true;
+}
+async function aiGenerate(){
+ const panel=$('.cms-knowledge-ai'),ref=aiSelected();
+ if(!panel||!ref||knowledge.busy||!can('edit')){knowledgeNote('请先搜索并选择资源');return}
+ if(!aiWorkspace.enabled){$('#knowledge-ai-status').textContent='模型尚未配置启用';return}
+ if(!confirm('将选中资源的公开文本发送至模型服务，消耗一次 AI 请求额度。继续？'))return;
+ const generation=++aiWorkspace.generation;
+ knowledge.busy=true;
+ const status=$('#knowledge-ai-status'),preview=$('#knowledge-ai-preview');
+ const controls=$$('#knowledge-editor button,#knowledge-editor input,#knowledge-editor select,#knowledge-editor textarea').map(el=>[el,el.disabled]);
+ controls.forEach(([el])=>el.disabled=true);
+ preview.hidden=true;status.textContent='正在生成建议…';
+ try{
+   const data=await api('/api/admin/knowledge-ai/suggest',{method:'POST',body:JSON.stringify({...ref,language:$('#knowledge-locale').value})});
+   if(generation!==aiWorkspace.generation||!panel.isConnected)return;
+   aiWorkspace.result=data;
+   const labels={title:'标题',guidance:'核心知识',applicability:'适用条件',limitations:'限制与例外',implementation:'实现建议',checks:'验收标准'};
+   preview.innerHTML='<h4>待核实的 AI 建议</h4><p>'+h(data.note)+'</p>'+Object.entries(labels).filter(([key])=>data.suggestion[key]?.length).map(([key,label])=>'<div><strong>'+label+'</strong><p>'+h(Array.isArray(data.suggestion[key])?data.suggestion[key].join('\n'):data.suggestion[key])+'</p></div>').join('')+'<p>建议分类：'+h(knowledge.schema.types[data.suggestion.type]||data.suggestion.type)+' / '+h(knowledge.schema.domains.find(x=>x.id===data.suggestion.domain)?.zh||data.suggestion.domain)+'</p><button type="button" data-ai-apply>填入空白字段并关联来源</button>';
+   preview.hidden=false;status.textContent='建议已生成，尚未保存；请逐项核对。';
+ }catch(e){if(panel.isConnected)status.textContent=e.message}
+ finally{knowledge.busy=false;controls.forEach(([el,old])=>{if(el.isConnected)el.disabled=old})}
+}
+function aiApply(){
+ const result=aiWorkspace.result;if(!result||!can('edit'))return;
+ const wasBlank=!$('#knowledge-title').value.trim(),s=result.suggestion;
+ for(const key of ['title','guidance','applicability','limitations','implementation','checks']){
+   const el=$('#knowledge-'+key);
+   if(el&&!el.value.trim()&&s[key])el.value=Array.isArray(s[key])?s[key].join('\n'):s[key];
+ }
+ if(wasBlank&&!knowledge.item.slug){
+   $('#knowledge-type').value=s.type;
+   $('#knowledge-domain').value=s.domain;
+ }
+ aiAddRef(result.reference);
+ knowledge.dirty=true;$('#knowledge-ai-status').textContent='已填入空白字段。请检查内容、补充人工核实的证据，再手动保存。';
+ $('#knowledge-ai-preview').hidden=true;aiWorkspace.result=null;
+}
+
 function installKnowledge(){
  const dialog=$('#cms-knowledge-dialog');
  $('#cms-knowledge-open').addEventListener('click',openKnowledge);
  dialog.addEventListener('cancel',e=>{if(!knowledgeCanLeave())e.preventDefault()});
- dialog.addEventListener('close',()=>{knowledge.dirty=false;knowledge.item=null;$('#knowledge-editor').innerHTML=''});
- dialog.addEventListener('input',e=>{if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
- dialog.addEventListener('change',e=>{if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
+ dialog.addEventListener('close',()=>{aiWorkspace.generation++;aiWorkspace.result=null;knowledge.dirty=false;knowledge.item=null;$('#knowledge-editor').innerHTML=''});
+ dialog.addEventListener('input',e=>{if(e.target.closest('.cms-knowledge-ai'))return;if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
+ dialog.addEventListener('change',e=>{if(e.target.id==='knowledge-ai-kind'){aiWorkspace.generation++;aiWorkspace.result=null;$('#knowledge-ai-resource').innerHTML='<option value="">请重新搜索</option>';$('#knowledge-ai-preview').hidden=true;return}if(e.target.closest('.cms-knowledge-ai'))return;if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
  dialog.addEventListener('submit',e=>{if(e.target.id==='knowledge-form'){e.preventDefault();mutateKnowledge('save')}});
  dialog.addEventListener('click',e=>{
    if(knowledge.busy)return;
@@ -3862,6 +3937,10 @@ function installKnowledge(){
    if(b.matches('[data-knowledge-next]')){knowledge.offset+=30;knowledgeList();return}
    if(b.matches('[data-knowledge-new]')&&can('edit')){renderKnowledge({payload:{}});return}
    if(b.dataset.knowledgeId){selectKnowledge(b.dataset.knowledgeId);return}
+   if(b.matches('[data-ai-search]')){aiSearch();return}
+   if(b.matches('[data-ai-link]')){const ref=aiSelected();if(!ref){knowledgeNote('请先搜索并选择资源');return}if(aiAddRef(ref))knowledgeNote('已关联选中资源，尚未保存。');return}
+   if(b.matches('[data-ai-generate]')){aiGenerate();return}
+   if(b.matches('[data-ai-apply]')){aiApply();return}
    if(b.matches('[data-k-add-evidence]')&&can('edit')){if($$('[data-k-evidence]').length>=24){knowledgeNote('最多 24 条证据');return}$('#knowledge-evidence').insertAdjacentHTML('beforeend',knowledgeEvidenceRow());knowledge.dirty=true;return}
    if(b.matches('[data-k-add-ref]')&&can('edit')){if($$('[data-k-reference]').length>=40){knowledgeNote('最多 40 条关联');return}$('#knowledge-refs').insertAdjacentHTML('beforeend',knowledgeReferenceRow());knowledge.dirty=true;return}
    if(b.matches('[data-k-remove]')&&can('edit')){b.closest('[data-k-evidence],[data-k-reference]')?.remove();knowledge.dirty=true;return}
