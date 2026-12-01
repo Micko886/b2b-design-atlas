@@ -76,6 +76,21 @@ class EditorialSourcesV76(unittest.TestCase):
             for mid in pattern.get("modules",[]):
                 self.assertIn(mid,self.by_id)
 
+    def test_v143_pattern_examples_reference_existing_distinct_modules(self):
+        expected={
+            "service-capability-navigation":"fictiv-capability-hero",
+            "service-landing-cta":"sendcutsend-sheet-cutting",
+            "quote-first":"oshcut-detail",
+            "equipment-family-system":"novanta-photonics-detail",
+        }
+        for slug,mid in expected.items():
+            with self.subTest(pattern=slug):
+                refs=self.public["patterns"][slug]["modules"]
+                self.assertEqual(len(refs),len(set(refs)))
+                self.assertIn(mid,refs)
+                self.assertIn(mid,self.by_id)
+                self.assertIn(self.by_id[mid]["site_id"],self.sites)
+
     def test_v95_new_patterns_reference_real_captured_modules(self):
         expected={
             "technical-evidence-boundaries":("cfs-energy-fusion-system","helion-fusion-technology","figure-robotics-figure-03"),
