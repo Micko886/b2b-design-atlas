@@ -1,0 +1,197 @@
+"""V138 internal reviewed design knowledge. Never included in public catalogs."""
+import json
+from typing import Literal
+from fastapi import FastAPI, Request
+from pydantic import BaseModel, Field
+from app import cms_routes as cms, user_auth, design_knowledge as d
+
+TYPES={"principle":"设计原则","rule":"设计规则","guideline":"设计指南","method":"设计方法",
+       "checklist":"验收清单","anti-pattern":"反面案例","specification":"技术及设计规范","definition":"专业概念"}
+SCHEMA=[
+    """CREATE TABLE IF NOT EXISTS atlas_design_knowledge (
+        slug TEXT PRIMARY KEY, draft_json TEXT NOT NULL, approved_json TEXT,
+        status TEXT NOT NULL CHECK(status IN ('draft','review','approved','archived')),
+        revision INTEGER NOT NULL, created_by TEXT NOT NULL REFERENCES atlas_users(id),
+        updated_by TEXT NOT NULL REFERENCES atlas_users(id), created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL, approved_by TEXT, approved_at TEXT
+    )""",
+    """CREATE TABLE IF NOT EXISTS atlas_design_knowledge_history (
+        slug TEXT NOT NULL, revision INTEGER NOT NULL, action TEXT NOT NULL,
+        actor_id TEXT NOT NULL, created_at TEXT NOT NULL, snapshot_json TEXT NOT NULL,
+        reason TEXT NOT NULL DEFAULT '', PRIMARY KEY(slug,revision)
+    )""",
+    """CREATE INDEX IF NOT EXISTS atlas_design_knowledge_status ON atlas_design_knowledge(status,updated_at)"""
+]
+TEXT={"title":160,"guidance":4000,"applicability":2000,"limitations":2000,"implementation":3000}
+FIELDS={"id","schema_version","type","domain","source_locale","checks","references","evidence",*TEXT}
+
+class Create(BaseModel):
+    slug:str
+    payload:dict
+
+class Draft(BaseModel):
+    expected_revision:int=Field(ge=1)
+    payload:dict
+
+def invalid(message):user_auth.error(422,message)
+
+def clean(slug,payload):
+    if not isinstance(slug,str) or not cms.SLUG.fullmatch(slug):invalid("知识标识无效")
+    if not isinstance(payload,dict) or set(payload)-FIELDS:invalid("知识字段无效")
+    if payload.get("id",slug)!=slug or payload.get("schema_version",d.VERSION)!=d.VERSION:invalid("知识标识或版本无效")
+    if payload.get("type") not in TYPES or payload.get("domain") not in d.TERMS:invalid("请选择知识类型和领域")
+    if payload.get("source_locale") not in ("en","zh"):invalid("请选择原文语言")
+    out={"id":slug,"schema_version":d.VERSION,"type":payload["type"],"domain":payload["domain"],"source_locale":payload["source_locale"]}
+    for key,limit in TEXT.items():
+        value=payload.get(key,"")
+        if not isinstance(value,str) or len(value)>limit:invalid("知识字段无效或过长："+key)
+        if key=="title" and not value.strip():invalid("请填写标题")
+        if value.strip():out[key]=value.strip()
+    checks=payload.get("checks",[])
+    if not isinstance(checks,list) or len(checks)>20 or any(not isinstance(x,str) or not x.strip() or len(x)>500 for x in checks):invalid("验收清单格式无效")
+    out["checks"]=list(dict.fromkeys(x.strip() for x in checks))
+    refs=payload.get("references",[])
+    if not isinstance(refs,list) or len(refs)>40:invalid("关联资源列表无效")
+    unique=set();out["references"]=[]
+    for ref in refs:
+        if not isinstance(ref,dict) or set(ref)!={"kind","id"} or not isinstance(ref["kind"],str) or ref["kind"] not in d.COLLECTIONS or not isinstance(ref["id"],str) or not cms.SLUG.fullmatch(ref["id"]):invalid("关联资源必须使用现有资源类型和稳定 ID")
+        key=(ref["kind"],ref["id"])
+        if key in unique:invalid("关联资源重复")
+        unique.add(key);out["references"].append(dict(ref))
+    evidence=payload.get("evidence",[])
+    if not isinstance(evidence,list) or len(evidence)>24:invalid("证据列表无效")
+    unique=set();out["evidence"]=[]
+    for e in evidence:
+        if not isinstance(e,dict) or set(e)!={"url","observed_on","claim","type"}:invalid("证据须包含来源、日期、类型与支持的论点")
+        if not d.source_url(e["url"]) or not d.valid_date(e["observed_on"]) or e["type"] not in d.EVIDENCE or not isinstance(e["claim"],str) or not e["claim"].strip() or len(e["claim"])>1000:invalid("证据格式无效")
+        key=(e["url"],e["observed_on"],e["claim"].strip(),e["type"])
+        if key in unique:invalid("证据重复")
+        unique.add(key);out["evidence"].append({**e,"claim":e["claim"].strip()})
+    return out
+
+def check_review(payload,catalog):
+    if not payload.get("guidance"):invalid("请填写核心知识内容")
+    if not payload["evidence"]:invalid("审核前至少填写一条可核查证据")
+    if payload["type"]!="definition" and not payload.get("applicability"):invalid("请填写适用条件")
+    if payload["type"] in ("rule","checklist","anti-pattern","specification") and not payload["checks"]:invalid("请填写至少一条验收标准")
+    for ref in payload["references"]:
+        if ref["id"] not in catalog.get(d.COLLECTIONS[ref["kind"]],{}):invalid("关联资源尚未发布或不存在："+ref["kind"]+":"+ref["id"])
+
+def encode(payload):return json.dumps(payload,ensure_ascii=False,sort_keys=True)
+def record(db,slug,revision,action,uid,now,payload,reason=""):
+    db.execute("""INSERT INTO atlas_design_knowledge_history(slug,revision,action,actor_id,created_at,snapshot_json,reason)
+        VALUES(?,?,?,?,?,?,?)""",(slug,revision,action,uid,now,encode(payload),reason))
+
+def get_row(db,slug):
+    row=db.one("SELECT * FROM atlas_design_knowledge WHERE slug=?",(slug,))
+    if not row:user_auth.error(404,"知识条目不存在")
+    return row
+
+def check_revision(row,expected):
+    if row["revision"]!=expected:user_auth.error(409,"版本已更新，请重新打开")
+
+def register_routes(app:FastAPI):
+    @app.get("/api/admin/knowledge/schema",include_in_schema=False)
+    def schema(request:Request):
+        cms.require_admin(request,permission="view")
+        return {"version":d.VERSION,"types":TYPES,"domains":d.taxonomy(),"reference_kinds":list(d.COLLECTIONS),
+                "evidence_types":list(d.EVIDENCE),"note":"内部知识；证据格式合规不等于事实已验证。"}
+
+    @app.get("/api/admin/knowledge",include_in_schema=False)
+    def list_items(request:Request,q:str="",status:str="",domain:str="",offset:int=0,limit:int=50):
+        cms.require_admin(request,permission="view");cms.ensure_cms()
+        if len(q)>160 or status not in ("","draft","review","approved","archived") or (domain and domain not in d.TERMS) or not 0<=offset<=100000 or not 1<=limit<=100:invalid("筛选参数无效")
+        with user_auth.db() as db:
+            rows=db.all("SELECT slug,status,revision,updated_at,draft_json,approved_json FROM atlas_design_knowledge ORDER BY updated_at DESC,slug")
+        items=[]
+        for row in rows:
+            p=cms.parse_json(row["draft_json"])
+            if status and row["status"]!=status or domain and p["domain"]!=domain:continue
+            if q and q.casefold() not in (row["slug"]+" "+p["title"]).casefold():continue
+            items.append({"slug":row["slug"],"title":p["title"],"type":p["type"],"domain":p["domain"],
+                "status":row["status"],"revision":row["revision"],"updated_at":row["updated_at"],"has_approved":bool(row["approved_json"])})
+        return {"items":items[offset:offset+limit],"total":len(items),"offset":offset,"limit":limit}
+
+    @app.get("/api/admin/knowledge/{slug}",include_in_schema=False)
+    def detail(slug:str,request:Request):
+        cms.require_admin(request,permission="view");cms.ensure_cms()
+        with user_auth.db() as db:
+            row=get_row(db,slug)
+            history=db.all("SELECT revision,action,actor_id,created_at,reason FROM atlas_design_knowledge_history WHERE slug=? ORDER BY revision DESC LIMIT 100",(slug,))
+        return {"slug":slug,"status":row["status"],"revision":row["revision"],"payload":cms.parse_json(row["draft_json"]),
+                "approved":cms.parse_json(row["approved_json"]),"approved_at":row["approved_at"],"history":history}
+
+    @app.post("/api/admin/knowledge",include_in_schema=False,status_code=201)
+    def create(data:Create,request:Request):
+        session=cms.require_admin(request,mutate=True,permission="edit")
+        p=clean(data.slug,data.payload);cms.ensure_cms();uid=session["user_id"];now=cms.utc_now()
+        with user_auth.db() as db:
+            result=db.execute("""INSERT INTO atlas_design_knowledge(slug,draft_json,status,revision,created_by,updated_by,created_at,updated_at)
+                VALUES(?,?,'draft',1,?,?,?,?) ON CONFLICT(slug) DO NOTHING""",(data.slug,encode(p),uid,uid,now,now))
+            if result.rowcount!=1:user_auth.error(409,"知识标识已存在")
+            record(db,data.slug,1,"create",uid,now,p)
+        return {"slug":data.slug,"revision":1,"status":"draft"}
+
+    @app.put("/api/admin/knowledge/{slug}",include_in_schema=False)
+    def save(slug:str,data:Draft,request:Request):
+        session=cms.require_admin(request,mutate=True,permission="edit")
+        p=clean(slug,data.payload);cms.ensure_cms();uid=session["user_id"];now=cms.utc_now()
+        with user_auth.db() as db:
+            row=get_row(db,slug);check_revision(row,data.expected_revision);rev=row["revision"]+1
+            result=db.execute("""UPDATE atlas_design_knowledge SET draft_json=?,status='draft',revision=?,updated_by=?,updated_at=?
+                WHERE slug=? AND revision=?""",(encode(p),rev,uid,now,slug,data.expected_revision))
+            if result.rowcount!=1:user_auth.error(409,"版本冲突")
+            record(db,slug,rev,"save",uid,now,p)
+        return {"slug":slug,"revision":rev,"status":"draft"}
+
+    def transition(slug,expected,action,session,reason=""):
+        cms.ensure_cms();uid=session["user_id"];now=cms.utc_now()
+        catalog=cms.seo_routes.catalog() if action in ("submit","approve") else {}
+        with user_auth.db() as db:
+            row=get_row(db,slug);check_revision(row,expected)
+            p=clean(slug,cms.parse_json(row["draft_json"]));approved=row["approved_json"];by=row["approved_by"];at=row["approved_at"]
+            if action=="submit" and row["status"]=="draft":
+                check_review(p,catalog);status="review"
+            elif action=="approve" and row["status"]=="review":
+                check_review(p,catalog);status="approved";approved=encode(p);by=uid;at=now
+            elif action=="reject" and row["status"]=="review":
+                cms.validate_review_reason(reason);status="draft"
+            elif action=="archive" and (row["status"]=="approved" or approved):
+                status="archived";approved=None;by=None;at=None
+            else:user_auth.error(409,"当前状态不允许此操作")
+            rev=row["revision"]+1
+            result=db.execute("""UPDATE atlas_design_knowledge SET status=?,approved_json=?,approved_by=?,approved_at=?,revision=?,updated_by=?,updated_at=?
+                WHERE slug=? AND revision=?""",(status,approved,by,at,rev,uid,now,slug,expected))
+            if result.rowcount!=1:user_auth.error(409,"版本冲突")
+            record(db,slug,rev,action,uid,now,p,reason.strip())
+        return {"slug":slug,"revision":rev,"status":status}
+
+    @app.post("/api/admin/knowledge/{slug}/submit",include_in_schema=False)
+    def submit(slug:str,data:cms.Change,request:Request):
+        return transition(slug,data.expected_revision,"submit",cms.require_admin(request,mutate=True,permission="edit"))
+
+    @app.post("/api/admin/knowledge/{slug}/approve",include_in_schema=False)
+    def approve(slug:str,data:cms.Change,request:Request):
+        return transition(slug,data.expected_revision,"approve",cms.require_admin(request,mutate=True,permission="review"))
+
+    @app.post("/api/admin/knowledge/{slug}/reject",include_in_schema=False)
+    def reject(slug:str,data:cms.RejectDecision,request:Request):
+        return transition(slug,data.expected_revision,"reject",cms.require_admin(request,mutate=True,permission="review"),data.reason)
+
+    @app.post("/api/admin/knowledge/{slug}/archive",include_in_schema=False)
+    def archive(slug:str,data:cms.Change,request:Request):
+        return transition(slug,data.expected_revision,"archive",cms.require_admin(request,mutate=True,permission="review"))
+
+    @app.post("/api/admin/knowledge/{slug}/restore",include_in_schema=False)
+    def restore(slug:str,data:cms.Restore,request:Request):
+        session=cms.require_admin(request,mutate=True,permission="edit");cms.ensure_cms();uid=session["user_id"];now=cms.utc_now()
+        with user_auth.db() as db:
+            row=get_row(db,slug);check_revision(row,data.expected_revision)
+            old=db.one("SELECT snapshot_json FROM atlas_design_knowledge_history WHERE slug=? AND revision=?",(slug,data.revision))
+            if not old:user_auth.error(404,"历史版本不存在")
+            p=clean(slug,cms.parse_json(old["snapshot_json"]));rev=row["revision"]+1
+            result=db.execute("""UPDATE atlas_design_knowledge SET draft_json=?,status='draft',revision=?,updated_by=?,updated_at=?
+                WHERE slug=? AND revision=?""",(encode(p),rev,uid,now,slug,data.expected_revision))
+            if result.rowcount!=1:user_auth.error(409,"版本冲突")
+            record(db,slug,rev,"restore",uid,now,p)
+        return {"slug":slug,"revision":rev,"status":"draft"}

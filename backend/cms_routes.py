@@ -179,7 +179,8 @@ def ensure_cms():
     with CMS_LOCK:
         if CMS_READY:return
         with user_auth.db() as db:
-            for sql in SCHEMA:
+            from app import knowledge_entries
+            for sql in SCHEMA+knowledge_entries.SCHEMA:
                 db.execute(sql)
         CMS_READY = True
 
@@ -751,6 +752,8 @@ class KeywordReviewData(BaseModel):
     note: str = Field(max_length=500)
 
 def register_cms_routes(app: FastAPI):
+    from app import knowledge_entries
+    knowledge_entries.register_routes(app)
     @app.middleware("http")
     async def published_catalog_overlay(request:Request,call_next):
         path=request.url.path
@@ -1326,8 +1329,11 @@ def register_cms_routes(app: FastAPI):
             review_notes=db.all("SELECT kind,slug,revision,actor_id,reason,created_at FROM atlas_cms_review_notes ORDER BY created_at")
             schedules=db.all("SELECT * FROM atlas_cms_schedules ORDER BY publish_at")
             schedule_history=db.all("SELECT * FROM atlas_cms_schedule_history ORDER BY created_at")
+            knowledge_entries=db.all("SELECT * FROM atlas_design_knowledge ORDER BY slug")
+            knowledge_history=db.all("SELECT * FROM atlas_design_knowledge_history ORDER BY slug,revision")
         return JSONResponse({"version":3,"exported_at":utc_now(),"entries":entries,
              "history":history,"categories":categories,"category_history":category_history,
+             "knowledge_entries":knowledge_entries,"knowledge_history":knowledge_history,
              "tags":tags,"tag_history":tag_history,"review_notes":review_notes,"schedules":schedules,"schedule_history":schedule_history,
              "note":"CMS 内容及分类操作快照，不含账号、用户私人数据或媒体二进制文件。"},
             headers={"Cache-Control":"no-store","Content-Disposition":'attachment; filename="atlas-cms-export.json"'})

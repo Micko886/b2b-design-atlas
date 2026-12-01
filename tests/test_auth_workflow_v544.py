@@ -371,5 +371,52 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         self.assertEqual(gone.exception.status_code,404)
 
 
+    def test_internal_knowledge_lifecycle_and_isolation(self):
+        from app import knowledge_entries as k
+        owner=self.register("knowledge-owner");self.owners.add(owner["id"])
+        editor=self.register("knowledge-editor");reviewer=self.register("knowledge-reviewer")
+        outsider=self.register("knowledge-outsider")
+        self.grant(editor,"editor",owner);self.grant(reviewer,"reviewer",owner)
+        slug="responsive-card";root="/api/admin/knowledge";item=root+"/{slug}"
+        p={"title":"Responsive cards","type":"rule","domain":"ui-architecture","source_locale":"en",
+           "guidance":"Use content-aware layout.","applicability":"Card grids","checks":["No clipping"],
+           "evidence":[{"url":"https://example.org/reference","observed_on":"2026-11-24","claim":"Example supports rule","type":"published-reference"}]}
+        with self.assertRaises(HTTPException):
+            self.call("GET",root,self.authed(outsider))
+        with self.assertRaises(HTTPException):
+            self.call("POST",root,k.Create(slug=slug,payload=p),self.authed(editor,"POST",csrf=False))
+        result=self.call("POST",root,k.Create(slug=slug,payload=p),self.authed(editor,"POST"))
+        self.assertEqual(result["revision"],1)
+        with self.assertRaises(HTTPException):
+            self.call("POST",item+"/approve",slug,cms_routes.Change(expected_revision=1),self.authed(reviewer,"POST"))
+        self.call("POST",item+"/submit",slug,cms_routes.Change(expected_revision=1),self.authed(editor,"POST"))
+        with self.assertRaises(HTTPException):
+            self.call("POST",item+"/approve",slug,cms_routes.Change(expected_revision=2),self.authed(editor,"POST"))
+        self.call("POST",item+"/approve",slug,cms_routes.Change(expected_revision=2),self.authed(reviewer,"POST"))
+        data=self.call("GET",item,slug,self.authed(owner))
+        self.assertEqual(data["approved"]["guidance"],p["guidance"])
+        self.assertNotIn(slug,str(cms_routes.seo_routes.catalog()))
+        self.call("PUT",item,slug,k.Draft(expected_revision=3,payload={**p,"guidance":"New draft"}),self.authed(editor,"PUT"))
+        data=self.call("GET",item,slug,self.authed(reviewer))
+        self.assertEqual(data["approved"]["guidance"],p["guidance"])
+        self.assertEqual(data["payload"]["guidance"],"New draft")
+        with self.assertRaises(HTTPException):
+            self.call("PUT",item,slug,k.Draft(expected_revision=3,payload=p),self.authed(editor,"PUT"))
+        self.call("POST",item+"/archive",slug,cms_routes.Change(expected_revision=4),self.authed(reviewer,"POST"))
+        self.call("POST",item+"/restore",slug,cms_routes.Restore(expected_revision=5,revision=1),self.authed(editor,"POST"))
+        self.assertIsNone(self.call("GET",item,slug,self.authed(owner))["approved"])
+
+    def test_knowledge_review_gates(self):
+        from app import knowledge_entries as k
+        p={"title":"Rule","type":"rule","domain":"design-quality","source_locale":"en","guidance":"Observe layout","applicability":"Cards","checks":["No clipping"]}
+        with self.assertRaises(HTTPException):
+            k.check_review(k.clean("rule",p),self.base)
+        p["evidence"]=[{"url":"https://example.org","observed_on":"2026-11-24","claim":"Observation","type":"capture"}]
+        p["references"]=[{"kind":"site","id":"missing"}]
+        with self.assertRaises(HTTPException):
+            k.check_review(k.clean("rule",p),self.base)
+        p["references"]=[]
+        k.check_review(k.clean("rule",p),self.base)
+
 if __name__=="__main__":
     unittest.main()
