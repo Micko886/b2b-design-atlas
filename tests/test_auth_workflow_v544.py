@@ -503,5 +503,38 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
             self.assertNotIn("research_audience",self.base["sites"]["sample"])
             self.assertEqual(self.call("GET",root+"/usage",self.authed(owner),7)["remaining"],0)
 
+    def test_vision_local_image_and_classification_boundaries(self):
+        from app import knowledge_ai as ai
+        from PIL import Image
+        root=Path(self.tmp)/"screenshots";(root/"sites").mkdir(parents=True)
+        file=root/"sites"/"sample.webp"
+        Image.new("RGB",(32,24),"white").save(file,"WEBP")
+        item={"screenshot_url":"/screenshots/sites/sample.webp",ai.d.META:{"rights":"permitted"}}
+        data,source=ai.packaged_image(item,root)
+        self.assertTrue(data.startswith("data:image/webp;base64,"))
+        self.assertEqual((source["width"],source["height"]),(32,24))
+        self.assertEqual(len(source["sha256"]),64)
+        for bad in ({**item,ai.d.META:{"rights":"unknown"}},{**item,"screenshot_url":"https://example.org/image.webp"},{**item,"screenshot_url":"/screenshots/sites/../sample.webp"}):
+            with self.assertRaises(HTTPException):ai.packaged_image(bad,root)
+        self.assertEqual(ai.normalize_domains({"domains":["visual-design"]}),["visual-design"])
+        with self.assertRaises(ValueError):ai.normalize_domains({"domains":["unknown"]})
+        with self.assertRaises(ValueError):ai.normalize_vision("site",{"research_layout":"Grid","research_accessibility":"Tested"})
+
+    def test_vision_and_classification_are_metered_and_read_only(self):
+        from app import knowledge_ai as ai
+        owner=self.register("vision-owner");self.owners.add(owner["id"])
+        self.base["sites"]["sample"]={"id":"sample","name":"Sample","summary":"Product layout"}
+        root="/api/admin/knowledge-ai"
+        data=ai.SuggestionRequest(kind="site",id="sample")
+        with patch.object(ai,"config",return_value=(True,"test-key","test-model",2)),patch.object(ai,"vision_enabled",return_value=False):
+            with self.assertRaises(HTTPException):self.call("POST",root+"/vision",data,self.authed(owner,"POST"))
+        with patch.object(ai,"config",return_value=(True,"test-key","test-model",2)),patch.object(ai,"vision_enabled",return_value=True),patch.object(ai,"packaged_image",return_value=("data:image/webp;base64,AA==",{"path":"/screenshots/sites/sample.webp"})),patch.object(ai,"request_vision",return_value=({"research_layout":"Visible grid"},{"input_tokens":10,"output_tokens":5})),patch.object(ai,"request_domains",return_value=(["ui-architecture"],{})):
+            result=self.call("POST",root+"/vision",data,self.authed(owner,"POST"))
+            self.assertEqual(result["suggestions"],{"research_layout":"Visible grid"})
+            result=self.call("POST",root+"/classify",data,self.authed(owner,"POST"))
+            self.assertEqual(result["domains"],["ui-architecture"])
+            self.assertEqual(self.call("GET",root+"/usage",self.authed(owner),7)["remaining"],0)
+        self.assertNotIn("research_layout",self.base["sites"]["sample"])
+
 if __name__=="__main__":
     unittest.main()
