@@ -3902,6 +3902,7 @@ function boot(){
      if(routeParams.get('workspace')==='media'&&can('media')){markWorkspace('media');await openMedia()}
      if(routeParams.get('workspace')==='review'&&can('view'))await openReviewQueue();
      if(routeParams.get('workspace')==='settings'&&can('view'))await openSettingsHub();
+     if(routeParams.get('workspace')==='knowledge'&&can('view')){await openKnowledge();if(routeParams.get('knowledge')&&knowledge.schema)await selectKnowledge(routeParams.get('knowledge'))}
    }catch(e){
      console.error('[CMS] initial content load failed',e);
      setNotice('无法读取后台内容：'+e.message,true);
@@ -4175,6 +4176,55 @@ function govEvidence(r){
  +govDetails('字段复查清单 · '+r.review_count,'<div class="cms-governance-table"><table><thead><tr><th>资源类型</th><th>ID</th><th>字段</th><th>观察日期</th><th>状态</th><th>处理</th></tr></thead><tbody>'+review+'</tbody></table></div>'+(r.review_items_truncated?'<p>仅展示前 500 条复查记录。</p>':''));
 }
 
+
+const govPairKinds={exact_guidance:'核心内容相同',related_title:'标题相近',similar_guidance:'核心内容相近',shared_context:'同领域共享资源'};
+const govPairDecisions={distinct:'保留独立知识',duplicate:'确认重复',conflict:'确认观点冲突',needs_revision:'需要补充或修订'};
+function govKnowledgeLink(slug){
+ return '<a href="?workspace=knowledge&amp;knowledge='+encodeURIComponent(slug)+'" target="_blank" rel="noopener">打开知识</a>';
+}
+function govKnowledgeCandidates(r){
+ if(!r)return '';
+ const rows=r.items.map(p=>'<tr><td>'+h(p.left.title)+' / '+h(p.right.title)+'</td><td>'+h(govPairKinds[p.kind]||p.kind)+'</td><td>'+h(Math.round(p.title_similarity*100))+'% / '+h(Math.round(p.guidance_similarity*100))+'%</td><td>'+h(p.review?govPairDecisions[p.review.decision]:'待人工复查')+'</td><td><button type="button" data-gov-pair-left="'+h(p.left.slug)+'" data-gov-pair-right="'+h(p.right.slug)+'">对照复查</button></td></tr>').join('');
+ return '<h3>知识重复与冲突复查</h3>'+govMetrics([['已审核快照',r.eligible_snapshots],['本次扫描',r.scanned_snapshots],['候选关系',r.candidate_count],['待人工判断',r.review_counts.pending||0]])+'<p class="cms-gov-note">'+h(r.note)+'</p>'
+ +(r.scan_truncated||r.items_truncated?'<p class="cms-gov-note">扫描或展示达到上限；不代表所有知识均已覆盖。</p>':'')
+ +govDetails('人工复查结论',govTable(['结论','数量'],Object.entries(r.review_counts).map(([key,n])=>[govPairDecisions[key]||'待人工复查',n])))
+ +govDetails('知识候选清单','<div class="cms-governance-table"><table><thead><tr><th>知识条目</th><th>线索</th><th>标题 / 正文相似度</th><th>处理状态</th><th>操作</th></tr></thead><tbody>'+rows+'</tbody></table></div>')+'<div id="gov-pair-detail"></div>';
+}
+let govPairGeneration=0;
+async function openGovPair(left,right){
+ const root=$('#gov-pair-detail');if(!root)return;
+ const generation=++govPairGeneration;
+ root.innerHTML='<p role="status">正在读取当前已审核快照…</p>';
+ root.scrollIntoView({block:'nearest'});
+ try{
+   const p=await api('/api/admin/content/governance/knowledge-pair?'+new URLSearchParams({left,right}));
+   if(generation!==govPairGeneration||!root.isConnected)return;
+   const fields={title:'知识标题',domain:'领域',type:'类型',source_locale:'原文语言',guidance:'核心内容',applicability:'适用条件',limitations:'限制与例外',implementation:'实施建议',checks:'验收标准',references:'关联资源',evidence:'证据'};
+   const display=v=>typeof v==='string'?v:JSON.stringify(v,null,2);
+   root.innerHTML='<section class="cms-gov-section"><h3>已审核知识对照</h3><p>请结合适用条件与证据判断；相似度不能直接证明重复或冲突。</p>'+govTable(['字段',p.left.slug,p.right.slug],Object.entries(fields).map(([key,label])=>[label,display(p.left[key]),display(p.right[key])]))
+    +'<p>'+govKnowledgeLink(p.left.slug)+' · '+h(p.left.slug)+'　/　'+govKnowledgeLink(p.right.slug)+' · '+h(p.right.slug)+'</p>'
+    +(p.review?'<p>已记录：'+h(govPairDecisions[p.review.decision])+' · '+h(p.review.reviewed_at)+'</p><p>'+h(p.review.reason)+'</p>':can('review')?'<div class="cms-governance-filters"><label>人工结论<select id="gov-pair-decision"><option value="">请选择</option>'+Object.entries(govPairDecisions).map(([k,v])=>'<option value="'+k+'">'+h(v)+'</option>').join('')+'</select></label><label>判断依据<textarea id="gov-pair-reason" rows="3" maxlength="1000"></textarea></label></div><button type="button" data-gov-pair-save data-left="'+h(p.left.slug)+'" data-right="'+h(p.right.slug)+'" data-fingerprint="'+h(p.fingerprint)+'">记录人工结论</button>':'<p>仅审核员可记录结论。</p>')+'<p id="gov-pair-status" role="status"></p></section>';
+   root.scrollIntoView({block:'nearest'});
+ }catch(e){if(generation===govPairGeneration&&root.isConnected)root.textContent=e.message}
+}
+async function saveGovPair(b){
+ if(!can('review')||b.disabled)return;
+ const status=$('#gov-pair-status'),decision=$('#gov-pair-decision')?.value,reason=$('#gov-pair-reason')?.value.trim();
+ if(!decision||!reason||reason.length<4){status.textContent='请选择结论并填写至少 4 字判断依据。';return}
+ if(!confirm('记录此版本的人工复查结论？不会自动合并、归档或修改知识。'))return;
+ b.disabled=true;
+ try{
+   await api('/api/admin/content/governance/knowledge-pair',{method:'POST',body:JSON.stringify({left:b.dataset.left,right:b.dataset.right,fingerprint:b.dataset.fingerprint,decision,reason})});
+   message('人工结论已记录，未修改知识内容。');await openGovernance();
+ }catch(e){if(status.isConnected)status.textContent=e.message;b.disabled=false}
+}
+function govIssueLink(x){
+ if(x.kind==='knowledge')return govKnowledgeLink(x.id);
+ if(!knowledgeLabels[x.kind])return '';
+ const focus=/evidence|metadata/.test(x.code)?'&amp;focus=evidence':'';
+ return '<a href="?kind='+encodeURIComponent(x.kind)+'&amp;edit='+encodeURIComponent(x.id)+focus+'" target="_blank" rel="noopener">打开资源</a>';
+}
+
 function govMedia(m){
  if(!m)return '';
  const labels={present:'有效文件',missing:'文件不存在',missing_reference:'未设置截图',invalid:'损坏或格式不支持',unreadable:'无法读取',unsupported_reference:'不支持的引用',not_inspected_size:'超过检查大小上限',not_inspected_limit:'超过本次检查数量上限'};
@@ -4217,7 +4267,7 @@ function renderGovernance(r){
  +govDetails('重复候选 · '+dup.length+' 组',govTable(['候选类型','资源 ID（须人工确认）'],dup))
  +govDetails('分类及标签拼写候选 · '+(variants.length+tagVariants.length)+' 组',govTable(['类型','名称'],[...variants,...tagVariants])+govTable(['文章标签','使用次数'],Object.entries(r.taxonomy.tag_counts)))
  +govDetails('证据日期与授权声明',govTable(['授权声明','资源数'],rights)+govTable(['证据最近观察日期','资源数'],recency))
- +govMedia(r.media)+govEvidence(r.evidence)
+ +govMedia(r.media)+govEvidence(r.evidence)+govKnowledgeCandidates(r.knowledge_candidates)
  +'<h3>待复查事项</h3><p class="cms-gov-note">基础审计 '+h(base.issue_count)+' 项；扩展审计 '+h(r.additional_issue_count)+' 项。同一资源可能有多个事项。'+(base.issues_truncated||r.additional_issues_truncated?'清单已截断，请勿视为全部问题。':'')+'</p>'
  +'<div class="cms-governance-filters"><label>资源类型<select id="gov-kind"><option value="">全部</option>'+Object.entries(govKinds).map(([key,label])=>'<option value="'+key+'">'+h(label)+'</option>').join('')+'</select></label><label>事项<select id="gov-code"><option value="">全部</option>'+codes.map(key=>'<option value="'+h(key)+'">'+h(govCodes[key]||key)+'</option>').join('')+'</select></label></div><div id="gov-issues"></div><div class="cms-governance-toolbar"><button type="button" data-gov-prev>上一页</button><span id="gov-page"></span><button type="button" data-gov-next>下一页</button></div>';
  govPage=0;renderGovIssues();
@@ -4228,7 +4278,7 @@ function renderGovIssues(){
  const rows=[...r.baseline.issues,...r.additional_issues].filter(x=>(!kind||x.kind===kind)&&(!code||x.code===code));
  govPage=Math.min(govPage,Math.max(0,Math.ceil(rows.length/30)-1));
  const view=rows.slice(govPage*30,govPage*30+30);
- $('#gov-issues').innerHTML=view.length?govTable(['资源类型','ID','事项','字段'],view.map(x=>[govKinds[x.kind]||x.kind,x.id,govCodes[x.code]||x.code,x.field])):'<p class="cms-gov-note">当前筛选无待复查事项。</p>';
+ $('#gov-issues').innerHTML=view.length?'<div class="cms-governance-table"><table><thead><tr><th>资源类型</th><th>ID</th><th>事项</th><th>字段</th><th>操作</th></tr></thead><tbody>'+view.map(x=>'<tr><td>'+h(govKinds[x.kind]||x.kind)+'</td><td>'+h(x.id)+'</td><td>'+h(govCodes[x.code]||x.code)+'</td><td>'+h(x.field)+'</td><td>'+govIssueLink(x)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="cms-gov-note">当前筛选无待复查事项。</p>';
  $('#gov-page').textContent='已加载 '+rows.length+' 项 · 第 '+(govPage+1)+' / '+Math.max(1,Math.ceil(rows.length/30))+' 页';
  $('[data-gov-prev]').disabled=govPage===0;$('[data-gov-next]').disabled=(govPage+1)*30>=rows.length;
 }
@@ -4249,13 +4299,15 @@ function installGovernance(){
  $('#cms-governance-open').addEventListener('click',openGovernance);
  dialog.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;
+   if(b.matches('[data-gov-pair-left]')){openGovPair(b.dataset.govPairLeft,b.dataset.govPairRight);return}
+   if(b.matches('[data-gov-pair-save]')){saveGovPair(b);return}
    if(b.matches('[data-gov-close]'))dialog.close();
    if(b.matches('[data-gov-refresh]'))openGovernance();
    if(b.matches('[data-gov-prev]')){govPage=Math.max(0,govPage-1);renderGovIssues()}
    if(b.matches('[data-gov-next]')){govPage++;renderGovIssues()}
  });
  dialog.addEventListener('change',e=>{if(e.target.matches('#gov-kind,#gov-code')){govPage=0;renderGovIssues()}});
- dialog.addEventListener('close',()=>{govGeneration++;$('[data-gov-refresh]').disabled=false;govReport=null;$('#gov-result').innerHTML=''});
+ dialog.addEventListener('close',()=>{govGeneration++;govPairGeneration++;$('[data-gov-refresh]').disabled=false;govReport=null;$('#gov-result').innerHTML=''});
 }
 
 function installKnowledge(){
