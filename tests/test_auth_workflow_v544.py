@@ -675,5 +675,21 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
             self.assertNotIn("capture_not_inspected_limit",capped["issue_counts"])
 
 
+    def test_field_evidence_independent_recency(self):
+        from app import catalog_governance as g, design_knowledge as d
+        from datetime import date
+        e={"field":"summary","type":"official-page","url":"https://example.com","observed_on":"2026-11-01"}
+        old={**e,"observed_on":"2024-01-01"}
+        future={**e,"observed_on":"2027-01-01"}
+        broken={**e,"field":"research_layout"}
+        item={"summary":"Observed",d.META:{"schema_version":d.VERSION,"evidence":[e,old,future,broken,e]}}
+        result=g.evidence_report({"sites":{"test":item,"empty":{}}},date(2026,12,1))
+        self.assertEqual(result["total_evidence"],5)
+        self.assertEqual(result["status_counts"],{"within_365_days":1,"review_due":1,"future":1,"invalid":1,"duplicate":1})
+        self.assertEqual(result["resources"]["no_evidence"],1)
+        self.assertEqual(result["review_count"],4)
+        self.assertEqual(result["review_items"][0]["field"],"summary")
+        self.assertEqual(len(item[d.META]["evidence"]),5)
+
 if __name__=="__main__":
     unittest.main()
