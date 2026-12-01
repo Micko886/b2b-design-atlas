@@ -1014,6 +1014,20 @@ def register_cms_routes(app: FastAPI):
         from app import catalog_governance
         return catalog_governance.current_report()
 
+    @app.get("/api/admin/content/governance/knowledge-pair",include_in_schema=False)
+    def governance_pair(request:Request,left:str,right:str):
+        require_admin(request,permission="view")
+        from app import catalog_governance
+        return catalog_governance.pair_detail(left,right)
+
+    @app.post("/api/admin/content/governance/knowledge-pair",include_in_schema=False)
+    def governance_pair_review(data:dict,request:Request):
+        session=require_admin(request,mutate=True,permission="review")
+        from app import catalog_governance
+        if set(data)!={"left","right","fingerprint","decision","reason"} or any(not isinstance(v,str) for v in data.values()):
+            user_auth.error(422,"复查参数无效")
+        return catalog_governance.record_pair_review(data["left"],data["right"],data["fingerprint"],data["decision"],data["reason"],session["user_id"])
+
     @app.get("/api/admin/content/knowledge-audit",include_in_schema=False)
     def knowledge_audit(request:Request):
         require_admin(request,permission="view")
