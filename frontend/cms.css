@@ -1722,3 +1722,9 @@ body.cms-editor-active .cms-edit-quick-actions{display:flex;align-items:center;g
 .cms-gov-section summary{cursor:pointer;font-size:13px;font-weight:650}
 .cms-governance-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
 @media(max-width:680px){.cms-governance-filters{grid-template-columns:1fr}.cms-governance-table th,.cms-governance-table td{min-width:90px}}
+
+/* V140.8: compact field evidence cards; inherits light/dark tokens. */
+.cms-resource-evidence-row{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:12px;overflow-wrap:anywhere}
+.cms-resource-evidence-row small{display:block;color:var(--muted-strong);margin-top:4px}
+.cms-resource-evidence-row p{margin:5px 0;color:var(--muted-strong)}
+.cms-resource-evidence [data-re-status]{font-size:12px;color:var(--muted-strong);min-height:1em}
