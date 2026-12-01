@@ -70,11 +70,13 @@ COPY scripts/install_reviewed_v95.py /srv/atlas/install_reviewed_v95.py
 COPY scripts/install_reviewed_v96.py /srv/atlas/install_reviewed_v96.py
 COPY reports/reviewed-captures-v96.json /srv/atlas/reports/reviewed-captures-v96.json
 COPY scripts/install_recapture_v117.py /srv/atlas/install_recapture_v117.py
+COPY scripts/install_reviewed_v144.py /srv/atlas/install_reviewed_v144.py
+COPY reports/reviewed-captures-v144.json /srv/atlas/reports/reviewed-captures-v144.json
 COPY reports/reviewed-recapture-v117.json /srv/atlas/reports/reviewed-recapture-v117.json
 COPY scripts/audit_media_v79.py /srv/atlas/audit_media_v79.py
 COPY scripts/build_responsive_media_v116.py /srv/atlas/build_responsive_media_v116.py
 RUN pip install --no-cache-dir -r requirements.txt 'psycopg[binary]>=3.2,<4' && mkdir -p /srv/atlas/data
-RUN python -m py_compile /srv/atlas/app/seo_topics.py /srv/atlas/curate_editorial_v76.py && python create_module_catalog.py && python install_reviewed_v95.py && python install_reviewed_v96.py && python curate_editorial_v76.py && python install_site_translations_v110.py && python install_module_translations_v111.py && python install_recapture_v117.py && python build_palettes.py && python audit_media_v79.py
+RUN python -m py_compile /srv/atlas/app/seo_topics.py /srv/atlas/curate_editorial_v76.py && python create_module_catalog.py && python install_reviewed_v95.py && python install_reviewed_v96.py && python curate_editorial_v76.py && python install_site_translations_v110.py && python install_module_translations_v111.py && python install_recapture_v117.py && python install_reviewed_v144.py && python build_palettes.py && python audit_media_v79.py
 RUN python build_responsive_media_v116.py
 # Regression gate: prevent archived public resources from resurfacing in drafts.
 COPY scripts/guard_restore.py /srv/atlas/scripts/guard_restore.py

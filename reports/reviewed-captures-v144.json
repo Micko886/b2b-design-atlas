@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "visually_reviewed",
+  "native_size": [
+    1600,
+    1000
+  ],
+  "captures": [
+    {
+      "id": "festo",
+      "source_url": "https://www.festo.com/us/en",
+      "captured_at": "2026-12-01T06:34:52Z",
+      "source_file": "screenshots/research/festo-home-v144.jpg",
+      "git_blob": "72af2b6c81d0273cb45bf09bd619b0bd87c2cd36",
+      "module": {
+        "id": "festo-product-family-entry",
+        "site_id": "festo",
+        "title": "Product-family discovery alongside a multi-purpose hero",
+        "category": "Navigation",
+        "type": "Product navigation",
+        "url": "https://www.festo.com/us/en",
+        "summary": "The homepage combines product search, an assistant entry, two promotional tiles and a row of seven illustrated product-family links, including actuators, grippers and sensors. This crop documents the visible entry points; it does not verify their downstream interactions.",
+        "lesson": "Keep the persistent product search and visually distinct product-family entry points accessible even when the hero promotes support or campaigns. Use product silhouettes with readable labels to help engineers recognize categories.",
+        "crop_px": [
+          0,
+          95,
+          1584,
+          875
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "多用途首屏与产品系列入口",
+            "summary": "首页同时展示产品搜索、智能助手入口、两张推广卡片和七个带产品图示的分类入口，包括执行器、抓手和传感器等。本裁切记录可见入口，不代表已经验证后续交互。",
+            "lesson": "即使首屏用于支持服务或营销推广，也要保持产品搜索和分类入口清晰可达；使用真实产品轮廓和可读标签辅助工程采购识别分类。"
+          }
+        }
+      }
+    },
+    {
+      "id": "molex",
+      "source_url": "https://www.molex.com/en-us/products/industrial-solutions",
+      "captured_at": "2026-12-01T06:35:33Z",
+      "source_file": "screenshots/research/molex-industrial-v144.jpg",
+      "git_blob": "8003c578b685b81b43e9d79a45c7f5dc5d4e7545",
+      "module": {
+        "id": "molex-industrial-solution-hero",
+        "site_id": "molex",
+        "title": "Industrial solution hero with two procurement paths",
+        "category": "Hero",
+        "type": "Solution hero",
+        "url": "https://www.molex.com/en-us/products/industrial-solutions",
+        "summary": "The industrial solutions page pairs a concise connectivity introduction and factory automation photography with separate Find Parts and Contact Us buttons. The section below leads into product categories and documents.",
+        "lesson": "Offer distinct self-service part discovery and human-assisted consultation paths. Pair a contextual industrial image with a compact explanation of the application; do not infer actual product performance or conversion results from a screenshot.",
+        "crop_px": [
+          0,
+          171,
+          1584,
+          656
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "工业解决方案首屏与双采购路径",
+            "summary": "工业解决方案页将连接技术简介与自动化工厂图片并列展示，提供独立的 Find Parts 与 Contact Us 按钮，随后进入产品类别及资料区。",
+            "lesson": "区分自主找零件和人工咨询两条路径。用工业应用场景与简洁说明建立上下文，不从截图推断产品性能或实际转化效果。"
+          }
+        }
+      }
+    }
+  ]
+}
