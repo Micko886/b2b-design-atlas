@@ -1424,6 +1424,53 @@ function applyResourceResearch(panel){
  markDraftDirty();
 }
 
+
+/* V140.8: explicit evidence edits, serialized by the existing draft workflow. */
+const resourceEvidenceTypes={'official-page':'官网页面',capture:'截图观察',measurement:'实测数据','published-reference':'公开参考资料'};
+function resourceEvidencePanel(item,values,editable){
+ const meta=values.design_knowledge_meta||{},rows=Array.isArray(meta.evidence)?meta.evidence:[];
+ const choices=new Map((fieldSpecs[item.kind]||[]).map(x=>[x[0],x[1]]));
+ for(const f of item.research_fields||[])choices.set(f.id,f.zh);
+ for(const k of Object.keys(values))if(/^[a-z][a-z0-9_]{0,63}$/.test(k)&&!['id','translations','design_knowledge_meta'].includes(k)&&!choices.has(k))choices.set(k,k);
+ for(const e of rows)if(e&&typeof e.field==='string'&&!choices.has(e.field))choices.set(e.field,e.field);
+ return '<section class="cms-research-group cms-resource-evidence"><h4>字段证据来源</h4><p class="cms-research-note">记录真实来源和实际观察日期，关联具体字段。仅在点击应用证据后进入草稿自动保存；审核前不会变更公开版本。</p>'
+ +'<input type="hidden" data-resource-evidence-value value="'+h(JSON.stringify(rows))+'"><div data-resource-evidence-list>'+resourceEvidenceList(rows,editable)+'</div>'
+ +(editable?'<div class="cms-research-grid"><label>关联字段<select data-re-field><option value="">选择字段</option>'+[...choices].map(([key,label])=>'<option value="'+h(key)+'">'+h(label)+'</option>').join('')+'</select></label><label>来源类型<select data-re-type>'+Object.entries(resourceEvidenceTypes).map(([key,label])=>'<option value="'+key+'">'+h(label)+'</option>').join('')+'</select></label><label>观察日期<input type="date" data-re-date></label><label>来源 URL<input type="url" maxlength="2000" data-re-url placeholder="https://…"></label></div><div class="cms-research-ai-actions"><button type="button" data-re-apply>应用证据</button><button type="button" data-re-reset>清空输入</button></div><p data-re-status role="status" aria-live="polite"></p>':'')+'</section>';
+}
+function resourceEvidenceList(rows,editable){
+ return rows.length?rows.map((e,i)=>'<div class="cms-resource-evidence-row"><strong>'+h(e?.field||'未知字段')+' · '+h(resourceEvidenceTypes[e?.type]||e?.type||'未知类型')+'</strong><small>'+h(e?.observed_on||'未记录日期')+'</small><p>'+h(e?.url||'未记录来源')+'</p>'+(editable?'<button type="button" data-re-edit="'+i+'">编辑</button> <button type="button" data-re-remove="'+i+'">移除</button>':'')+'</div>').join(''):'<p class="cms-research-note">暂无字段证据。未记录不等于已验证。</p>';
+}
+function resourceEvidenceClick(button){
+ const panel=button.closest('.cms-resource-evidence');
+ if(!panel||!can('edit')||state.busy||!$('[data-re-apply]',panel))return;
+ const value=$('[data-resource-evidence-value]',panel),rows=JSON.parse(value.value),status=$('[data-re-status]',panel);
+ const field=$('[data-re-field]',panel),type=$('[data-re-type]',panel),date=$('[data-re-date]',panel),url=$('[data-re-url]',panel);
+ const reset=()=>{delete panel.dataset.editIndex;field.value='';type.selectedIndex=0;date.value='';url.value='';$('[data-re-apply]',panel).textContent='应用证据'};
+ const write=()=>{value.value=JSON.stringify(rows);$('[data-resource-evidence-list]',panel).innerHTML=resourceEvidenceList(rows,true);reset();markDraftDirty();status.textContent='证据已应用到当前草稿，仍须保存并审核。'};
+ if(button.matches('[data-re-reset]')){reset();status.textContent='输入已清空，未改变已应用证据。';return}
+ if(button.matches('[data-re-edit]')){
+   const index=Number(button.dataset.reEdit),e=rows[index];if(!e)return;
+   panel.dataset.editIndex=String(index);field.value=e.field;type.value=e.type;date.value=e.observed_on;url.value=e.url;
+   $('[data-re-apply]',panel).textContent='应用修改';status.textContent='修改完成后请点击应用。';field.focus();return;
+ }
+ if(button.matches('[data-re-remove]')){
+   const index=Number(button.dataset.reRemove);if(!rows[index]||!confirm('从当前草稿移除这条证据？公开版本仍需审核后才会更新。'))return;
+   rows.splice(index,1);write();return;
+ }
+ if(!button.matches('[data-re-apply]'))return;
+ const e={field:field.value,type:type.value,url:url.value.trim(),observed_on:date.value};
+ const index=panel.dataset.editIndex===undefined?-1:Number(panel.dataset.editIndex);
+ let parsed;try{parsed=new URL(e.url)}catch(_){}
+ if(!e.field||!resourceEvidenceTypes[e.type]||!parsed||!/^https?:$/.test(parsed.protocol)||!/^https?:\/\//.test(e.url)||!parsed.hostname||parsed.username||parsed.password||/\s/.test(e.url)||e.url.length>2000||!e.observed_on||e.observed_on>new Date().toISOString().slice(0,10)){status.textContent='请选择字段、真实 HTTP(S) 来源及不晚于今天（UTC）的观察日期。';return}
+ let payload;try{payload=takeFields()}catch(err){status.textContent=err.message;return}
+ const linked=payload[e.field];
+ if(linked==null||(typeof linked==='string'&&!linked.trim())||(Array.isArray(linked)&&!linked.length)||(typeof linked==='object'&&!Object.keys(linked).length)){status.textContent='请先填写所关联的字段。';return}
+ if(rows.some((r,i)=>i!==index&&r.field===e.field&&r.type===e.type&&r.url===e.url&&r.observed_on===e.observed_on)){status.textContent='该证据已存在。';return}
+ if(index<0){if(rows.length>=24){status.textContent='最多 24 条证据。';return}rows.push(e)}
+ else if(rows[index])rows[index]=e;else return;
+ write();
+}
+
 function researchPanel(item,values,editable){
  const fields=Array.isArray(item.research_fields)?item.research_fields:[];
  const tax=Array.isArray(item.research_taxonomy)?item.research_taxonomy:[];
@@ -1443,7 +1490,7 @@ function researchPanel(item,values,editable){
   +'<div class="cms-research-meta"><label>研究成熟度<select id="cms-research-level"'+locked+'>'+opts([['basic','基础收录'],['structured','结构化研究'],['deep','深度研究']],meta.research_level)+'</select></label>'
   +'<label>授权声明<select id="cms-research-rights"'+locked+'>'+opts([['unknown','未知'],['restricted','受限制'],['permitted','已声明许可']],meta.rights)+'</select></label></div>'
   +'<div class="cms-research-domains"><strong>知识领域</strong><div>'+tax.map(t=>'<label><input type="checkbox" id="research-domain-'+h(t.id)+'" data-research-domain="'+h(t.id)+'"'+(selected.includes(t.id)?' checked':'')+locked+'> '+h(t.zh)+'</label>').join('')+'</div></div>'
-  +'<p class="cms-research-note">研究成熟度与审核状态独立；授权声明不是法律授权证明。已有关联证据 '+(Array.isArray(meta.evidence)?meta.evidence.length:0)+' 条，本阶段保留不修改。</p>'+fieldsHtml+(can('view')?'<button type="button" data-resource-knowledge>查看此资源关联的设计知识</button>':'')+'</details>';
+  +'<p class="cms-research-note">研究成熟度与审核状态独立；授权声明不是法律授权证明。</p>'+fieldsHtml+resourceEvidencePanel(item,values,editable)+(can('view')?'<button type="button" data-resource-knowledge>查看此资源关联的设计知识</button>':'')+'</details>';
 }
 function applyResearchFields(base){
  const panel=$('.cms-research-panel');
@@ -1451,11 +1498,13 @@ function applyResearchFields(base){
  $$('[data-research-field]',panel).forEach(el=>{const key=el.dataset.researchField,value=el.value.trim();if(value)base[key]=value;else delete base[key]});
  const level=$('#cms-research-level',panel).value,rights=$('#cms-research-rights',panel).value;
  const domains=$$('[data-research-domain]:checked',panel).map(el=>el.dataset.researchDomain);
- if(Object.prototype.hasOwnProperty.call(base,'design_knowledge_meta')||level||rights||domains.length){
+ const evidence=JSON.parse($('[data-resource-evidence-value]',panel)?.value||'[]');
+ if(Object.prototype.hasOwnProperty.call(base,'design_knowledge_meta')||level||rights||domains.length||evidence.length){
    const meta={...(base.design_knowledge_meta||{}),schema_version:'1.0.0'};
    if(level)meta.research_level=level;else delete meta.research_level;
    if(rights)meta.rights=rights;else delete meta.rights;
    if(domains.length)meta.domains=domains;else delete meta.domains;
+   if(evidence.length||Object.prototype.hasOwnProperty.call(meta,'evidence'))meta.evidence=evidence;
    base.design_knowledge_meta=meta;
  }
 }
@@ -3564,7 +3613,7 @@ function boot(){
    if(e.target.closest('[data-media-close]')){state.mediaTarget=null;state.mediaField=null;$('#cms-media-dialog').close();return}
    if(e.target.closest('[data-dialog-close]')){$('#cms-create-dialog').close();return}
  });
- document.addEventListener('input',e=>{if(e.target.closest('.cms-translation-ai'))return;if(e.target.closest('[data-gallery-label]')){syncGalleryLabels();return}if(e.target.closest('#cms-edit-form')){if(e.target.id==='cms-module-choice')return;markDraftDirty();syncSiteTitle();refreshArticlePreview();if(e.target.id==='field-cover_site')syncSiteImage();refreshSeoSnippet();refreshContentPreview()}});
+ document.addEventListener('input',e=>{if(e.target.closest('.cms-translation-ai,.cms-resource-evidence'))return;if(e.target.closest('[data-gallery-label]')){syncGalleryLabels();return}if(e.target.closest('#cms-edit-form')){if(e.target.id==='cms-module-choice')return;markDraftDirty();syncSiteTitle();refreshArticlePreview();if(e.target.id==='field-cover_site')syncSiteImage();refreshSeoSnippet();refreshContentPreview()}});
  $('#cms-review-filter').addEventListener('click',()=>{
   if(mode!=='admin'||!can('review'))return;
   state.status='review';state.q='';state.page=1;state.selectedSlugs.clear();
@@ -4206,6 +4255,7 @@ function installKnowledge(){
    const panel=b.closest('.cms-research-panel');if(!panel)return;
    if(b.matches('[data-resource-ai-generate]'))generateResourceResearch(panel,b.dataset.resourceAiGenerate||'research');else applyResourceResearch(panel);
  });
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-re-edit],[data-re-remove],[data-re-apply],[data-re-reset]');if(b)resourceEvidenceClick(b)});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-resource-knowledge]');if(b&&can('view')&&state.selected){openKnowledge({kind:state.selected.kind,id:state.selected.slug});}});
  $('#cms-knowledge-open').addEventListener('click',()=>openKnowledge());
  dialog.addEventListener('cancel',e=>{if(!knowledgeCanLeave())e.preventDefault()});
