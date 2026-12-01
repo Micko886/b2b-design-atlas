@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/b2bvisly-icon.svg">
 <link rel="stylesheet" href="/assets/admin.css?v=5300-v133">
 <link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v1401-v1408">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141-v1416-v1418"></script>
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141-v1416-v1418-v142"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -411,6 +411,13 @@
     <details class="cms-gov-section"><summary>检索质量评估 · 人工标注</summary><p>输入查询及预期相关的已审核知识 ID，不调用模型。</p><div class="cms-governance-filters"><label>评估查询<input id="kr-eval-q" maxlength="160"></label><label>相关知识 ID（逗号或换行分隔）<textarea id="kr-eval-ids" rows="2" maxlength="4500"></textarea></label><label>Top K<select id="kr-eval-k"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></label></div><button type="button" data-kr-evaluate>评估关键词检索</button><div id="kr-eval-result" role="status"></div></details>
     <p id="kr-status" role="status" aria-live="polite"></p><div id="kr-results"></div>
     <div class="cms-dialog-actions" id="kr-pagination" hidden><button type="button" data-kr-prev>上一页</button><span id="kr-count"></span><button type="button" data-kr-next>下一页</button></div>
+   </details>
+   <details class="cms-knowledge-usage" id="design-capability-workbench"><summary>设计能力实验室 · 内部验证</summary>
+    <p>使用真实收录资源和已审核知识生成参考清单，不调用大模型，不自动生成设计方案或评估通过结论。</p>
+    <form id="design-capability-form">
+     <div class="cms-governance-filters"><label>任务<select id="dc-task"><option value="references">设计参考</option><option value="modules">页面模块参考</option><option value="guidelines">设计规范参考</option><option value="ux-checklist">UX 自查清单</option></select></label><label>具体关键词<input id="dc-query" maxlength="160" placeholder="例如 product specifications"></label><label>行业<input id="dc-industry" maxlength="100" placeholder="例如 industrial"></label><label>页面类型<input id="dc-page-type" maxlength="100" placeholder="例如 product detail"></label><label>设计目标<input id="dc-goal" maxlength="160" placeholder="例如 quotation"></label><label>知识领域<select id="dc-domain"><option value="">全部</option></select></label><label>知识原文语言<select id="dc-locale"><option value="">全部</option><option value="en">English</option><option value="zh">中文</option></select></label></div>
+     <div class="cms-dialog-actions"><button type="submit">运行设计能力</button></div>
+    </form><p id="dc-status" role="status" aria-live="polite"></p><div id="dc-results"></div>
    </details>
    <div id="knowledge-related-banner" hidden></div>
    <div class="cms-knowledge-toolbar"><label>搜索<input id="knowledge-query" placeholder="知识标题或 ID" maxlength="160"></label><label>状态<select id="knowledge-filter"><option value="">全部</option><option value="draft">草稿</option><option value="review">待审核</option><option value="approved">已审核</option><option value="archived">已归档</option></select></label><button type="button" data-knowledge-search>搜索</button><button type="button" data-knowledge-new hidden>＋ 新建知识</button></div>
