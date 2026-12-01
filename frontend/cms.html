@@ -7,8 +7,8 @@
 <title>内容管理 · B2BVisly Control Room</title>
 <link rel="icon" type="image/svg+xml" href="/assets/b2bvisly-icon.svg">
 <link rel="stylesheet" href="/assets/admin.css?v=5300-v133">
-<link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v139">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v139"></script>
+<link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v1393">
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1393"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -399,6 +399,8 @@
  <div class="cms-knowledge-body">
   <p id="knowledge-status" role="status" aria-live="polite"></p>
   <section id="knowledge-list-pane">
+   <details class="cms-knowledge-usage"><summary>AI 服务状态与调用统计</summary><div class="cms-knowledge-usage-head"><label>统计区间<select id="knowledge-usage-days"><option value="7">最近 7 天</option><option value="30">最近 30 天</option></select></label><button type="button" data-knowledge-usage>刷新统计</button></div><div id="knowledge-usage-result" aria-live="polite">展开后点击刷新，读取实际调用记录。</div></details>
+   <div id="knowledge-related-banner" hidden></div>
    <div class="cms-knowledge-toolbar"><label>搜索<input id="knowledge-query" placeholder="知识标题或 ID" maxlength="160"></label><label>状态<select id="knowledge-filter"><option value="">全部</option><option value="draft">草稿</option><option value="review">待审核</option><option value="approved">已审核</option><option value="archived">已归档</option></select></label><button type="button" data-knowledge-search>搜索</button><button type="button" data-knowledge-new hidden>＋ 新建知识</button></div>
    <div id="knowledge-items"></div><div class="cms-dialog-actions"><button type="button" data-knowledge-prev>上一页</button><span id="knowledge-count"></span><button type="button" data-knowledge-next>下一页</button></div>
   </section>
