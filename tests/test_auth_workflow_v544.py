@@ -879,5 +879,25 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         self.call("POST",item+"/archive","spec-rule",cms_routes.Change(expected_revision=4),self.authed(owner,"POST"))
         self.assertEqual(self.call("POST",endpoint,{"query":"specifications"},self.authed(owner,"POST"))["knowledge"]["matches"],0)
 
+    def test_editorial_backlog_preserves_existing_work_and_legacy_research(self):
+        import json
+        from app import catalog_governance as g
+        catalog={"sites":{"a":{"name":"A","sector":"Manufacturing"},"b":{"name":"B","sector":"Manufacturing"},"c":{"name":"C","sector":"Software","research_layout":"Documented"}} ,
+                 "modules":{"m":{"site_id":"c","category":"Navigation"}},
+                 "patterns":{"valid":{"modules":["m"]},"missing":{"modules":["unknown"]}},"articles":{}}
+        pending=[{"kind":"module","slug":"draft-b","status":"draft","draft_json":json.dumps({"site_id":"b"})},
+                 {"kind":"module","slug":"archived-a","status":"archived","draft_json":json.dumps({"site_id":"a"})}]
+        result=g.editorial_backlog(catalog,pending,{"a":{"style":"Legacy observation"}})
+        self.assertEqual(result["site_without_modules"],2)
+        self.assertEqual(result["site_without_modules_pending"],1)
+        self.assertEqual([x["id"] for x in result["site_queue"]],["a","b"])
+        self.assertEqual(result["site_queue"][1]["pending"][0]["id"],"draft-b")
+        self.assertEqual(result["pattern_without_valid_module"],1)
+        self.assertEqual(result["pattern_queue"][0]["id"],"missing")
+        self.assertEqual(result["modules_without_pattern"],0)
+        self.assertEqual([x["id"] for x in result["research_queue"]],["b"])
+        self.assertEqual(result["industries"][1]["module_categories"],{"Navigation":1})
+        self.assertEqual(g.editorial_backlog({"sites":{}},[],{})["site_without_modules"],0)
+
 if __name__=="__main__":
     unittest.main()
