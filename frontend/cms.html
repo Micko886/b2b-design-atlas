@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/b2bvisly-icon.svg">
 <link rel="stylesheet" href="/assets/admin.css?v=5300-v133">
 <link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v1401-v1408">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010"></script>
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -401,6 +401,15 @@
   <p id="knowledge-status" role="status" aria-live="polite"></p>
   <section id="knowledge-list-pane">
    <details class="cms-knowledge-usage"><summary>AI 服务状态与调用统计</summary><div class="cms-knowledge-usage-head"><label>统计区间<select id="knowledge-usage-days"><option value="7">最近 7 天</option><option value="30">最近 30 天</option></select></label><button type="button" data-knowledge-usage>刷新统计</button></div><div id="knowledge-usage-result" aria-live="polite">展开后点击刷新，读取实际调用记录。</div></details>
+   <details class="cms-knowledge-usage" id="knowledge-retrieval"><summary>已审核知识检索 · Skills / MCP 准备</summary>
+    <p class="cms-gov-note">只读取已审核快照，不搜索草稿或已归档知识。可留空查询词，按领域、类型和关联资源浏览。</p>
+    <form id="knowledge-retrieval-form">
+     <div class="cms-governance-filters"><label>全文查询<input id="kr-q" maxlength="160" placeholder="例如：产品规格、询价、navigation"></label><label>知识领域<select id="kr-domain"><option value="">全部</option></select></label><label>知识类型<select id="kr-kind"><option value="">全部</option></select></label><label>原文语言<select id="kr-locale"><option value="">全部</option><option value="en">English</option><option value="zh">中文</option></select></label><label>关联资源类型<select id="kr-reference-kind"><option value="">全部</option></select></label><label>关联资源 ID（选填）<input id="kr-reference-id" maxlength="111" placeholder="例如 fictiv"></label></div>
+     <div class="cms-dialog-actions"><button type="submit">检索已审核知识</button><button type="button" data-kr-related hidden>使用当前关联资源</button></div>
+    </form>
+    <p id="kr-status" role="status" aria-live="polite"></p><div id="kr-results"></div>
+    <div class="cms-dialog-actions" id="kr-pagination" hidden><button type="button" data-kr-prev>上一页</button><span id="kr-count"></span><button type="button" data-kr-next>下一页</button></div>
+   </details>
    <div id="knowledge-related-banner" hidden></div>
    <div class="cms-knowledge-toolbar"><label>搜索<input id="knowledge-query" placeholder="知识标题或 ID" maxlength="160"></label><label>状态<select id="knowledge-filter"><option value="">全部</option><option value="draft">草稿</option><option value="review">待审核</option><option value="approved">已审核</option><option value="archived">已归档</option></select></label><button type="button" data-knowledge-search>搜索</button><button type="button" data-knowledge-new hidden>＋ 新建知识</button></div>
    <div id="knowledge-items"></div><div class="cms-dialog-actions"><button type="button" data-knowledge-prev>上一页</button><span id="knowledge-count"></span><button type="button" data-knowledge-next>下一页</button></div>
