@@ -3931,8 +3931,45 @@ function setupKnowledgeRetrieval(){
  setOptions('kr-reference-kind',knowledge.schema.reference_kinds.map(k=>[k,knowledgeLabels[k]||k]));
  $('[data-kr-related]').hidden=!knowledge.related;
 }
+
+let krEmbeddingGeneration=0,krEmbeddingBusy=false;
+async function loadEmbeddingStatus(){
+ const generation=++krEmbeddingGeneration,root=$('#kr-embedding-items'),status=$('#kr-embedding-status');
+ root.innerHTML='';status.textContent='读取索引覆盖…';$('[data-kr-hybrid]').hidden=true;
+ try{
+   const r=await api(knowledgeRoot+'/embedding-status');
+   if(generation!==krEmbeddingGeneration||!$('#cms-knowledge-dialog').open)return;
+   status.textContent=(r.ready?'已配置':'未启用或预算配置不完整')+' · '+(r.model||'未配置模型')+' · 当前有效向量 '+r.indexed+' / '+r.eligible+(r.scan_truncated?' · 扫描有上限':'');
+   $('[data-kr-hybrid]').hidden=!(r.ready&&can('edit'));
+   if(r.ready&&can('edit'))root.innerHTML=r.missing.map(x=>'<p>'+h(x.title)+' <button type="button" data-kr-index="'+h(x.id)+'">建立索引（计费）</button></p>').join('')+(r.missing_truncated?'<p>仅展示前 30 个未索引条目。</p>':'');
+ }catch(e){if(generation===krEmbeddingGeneration)status.textContent=e.message}
+}
+async function indexEmbedding(button){
+ if(krEmbeddingBusy||!can('edit')||!confirm('将此已审核知识正文发送给已配置的向量模型并计入 AI 预算？'))return;
+ krEmbeddingBusy=true;button.disabled=true;
+ try{await api(knowledgeRoot+'/embedding-index',{method:'POST',body:JSON.stringify({id:button.dataset.krIndex})});if($('#cms-knowledge-dialog').open)await loadEmbeddingStatus()}
+ catch(e){if($('#cms-knowledge-dialog').open)$('#kr-embedding-status').textContent=e.message}
+ finally{krEmbeddingBusy=false;button.disabled=false}
+}
+async function runHybridRetrieval(button){
+ if(krEmbeddingBusy||!can('edit'))return;
+ const query={q:$('#kr-q').value.trim(),domain:$('#kr-domain').value,kind:$('#kr-kind').value,locale:$('#kr-locale').value,reference_kind:$('#kr-reference-kind').value,reference_id:$('#kr-reference-id').value.trim()};
+ if(!query.q){$('#kr-status').textContent='请输入混合检索查询词。';return}
+ if(!confirm('将查询词发送给已配置的向量模型？有有效索引时会计入 AI 预算。'))return;
+ krEmbeddingBusy=true;button.disabled=true;const generation=++krState.generation;
+ $('#kr-status').textContent='正在混合检索…';$('#kr-results').innerHTML='';$('#kr-pagination').hidden=true;
+ try{
+   const r=await api(knowledgeRoot+'/hybrid',{method:'POST',body:JSON.stringify(query)});
+   if(generation!==krState.generation||!$('#cms-knowledge-dialog').open)return;
+   $('#kr-results').innerHTML=r.items.map(retrievalResult).join('')||'<p>没有符合条件的知识。</p>';
+   $('#kr-status').textContent=r.method+' · 有效向量 '+r.indexed+' / '+r.eligible+' · 显示 '+r.items.length+' / '+r.total+' 条候选 · '+r.note+(r.scan_truncated?' · 扫描达到上限':'');
+ }catch(e){if(generation===krState.generation)$('#kr-status').textContent=e.message+'；可使用普通关键词检索。'}
+ finally{krEmbeddingBusy=false;button.disabled=false}
+}
+
 function resetRetrieval(){
- krState.generation++;krState.offset=0;krState.query=null;
+ krState.generation++;krEmbeddingGeneration++;krState.offset=0;krState.query=null;
+ $('#kr-embedding-items').innerHTML='';$('#kr-embedding-status').textContent='';$('[data-kr-hybrid]').hidden=true;
  $('#kr-results').innerHTML='';$('#kr-status').textContent='';$('#kr-pagination').hidden=true;
 }
 function retrievalResult(item){
@@ -4386,6 +4423,9 @@ function installKnowledge(){
    const b=e.target.closest('button');if(!b)return;
    if(b.matches('[data-knowledge-close]')){if(knowledgeCanLeave())dialog.close();return}
    if(b.matches('[data-knowledge-back]')){if(knowledgeCanLeave())knowledgeList();return}
+   if(b.matches('[data-kr-embedding-status]')){loadEmbeddingStatus();return}
+   if(b.matches('[data-kr-index]')){indexEmbedding(b);return}
+   if(b.matches('[data-kr-hybrid]')){runHybridRetrieval(b);return}
    if(b.matches('[data-kr-related]')&&knowledge.related){$('#kr-reference-kind').value=knowledge.related.kind;$('#kr-reference-id').value=knowledge.related.id;runKnowledgeRetrieval();return}
    if(b.matches('[data-kr-prev]')){krState.offset=Math.max(0,krState.offset-10);runKnowledgeRetrieval(false);return}
    if(b.matches('[data-kr-next]')){krState.offset+=10;runKnowledgeRetrieval(false);return}
