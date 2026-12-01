@@ -248,12 +248,126 @@ def evidence_report(catalog,today=None):
             "review_items_truncated":len(rows)>500,
             "note":"逐条统计已发布字段证据；新证据不会覆盖其他旧证据。365 天是人工复查阈值，不代表失效；来源真实性和授权须人工核实。未登记证据不代表错误。"}
 
+# V140.9–10: compare approved snapshots, never drafts or archived knowledge.
+# Bounded comparison, no AI calls; a reviewer decides the relationship.
+KNOWLEDGE_SCAN_LIMIT=250
+KNOWLEDGE_CANDIDATE_LIMIT=200
+REVIEW_DECISIONS=("distinct","duplicate","conflict","needs_revision")
+PAIR_REVIEW_SCHEMA="""CREATE TABLE IF NOT EXISTS atlas_knowledge_pair_reviews (
+    left_slug TEXT NOT NULL, right_slug TEXT NOT NULL, fingerprint TEXT NOT NULL,
+    decision TEXT NOT NULL, reason TEXT NOT NULL, reviewer_id TEXT NOT NULL,
+    reviewed_at TEXT NOT NULL, PRIMARY KEY(left_slug,right_slug,fingerprint)
+)"""
+
+def knowledge_snapshot(row):
+    import hashlib
+    from app import knowledge_entries as k
+    if row["status"]=="archived" or not row["approved_json"]:return None
+    p=cms.parse_json(row["approved_json"])
+    if not isinstance(p,dict) or not isinstance(p.get("title"),str) or not p["title"].strip():return None
+    refs=set()
+    for ref in p.get("references",[]) if isinstance(p.get("references"),list) else []:
+        if isinstance(ref,dict) and isinstance(ref.get("kind"),str) and isinstance(ref.get("id"),str):
+            refs.add((ref["kind"],ref["id"]))
+    return {"slug":row["slug"],"payload":p,"refs":refs,
+            "hash":hashlib.sha256(k.encode(p).encode("utf-8")).hexdigest(),
+            "title":k.similarity_grams(p.get("title")),
+            "guidance":k.similarity_grams(p.get("guidance"))}
+
+def knowledge_pair(left,right):
+    import hashlib
+    from app import knowledge_entries as k
+    if not left or not right or left["slug"]==right["slug"]:return None
+    if left["slug"]>right["slug"]:left,right=right,left
+    a,b=left["payload"],right["payload"]
+    title=k.gram_similarity(left["title"],right["title"])
+    guidance=k.gram_similarity(left["guidance"],right["guidance"])
+    exact_title=d.normalized(a.get("title"))==d.normalized(b.get("title"))
+    exact_guidance=bool(d.normalized(a.get("guidance"))) and d.normalized(a.get("guidance"))==d.normalized(b.get("guidance"))
+    shared=sorted(left["refs"]&right["refs"])
+    same_domain=bool(a.get("domain")) and a.get("domain")==b.get("domain")
+    if not (exact_title or exact_guidance or title>=.55 or guidance>=.5 or (shared and same_domain)):
+        return None
+    if exact_guidance:kind="exact_guidance"
+    elif exact_title or title>=.55:kind="related_title"
+    elif guidance>=.5:kind="similar_guidance"
+    else:kind="shared_context"
+    def context(snapshot):
+        p=snapshot["payload"]
+        return {"slug":snapshot["slug"],**{key:p.get(key,"") for key in ("title","domain","type","source_locale","guidance","applicability","limitations","implementation","checks","references","evidence")}}
+    return {"left":context(left),"right":context(right),"kind":kind,
+            "title_similarity":round(title,3),"guidance_similarity":round(guidance,3),
+            "shared_references":[{"kind":k,"id":v} for k,v in shared],
+            "fingerprint":hashlib.sha256((left["hash"]+":"+right["hash"]).encode("ascii")).hexdigest()}
+
+def knowledge_candidates(rows,reviews=()):
+    snapshots=[x for row in rows if (x:=knowledge_snapshot(row)) is not None]
+    total=len(snapshots)
+    snapshots=sorted(snapshots,key=lambda x:x["slug"])[:KNOWLEDGE_SCAN_LIMIT]
+    reviewed={(r["left_slug"],r["right_slug"],r["fingerprint"]):dict(r) for r in reviews}
+    candidates=[];counts=Counter();decisions=Counter()
+    for i,left in enumerate(snapshots):
+        for right in snapshots[i+1:]:
+            pair=knowledge_pair(left,right)
+            if not pair:continue
+            counts[pair["kind"]]+=1
+            key=(pair["left"]["slug"],pair["right"]["slug"],pair["fingerprint"])
+            previous=reviewed.get(key)
+            pair["review"]={k:previous[k] for k in ("decision","reason","reviewed_at")} if previous else None
+            decisions[previous["decision"] if previous else "pending"]+=1
+            # Keep only identifiers and scores in the list; full approved
+            # comparison is fetched on demand to avoid huge audit responses.
+            for side in ("left","right"):
+                pair[side]={k:pair[side][k] for k in ("slug","title","domain","source_locale")}
+            candidates.append(pair)
+    candidates.sort(key=lambda p:(p["review"] is not None,p["kind"]!="exact_guidance",-max(p["title_similarity"],p["guidance_similarity"]),p["left"]["slug"],p["right"]["slug"]))
+    return {"eligible_snapshots":total,"scanned_snapshots":len(snapshots),"scan_truncated":total>len(snapshots),
+            "candidate_count":len(candidates),"candidate_counts":dict(counts),"review_counts":dict(decisions),
+            "items":candidates[:KNOWLEDGE_CANDIDATE_LIMIT],"items_truncated":len(candidates)>KNOWLEDGE_CANDIDATE_LIMIT,
+            "note":"仅已审核快照；标题/正文字符相似度及同领域共享资源是候选线索，不是语义等价或冲突判定。跨语言同义可能遗漏。人工判断绑定内容指纹，内容改变后需重新复查；不自动合并、归档或发布。"}
+
+def pair_from_db(db,left,right):
+    if not isinstance(left,str) or not isinstance(right,str) or not cms.SLUG.fullmatch(left) or not cms.SLUG.fullmatch(right) or left>=right:
+        user_auth.error(422,"知识对 ID 无效")
+    rows=[db.one("SELECT slug,status,approved_json FROM atlas_design_knowledge WHERE slug=?",(slug,)) for slug in (left,right)]
+    if not all(rows):user_auth.error(404,"知识不存在")
+    pair=knowledge_pair(*(knowledge_snapshot(row) for row in rows))
+    if not pair:user_auth.error(409,"当前已审核快照不再构成候选，请刷新")
+    return pair
+
+def pair_detail(left,right):
+    cms.ensure_cms()
+    with user_auth.db() as db:
+        db.execute(PAIR_REVIEW_SCHEMA)
+        pair=pair_from_db(db,left,right)
+        row=db.one("SELECT decision,reason,reviewed_at FROM atlas_knowledge_pair_reviews WHERE left_slug=? AND right_slug=? AND fingerprint=?",(left,right,pair["fingerprint"]))
+        pair["review"]=dict(row) if row else None
+    return pair
+
+def record_pair_review(left,right,fingerprint,decision,reason,reviewer_id):
+    if decision not in REVIEW_DECISIONS or not isinstance(reason,str) or not 4<=len(reason.strip())<=1000:
+        user_auth.error(422,"请选择复查结论并填写 4–1000 字依据")
+    cms.ensure_cms()
+    with user_auth.db() as db:
+        db.execute(PAIR_REVIEW_SCHEMA)
+        pair=pair_from_db(db,left,right)
+        if fingerprint!=pair["fingerprint"]:user_auth.error(409,"知识版本已更新，请重新比较")
+        # First explicit review of this exact approved pair wins; later
+        # content versions have a different fingerprint and a fresh review.
+        result=db.execute("""INSERT INTO atlas_knowledge_pair_reviews(left_slug,right_slug,fingerprint,decision,reason,reviewer_id,reviewed_at)
+            VALUES(?,?,?,?,?,?,?) ON CONFLICT(left_slug,right_slug,fingerprint) DO NOTHING""",
+            (left,right,fingerprint,decision,reason.strip(),reviewer_id,cms.utc_now()))
+        if result.rowcount!=1:user_auth.error(409,"此版本的复查结论已记录，请刷新")
+    return {"ok":True,"decision":decision}
+
 def current_report():
     cms.ensure_cms()
     catalog=cms.seo_routes.catalog()
     dossiers=cms.seo_routes.read_json(cms.seo_routes.STATIC/"assets"/"research.json",{})
     with user_auth.db() as db:
         rows=db.all("SELECT slug,status,approved_json FROM atlas_design_knowledge ORDER BY slug")
+        db.execute(PAIR_REVIEW_SCHEMA)
+        reviews=db.all("SELECT left_slug,right_slug,fingerprint,decision,reason,reviewed_at FROM atlas_knowledge_pair_reviews")
     result=report(catalog,rows,dossiers)
     import base64
     def load_uploaded(media_id):
@@ -263,7 +377,8 @@ def current_report():
         media=media_report(catalog,cms.seo_routes.BASE,load_uploaded)
     result["media"]=media
     result["evidence"]=evidence_report(catalog)
-    result["version"]="140.8"
+    result["knowledge_candidates"]=knowledge_candidates(rows,reviews)
+    result["version"]="140.10"
     result["additional_issue_count"]+=media["issue_count"]
     combined=Counter(result["additional_issue_counts"])
     combined.update(media["issue_counts"])
