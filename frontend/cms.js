@@ -939,7 +939,7 @@ function formField(spec,values,editable){
    input='<textarea '+attr+disabled+' rows="7" spellcheck="false">'+h(pretty)+'</textarea>';
  }else if(type==='lines'&&name==='modules'&&state.kind==='pattern'){
    input='<textarea '+attr+disabled+' rows="4" placeholder="每行一个模块标识">'+h(Array.isArray(value)?value.join('\n'):String(value||''))+'</textarea>'
-    +(editable&&state.moduleChoices.length?'<div class="cms-module-picker"><label for="cms-module-choice">从公开页面模块选择</label><div><select id="cms-module-choice"><option value="">选择模块…</option>'+state.moduleChoices.map(m=>'<option value="'+h(m.id)+'">'+h(m.title)+' · '+h(m.site)+'</option>').join('')+'</select><button type="button" data-add-module>添加</button></div></div>':'')
+    +(editable&&state.moduleChoices.length?'<div class="cms-module-picker"><label for="cms-module-search">查找已公开模块</label><input id="cms-module-search" type="search" placeholder="标题、网站、分类或 ID"><div><select id="cms-module-choice" aria-label="页面模块"><option value="">选择模块…</option>'+state.moduleChoices.map(m=>'<option value="'+h(m.id)+'">'+h(m.title)+' · '+h(m.site)+(m.category?' · '+h(m.category):'')+'</option>').join('')+'</select><button type="button" data-add-module>添加</button></div></div>':'')
     +'<small>保留已有模块标识；添加的模块不会在草稿审核前公开。</small>';
  }else if(type==='lines')input='<textarea '+attr+disabled+' rows="4" placeholder="每行写一条设计亮点">'+h(Array.isArray(value)?value.join('\n'):String(value||''))+'</textarea>';
  else if(type==='long')input='<textarea '+attr+disabled+' rows="4"'+(required?' required':'')+'>'+h(value)+'</textarea>';
@@ -1098,8 +1098,15 @@ async function loadModuleChoices(){
  try{
    await loadSiteChoices();
    const res=await api('/api/module-library'),names=new Map(state.siteChoices.map(x=>[x.id,x.name]));
-   state.moduleChoices=(Array.isArray(res.modules)?res.modules:[]).filter(x=>typeof x.id==='string'&&x.id&&x.title).map(x=>({id:x.id,title:x.title,site:names.get(x.site_id)||x.site_id||''})).sort((a,b)=>a.site.localeCompare(b.site)||a.title.localeCompare(b.title));
+   state.moduleChoices=(Array.isArray(res.modules)?res.modules:[]).filter(x=>typeof x.id==='string'&&x.id&&x.title).map(x=>({id:x.id,title:x.title,site:names.get(x.site_id)||x.site_id||'',category:x.category||''})).sort((a,b)=>a.site.localeCompare(b.site)||a.title.localeCompare(b.title));
  }catch(e){state.moduleChoices=[];console.warn('[CMS] module options unavailable',e)}
+}
+function filterPatternModuleChoices(query){
+ const select=$('#cms-module-choice');if(!select)return;
+ const terms=String(query||'').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean),old=select.value;
+ const rows=state.moduleChoices.filter(m=>terms.every(t=>[m.id,m.title,m.site,m.category].join(' ').toLocaleLowerCase().includes(t)));
+ select.innerHTML='<option value="">'+(rows.length?'选择模块…':'没有匹配模块')+'</option>'+rows.map(m=>'<option value="'+h(m.id)+'">'+h(m.title)+' · '+h(m.site)+(m.category?' · '+h(m.category):'')+'</option>').join('');
+ if(rows.some(x=>x.id===old))select.value=old;
 }
 function syncSiteTitle(){
  if(!state.selected)return;
@@ -1490,6 +1497,13 @@ function resourceEvidenceClick(button){
  write();
 }
 
+function researchProgress(panel){
+ if(!panel)return;
+ const fields=$('[data-research-field]',panel),filled=fields.filter(el=>el.value.trim()).length;
+ const count=$('[data-research-count]',panel);if(count)count.textContent='选填 · '+filled+' / '+fields.length+' 个研究字段';
+ const groups=$('[data-research-group]',panel);
+ for(const group of groups){const items=$('[data-research-field]',group),done=items.filter(el=>el.value.trim()).length;const label=$('[data-research-group-count]',group);if(label)label.textContent=done+' / '+items.length;}
+}
 function researchPanel(item,values,editable){
  const fields=Array.isArray(item.research_fields)?item.research_fields:[];
  const tax=Array.isArray(item.research_taxonomy)?item.research_taxonomy:[];
@@ -1499,11 +1513,11 @@ function researchPanel(item,values,editable){
  const groups=[...new Set(fields.map(f=>f.group))];
  const labels={audience:'目标用户',style:'视觉风格',fonts:'字体',colors:'色彩',structure:'页面结构',fit:'适用场景',sources:'来源',checked:'研究日期'};
  const old=Object.entries(legacy).map(([k,v])=>'<div><strong>'+h(labels[k]||k)+'</strong><p>'+h(typeof v==='string'?v:JSON.stringify(v))+'</p></div>').join('');
- const fieldsHtml=groups.map(g=>'<section class="cms-research-group"><h4>'+h(g)+'</h4><div class="cms-research-grid">'+fields.filter(f=>f.group===g).map(f=>'<label>'+h(f.zh)+'<textarea id="field-'+h(f.id)+'" data-research-field="'+h(f.id)+'" maxlength="1800" rows="3" placeholder="未研究可留空"'+locked+'>'+h(values[f.id]||'')+'</textarea></label>').join('')+'</div></section>').join('');
+ const fieldsHtml=groups.map(g=>'<section class="cms-research-group" data-research-group><h4>'+h(g)+' <small data-research-group-count>'+fields.filter(f=>f.group===g&&typeof values[f.id]==='string'&&values[f.id].trim()).length+' / '+fields.filter(f=>f.group===g).length+'</small></h4><div class="cms-research-grid">'+fields.filter(f=>f.group===g).map(f=>'<label>'+h(f.zh)+'<textarea id="field-'+h(f.id)+'" data-research-field="'+h(f.id)+'" maxlength="1800" rows="3" placeholder="未研究可留空"'+locked+'>'+h(values[f.id]||'')+'</textarea></label>').join('')+'</div></section>').join('');
  const opts=(arr,current)=>'<option value="">未记录</option>'+arr.map(([id,label])=>'<option value="'+id+'"'+(current===id?' selected':'')+'>'+h(label)+'</option>').join('');
  const count=fields.filter(f=>typeof values[f.id]==='string'&&values[f.id].trim()).length;
- return '<details class="cms-easy-advanced cms-research-panel"><summary>专业研究 <span>选填 · '+count+' / '+fields.length+' 个研究字段</span></summary>'
-  +'<p class="cms-research-note">仅填写有依据的观察，不重复基础简介、设计启示和已有研究档案。内容随草稿审核发布，发布后可公开访问；不要填写私密信息。</p>'
+ return '<details class="cms-easy-advanced cms-research-panel"><summary>专业研究 <span data-research-count>选填 · '+count+' / '+fields.length+' 个研究字段</span></summary>'
+  +'<p class="cms-research-note">先研究真实页面，再写具体观察与可复用启示，最后记录来源和日期。无需填满所有字段；未研究留空，不重复简介或旧档案。内容经审核发布后公开。</p>'
   +(old?'<details class="cms-research-legacy"><summary>已有深度研究档案（只读参考）</summary><div class="cms-research-legacy-grid">'+old+'</div><p>保留原始研究，不自动复制或覆盖。</p></details>':'')
   +(editable?'<details class="cms-research-ai"><summary>AI 辅助研究 <small>仅分析已发布资料</small></summary><p class="cms-research-note">按任务选择文字、截图或知识领域推荐。截图需核实授权；不访问实时官网，不自动生成证据，不覆盖已有内容。</p><div class="cms-research-ai-actions">'+(['site','module'].includes(item.kind)?'<button type="button" data-resource-ai-generate="research">文字研究</button><button type="button" data-resource-ai-generate="vision">截图视觉分析</button>':'')+'<button type="button" data-resource-ai-generate="classify">知识领域推荐</button></div><p data-resource-ai-status role="status" aria-live="polite"></p><div data-resource-ai-preview hidden></div></details>':'')
   +'<div class="cms-research-meta"><label>研究成熟度<select id="cms-research-level"'+locked+'>'+opts([['basic','基础收录'],['structured','结构化研究'],['deep','深度研究']],meta.research_level)+'</select></label>'
@@ -3663,7 +3677,7 @@ function boot(){
    if(e.target.closest('[data-media-close]')){state.mediaTarget=null;state.mediaField=null;$('#cms-media-dialog').close();return}
    if(e.target.closest('[data-dialog-close]')){$('#cms-create-dialog').close();return}
  });
- document.addEventListener('input',e=>{if(e.target.closest('.cms-translation-ai,.cms-resource-evidence'))return;if(e.target.closest('[data-gallery-label]')){syncGalleryLabels();return}if(e.target.closest('#cms-edit-form')){if(e.target.id==='cms-module-choice')return;markDraftDirty();syncSiteTitle();refreshArticlePreview();if(e.target.id==='field-cover_site')syncSiteImage();refreshSeoSnippet();refreshContentPreview()}});
+ document.addEventListener('input',e=>{if(e.target.closest('.cms-translation-ai,.cms-resource-evidence'))return;if(e.target.closest('[data-gallery-label]')){syncGalleryLabels();return}if(e.target.closest('#cms-edit-form')){if(e.target.id==='cms-module-search'){filterPatternModuleChoices(e.target.value);return}if(e.target.id==='cms-module-choice')return;if(e.target.matches('[data-research-field]'))researchProgress(e.target.closest('.cms-research-panel'));markDraftDirty();syncSiteTitle();refreshArticlePreview();if(e.target.id==='field-cover_site')syncSiteImage();refreshSeoSnippet();refreshContentPreview()}});
  $('#cms-review-filter').addEventListener('click',()=>{
   if(mode!=='admin'||!can('review'))return;
   state.status='review';state.q='';state.page=1;state.selectedSlugs.clear();
