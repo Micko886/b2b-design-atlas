@@ -102,9 +102,30 @@ def execute(data):
         rows=db.all("SELECT slug,status,approved_json,approved_at FROM atlas_design_knowledge WHERE status<>'archived' AND approved_json IS NOT NULL ORDER BY slug LIMIT ?",(k.SEARCH_LIMIT+1,))
     return run_capability(data,cms.seo_routes.catalog(),rows)
 
+def tool_catalog():
+    """Transport-neutral contracts for a later authenticated Skills/MCP adapter."""
+    fields={"query":{"type":"string","maxLength":160},"industry":{"type":"string","maxLength":100},
+            "page_type":{"type":"string","maxLength":100},"goal":{"type":"string","maxLength":160},
+            "domain":{"type":"string","enum":["",*d.TERMS.keys()]},
+            "locale":{"type":"string","enum":["","en","zh"]},"limit":{"type":"integer","minimum":1,"maximum":10}}
+    descriptions={"references":"Find published site and pattern references with matching reviewed design knowledge.",
+                  "modules":"Find published modules with valid parent sites and related patterns; not an assembled layout.",
+                  "guidelines":"Retrieve matching reviewed design guidance with evidence and applicability.",
+                  "ux-checklist":"Return source-linked review checks, all initially not assessed."}
+    return [{"name":"atlas_"+task.replace("-","_"),"description":descriptions[task],
+             "inputSchema":{"type":"object","properties":fields,"additionalProperties":False,
+                            "anyOf":[{"required":[field]} for field in ("query","industry","page_type","goal","domain")]},
+             "annotations":{"readOnlyHint":True,"destructiveHint":False,"openWorldHint":False}} for task in TASKS]
+
+def execute_tool(name,arguments):
+    names={"atlas_"+task.replace("-","_"):task for task in TASKS}
+    if not isinstance(name,str) or name not in names or not isinstance(arguments,dict) or "task" in arguments:
+        user_auth.error(422,"能力名称或参数无效")
+    return execute({**arguments,"task":names[name]})
+
 def schema():
     return {"version":VERSION,"tasks":TASKS,"domains":d.taxonomy(),"fields":{"query":160,"industry":100,"page_type":100,"goal":160},
-            "scope":"internal_read_only","model_calls":False}
+            "scope":"internal_read_only","model_calls":False,"tools":tool_catalog()}
 
 def register_routes(app):
     from fastapi import Request
@@ -116,3 +137,9 @@ def register_routes(app):
     def run(data:dict,request:Request):
         cms.require_admin(request,mutate=True,permission="view")
         return execute(data)
+
+    @app.post("/api/admin/design-capabilities/tool-call",include_in_schema=False)
+    def tool_call(data:dict,request:Request):
+        cms.require_admin(request,mutate=True,permission="view")
+        if set(data)!={"name","arguments"}:user_auth.error(422,"能力调用参数无效")
+        return execute_tool(data["name"],data["arguments"])
