@@ -3892,7 +3892,12 @@ function boot(){
        state.status='review';$('#cms-status').value='review';markWorkspace('review');
      }
      await loadKind();
-     if(routeParams.get('edit')&&state.items.some(x=>x.slug===routeParams.get('edit')))await selectItem(routeParams.get('edit'));
+     if(routeParams.get('edit')&&state.items.some(x=>x.slug===routeParams.get('edit'))){
+       const opened=await selectItem(routeParams.get('edit'));
+       if(opened&&routeParams.get('focus')==='evidence'){
+         setEditorTab('content');const panel=$('.cms-research-panel');if(panel){panel.open=true;$('.cms-resource-evidence',panel)?.scrollIntoView({block:'start'})}
+       }
+     }
      if(routeParams.get('workspace')==='schedule'&&can('view'))await openScheduleQueue();
      if(routeParams.get('workspace')==='media'&&can('media')){markWorkspace('media');await openMedia()}
      if(routeParams.get('workspace')==='review'&&can('view'))await openReviewQueue();
@@ -4159,6 +4164,17 @@ async function loadKnowledgeDiff(){
 const govKinds={...knowledgeLabels,knowledge:'设计知识'};
 const govCodes={missing_required:'基础字段缺失',identity_mismatch:'资源 ID 不一致',missing_reference:'关联资源不存在',invalid_reference:'关联格式无效',unclassified_reference:'关联类型待识别',invalid_metadata:'研究元数据无效',invalid_source_url:'来源地址格式无效',invalid_record:'记录结构无效',no_modules:'尚无页面模块',duplicate_tags:'文章标签重复',translation_incomplete:'双语内容未完整',translation_invalid:'译文结构待检查',future_evidence_date:'证据日期晚于当前日期',evidence_review_due:'证据超过复查阈值',broken_approved_reference:'已审核知识关联失效',invalid_approved_snapshot:'审核快照异常'};
 Object.assign(govCodes,{capture_missing_reference:'未设置截图',capture_missing:'截图文件不存在',capture_invalid:'截图损坏或格式不支持',capture_unreadable:'截图无法读取',capture_unsupported_reference:'截图引用不受支持',capture_low_pixels:'截图尺寸低于复查阈值'});
+
+function govEvidence(r){
+ if(!r)return '';
+ const labels={invalid:'结构或关联无效',duplicate:'完全重复',future:'观察日期在未来',review_due:'超过 365 天待复查',within_365_days:'365 天内'};
+ const review=r.review_items.map(x=>'<tr><td>'+h(govKinds[x.kind]||x.kind)+'</td><td>'+h(x.id)+'</td><td>'+h(x.field)+'</td><td>'+h(x.observed_on||'—')+'</td><td>'+h(labels[x.status]||x.status)+'</td><td><a href="?kind='+encodeURIComponent(x.kind)+'&amp;edit='+encodeURIComponent(x.id)+'&amp;focus=evidence" target="_blank" rel="noopener">打开资源</a></td></tr>').join('');
+ return '<h3>字段证据复查</h3>'+govMetrics([['证据条目',r.total_evidence],['有证据资源',r.resources.with_evidence||0],['未登记资源',r.resources.no_evidence||0],['待复查证据',r.review_count]])
+ +'<p class="cms-gov-note">'+h(r.note)+'</p>'
+ +govDetails('证据状态分布',govTable(['状态','条数'],Object.entries(r.status_counts).map(([k,v])=>[labels[k]||k,v])))
+ +govDetails('字段复查清单 · '+r.review_count,'<div class="cms-governance-table"><table><thead><tr><th>资源类型</th><th>ID</th><th>字段</th><th>观察日期</th><th>状态</th><th>处理</th></tr></thead><tbody>'+review+'</tbody></table></div>'+(r.review_items_truncated?'<p>仅展示前 500 条复查记录。</p>':''));
+}
+
 function govMedia(m){
  if(!m)return '';
  const labels={present:'有效文件',missing:'文件不存在',missing_reference:'未设置截图',invalid:'损坏或格式不支持',unreadable:'无法读取',unsupported_reference:'不支持的引用',not_inspected_size:'超过检查大小上限',not_inspected_limit:'超过本次检查数量上限'};
@@ -4201,7 +4217,7 @@ function renderGovernance(r){
  +govDetails('重复候选 · '+dup.length+' 组',govTable(['候选类型','资源 ID（须人工确认）'],dup))
  +govDetails('分类及标签拼写候选 · '+(variants.length+tagVariants.length)+' 组',govTable(['类型','名称'],[...variants,...tagVariants])+govTable(['文章标签','使用次数'],Object.entries(r.taxonomy.tag_counts)))
  +govDetails('证据日期与授权声明',govTable(['授权声明','资源数'],rights)+govTable(['证据最近观察日期','资源数'],recency))
- +govMedia(r.media)
+ +govMedia(r.media)+govEvidence(r.evidence)
  +'<h3>待复查事项</h3><p class="cms-gov-note">基础审计 '+h(base.issue_count)+' 项；扩展审计 '+h(r.additional_issue_count)+' 项。同一资源可能有多个事项。'+(base.issues_truncated||r.additional_issues_truncated?'清单已截断，请勿视为全部问题。':'')+'</p>'
  +'<div class="cms-governance-filters"><label>资源类型<select id="gov-kind"><option value="">全部</option>'+Object.entries(govKinds).map(([key,label])=>'<option value="'+key+'">'+h(label)+'</option>').join('')+'</select></label><label>事项<select id="gov-code"><option value="">全部</option>'+codes.map(key=>'<option value="'+h(key)+'">'+h(govCodes[key]||key)+'</option>').join('')+'</select></label></div><div id="gov-issues"></div><div class="cms-governance-toolbar"><button type="button" data-gov-prev>上一页</button><span id="gov-page"></span><button type="button" data-gov-next>下一页</button></div>';
  govPage=0;renderGovIssues();
