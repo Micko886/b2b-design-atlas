@@ -5,3 +5,8 @@ Read-only authenticated audit over merged published catalog, legacy dossier refe
 ## V140.7–8
 
 Published screenshot diagnostics inspect packaged files and CMS media bytes, with capped work, dimensions, format, and exact file hash groups. Field evidence editor reuses design_knowledge_meta.evidence and existing draft revision/review controls; incomplete editor input is not autosaved. Published field-level evidence review separates invalid, duplicate, future and over-365-day observations and links to existing editors. No network verification, automatic publication, evidence invention or new storage tables. V140.9–10 remain semantic candidate review and resolution workflow.
+
+
+## V140.9–10
+
+Approved knowledge pair candidates reuse lexical bigram similarity plus exact normalized guidance/title and same-domain shared references. Scan first 250 approved snapshots ordered by slug, return up to 200 candidates with pending first; report limits explicitly. Not semantic equivalence or contradiction detection. Reviewer-only, CSRF-protected decisions on an exact pair of approved content hashes, with reason, actor and timestamp, stored in atlas_knowledge_pair_reviews. Decisions are immutable per fingerprint; changed approved content requires a fresh decision; drafts do not invalidate an existing approved snapshot. No automatic merge, archive or publish. Direct resource/knowledge editor links from the quality workbench reuse current CMS approvals. Generic issue disposition history and semantic model-based comparison remain follow-up work.
