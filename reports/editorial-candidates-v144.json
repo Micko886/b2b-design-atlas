@@ -1,0 +1,54 @@
+{
+  "schema": "atlas-editorial-candidates-v144",
+  "observed_on": "2026-12-01",
+  "scope": "Public official page text checked; absent from V110 historical site translation manifest, not confirmed absent from current CMS",
+  "status": "candidate_pending_visual_capture_and_duplicate_check",
+  "note": "Not imported as published sites. No screenshots or live workflow measurements obtained. Confirm current CMS duplicate status, screenshot provenance and publication rights before admission.",
+  "candidates": [
+    {
+      "id": "misumi",
+      "name": "MISUMI",
+      "industry": "Industrial components",
+      "source": "https://us.misumi-ec.com/guide/category/first/ecatalog.html",
+      "secondary": "https://us.misumi-ec.com/guide/category/ecatalog/use_cad.html",
+      "focus": "Configured part number → CAD file delivery",
+      "capture": "Capture an actual component configuration page with selected dimensions and visible part number; capture the download entry only if publicly accessible."
+    },
+    {
+      "id": "thk",
+      "name": "THK",
+      "industry": "Linear motion",
+      "source": "https://www.thk.com/us/en/products/lm_guide/selection/",
+      "secondary": "https://www.thk.com/us/en/products/lm_guide/full_ball/hrw/ca/",
+      "focus": "Selection criteria and detailed model documentation",
+      "capture": "Capture the public selection flowchart and a model detail section including catalog/CAD entries."
+    },
+    {
+      "id": "bosch-rexroth",
+      "name": "Bosch Rexroth",
+      "industry": "Industrial automation",
+      "source": "https://www.boschrexroth.com/en/us/c/linear-motion-technology/",
+      "secondary": "https://www.boschrexroth.com/en/us//c/linear-motion-technology-selector/",
+      "focus": "Application-first and product-first selection paths",
+      "capture": "Capture selector entry and public tool state, without sign-in or fabricated interaction."
+    },
+    {
+      "id": "smc",
+      "name": "SMC",
+      "industry": "Industrial automation",
+      "source": "https://www.smcusa.com/products",
+      "secondary": "https://www.smcusa.com/help-and-support/etools",
+      "focus": "Product families and engineering tool discovery",
+      "capture": "Capture category navigation and engineering tools entry; verify actual configurator state before creating module."
+    },
+    {
+      "id": "traceparts",
+      "name": "TraceParts",
+      "industry": "Engineering CAD platform",
+      "source": "https://www.traceparts.com/en/catalogs",
+      "secondary": "https://info.traceparts.com/designers/engineers-and-designers/download-free-cad-models/",
+      "focus": "Multi-supplier discovery and engineering-file handoff",
+      "capture": "Capture actual public catalogue and model preview if accessible; distinguish registration or plan limitations."
+    }
+  ]
+}
