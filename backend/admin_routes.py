@@ -1,4 +1,4 @@
-"""B2B Atlas V46 — real, read-only operations overview.
+"""B2BVisly V46 — real, read-only operations overview.
 
 Admin API access is explicitly bound to existing authenticated user IDs
 via ATLAS_ADMIN_USER_IDS.  An email address alone never grants admin status
@@ -192,7 +192,7 @@ def register_admin_routes(app: FastAPI):
         if not admin_allowed(session):
             return HTMLResponse(
                 '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
-                '<meta name="robots" content="noindex"><title>权限不足 · B2B Atlas</title>'
+                '<meta name="robots" content="noindex"><title>权限不足 · B2BVisly</title>'
                 '<body style="font-family:system-ui;background:#f5f7fc;color:#172642;'
                 'margin:15vh auto;max-width:520px;padding:25px"><h1>此账号没有后台权限</h1>'
                 '<p>后台仅向已授权的管理员开放。普通账户仍可以使用个人收藏与研究板。</p>'

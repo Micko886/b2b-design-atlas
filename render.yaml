@@ -5,6 +5,9 @@ services:
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
+    domains:
+      - b2bvisly.com
+    # Set ATLAS_PUBLIC_ORIGIN=https://b2bvisly.com after DNS and TLS verification.
     envVars:
       - key: ATLAS_DB_PATH
         value: /srv/atlas/data/atlas.sqlite3

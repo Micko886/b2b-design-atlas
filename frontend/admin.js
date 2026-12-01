@@ -1,4 +1,4 @@
-/* B2B Atlas · V46 Control Room
+/* B2BVisly · V46 Control Room
    Standalone, read-only operations dashboard.
    Every reported number comes from the admin/public catalog API.
    Preview never fetches private user, session or collection records. */
@@ -295,7 +295,7 @@
       const value=String(x??'').replace(/"/g,'""');
       return '"'+(/^[=+\-@\t\r]/.test(value)?"'"+value:value)+'"';
     };
-    const rows=[['B2B Atlas · real analytics'],['period',d.since,d.through],
+    const rows=[['B2BVisly · real analytics'],['period',d.since,d.through],
        ['section','date','page views','searches'],...d.daily.map(x=>['daily',x.date,x.views,x.searches]),
        [],['section','page','views'],...d.top_pages.map(x=>['page',x.path,x.views]),
        [],['section','search term','count'],...d.top_searches.map(x=>['search',x.term,x.searches]),
@@ -436,7 +436,7 @@
       for(const row of items||[])push(...columns.map(key=>row[key]));
       lines.push('');
     };
-    push('B2B Atlas · 真正运营数据分析','V51.12');
+    push('B2BVisly · 真正运营数据分析','V51.12');
     push('UTC 日期范围',d.since,d.through,'渠道筛选',d.channel_filter);
     push('说明','会话为匿名标签页估算；注册和收藏转化来自服务端成功操作；未采集历史不得回填');
     lines.push('');
@@ -482,7 +482,7 @@
     if(!state.data)return;
     const d=state.data;
     const out={
-      title:'B2B Atlas 内容运营概览',
+      title:'B2BVisly 内容运营概览',
       mode:d.mode,
       exported_at:new Date().toISOString(),
       counts:d.counts,review:d.review,sectors:d.sectors,

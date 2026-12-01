@@ -1,4 +1,4 @@
-/* B2B Atlas CMS V47 — data-backed editor. No third-party dependencies.
+/* B2BVisly CMS V47 — data-backed editor. No third-party dependencies.
    Public preview loads only public source data; all editing requires server auth. */
 (()=>{
 'use strict';
@@ -1299,7 +1299,7 @@ function seoSettings(v,kind,editable){
   +(editable&&can('media')?'<button type="button" data-editor-pick-media="field-seo_image">选择图片</button>':'')
   +(editable?'<button type="button" data-seo-image-clear>恢复默认</button>':'')+'</div>'
   +'<div class="cms-seo-inline-preview"><span class="cms-seo-inline-eyebrow">Google 搜索展示预览 · 仅供参考</span>'
-  +'<small id="cms-seo-preview-url">'+h(url)+'</small><strong id="cms-seo-preview-title">'+h(heading+suffix)+' · B2B Atlas</strong>'
+  +'<small id="cms-seo-preview-url">'+h(url)+'</small><strong id="cms-seo-preview-title">'+h(heading+suffix)+' · B2BVisly</strong>'
   +'<p id="cms-seo-preview-desc">'+h(summary)+'</p><img id="cms-seo-preview-image" loading="lazy" alt="分享图片预览" hidden>'
   +'<p id="cms-seo-inline-status" role="status" aria-live="polite"></p></div>'
   +'<p class="cms-seo-inline-note">Canonical 自动维护。所有修改保存为草稿，审核发布后才会更新公开页面；实际搜索展示由搜索引擎决定。</p>'
@@ -1327,7 +1327,7 @@ function refreshSeoSnippet(){
  const suffix={site:' · 网站设计研究',module:' · 页面模块研究',pattern:' · 设计模式',article:''}[kind]||'';
  const title=$('#field-seo_title')?.value.trim()||heading+suffix;
  const desc=$('#field-seo_description')?.value.trim()||description;
- const fullTitle=title.startsWith('B2B Atlas')?title:title+' · B2B Atlas';
+ const fullTitle=title.startsWith('B2BVisly')?title:title+' · B2BVisly';
  if($('#cms-seo-preview-title'))$('#cms-seo-preview-title').textContent=fullTitle;
  if($('#cms-seo-preview-desc'))$('#cms-seo-preview-desc').textContent=desc;
  const image=$('#field-seo_image')?.value.trim()||
@@ -1693,7 +1693,7 @@ function createDefault(kind,slug,fields){
  if(kind==='site')return {...v,name:fields.name,url:fields.url,sector:fields.sector,summary:fields.summary,screenshot_url:'',featured:false,design_strengths:[]};
  if(kind==='module')return {...v,title:fields.name,site_id:fields.site_id,category:fields.sector,lesson:fields.summary,summary:fields.summary,screenshot_url:''};
  if(kind==='pattern')return {...v,title:fields.name,family:fields.sector,question:fields.summary,principle:fields.principle,modules:[]};
- return {...v,title:fields.name,subtitle:fields.summary,category:fields.sector,author:fields.author||'B2B Atlas 编辑部',sections:[{title:'正文',blocks:[{type:'paragraph',text:''}]}],tags:[],takeaways:[],featured:false,reading_minutes:3};
+ return {...v,title:fields.name,subtitle:fields.summary,category:fields.sector,author:fields.author||'B2BVisly 编辑部',sections:[{title:'正文',blocks:[{type:'paragraph',text:''}]}],tags:[],takeaways:[],featured:false,reading_minutes:3};
 }
 // V55.1 · Beginner creation: server still validates stable ASCII slugs, UI generates them.
 let createSlugAuto=true,createSlugSuffix='';
@@ -2960,7 +2960,7 @@ function previewSiteSeo(){
  const item=selectedSiteSeo();if(!item)return;
  const title=$('#cms-page-seo-title').value.trim()||item.default_title;
  const desc=$('#cms-page-seo-desc').value.trim()||item.default_description;
- const suffix=title.startsWith('B2B Atlas')?'':' · B2B Atlas';
+ const suffix=title.startsWith('B2BVisly')?'':' · B2BVisly';
  $('#cms-page-seo-preview-url').textContent=location.host+(item.page==='home'?'/':'/'+item.page);
  $('#cms-page-seo-preview-title').textContent=title+suffix;
  $('#cms-page-seo-preview-desc').textContent=desc;

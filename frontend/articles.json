@@ -1,7 +1,7 @@
 {
   "version": 2,
   "updated_at": "2026-11-29",
-  "editorial_notice": "本栏目收录 B2B Atlas 原创设计研究与方法文章，非实时新闻；案例分析属于编辑观察，商业表现和技术指标仅以可核实来源为准。",
+  "editorial_notice": "本栏目收录 B2BVisly 原创设计研究与方法文章，非实时新闻；案例分析属于编辑观察，商业表现和技术指标仅以可核实来源为准。",
   "categories": [
     {
       "id": "cases",
@@ -43,7 +43,7 @@
         "信息层级"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": true,
       "takeaways": [
         "先回答业务定位，再讲愿景和品牌个性",
@@ -196,7 +196,7 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "B2B Homepage Design: Value Proposition and Hero Content",
           "seo_keywords": "B2B homepage value proposition design, B2B hero section best practices, Homepage design, Hero, Information hierarchy"
         }
@@ -217,7 +217,7 @@
         "影像"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "takeaways": [
         "大幅工程影像应回应真实产品与技术任务",
@@ -354,7 +354,7 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "Vast Aerospace Website Design: Visual Credibility",
           "seo_keywords": "Vast aerospace website design analysis, Aerospace, Brand narrative, Imagery"
         }
@@ -375,7 +375,7 @@
         "转化路径"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "takeaways": [
         "询价入口需要出现，但不应打断初期理解",
@@ -516,7 +516,7 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "Manufacturing RFQ Conversion Journey: From Discovery to Quote",
           "seo_keywords": "manufacturing RFQ conversion journey, industrial RFQ form best practices, B2B RFQ form best practices, RFQ, Manufacturing, Conversion journey"
         }
@@ -537,7 +537,7 @@
         "视觉研究"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "takeaways": [
         "屏幕上面积最大的颜色不等于品牌主色",
@@ -666,7 +666,7 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "Website Color System Analysis: Beyond Color Swatches",
           "seo_keywords": "website color system analysis, Color, Design systems, Visual research"
         }
@@ -687,7 +687,7 @@
         "研究方法"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "takeaways": [
         "整站用于理解品牌逻辑，Section 用于理解具体设计任务",
@@ -730,7 +730,7 @@
         {
           "title": "四、建立一条完整的研究路径",
           "paragraphs": [
-            "B2B Atlas 的三个资源层级可以围绕同一案例串联：先看 Websites 理解整体定位，再看 Sections 拆解具体页面，最后用 Patterns 归纳可以带到自己项目中的方法。",
+            "B2BVisly 的三个资源层级可以围绕同一案例串联：先看 Websites 理解整体定位，再看 Sections 拆解具体页面，最后用 Patterns 归纳可以带到自己项目中的方法。",
             "建议每次研究只选一个任务，记录两到三个可解释的观察，并在自己的设计稿里写明为什么借鉴它们，而不是把所有优秀元素拼在一起。"
           ],
           "bullets": [],
@@ -813,14 +813,14 @@
             {
               "title": "4. Build a complete research journey",
               "paragraphs": [
-                "Connect B2B Atlas's three resource layers around one case: use Websites to understand positioning, Sections to examine individual pages, and Patterns to extract methods for your own project.",
+                "Connect B2BVisly's three resource layers around one case: use Websites to understand positioning, Sections to examine individual pages, and Patterns to extract methods for your own project.",
                 "Study one task at a time, record two or three explainable observations, and document why you adopt them in your own design instead of assembling every appealing element into one page."
               ],
               "bullets": [],
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "Website Section Design Research: Why Sections Matter",
           "seo_keywords": "website section design research method, Sections, Design analysis, Research methods"
         }
@@ -841,7 +841,7 @@
         "导航"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "takeaways": [
         "专业内容首先要可定位，其次才是详细",
@@ -982,7 +982,7 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "Industrial Product Page Design: Technical Specifications",
           "seo_keywords": "industrial product specification content architecture, industrial product specification page best practices, B2B product specification page best practices, Content architecture, Technical specifications, Navigation"
         }
@@ -1003,7 +1003,7 @@
         "视觉设计"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "takeaways": [
         "实拍帮助建立存在感与使用场景可信度",
@@ -1136,7 +1136,7 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "Industrial Product Photography vs 3D Visualization",
           "seo_keywords": "industrial product photography vs 3D visualization, industrial product photography best practices, industrial 3D product visualization best practices, Product photography, 3D, Visual design"
         }
@@ -1157,7 +1157,7 @@
         "询盘"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "takeaways": [
         "让证据出现在产生疑问的位置",
@@ -1290,7 +1290,7 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "B2B Website Trust Signals: Where to Place Them",
           "seo_keywords": "B2B website trust signals placement, B2B trust signals best practices, Trust systems, Customer cases, RFQ"
         }
@@ -1311,7 +1311,7 @@
         "研究笔记"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "takeaways": [
         "按问题收集参考，而非无目的保存截图",
@@ -1444,7 +1444,7 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "B2B Design Research Workflow: Websites to Patterns",
           "seo_keywords": "B2B design research workflow, Workflow, Saved references, Research notes"
         }
@@ -1465,7 +1465,7 @@
         "信息架构"
       ],
       "published_at": "2026-11-24",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "takeaways": [
         "按用户任务设计导航层级，而非照搬内部组织结构",
@@ -1602,7 +1602,7 @@
               "callout": ""
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_title": "B2B Product Portfolio Navigation Design",
           "seo_keywords": "B2B product portfolio navigation design, B2B website navigation best practices, industrial website navigation best practices, Navigation design, Product portfolios, Information architecture"
         }
@@ -1628,7 +1628,7 @@
         "信息架构"
       ],
       "published_at": "2026-11-27",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "reading_minutes": 8,
       "takeaways": [
@@ -1980,7 +1980,7 @@
               ]
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2BVisly Editorial"
         }
       }
     },
@@ -2002,7 +2002,7 @@
         "能力边界"
       ],
       "published_at": "2026-11-27",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "reading_minutes": 8,
       "takeaways": [
@@ -2374,7 +2374,7 @@
               ]
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2BVisly Editorial"
         }
       }
     },
@@ -2396,7 +2396,7 @@
         "系统集成"
       ],
       "published_at": "2026-11-27",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "reading_minutes": 9,
       "takeaways": [
@@ -2765,7 +2765,7 @@
               ]
             }
           ],
-          "author": "B2B Atlas Editorial"
+          "author": "B2BVisly Editorial"
         }
       }
     },
@@ -2935,7 +2935,7 @@
       "reading_minutes": 4,
       "published_at": "2026-11-29",
       "updated_at": "2026-11-29",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "source_locale": "zh",
       "translations": {
@@ -3069,7 +3069,7 @@
               ]
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_keywords": "industrial website technical download center design, industrial download center best practices, B2B download center best practices, Technical documentation, Download center, Industrial websites, Document navigation"
         }
       },
@@ -3254,7 +3254,7 @@
       "reading_minutes": 4,
       "published_at": "2026-11-29",
       "updated_at": "2026-11-29",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "source_locale": "zh",
       "translations": {
@@ -3397,7 +3397,7 @@
               ]
             }
           ],
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "seo_keywords": "industrial product model comparison design, industrial product comparison page best practices, B2B product comparison page best practices, Product comparison, Industrial selection, Specification tables, B2B product pages"
         }
       },
@@ -3592,14 +3592,14 @@
       "reading_minutes": 4,
       "published_at": "2026-11-29",
       "updated_at": "2026-11-29",
-      "author": "B2B Atlas 编辑部",
+      "author": "B2BVisly 编辑部",
       "featured": false,
       "source_locale": "zh",
       "translations": {
         "en": {
           "title": "How industrial manufacturing websites explain pricing: from examples to project quotes",
           "subtitle": "Organize public pricing conditions, engineering constraints and quotation steps into a credible procurement journey.",
-          "author": "B2B Atlas Editorial",
+          "author": "B2BVisly Editorial",
           "tags": [
             "Industrial RFQ",
             "Pricing transparency",

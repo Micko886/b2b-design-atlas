@@ -1,4 +1,4 @@
-"""V68: XML RSS for publicly approved B2B Atlas research articles."""
+"""V68: XML RSS for publicly approved B2BVisly research articles."""
 from __future__ import annotations
 
 import re
@@ -26,7 +26,7 @@ def build(catalog,origin,lang=None):
     english=lang=="en"
     prefix="/zh" if lang=="zh" else ""
     feed_path="/feed-"+lang+".xml" if lang else "/feed.xml"
-    ET.SubElement(channel,"title").text="B2B Atlas · Research articles" if english else "B2B Atlas · 研究文章"
+    ET.SubElement(channel,"title").text="B2BVisly · Research articles" if english else "B2BVisly · 研究文章"
     ET.SubElement(channel,"link").text=origin+prefix+"/insights"
     ET.SubElement(channel,"description").text="Public research on B2B websites, interface sections and design methods." if english else "B2B 网站、页面模块与设计方法的公开研究文章。"
     ET.SubElement(channel,"language").text="en" if english else "zh-CN"

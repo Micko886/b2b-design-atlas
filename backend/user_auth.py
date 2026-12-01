@@ -1,4 +1,4 @@
-"""User accounts and private collections for B2B Atlas."""
+"""User accounts and private collections for B2BVisly."""
 from __future__ import annotations
 import os, re, sqlite3, secrets, hashlib, hmac, threading, uuid, smtplib
 from email.message import EmailMessage
@@ -220,11 +220,11 @@ class ResetComplete(BaseModel):
 
 def send_reset_email(to,token):
     msg=EmailMessage()
-    msg["Subject"]="B2B Atlas · 重置账户密码"
+    msg["Subject"]="B2BVisly · 重置账户密码"
     msg["From"]=SMTP_FROM
     msg["To"]=to
     url=os.getenv("ATLAS_PUBLIC_ORIGIN","https://b2b-design-atlas-preview.onrender.com").rstrip("/")+"/reset-password?token="+token
-    msg.set_content("你正在重置 B2B Atlas 的登录密码。\n\n请在 20 分钟内打开以下链接：\n"+url+"\n\n如果不是你发起的操作，请忽略这封邮件。")
+    msg.set_content("你正在重置 B2BVisly 的登录密码。\n\n请在 20 分钟内打开以下链接：\n"+url+"\n\n如果不是你发起的操作，请忽略这封邮件。")
     with smtplib.SMTP(SMTP_HOST,SMTP_PORT,timeout=12) as server:
         server.starttls()
         server.login(SMTP_USER,SMTP_PASS)

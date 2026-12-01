@@ -269,7 +269,7 @@ def page_count(collection,kind):
 def record(parts,collection):
     if parts==["directory"]:
         return {"title":"全部公开研究资源索引",
-                "description":"按栏目和页码查找 B2B Atlas 已发布的网站案例、页面模块、设计模式与研究文章。",
+                "description":"按栏目和页码查找 B2BVisly 已发布的网站案例、页面模块、设计模式与研究文章。",
                 "path":"/directory","indexed":True,"kind":"directory"}
     if len(parts)==3 and parts[0]=="directory" and tuple(parts[1:]) in AGGREGATES:
         return aggregate_record(parts,collection)

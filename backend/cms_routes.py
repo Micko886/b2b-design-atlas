@@ -1,4 +1,4 @@
-"""V47 · Secure additive content management overlay for B2B Atlas.
+"""V47 · Secure additive content management overlay for B2BVisly.
 
 Existing 290 public resources stay in their immutable, deployable source files.
 Only edited/new content is stored in PostgreSQL as drafts, reviewed versions

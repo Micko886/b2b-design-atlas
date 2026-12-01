@@ -4,7 +4,7 @@ No invented staff credentials, affiliations, performance claims or source dates.
 """
 RECORD={
     "title":"研究方法与引用说明",
-    "description":"了解 B2B Atlas 如何展示第三方网站截图、文章来源、编辑观察及资料的验证边界。",
+    "description":"了解 B2BVisly 如何展示第三方网站截图、文章来源、编辑观察及资料的验证边界。",
     "path":"/methodology","indexed":True,"kind":"methodology"
 }
 STYLE="""<style id="atlas-methodology-style">
@@ -25,7 +25,7 @@ def prerender():
     return """<article class="shell atlas-methodology">
 <p class="eyebrow">RESEARCH METHODOLOGY / B2B ATLAS</p>
 <h1>研究方法与引用说明</h1>
-<p class="methodology-lead">B2B Atlas 整理公开 B2B 网站、页面模块和设计模式，帮助读者观察信息层级、视觉选择与产品叙事。我们区分“可以从页面直接观察的内容”和“需要独立核验的事实”。</p>
+<p class="methodology-lead">B2BVisly 整理公开 B2B 网站、页面模块和设计模式，帮助读者观察信息层级、视觉选择与产品叙事。我们区分“可以从页面直接观察的内容”和“需要独立核验的事实”。</p>
 <section><h2>资料是什么</h2>
 <p>网站案例记录的是第三方公开页面的视觉与内容表现。案例页面中可提供原始网站链接，文章也会在相关位置列出公开参考来源。网站、商标、产品及其内容归各自权利人所有。</p></section>
 <section><h2>编辑观察与事实边界</h2>
