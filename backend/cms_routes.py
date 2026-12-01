@@ -751,6 +751,46 @@ class KeywordReviewData(BaseModel):
     status: Literal["reviewed","rejected"]
     note: str = Field(max_length=500)
 
+
+def intake_candidates(kind,name,url,site_id,category,catalog,rows):
+    """Find possible duplicate intake across current and pending content; no network."""
+    from app import design_knowledge as dk
+    from urllib.parse import urlsplit
+    def host(value):
+        if not dk.source_url(value):return ""
+        return (urlsplit(value).hostname or "").casefold().removeprefix("www.")
+    title=dk.normalized(name)
+    target=dk.canonical_url(url)
+    hostname=host(url)
+    found={}
+    def consider(slug,p,status,version):
+        if not isinstance(p,dict):return
+        label=p.get("name") if kind=="site" else p.get("title")
+        flags=[]
+        if kind=="site":
+            if target and dk.canonical_url(p.get("url"))==target:flags.append("same_url")
+            elif hostname and host(p.get("url"))==hostname:flags.append("same_host")
+            if title and dk.normalized(label)==title:flags.append("same_title")
+        elif kind=="module" and site_id and p.get("site_id")==site_id:
+            if title and dk.normalized(label)==title:flags.append("same_site_title")
+        if not flags:return
+        previous=found.get(slug)
+        if previous:
+            previous["reasons"]=sorted(set(previous["reasons"]+flags))
+            if version=="draft":previous["status"]=status
+        else:
+            found[slug]={"id":slug,"title":str(label or slug)[:160],"status":status,
+                         "reasons":flags,"version":version}
+    for slug,p in catalog.get(KIND_CATALOG[kind],{}).items():consider(slug,p,"published","published")
+    for row in rows:
+        if row["status"]=="archived":continue
+        try:p=parse_json(row["draft_json"])
+        except (ValueError,TypeError):continue
+        consider(row["slug"],p,row["status"],"draft")
+    items=sorted(found.values(),key=lambda x:("same_url" not in x["reasons"],"same_site_title" not in x["reasons"],"same_title" not in x["reasons"],x["id"]))
+    return {"items":items[:20],"total":len(items),"note":"仅候选提示，不自动合并或阻止合法的不同页面收录。"}
+
+
 def register_cms_routes(app: FastAPI):
     from app import knowledge_entries
     knowledge_entries.register_routes(app)
@@ -1311,6 +1351,16 @@ def register_cms_routes(app: FastAPI):
                 results.append({"slug":row["slug"],"revision":row["revision"]+1,"status":status})
         invalidate()
         return {"ok":True,"results":results}
+
+    @app.get("/api/admin/content/intake-check",include_in_schema=False)
+    def intake_check(request:Request,kind:Literal["site","module"],name:str="",url:str="",site_id:str="",category:str=""):
+        require_admin(request,permission="view")
+        if len(name)>1800 or len(url)>2000 or len(site_id)>111 or len(category)>1800:
+            user_auth.error(422,"收录检查参数过长")
+        ensure_cms()
+        with user_auth.db() as db:
+            rows=db.all("SELECT slug,status,draft_json FROM atlas_cms_entries WHERE kind=?",(kind,))
+        return intake_candidates(kind,name,url,site_id,category,seo_routes.catalog(),rows)
 
     @app.get("/api/admin/content", include_in_schema=False)
     def list_entries(request:Request,kind:KIND="site",q:str="",status:str=""):
