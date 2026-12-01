@@ -1499,10 +1499,10 @@ function resourceEvidenceClick(button){
 
 function researchProgress(panel){
  if(!panel)return;
- const fields=$('[data-research-field]',panel),filled=fields.filter(el=>el.value.trim()).length;
+ const fields=$$('[data-research-field]',panel),filled=fields.filter(el=>el.value.trim()).length;
  const count=$('[data-research-count]',panel);if(count)count.textContent='选填 · '+filled+' / '+fields.length+' 个研究字段';
- const groups=$('[data-research-group]',panel);
- for(const group of groups){const items=$('[data-research-field]',group),done=items.filter(el=>el.value.trim()).length;const label=$('[data-research-group-count]',group);if(label)label.textContent=done+' / '+items.length;}
+ const groups=$$('[data-research-group]',panel);
+ for(const group of groups){const items=$$('[data-research-field]',group),done=items.filter(el=>el.value.trim()).length;const label=$('[data-research-group-count]',group);if(label)label.textContent=done+' / '+items.length;}
 }
 function researchPanel(item,values,editable){
  const fields=Array.isArray(item.research_fields)?item.research_fields:[];
