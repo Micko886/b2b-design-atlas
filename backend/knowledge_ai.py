@@ -106,10 +106,10 @@ def cost_micros(usage,ir,out):
     if ir is None or out is None or not all(key in usage for key in ("input_tokens","output_tokens")):return None
     return (usage["input_tokens"]*ir+usage["output_tokens"]*out+999999)//1000000
 
-def reserve(limit,model,task):
+def reserve(limit,model,task,policy=None,revision=None):
     """Atomic database-backed global UTC daily request cap, including failures."""
     day=datetime.now(timezone.utc).date().isoformat()
-    request_id=str(uuid.uuid4());policy=budget_config()
+    request_id=str(uuid.uuid4());policy=budget_config() if policy is None else policy
     cms.ensure_cms()
     with user_auth.db() as db:
         db.execute("INSERT INTO atlas_ai_daily_usage(day,calls) VALUES(?,0) ON CONFLICT(day) DO NOTHING",(day,))
@@ -127,7 +127,7 @@ def reserve(limit,model,task):
         db.execute("""INSERT INTO atlas_ai_request_log(id,day,model,state,created_at)
             VALUES(?,?,?,'pending',?)""",(request_id,day,model,cms.utc_now()))
         db.execute("""INSERT INTO atlas_ai_request_governance(id,day,task,prompt_version,input_rate,output_rate,reserved_micros)
-            VALUES(?,?,?,?,?,?,?)""",(request_id,day,task,prompt_revision(task),policy["input_rate"],policy["output_rate"],policy["reserve_micros"]))
+            VALUES(?,?,?,?,?,?,?)""",(request_id,day,task,revision or prompt_revision(task),policy["input_rate"],policy["output_rate"],policy["reserve_micros"]))
     return request_id
 
 def token_usage(data):
