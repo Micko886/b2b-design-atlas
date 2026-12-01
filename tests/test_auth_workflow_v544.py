@@ -854,6 +854,12 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         with self.assertRaises(HTTPException):
             self.call("POST",endpoint,{"query":"specifications"},self.authed(owner,"POST",csrf=False))
         result=self.call("POST",endpoint,{"task":"references","query":"specifications","industry":"industrial"},self.authed(owner,"POST"))
+        schema=self.call("GET","/api/admin/design-capabilities/schema",self.authed(owner))
+        self.assertEqual(len(schema["tools"]),4)
+        dispatched=self.call("POST","/api/admin/design-capabilities/tool-call",{"name":"atlas_references","arguments":{"query":"specifications","industry":"industrial"}},self.authed(owner,"POST"))
+        self.assertEqual(dispatched,result)
+        with self.assertRaises(HTTPException):
+            self.call("POST","/api/admin/design-capabilities/tool-call",{"name":"atlas_unknown","arguments":{"query":"specifications"}},self.authed(owner,"POST"))
         self.assertEqual(result["resources"]["site"]["items"][0]["id"],"industrial-example")
         self.assertEqual([x["id"] for x in result["knowledge"]["items"]],["spec-rule"])
         self.assertEqual(result["knowledge"]["items"][0]["evidence"][0]["claim"],"Specification panel")
