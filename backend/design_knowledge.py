@@ -257,6 +257,25 @@ def canonical_url(value):
         return host+(p.path.rstrip("/") or "/")+("?" + p.query if p.query else "")
     except ValueError:return None
 
+
+# V143.6: conservative editorial category suggestions. Never migrate public labels
+# automatically: category strings are part of existing public navigation.
+def module_category_dictionary(modules):
+    observed=Counter()
+    for item in modules.values():
+        if isinstance(item,dict) and isinstance(item.get("category"),str) and item["category"].strip():
+            observed[item["category"]]+=1
+    variants=defaultdict(list)
+    for label in observed:variants[normalized(label)].append(label)
+    groups=[]
+    for key,labels in sorted(variants.items()):
+        preferred=sorted(labels,key=lambda label:(-observed[label],label!=label.strip(),label.casefold(),label))[0]
+        groups.append({"preferred":preferred,"count":sum(observed[x] for x in labels),
+                       "variants":[{"label":x,"count":observed[x]} for x in sorted(labels)]})
+    return {"groups":groups,"total_categorized":sum(observed.values()),
+            "variant_groups":sum(len(g["variants"])>1 for g in groups),
+            "note":"仅合并大小写、空白与 Unicode 规范化后的同名候选；不把不同语义分类自动合并。推荐使用现有常用名称，旧内容须人工审核后修改。"}
+
 def audit(catalog):
     """Read-only published data observations. Candidate duplicates are not merged."""
     stats={};issues=[];urls=defaultdict(list);groups={}
