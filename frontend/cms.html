@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/b2bvisly-icon.svg">
 <link rel="stylesheet" href="/assets/admin.css?v=5300-v133">
 <link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v1401-v1408">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141-v1416"></script>
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401-v1407-v1408-v14010-v141-v1416-v1418"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -408,6 +408,7 @@
      <div class="cms-dialog-actions"><button type="submit">检索已审核知识</button><button type="button" data-kr-related hidden>使用当前关联资源</button></div>
     </form>
     <details class="cms-gov-section"><summary>可选向量检索 · 管理员配置后启用</summary><p>仅按明确操作调用模型。索引发送已审核知识正文；混合检索发送查询词。请勿输入私人信息。模型调用计入共享 AI 预算。</p><div class="cms-dialog-actions"><button type="button" data-kr-embedding-status>检查向量覆盖</button><button type="button" data-kr-hybrid hidden>混合检索（计费）</button></div><div id="kr-embedding-status" role="status"></div><div id="kr-embedding-items"></div></details>
+    <details class="cms-gov-section"><summary>检索质量评估 · 人工标注</summary><p>输入查询及预期相关的已审核知识 ID，不调用模型。</p><div class="cms-governance-filters"><label>评估查询<input id="kr-eval-q" maxlength="160"></label><label>相关知识 ID（逗号或换行分隔）<textarea id="kr-eval-ids" rows="2" maxlength="4500"></textarea></label><label>Top K<select id="kr-eval-k"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></label></div><button type="button" data-kr-evaluate>评估关键词检索</button><div id="kr-eval-result" role="status"></div></details>
     <p id="kr-status" role="status" aria-live="polite"></p><div id="kr-results"></div>
     <div class="cms-dialog-actions" id="kr-pagination" hidden><button type="button" data-kr-prev>上一页</button><span id="kr-count"></span><button type="button" data-kr-next>下一页</button></div>
    </details>
