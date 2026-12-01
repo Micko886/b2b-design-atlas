@@ -782,5 +782,56 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         with patch.object(k,"SEARCH_LIMIT",1):
             self.assertTrue(k.approved_retrieval(rows,catalog)["scan_truncated"])
 
+    def test_embedding_fusion_and_stale_vector_exclusion(self):
+        import json
+        from app import knowledge_embeddings as emb
+        a={"id":"a","snapshot_sha256":"new","score":4,"matched_fields":["title"]}
+        b={"id":"b","snapshot_sha256":"b1","score":0,"matched_fields":[]}
+        c={"id":"c","snapshot_sha256":"c1","score":0,"matched_fields":[]}
+        v=[1.0]+[0.0]*(emb.DIMENSIONS-1)
+        w=[0.0,1.0]+[0.0]*(emb.DIMENSIONS-2)
+        rows=[{"slug":"a","snapshot_sha256":"old","vector_json":json.dumps(v)},
+              {"slug":"b","snapshot_sha256":"b1","vector_json":json.dumps(v)},
+              {"slug":"c","snapshot_sha256":"c1","vector_json":json.dumps(w)}]
+        vectors=emb.current_vectors([a,b,c],rows)
+        self.assertEqual(set(vectors),{"b","c"})
+        result=emb.fuse([a,b,c],[a],vectors,v,3)
+        self.assertEqual([x["id"] for x in result],["a","b","c"])
+        self.assertIsNone(result[0]["cosine_similarity"])
+        self.assertEqual(result[1]["cosine_similarity"],1.0)
+        for bad in ([0.0]*emb.DIMENSIONS,[float("nan")]*emb.DIMENSIONS,[1]):
+            with self.assertRaises(ValueError):emb.normalize_vector(bad)
+        self.assertNotIn("private draft",emb.document_text({"title":"Approved","draft":"private draft"}))
+
+    def test_embedding_permissions_and_no_automatic_provider_call(self):
+        from app import knowledge_embeddings as emb
+        owner=self.register("embedding-owner");self.owners.add(owner["id"])
+        outsider=self.register("embedding-outsider")
+        root="/api/admin/knowledge"
+        with patch.dict(os.environ,{"ATLAS_EMBEDDING_ENABLED":"0","ATLAS_EMBEDDING_MODEL":"text-embedding-3-small"}):
+            with patch.object(emb,"request_vector") as provider:
+                self.assertFalse(self.call("GET",root+"/embedding-status",self.authed(owner))["ready"])
+                with self.assertRaises(HTTPException):
+                    self.call("GET",root+"/embedding-status",self.authed(outsider))
+                with self.assertRaises(HTTPException):
+                    self.call("POST",root+"/hybrid",{"q":"navigation"},self.authed(owner,"POST",csrf=False))
+                with self.assertRaises(HTTPException):
+                    self.call("POST",root+"/hybrid",{"q":"navigation"},self.authed(owner,"POST"))
+                provider.assert_not_called()
+
+    def test_retrieval_labeled_metrics(self):
+        from app import knowledge_entries as k
+        result=k.retrieval_metrics(["unrelated","a","b"],["a","b","c"],3)
+        self.assertAlmostEqual(result["precision_at_k"],2/3)
+        self.assertAlmostEqual(result["recall_at_k"],2/3)
+        self.assertEqual(result["reciprocal_rank"],.5)
+        self.assertTrue(0<result["ndcg_at_k"]<1)
+        self.assertIsNone(k.retrieval_metrics(["a"],[],3))
+        owner=self.register("eval-owner");self.owners.add(owner["id"])
+        response=self.call("POST","/api/admin/knowledge/retrieval-evaluate",{"cases":[{"q":"navigation","expected_ids":["missing"]}],"top_k":5},self.authed(owner,"POST"))
+        self.assertEqual(response["evaluated_cases"],0)
+        self.assertIsNone(response["averages"])
+        self.assertEqual(response["cases"][0]["unavailable_ids"],["missing"])
+
 if __name__=="__main__":
     unittest.main()
