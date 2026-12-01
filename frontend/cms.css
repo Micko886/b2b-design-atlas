@@ -1696,3 +1696,13 @@ body.cms-editor-active .cms-edit-quick-actions{display:flex;align-items:center;g
 .cms-knowledge-similar>div{display:grid;gap:5px;padding:9px 0;border-top:1px solid var(--line)}
 .cms-knowledge-similar h4,.cms-knowledge-similar p{margin:4px 0}
 @media(max-width:680px){.cms-translation-ai-compare{grid-template-columns:1fr}}
+
+/* V139.11–13: read-only prompt registry, measured quality and budget controls. */
+.cms-ai-governance{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.cms-ai-governance h4{font-size:14px;margin:12px 0 8px}
+.cms-ai-governance details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:9px}
+.cms-ai-governance summary{cursor:pointer;font-size:13px}
+.cms-ai-prompt pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cms-ai-feedback{border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
+.cms-ai-feedback>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cms-ai-feedback small,.cms-ai-feedback p{font-size:12px;color:var(--muted-strong)}

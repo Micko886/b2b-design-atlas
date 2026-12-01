@@ -1392,11 +1392,13 @@ async function generateResourceResearch(panel,task='research'){
      const tax=item.research_taxonomy||[],domains=(result.domains||[]).filter(id=>tax.some(t=>t.id===id));
      resourceAI.set(panel,{item,domains,language,task});
      preview.innerHTML='<p>'+h(result.note)+'</p>'+domains.map(id=>'<p>'+h(tax.find(t=>t.id===id)?.zh||id)+'</p>').join('')+(domains.length?'<button type="button" data-resource-ai-apply>添加建议领域（保留已有选择）</button>':'<p>现有文字不足以支持分类建议。</p>');
+     preview.insertAdjacentHTML('beforeend',aiFeedbackHtml(result.request_id));
      preview.hidden=false;status.textContent='分类建议已生成，尚未应用。';return
    }
    const fields=item.research_fields||[],suggestions=Object.entries(result.suggestions||{}).filter(([key,value])=>fields.some(f=>f.id===key)&&typeof value==='string'&&value.trim());
    resourceAI.set(panel,{item,suggestions,language,task});
    preview.innerHTML='<p>'+h(result.note)+'</p>'+(result.source?'<p>截图：'+h(result.source.path)+' · '+h(result.source.width)+' × '+h(result.source.height)+'<br>SHA-256: '+h(result.source.sha256)+'</p>':'')+suggestions.map(([key,value])=>'<div class="cms-resource-ai-suggestion"><strong>'+h(fields.find(f=>f.id===key)?.zh||key)+'</strong><p>'+h(value)+'</p></div>').join('')+(suggestions.length?'<button type="button" data-resource-ai-apply>填入空白研究字段</button>':'<p>现有公开文字不足以支持新增研究字段，请补充真实研究资料。</p>');
+   preview.insertAdjacentHTML('beforeend',aiFeedbackHtml(result.request_id));
    preview.hidden=false;status.textContent='生成 '+suggestions.length+' 项待核实建议，尚未应用。';
  }catch(e){if(panel.isConnected)status.textContent=e.message}
  finally{buttons.forEach(b=>{if(b.isConnected)b.disabled=false})}
@@ -1487,6 +1489,7 @@ async function generateTranslation(panel){
    const format=v=>Array.isArray(v)?v.join('\n'):v;
    translationAI.set(panel,{item,result});
    preview.innerHTML='<p>'+h(result.note)+'</p><div class="cms-translation-ai-compare"><div><strong>已发布原文</strong><p>'+h(format(result.source))+'</p></div><div><strong>AI 译文建议</strong><p>'+h(format(result.translation))+'</p></div></div>'+(matched?'<button type="button" data-translation-ai-apply>填入空白译文</button>':'<p>当前编辑原文与已发布版本不同，请先核实或手动翻译；不能应用旧原文的译文。</p>');
+   preview.insertAdjacentHTML('beforeend',aiFeedbackHtml(result.request_id));
    preview.hidden=false;status.textContent='译文已生成，尚未保存。';
  }catch(e){if(panel.isConnected)status.textContent=e.message}
  finally{if(button.isConnected)button.disabled=false}
@@ -4004,6 +4007,7 @@ async function aiGenerate(){
    aiWorkspace.result=data;
    const labels={title:'标题',guidance:'核心知识',applicability:'适用条件',limitations:'限制与例外',implementation:'实现建议',checks:'验收标准'};
    preview.innerHTML='<h4>待核实的 AI 建议</h4><p>'+h(data.note)+'</p>'+Object.entries(labels).filter(([key])=>data.suggestion[key]?.length).map(([key,label])=>'<div><strong>'+label+'</strong><p>'+h(Array.isArray(data.suggestion[key])?data.suggestion[key].join('\n'):data.suggestion[key])+'</p></div>').join('')+'<p>建议分类：'+h(knowledge.schema.types[data.suggestion.type]||data.suggestion.type)+' / '+h(knowledge.schema.domains.find(x=>x.id===data.suggestion.domain)?.zh||data.suggestion.domain)+'</p>'+similarKnowledgeHtml(data.similar_knowledge)+'<button type="button" data-ai-apply>填入空白字段并关联来源</button>';
+   preview.insertAdjacentHTML('beforeend',aiFeedbackHtml(data.request_id));
    preview.hidden=false;status.textContent='建议已生成，尚未保存；请逐项核对。';
  }catch(e){if(panel.isConnected)status.textContent=e.message}
  finally{knowledge.busy=false;controls.forEach(([el,old])=>{if(el.isConnected)el.disabled=old})}
@@ -4048,16 +4052,42 @@ function aiApply(){
 }
 
 
+const aiTaskLabels={suggest:'知识提取',research:'文字研究',vision:'视觉分析',classify:'领域推荐',translate:'双语翻译'};
+const aiQualityLabels={pending:'待确认',validated:'结构校验通过',empty:'无建议',request_failed:'调用或校验失败'};
+const aiFeedbackLabels={useful:'有参考价值',needs_revision:'需要修订',incorrect:'存在错误'};
+function aiFeedbackHtml(id){
+ if(!id||!can('review'))return '';
+ return '<div class="cms-ai-feedback" data-ai-feedback-id="'+h(id)+'"><small>审核员反馈（评价建议本身，不代表审核发布）</small><div>'+Object.entries(aiFeedbackLabels).map(([key,label])=>'<button type="button" data-ai-rating="'+key+'">'+h(label)+'</button>').join('')+'</div><p data-ai-feedback-status role="status" aria-live="polite"></p></div>';
+}
+async function submitAiFeedback(button){
+ if(!can('review'))return;
+ const root=button.closest('[data-ai-feedback-id]');if(!root)return;
+ const buttons=$$('[data-ai-rating]',root),status=$('[data-ai-feedback-status]',root);
+ if(buttons.some(b=>b.disabled))return;
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  const r=await api('/api/admin/knowledge-ai/feedback',{method:'POST',body:JSON.stringify({request_id:root.dataset.aiFeedbackId,rating:button.dataset.aiRating})});
+  status.textContent='已记录：'+(aiFeedbackLabels[r.rating]||r.rating);
+ }catch(e){status.textContent=e.message}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
+function governanceHtml(g){
+ const dollars=v=>v==null?'未配置 / 未知':'$'+(Number(v)/1000000).toFixed(6);
+ const counts={};for(const row of g.groups||[]){const task=counts[row.task]||(counts[row.task]={calls:0,validated:0,empty:0,failed:0,feedback:0,useful:0});task.calls+=row.calls;if(row.quality==='validated')task.validated+=row.calls;if(row.quality==='empty')task.empty+=row.calls;if(row.quality==='request_failed')task.failed+=row.calls;if(row.feedback)task.feedback+=row.calls;if(row.feedback==='useful')task.useful+=row.calls}
+ return '<section class="cms-ai-governance"><h4>成本估算与预算（USD）</h4><div class="cms-knowledge-usage-metrics">'+[['今日已估算金额',dollars(g.today_estimated_micros)],['未知费用预留',dollars(g.today_held_micros)],['每日估算预算',dollars(g.policy.budget_micros)],['费用未知请求',g.today_unknown],['输入 / 百万 Token',dollars(g.policy.input_rate)],['输出 / 百万 Token',dollars(g.policy.output_rate)]].map(([label,v])=>'<div><small>'+h(label)+'</small><strong>'+h(v)+'</strong></div>').join('')+'</div><p>'+h(g.note)+'</p><h4>任务质量统计（所选区间）</h4><div class="cms-knowledge-usage-table"><table><thead><tr><th>任务</th><th>请求</th><th>校验通过</th><th>无建议</th><th>失败</th><th>有价值 / 已评价</th></tr></thead><tbody>'+Object.entries(aiTaskLabels).map(([key,label])=>{const v=counts[key]||{};return '<tr><td>'+h(label)+'</td>'+['calls','validated','empty','failed'].map(k=>'<td>'+h(v[k]||0)+'</td>').join('')+'<td>'+h((v.useful||0)+' / '+(v.feedback||0))+'</td></tr>'}).join('')+'</tbody></table></div><p>没有人工评价的请求不计入评价结果；结构校验不是准确率。</p><details><summary>提示词模板与版本（只读）</summary>'+(g.prompts||[]).map(p=>'<details class="cms-ai-prompt"><summary>'+h(aiTaskLabels[p.task]||p.task)+' · '+h(p.version)+'</summary><pre>'+h(p.template)+'</pre></details>').join('')+'</details><details><summary>最近 30 条调用元数据</summary><div class="cms-knowledge-usage-table"><table><thead><tr><th>时间</th><th>任务</th><th>模型 / 版本</th><th>校验</th><th>反馈</th><th>估算费用</th></tr></thead><tbody>'+(g.recent||[]).map(r=>'<tr><td>'+h(r.created_at)+'</td><td>'+h(aiTaskLabels[r.task]||r.task)+'</td><td>'+h(r.model)+' / '+h(r.prompt_version)+'</td><td>'+h(aiQualityLabels[r.quality]||r.quality)+'</td><td>'+h(aiFeedbackLabels[r.feedback]||'未评价')+'</td><td>'+h(dollars(r.estimated_micros))+'</td></tr>').join('')+'</tbody></table></div></details></section>';
+}
+
 async function loadKnowledgeUsage(){
  const root=$('#knowledge-usage-result');if(!root)return;
  root.textContent='正在读取实际调用数据…';
  const days=$('#knowledge-usage-days').value;
  try{
-   const [c,u]=await Promise.all([api('/api/admin/knowledge-ai/status'),api('/api/admin/knowledge-ai/usage?days='+days)]);
+   const [c,u,g]=await Promise.all([api('/api/admin/knowledge-ai/status'),api('/api/admin/knowledge-ai/usage?days='+days),api('/api/admin/knowledge-ai/governance?days='+days).catch(e=>({error:e.message}))]);
    if(!$('#cms-knowledge-dialog').open)return;
    const t=u.today;
    const metrics=[['今日请求',t.requests+' / '+u.daily_limit],['剩余额度',u.remaining],['成功 / 失败',t.success+' / '+t.failed],['待确认 / 未追踪',t.pending+' / '+t.untracked],['已记录输入 Token',t.measured?t.input_tokens.toLocaleString():'—'],['已记录输出 Token',t.measured?t.output_tokens.toLocaleString():'—']];
    root.innerHTML='<p><strong>'+h(c.enabled?'模型已启用':'模型未启用')+'</strong> · '+h(c.provider)+(c.model?' / '+h(c.model):'')+'</p><p>开关：'+(c.switch_on?'开启':'关闭')+' · 密钥：'+(c.key_configured?'已配置':'未配置')+' · 模型：'+(c.model_configured?'已配置':'未配置')+'。密钥只在服务端管理。</p><div class="cms-knowledge-usage-metrics">'+metrics.map(([label,v])=>'<div><small>'+h(label)+'</small><strong>'+h(v)+'</strong></div>').join('')+'</div><p>每次最大输出 '+h(u.max_output_tokens)+' Token；统计按 UTC 日期。'+h(u.note)+'</p><div class="cms-knowledge-usage-table"><table><thead><tr><th>UTC 日期</th><th>请求</th><th>成功</th><th>失败</th><th>已记录 Token（输入 / 输出）</th></tr></thead><tbody>'+u.days.map(d=>'<tr><td>'+h(d.day)+'</td><td>'+h(d.requests)+'</td><td>'+h(d.success)+'</td><td>'+h(d.failed)+'</td><td>'+h(d.measured?d.input_tokens+' / '+d.output_tokens:'—')+'</td></tr>').join('')+'</tbody></table></div>';
+   root.insertAdjacentHTML('beforeend',g.error?'<p>预算或质量统计读取失败：'+h(g.error)+'</p>':governanceHtml(g));
  }catch(e){root.textContent='统计读取失败：'+e.message}
 }
 async function loadKnowledgeDiff(){
@@ -4076,6 +4106,7 @@ async function loadKnowledgeDiff(){
 
 function installKnowledge(){
  const dialog=$('#cms-knowledge-dialog');
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-ai-rating]');if(b)submitAiFeedback(b)});
  document.addEventListener('click',e=>{
    const b=e.target.closest('[data-translation-ai-generate],[data-translation-ai-apply]');if(!b)return;
    const panel=b.closest('.cms-translations');if(!panel)return;

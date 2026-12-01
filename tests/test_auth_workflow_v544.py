@@ -566,5 +566,47 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         self.assertEqual(result["items"],[])
         self.assertEqual(self.call("GET",root,self.authed(owner))["total"],1)
 
+    def test_ai_budget_reservation_and_review_feedback(self):
+        from app import knowledge_ai as ai
+        owner=self.register("budget-owner");self.owners.add(owner["id"])
+        editor=self.register("budget-editor");self.grant(editor,"editor",owner)
+        root="/api/admin/knowledge-ai"
+        self.base["sites"]["sample"]={"id":"sample","name":"Sample","summary":"Product overview"}
+        settings={"ATLAS_AI_PROVIDER":"openai","ATLAS_AI_MODEL":"test","ATLAS_AI_PRICE_MODEL":"openai:test",
+                  "ATLAS_AI_INPUT_USD_PER_MILLION":"1","ATLAS_AI_OUTPUT_USD_PER_MILLION":"2",
+                  "ATLAS_AI_DAILY_BUDGET_USD":"0.010","ATLAS_AI_REQUEST_RESERVE_USD":"0.006"}
+        with patch.dict(os.environ,settings),patch.object(ai,"config",return_value=(True,"test-key","test",10)),patch.object(ai,"request_domains",return_value=(["visual-design"],{"input_tokens":1000,"output_tokens":500})):
+            r=self.call("POST",root+"/classify",ai.SuggestionRequest(kind="site",id="sample"),self.authed(owner,"POST"))
+            g=self.call("GET",root+"/governance",self.authed(owner),7)
+            self.assertEqual(g["today_estimated_micros"],2000)
+            self.assertEqual(g["today_held_micros"],0)
+            self.assertEqual(g["recent"][0]["prompt_version"],ai.prompt_revision("classify"))
+            data=ai.FeedbackRequest(request_id=r["request_id"],rating="useful")
+            with self.assertRaises(HTTPException):self.call("POST",root+"/feedback",data,self.authed(editor,"POST"))
+            self.call("POST",root+"/feedback",data,self.authed(owner,"POST"))
+            self.assertEqual(self.call("GET",root+"/governance",self.authed(owner),7)["recent"][0]["feedback"],"useful")
+            with patch.object(ai,"request_domains",side_effect=HTTPException(502,"mock")):
+                with self.assertRaises(HTTPException):self.call("POST",root+"/classify",ai.SuggestionRequest(kind="site",id="sample"),self.authed(owner,"POST"))
+            g=self.call("GET",root+"/governance",self.authed(owner),7)
+            self.assertEqual(g["today_held_micros"],6000)
+            self.assertEqual(g["today_unknown"],1)
+            with self.assertRaises(HTTPException) as capped:
+                self.call("POST",root+"/classify",ai.SuggestionRequest(kind="site",id="sample"),self.authed(owner,"POST"))
+            self.assertEqual(capped.exception.status_code,429)
+            self.assertEqual(self.call("GET",root+"/usage",self.authed(owner),7)["today"]["requests"],2)
+
+    def test_ai_prompt_registry_and_quality_boundaries(self):
+        from app import knowledge_ai as ai
+        self.assertEqual(set(ai.PROMPTS),{"suggest","research","vision","classify","translate"})
+        self.assertEqual(len({p["version"] for p in ai.prompt_catalog()}),5)
+        self.assertIn("Chinese",ai.prompt_text("translate","zh"))
+        self.assertIsNone(ai.cost_micros({},1000000,2000000))
+        self.assertEqual(ai.cost_micros({"input_tokens":1000,"output_tokens":500},1000000,2000000),2000)
+        with self.assertRaises(ValueError):ai.normalize_domains({"domains":["fabricated-category"]})
+        with self.assertRaises(ValueError):ai.normalize_translation("seo_title","source",{"translation":"x"*101})
+        self.assertEqual(ai.normalize_vision("module",{"research_layout":"","research_visual":""}),{})
+        with patch.dict(os.environ,{"ATLAS_AI_DAILY_BUDGET_USD":"1","ATLAS_AI_PRICE_MODEL":"wrong-provider:wrong-model"}):
+            with self.assertRaises(HTTPException):ai.budget_config()
+
 if __name__=="__main__":
     unittest.main()
