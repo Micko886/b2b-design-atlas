@@ -479,5 +479,29 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
             self.assertEqual(usage["remaining"],1)
         self.assertEqual(ai.token_usage({"usage":{"input_tokens":True,"output_tokens":-1}}),{})
 
+    def test_provider_credentials_separated_and_research_allowlist(self):
+        from app import knowledge_ai as ai
+        with patch.dict(os.environ,{"ATLAS_AI_PROVIDER":"deepseek","ATLAS_AI_API_KEY":"openai-only","ATLAS_AI_DEEPSEEK_KEY":"","ATLAS_AI_ENABLED":"true","ATLAS_AI_MODEL":"test"}):
+            self.assertFalse(ai.config()[0])
+            self.assertEqual(ai.provider_key(),"")
+        with patch.dict(os.environ,{"ATLAS_AI_PROVIDER":"unknown","ATLAS_AI_API_KEY":"test","ATLAS_AI_ENABLED":"true","ATLAS_AI_MODEL":"test"}):
+            self.assertFalse(ai.config()[0])
+        blank={key:"" for key in ai.d.research_keys("site")}
+        self.assertEqual(ai.normalize_research("site",{**blank,"research_audience":" Engineers "}),{"research_audience":"Engineers"})
+        with self.assertRaises(ValueError):ai.normalize_research("site",{**blank,"evidence":[]})
+        with self.assertRaises(ValueError):ai.normalize_research("site",{**blank,"research_audience":["bad"]})
+
+    def test_ai_resource_research_does_not_write(self):
+        from app import knowledge_ai as ai
+        owner=self.register("research-ai-owner");self.owners.add(owner["id"])
+        self.base["sites"]["sample"]={"id":"sample","name":"Sample","summary":"Tools for engineers","secret":"not sent"}
+        root="/api/admin/knowledge-ai"
+        with patch.object(ai,"config",return_value=(True,"test-key","test-model",1)),patch.object(ai,"request_research",return_value=({"research_audience":"Engineers"},{"input_tokens":10,"output_tokens":5})) as model:
+            result=self.call("POST",root+"/research",ai.SuggestionRequest(kind="site",id="sample"),self.authed(owner,"POST"))
+            self.assertEqual(result["suggestions"],{"research_audience":"Engineers"})
+            self.assertNotIn("secret",model.call_args.args[3])
+            self.assertNotIn("research_audience",self.base["sites"]["sample"])
+            self.assertEqual(self.call("GET",root+"/usage",self.authed(owner),7)["remaining"],0)
+
 if __name__=="__main__":
     unittest.main()
