@@ -3924,9 +3924,40 @@ function knowledgeCanLeave(){return !knowledge.busy&&(!knowledge.dirty||confirm(
 /* V141: independent approved-only retrieval, separate from draft management. */
 const krState={offset:0,query:null,generation:0};
 const krFields={title:'标题',guidance:'核心知识',applicability:'适用条件',limitations:'局限',implementation:'实施建议',checks:'验收标准',evidence_claims:'证据论点',references:'关联资源',id:'知识 ID'};
+
+/* V142 internal design capabilities, uses published references and reviewed knowledge. */
+let dcGeneration=0;
+function resetDesignCapability(){
+ dcGeneration++;$('#dc-status').textContent='';$('#dc-results').innerHTML='';
+}
+function designResourceResult(item){
+ return '<article class="cms-resource-evidence-row"><strong>'+h(item.title)+' · '+h(item.category||'')+'</strong>'
+ +'<p>'+h(item.excerpt||'未记录设计说明')+'</p><small>词项命中：'+h(Object.entries(item.matched_fields).map(([f,v])=>f+'：'+v.join('、')).join('；'))+'</small>'
+ +(item.parent_site?'<p>所属网站：'+h(item.parent_site.title)+'</p>':'')
+ +'<p><a href="?kind='+encodeURIComponent(item.kind)+'&amp;edit='+encodeURIComponent(item.id)+'" target="_blank" rel="noopener">查看收录资源</a></p></article>';
+}
+async function runDesignCapability(){
+ if(!can('view'))return;
+ const data={task:$('#dc-task').value,query:$('#dc-query').value.trim(),industry:$('#dc-industry').value.trim(),page_type:$('#dc-page-type').value.trim(),goal:$('#dc-goal').value.trim(),domain:$('#dc-domain').value,locale:$('#dc-locale').value};
+ const generation=++dcGeneration,root=$('#dc-results'),status=$('#dc-status');
+ status.textContent='正在匹配已审核知识和已发布资源…';root.innerHTML='';
+ try{
+   const r=await api('/api/admin/design-capabilities/run',{method:'POST',body:JSON.stringify(data)});
+   if(generation!==dcGeneration||!$('#cms-knowledge-dialog').open)return;
+   const gapLabels={no_matching_approved_knowledge:'没有匹配的已审核知识',no_matching_resource_for_some_types:'部分资源类型无匹配',no_matching_review_checks:'没有匹配的已审核验收标准'};
+   status.textContent=r.note;
+   root.innerHTML='<p>匹配词项：'+h(r.brief.terms.join('、')||'仅领域筛选')+'</p>'
+    +(r.gaps.length?'<p>'+h(r.gaps.map(x=>gapLabels[x]||x).join('；'))+'</p>':'')
+    +Object.entries(r.resources).map(([kind,v])=>'<details class="cms-gov-section" open><summary>'+h(knowledgeLabels[kind]||kind)+' · '+h(v.items.length)+' / '+h(v.matches)+' 个匹配</summary>'+(v.items.map(designResourceResult).join('')||'<p>无匹配资源</p>')+(v.truncated?'<p>扫描达到上限。</p>':'')+'</details>').join('')
+    +'<details class="cms-gov-section" open><summary>已审核知识 · '+h(r.knowledge.items.length)+' / '+h(r.knowledge.matches)+' 条匹配</summary>'+(r.knowledge.items.map(retrievalResult).join('')||'<p>当前知识库没有足够匹配的内容。</p>')+(r.knowledge.truncated?'<p>扫描达到上限。</p>':'')+'</details>'
+    +(r.brief.task==='ux-checklist'?'<details class="cms-gov-section" open><summary>待人工验证的 UX 检查项</summary>'+(r.checks.length?'<ul>'+r.checks.map(x=>'<li>'+h(x.check)+' <small> · '+h(x.knowledge_id)+' · 未评估</small></li>').join('')+'</ul>':'<p>没有匹配的检查项。</p>')+'</details>':'');
+ }catch(e){if(generation===dcGeneration)status.textContent='执行失败：'+e.message}
+}
+
 function setupKnowledgeRetrieval(){
  const setOptions=(id,options)=>{const el=$('#'+id),old=el.value;el.innerHTML='<option value="">全部</option>'+knowledgeOptions(options,old)};
  setOptions('kr-domain',knowledge.schema.domains.map(x=>[x.id,x.zh]));
+ setOptions('dc-domain',knowledge.schema.domains.map(x=>[x.id,x.zh]));
  setOptions('kr-kind',Object.entries(knowledge.schema.types));
  setOptions('kr-reference-kind',knowledge.schema.reference_kinds.map(k=>[k,knowledgeLabels[k]||k]));
  $('[data-kr-related]').hidden=!knowledge.related;
@@ -3983,6 +4014,7 @@ async function evaluateKnowledgeRetrieval(button){
 }
 
 function resetRetrieval(){
+ resetDesignCapability();
  krState.generation++;krEmbeddingGeneration++;krState.offset=0;krState.query=null;
  $('#kr-eval-result').innerHTML='';$('#kr-embedding-items').innerHTML='';$('#kr-embedding-status').textContent='';$('[data-kr-hybrid]').hidden=true;
  $('#kr-results').innerHTML='';$('#kr-status').textContent='';$('#kr-pagination').hidden=true;
@@ -4432,7 +4464,7 @@ function installKnowledge(){
  dialog.addEventListener('close',()=>{resetRetrieval();knowledge.listGeneration++;knowledge.related=null;aiWorkspace.generation++;aiWorkspace.result=null;knowledge.dirty=false;knowledge.item=null;$('#knowledge-editor').innerHTML=''});
  dialog.addEventListener('input',e=>{if(e.target.closest('.cms-knowledge-ai'))return;if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
  dialog.addEventListener('change',e=>{if(e.target.id==='knowledge-ai-kind'){aiWorkspace.generation++;aiWorkspace.result=null;$('#knowledge-ai-resource').innerHTML='<option value="">请重新搜索</option>';$('#knowledge-ai-preview').hidden=true;return}if(e.target.closest('.cms-knowledge-ai'))return;if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
- dialog.addEventListener('submit',e=>{if(e.target.id==='knowledge-form'){e.preventDefault();mutateKnowledge('save')}if(e.target.id==='knowledge-retrieval-form'){e.preventDefault();runKnowledgeRetrieval()}});
+ dialog.addEventListener('submit',e=>{if(e.target.id==='knowledge-form'){e.preventDefault();mutateKnowledge('save')}if(e.target.id==='knowledge-retrieval-form'){e.preventDefault();runKnowledgeRetrieval()}if(e.target.id==='design-capability-form'){e.preventDefault();runDesignCapability()}});
  dialog.addEventListener('click',e=>{
    if(knowledge.busy)return;
    const b=e.target.closest('button');if(!b)return;
