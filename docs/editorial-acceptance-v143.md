@@ -1,0 +1,11 @@
+# V143.6–10 — Editorial maintenance closeout
+
+## Implemented
+- V143.6: derive module category recommendations from actual published label counts; group only normalization-equivalent labels (NFKC, case, whitespace), preserve semantically different labels and all existing public categories. Recommend in create/edit controls and expose variants in existing governance view.
+- V143.7: extend three existing patterns with catalog-documented module associations (Keyence application discovery, SICK sensing applications, Onshape product development workflows); add searchable module picker. Across V143.3 and V143.7, 22 patterns now reference 70 distinct module IDs (63 before V143); 55 are present in the older 157-module translation manifest. These are repository counts, not live CMS counts. No new captures or fresh visual review.
+- V143.8: live per-group research field presence counts and concise editorial instructions; no artificial completion targets or generated evidence.
+- V143.9: prioritize the daily knowledge list; retain advanced experiments in a collapsed maintenance section. Existing review permissions unchanged. No Skills/MCP development, database tables or paid model requests.
+- V143.10: regression fixtures for conservative category normalization and pattern reference integrity. Latest JS parses; isolated module-picker and research-progress fixtures passed, HTML knowledge list order and unique pattern references checked. Isolated Python category normalization fixture passed. Full repository tests and deployment are NOT verified: container cannot resolve github.com, public preview source/module/health URLs could not be accessed, combined GitHub commit status had no checks, Render requires explicit workspace selection. Confirm My Workspace before service/deploy inspection; if auto-deploy is enabled, inspect existing build rather than trigger a duplicate deploy.
+
+## Remaining operational acceptance
+Review the real CMS catalog and queue on the deployed service, confirm Docker suite and deployment status, check new intake/duplicate prompt, module category suggestions and pattern module filtering, verify media reuse and evidence editor, and inspect the bilingual public references. Continue real resource collection only after observing current published data; do not claim live readiness based on static manifests.
