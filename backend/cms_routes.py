@@ -638,6 +638,7 @@ class MediaUpload(BaseModel):
     name: str = Field(min_length=1,max_length=160)
     mime: Literal["image/jpeg","image/png","image/webp"]
     content: str = Field(min_length=16,max_length=2800000)
+    reuse_identical: bool = False
 
 class MediaMetadata(BaseModel):
     alt_text: str = Field(default="",max_length=240)
@@ -1192,11 +1193,16 @@ def register_cms_routes(app: FastAPI):
             user_auth.error(422,"图片格式与文件内容不一致。")
         quality=inspect_upload_image(contents,detected)
         file_name=re.sub(r"[^a-zA-Z0-9_.-]","_",data.name.split("/")[-1].split(chr(92))[-1])[:160]
-        mid=str(uuid.uuid4())
+        mid=str(uuid.uuid4());digest=hashlib.sha256(contents).hexdigest()
         with user_auth.db() as db:
+            if data.reuse_identical:
+                existing=db.one("SELECT id,file_name,byte_size,mime_type FROM atlas_cms_media WHERE sha256=? AND byte_size=? AND mime_type=? ORDER BY created_at,id LIMIT 1",(digest,len(contents),detected))
+                if existing:
+                    return {"id":existing["id"],"url":"/api/media/"+existing["id"],"name":existing["file_name"],
+                            "mime":detected,"size":len(contents),"quality":quality,"reused":True}
             db.execute("INSERT INTO atlas_cms_media(id,file_name,mime_type,content_b64,byte_size,sha256,uploaded_by,created_at) VALUES(?,?,?,?,?,?,?,?)",
-                       (mid,file_name or "image",detected,data.content,len(contents),hashlib.sha256(contents).hexdigest(),session["user_id"],utc_now()))
-        return {"id":mid,"url":"/api/media/"+mid,"name":file_name,"mime":detected,"size":len(contents),"quality":quality}
+                       (mid,file_name or "image",detected,data.content,len(contents),digest,session["user_id"],utc_now()))
+        return {"id":mid,"url":"/api/media/"+mid,"name":file_name,"mime":detected,"size":len(contents),"quality":quality,"reused":False}
 
     @app.put("/api/admin/media/{media_id}/metadata",include_in_schema=False)
     def update_media_metadata(media_id:str,data:MediaMetadata,request:Request):
