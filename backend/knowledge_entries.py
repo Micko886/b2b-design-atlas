@@ -209,6 +209,47 @@ def search_approved(q="",domain="",kind="",locale="",reference_kind="",reference
         rows=db.all("SELECT slug,status,approved_json,approved_at FROM atlas_design_knowledge WHERE status<>'archived' AND approved_json IS NOT NULL ORDER BY slug LIMIT ?",(SEARCH_LIMIT+1,))
     return approved_retrieval(rows,cms.seo_routes.catalog(),q,domain,kind,locale,reference_kind,reference_id,offset,limit)
 
+
+def retrieval_metrics(ranked,expected,top_k=10):
+    """Metrics against explicit binary relevance labels, not inferred truth."""
+    import math
+    ids=list(dict.fromkeys(ranked))[:top_k];expected=set(expected)
+    if not expected:return None
+    hits=[int(slug in expected) for slug in ids]
+    dcg=sum(hit/math.log2(i+2) for i,hit in enumerate(hits))
+    ideal=sum(1/math.log2(i+2) for i in range(min(top_k,len(expected))))
+    return {"precision_at_k":sum(hits)/top_k,"recall_at_k":sum(hits)/len(expected),
+            "reciprocal_rank":next((1/(i+1) for i,hit in enumerate(hits) if hit),0.0),
+            "ndcg_at_k":dcg/ideal,"hits":sum(hits)}
+
+def evaluate_retrieval(cases,top_k=10):
+    if type(top_k) is not int or not 1<=top_k<=20 or not isinstance(cases,list) or not 1<=len(cases)<=10:
+        invalid("评估最多 10 个查询，K 为 1–20")
+    for case in cases:
+        if not isinstance(case,dict) or set(case)!={"q","expected_ids"}:invalid("评估用例格式无效")
+        q,ids=case["q"],case["expected_ids"]
+        if not isinstance(q,str) or not q.strip() or len(q)>160 or not search_terms(q) or not isinstance(ids,list) or not 1<=len(ids)<=40 or any(not isinstance(x,str) or not cms.SLUG.fullmatch(x) for x in ids):
+            invalid("评估查询或预期知识 ID 无效")
+    cms.ensure_cms()
+    with user_auth.db() as db:
+        rows=db.all("SELECT slug,status,approved_json,approved_at FROM atlas_design_knowledge WHERE status<>'archived' AND approved_json IS NOT NULL ORDER BY slug LIMIT ?",(SEARCH_LIMIT+1,))
+    catalog=cms.seo_routes.catalog()
+    scope=approved_retrieval(rows,catalog,limit=SEARCH_LIMIT)
+    available={x["id"] for x in scope["items"]}
+    results=[]
+    for case in cases:
+        expected=set(case["expected_ids"]);missing=sorted(expected-available)
+        result=approved_retrieval(rows,catalog,q=case["q"],limit=top_k)
+        ranked=[x["id"] for x in result["items"]]
+        metrics=retrieval_metrics(ranked,expected,top_k) if not missing else None
+        results.append({"q":case["q"],"expected_ids":sorted(expected),"unavailable_ids":missing,
+                        "returned_ids":ranked,"metrics":metrics})
+    valid=[r["metrics"] for r in results if r["metrics"] is not None]
+    averages={key:sum(m[key] for m in valid)/len(valid) for key in ("precision_at_k","recall_at_k","reciprocal_rank","ndcg_at_k")} if valid else None
+    return {"method":"weighted-lexical-v1","top_k":top_k,"cases":results,"evaluated_cases":len(valid),
+            "averages":averages,"scan_truncated":scope["scan_truncated"],"scanned_snapshots":scope["scanned_snapshots"],
+            "note":"使用人工指定相关知识 ID，仅衡量此标签集合；标签缺失或不在当前扫描范围的用例不计入平均值。不是线上真实用户准确率，不调用模型。"}
+
 def register_routes(app:FastAPI):
     @app.post("/api/admin/knowledge/similar",include_in_schema=False)
     def similar(data:SimilarRequest,request:Request):
@@ -242,6 +283,12 @@ def register_routes(app:FastAPI):
         allowed={"q","domain","kind","locale","reference_kind","reference_id"}
         if set(data)-allowed or any(not isinstance(v,str) for v in data.values()):invalid("检索参数无效")
         return emb.hybrid(**data) if "q" in data else invalid("请输入查询词")
+
+    @app.post("/api/admin/knowledge/retrieval-evaluate",include_in_schema=False)
+    def retrieval_evaluate(data:dict,request:Request):
+        cms.require_admin(request,mutate=True,permission="view")
+        if set(data)-{"cases","top_k"} or "cases" not in data:invalid("评估参数无效")
+        return evaluate_retrieval(data["cases"],data.get("top_k",10))
 
     @app.get("/api/admin/knowledge/schema",include_in_schema=False)
     def schema(request:Request):
