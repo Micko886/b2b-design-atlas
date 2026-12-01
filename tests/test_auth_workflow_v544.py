@@ -608,5 +608,34 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         with patch.dict(os.environ,{"ATLAS_AI_DAILY_BUDGET_USD":"1","ATLAS_AI_PRICE_MODEL":"wrong-provider:wrong-model"}):
             with self.assertRaises(HTTPException):ai.budget_config()
 
+    def test_governance_scope_and_coverage(self):
+        import copy
+        from datetime import date
+        from app import catalog_governance as g,knowledge_entries as k
+        owner=self.register("governance-owner");self.owners.add(owner["id"])
+        outsider=self.register("governance-outsider")
+        self.base["sites"]["sample"]={"id":"sample","name":"Sample","url":"https://example.com","sector":"Industrial","summary":"Tools","source_locale":"en"}
+        self.base["sites"]["other"]={**self.base["sites"]["sample"],"id":"other","url":"http://example.com/"}
+        self.base["modules"]["hero"]={"id":"hero","site_id":"sample","title":"Hero","category":"Hero","lesson":"Example","screenshot_url":"/screenshots/modules/hero.webp"}
+        self.base["modules"]["hero-copy"]={**self.base["modules"]["hero"],"id":"hero-copy"}
+        original=copy.deepcopy(self.base)
+        p={"title":"Rule","type":"rule","domain":"ui-architecture","source_locale":"en","references":[{"kind":"site","id":"sample"}]}
+        self.call("POST","/api/admin/knowledge",k.Create(slug="rule",payload=p),self.authed(owner,"POST"))
+        root="/api/admin/content/governance"
+        with self.assertRaises(HTTPException):self.call("GET",root,self.authed(outsider))
+        report=self.call("GET",root,self.authed(owner))
+        self.assertEqual(report["duplicates"]["site_url"],[["other","sample"]])
+        self.assertEqual(report["duplicates"]["module_capture_same_site"],[["hero","hero-copy"]])
+        self.assertEqual(report["industries"][0]["sites_with_modules"],1)
+        self.assertEqual(report["knowledge"]["statuses"],{"draft":1})
+        self.assertEqual(report["knowledge"]["approved_snapshots"],0)
+        self.assertEqual(report["coverage"]["site"]["research_possible"],20)
+        self.assertEqual(self.base,original)
+        approved={"slug":"approved","status":"draft","approved_json":k.encode({**p,"references":[{"kind":"site","id":"missing"}]})}
+        result=g.report(self.base,[approved],{"sample":{},"missing":{}},date(2026,12,1))
+        self.assertEqual(result["knowledge"]["approved_snapshots"],1)
+        self.assertEqual(result["additional_issue_counts"]["broken_approved_reference"],1)
+        self.assertEqual(result["legacy_dossiers"]["linked_published_sites"],1)
+
 if __name__=="__main__":
     unittest.main()

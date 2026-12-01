@@ -1008,6 +1008,12 @@ def register_cms_routes(app: FastAPI):
                 "existing_required":knowledge.REQUIRED,"existing_optional":knowledge.OPTIONAL,
                 "research_fields":knowledge.RESEARCH_FIELDS,"field":knowledge.META}
 
+    @app.get("/api/admin/content/governance",include_in_schema=False)
+    def governance(request:Request):
+        require_admin(request,permission="view")
+        from app import catalog_governance
+        return catalog_governance.current_report()
+
     @app.get("/api/admin/content/knowledge-audit",include_in_schema=False)
     def knowledge_audit(request:Request):
         require_admin(request,permission="view")

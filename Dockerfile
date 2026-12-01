@@ -25,6 +25,7 @@ COPY backend/seo_history.py /srv/atlas/app/seo_history.py
 COPY backend/admin_routes.py /srv/atlas/app/admin_routes.py
 COPY backend/cms_routes.py /srv/atlas/app/cms_routes.py
 COPY backend/design_knowledge.py /srv/atlas/app/design_knowledge.py
+COPY backend/catalog_governance.py /srv/atlas/app/catalog_governance.py
 COPY backend/knowledge_entries.py /srv/atlas/app/knowledge_entries.py
 COPY backend/knowledge_ai.py /srv/atlas/app/knowledge_ai.py
 COPY backend/keyword_research.py /srv/atlas/app/keyword_research.py
