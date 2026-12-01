@@ -4109,6 +4109,16 @@ async function loadKnowledgeDiff(){
 /* V140: read-only asset governance; no new edits or deletion paths. */
 const govKinds={...knowledgeLabels,knowledge:'设计知识'};
 const govCodes={missing_required:'基础字段缺失',identity_mismatch:'资源 ID 不一致',missing_reference:'关联资源不存在',invalid_reference:'关联格式无效',unclassified_reference:'关联类型待识别',invalid_metadata:'研究元数据无效',invalid_source_url:'来源地址格式无效',invalid_record:'记录结构无效',no_modules:'尚无页面模块',duplicate_tags:'文章标签重复',translation_incomplete:'双语内容未完整',translation_invalid:'译文结构待检查',future_evidence_date:'证据日期晚于当前日期',evidence_review_due:'证据超过复查阈值',broken_approved_reference:'已审核知识关联失效',invalid_approved_snapshot:'审核快照异常'};
+Object.assign(govCodes,{capture_missing_reference:'未设置截图',capture_missing:'截图文件不存在',capture_invalid:'截图损坏或格式不支持',capture_unreadable:'截图无法读取',capture_unsupported_reference:'截图引用不受支持',capture_low_pixels:'截图尺寸低于复查阈值'});
+function govMedia(m){
+ if(!m)return '';
+ const labels={present:'有效文件',missing:'文件不存在',missing_reference:'未设置截图',invalid:'损坏或格式不支持',unreadable:'无法读取',unsupported_reference:'不支持的引用',not_inspected_size:'超过检查大小上限',not_inspected_limit:'超过本次检查数量上限'};
+ return '<h3>截图质量</h3>'+govMetrics([['截图引用',m.total_references],['有效文件引用',m.status_counts.present||0],['低像素引用',m.low_pixels],['不同路径相同文件',m.byte_identical_path_group_count]])
+ +'<p class="cms-gov-note">'+h(m.note)+'</p>'
+ +govDetails('截图检查结果',govTable(['状态','引用数'],Object.entries(m.status_counts).map(([key,n])=>[labels[key]||key,n]))+govTable(['截图类型','最低复查尺寸'],Object.entries(m.minimum_pixels).map(([key,v])=>[govKinds[key],v.join(' × ')])))
+ +govDetails('尺寸不足及缺图清单',govTable(['资源类型','ID','字段','截图状态','实际尺寸'],m.items.filter(x=>x.status!=='present'||x.low_pixels).map(x=>[govKinds[x.kind],x.id,x.field,x.low_pixels?'低像素':labels[x.status]||x.status,x.width?x.width+' × '+x.height:'—']))+(m.items_truncated?'<p>仅显示前 500 个引用中的问题；汇总包含本次完整检查结果。</p>':''))
+ +govDetails('不同路径字节一致候选',govTable(['图片路径（需人工确认）'],m.byte_identical_path_groups.map(v=>[v.join(' / ')]))+(m.byte_identical_path_group_count>m.byte_identical_path_groups.length?'<p>仅展示前 200 组。</p>':''));
+}
 let govReport=null,govGeneration=0,govPage=0;
 function govTable(headers,rows){
  return '<div class="cms-governance-table"><table><thead><tr>'+headers.map(v=>'<th>'+h(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+h(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -4142,6 +4152,7 @@ function renderGovernance(r){
  +govDetails('重复候选 · '+dup.length+' 组',govTable(['候选类型','资源 ID（须人工确认）'],dup))
  +govDetails('分类及标签拼写候选 · '+(variants.length+tagVariants.length)+' 组',govTable(['类型','名称'],[...variants,...tagVariants])+govTable(['文章标签','使用次数'],Object.entries(r.taxonomy.tag_counts)))
  +govDetails('证据日期与授权声明',govTable(['授权声明','资源数'],rights)+govTable(['证据最近观察日期','资源数'],recency))
+ +govMedia(r.media)
  +'<h3>待复查事项</h3><p class="cms-gov-note">基础审计 '+h(base.issue_count)+' 项；扩展审计 '+h(r.additional_issue_count)+' 项。同一资源可能有多个事项。'+(base.issues_truncated||r.additional_issues_truncated?'清单已截断，请勿视为全部问题。':'')+'</p>'
  +'<div class="cms-governance-filters"><label>资源类型<select id="gov-kind"><option value="">全部</option>'+Object.entries(govKinds).map(([key,label])=>'<option value="'+key+'">'+h(label)+'</option>').join('')+'</select></label><label>事项<select id="gov-code"><option value="">全部</option>'+codes.map(key=>'<option value="'+h(key)+'">'+h(govCodes[key]||key)+'</option>').join('')+'</select></label></div><div id="gov-issues"></div><div class="cms-governance-toolbar"><button type="button" data-gov-prev>上一页</button><span id="gov-page"></span><button type="button" data-gov-next>下一页</button></div>';
  govPage=0;renderGovIssues();
