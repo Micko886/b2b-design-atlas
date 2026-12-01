@@ -3894,9 +3894,20 @@ function boot(){
      await loadKind();
      if(routeParams.get('edit')&&state.items.some(x=>x.slug===routeParams.get('edit'))){
        const opened=await selectItem(routeParams.get('edit'));
-       if(opened&&routeParams.get('focus')==='evidence'){
-         setEditorTab('content');const panel=$('.cms-research-panel');if(panel){panel.open=true;$('.cms-resource-evidence',panel)?.scrollIntoView({block:'start'})}
+       if(opened&&['evidence','research'].includes(routeParams.get('focus'))){
+         setEditorTab('content');const panel=$('.cms-research-panel');if(panel){panel.open=true;(routeParams.get('focus')==='evidence'?$('.cms-resource-evidence',panel):panel)?.scrollIntoView({block:'start'})}
        }
+     }
+     if(routeParams.get('create_for_site')&&state.kind==='module'&&can('edit')&&!state.selected){
+       await loadSiteChoices();
+       const site=state.siteChoices.find(x=>x.id===routeParams.get('create_for_site'));
+       if(site){
+         const form=$('#cms-create-form');form.reset();$('#cms-create-kind').value='module';$('#cms-create-advanced').open=false;
+         createSlugAuto=true;createSlugSuffix=newCreateSuffix();updateCreateFields();
+         const field=$('#cms-create-fields [name="site_id"]');if(field)field.value=site.id;
+         $('#cms-create-dialog').showModal();$('#cms-create-fields [name="name"]')?.focus();
+         history.replaceState({},'',listUrl());
+       }else message('所属网站当前不可用，请重新选择。',false);
      }
      if(routeParams.get('workspace')==='schedule'&&can('view'))await openScheduleQueue();
      if(routeParams.get('workspace')==='media'&&can('media')){markWorkspace('media');await openMedia()}
@@ -4375,6 +4386,22 @@ function govTable(headers,rows){
 function govRatio(n,d){return n+' / '+d+(d?' · '+Math.round(n/d*100)+'%':' · —')}
 function govMetrics(items){return '<div class="cms-knowledge-usage-metrics">'+items.map(([k,v])=>'<div><small>'+h(k)+'</small><strong>'+h(v)+'</strong></div>').join('')+'</div>'}
 function govDetails(title,body){return '<details class="cms-gov-section"><summary>'+h(title)+'</summary>'+body+'</details>'}
+
+/* V143: turn actual coverage gaps into editorial actions. */
+function govEditorialBacklog(b){
+ if(!b)return '';
+ const edit=(kind,id,focus='')=>'?kind='+encodeURIComponent(kind)+'&amp;edit='+encodeURIComponent(id)+(focus?'&amp;focus='+encodeURIComponent(focus):'');
+ const link=(kind,id,label,focus='')=>'<a href="'+edit(kind,id,focus)+'" target="_blank" rel="noopener">'+h(label)+'</a>';
+ const rows=b.site_queue.map(x=>'<tr><td>'+link('site',x.id,x.title)+'</td><td>'+h(x.industry)+'</td><td>'+(x.pending_count?x.pending.map(p=>link('module',p.id,p.id+' · '+(p.status==='review'?'待审核':'草稿'))).join('<br>')+(x.pending_count>x.pending.length?' · 共 '+h(x.pending_count)+' 条':''):'尚未创建')+'</td><td>'+(!x.pending_count&&can('edit')?'<a href="?kind=module&amp;create_for_site='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener">补充模块</a>':x.pending_count?'继续已有内容':'查看案例')+'</td></tr>').join('');
+ const table=(headers,body)=>'<div class="cms-governance-table"><table><thead><tr>'+headers.map(x=>'<th>'+h(x)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+ return '<h3>内容建设 · 下一步</h3>'+govMetrics([['无公开模块的网站',b.site_without_modules],['其中已有待办模块',b.site_without_modules_pending],['无有效模块关联的模式',b.pattern_without_valid_module],['无研究记录的网站',b.site_without_research_record]])+'<p class="cms-gov-note">'+h(b.note)+'</p>'
+ +govDetails('优先补充页面模块 · '+b.site_without_modules+' 个网站',rows?table(['网站','行业','现有编辑进度','操作'],rows):'<p>当前没有此类缺口。</p>')
+ +govDetails('行业与页面模块分布',govTable(['行业','网站','已发布模块','无模块网站','其中已有待办','已观察模块分类'],b.industries.map(x=>[x.industry,x.sites,x.modules,x.without_modules,x.pending_module_work,Object.entries(x.module_categories).map(([key,n])=>key+' '+n).join('、')||'未收录'])))
+ +govDetails('设计模式关联待补充 · '+b.pattern_without_valid_module+' 条',table(['模式','类别','操作'],b.pattern_queue.map(x=>'<tr><td>'+h(x.title)+'</td><td>'+h(x.family)+'</td><td>'+link('pattern',x.id,'补充关联')+'</td></tr>').join(''))+'<p>尚未被任何模式引用的模块：'+h(b.modules_without_pattern)+' 个。不是所有模块都必须加入模式。</p>')
+ +govDetails('专业研究待积累 · '+b.site_without_research_record+' 个网站',table(['网站','行业','操作'],b.research_queue.map(x=>'<tr><td>'+h(x.title)+'</td><td>'+h(x.industry)+'</td><td>'+link('site',x.id,'进入专业研究','research')+'</td></tr>').join('')))
+ +'<p class="cms-gov-note">每类待办最多展示 '+h(b.queue_limit)+' 条；总数为完整目录统计。</p>';
+}
+
 function renderGovernance(r){
  const base=r.baseline,k=r.knowledge;
  const fields=Object.entries(base.kinds).map(([kind,data])=>govDetails(govKinds[kind]+' · '+data.total+' 条',govTable(['字段','存在率（不是验证率）'],Object.entries(data.field_presence).map(([key,v])=>[key,govRatio(v.present,v.total)]))));
@@ -4392,6 +4419,7 @@ function renderGovernance(r){
  const codes=[...new Set(combined.map(x=>x.code))].sort();
  $('#gov-result').innerHTML=govMetrics([...Object.entries(base.kinds).map(([kind,v])=>[govKinds[kind],v.total]),['已审核知识快照',k.approved_snapshots],['旧版研究档案',r.legacy_dossiers.total]])
  +'<p class="cms-gov-note">'+h(r.note)+'</p>'
+ +govEditorialBacklog(r.editorial_backlog)
  +'<h3>覆盖度与完整度</h3>'+govTable(['资源','数量','选填研究字段','有研究字段的资源','完整双语'],coverage)
  +govDetails('行业分布 · '+r.industries.length+' 个已观察分类',govTable(['行业','网站','模块','已关联模块的网站'],industryRows))
  +govDetails('知识领域分布',govTable(['领域',...Object.keys(base.kinds).map(kind=>govKinds[kind]),'已审核知识'],domains))
