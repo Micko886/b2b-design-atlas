@@ -7,8 +7,8 @@
 <title>内容管理 · B2BVisly Control Room</title>
 <link rel="icon" type="image/svg+xml" href="/assets/b2bvisly-icon.svg">
 <link rel="stylesheet" href="/assets/admin.css?v=5300-v133">
-<link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v13913">
-<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v13913"></script>
+<link rel="stylesheet" href="/assets/cms.css?v=7401-r3-v102-k12-v1401">
+<script defer src="/assets/cms.js?v=7401-v94-r3-v102-r2-k122-v1401"></script>
 </head>
 <body data-cms-mode="__CMS_MODE__">
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
@@ -70,6 +70,7 @@
     <a href="?kind=pattern" class="atlas-v521-kind" data-kind-link="pattern"><svg class="icon"><use href="#i-shapes"></use></svg> 设计模式</a>
     <a href="?kind=article" class="atlas-v521-kind" data-kind-link="article"><svg class="icon"><use href="#i-article"></use></svg> 研究文章</a>
     <button type="button" id="cms-knowledge-open" class="atlas-v521-kind" hidden><svg class="icon"><use href="#i-article"></use></svg> 设计知识</button>
+    <button type="button" id="cms-governance-open" class="atlas-v521-kind" hidden><svg class="icon"><use href="#i-check"></use></svg> 数据质量</button>
    </div>
    <div id="cms-notice" class="notice-strip"><div><svg class="icon"><use href="#i-lock"></use></svg><span>正在连接内容管理服务…</span></div><span>SECURE STUDIO</span></div>
    <div class="cms-metrics" id="cms-metrics">
@@ -408,5 +409,9 @@
  </div>
 </dialog>
 
+<dialog id="cms-governance-dialog" class="cms-dialog cms-knowledge-dialog cms-governance-dialog" aria-label="资源数据质量">
+ <div class="cms-dialog-head"><div><span class="section-eyebrow">RESOURCE GOVERNANCE</span><h2>数据质量工作台</h2><p>实际资源分布、字段完整度、重复候选与关联检查。</p></div><button type="button" data-gov-close aria-label="关闭">×</button></div>
+ <div class="cms-knowledge-body"><div class="cms-governance-toolbar"><span id="gov-status" role="status" aria-live="polite"></span><button type="button" data-gov-refresh>刷新审计</button></div><div id="gov-result"></div></div>
+</dialog>
 <div id="cms-toast" class="toast" role="status" aria-live="polite"></div>
 </body></html>

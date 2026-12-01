@@ -3835,6 +3835,7 @@ function boot(){
        state.role=role.role;state.capabilities=role.capabilities||[];
        setCmsRole();
        $('#cms-knowledge-open').hidden=!can('view');
+       $('#cms-governance-open').hidden=!can('view');
        try{await loadCmsTaxonomy()}catch(err){console.warn('分类列表读取失败',err.message)}
      }
      const routeParams=new URLSearchParams(location.search);
@@ -4104,6 +4105,83 @@ async function loadKnowledgeDiff(){
  }catch(e){root.textContent=e.message}
 }
 
+
+/* V140: read-only asset governance; no new edits or deletion paths. */
+const govKinds={...knowledgeLabels,knowledge:'设计知识'};
+const govCodes={missing_required:'基础字段缺失',identity_mismatch:'资源 ID 不一致',missing_reference:'关联资源不存在',invalid_reference:'关联格式无效',unclassified_reference:'关联类型待识别',invalid_metadata:'研究元数据无效',invalid_source_url:'来源地址格式无效',invalid_record:'记录结构无效',no_modules:'尚无页面模块',duplicate_tags:'文章标签重复',translation_incomplete:'双语内容未完整',translation_invalid:'译文结构待检查',future_evidence_date:'证据日期晚于当前日期',evidence_review_due:'证据超过复查阈值',broken_approved_reference:'已审核知识关联失效',invalid_approved_snapshot:'审核快照异常'};
+let govReport=null,govGeneration=0,govPage=0;
+function govTable(headers,rows){
+ return '<div class="cms-governance-table"><table><thead><tr>'+headers.map(v=>'<th>'+h(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+h(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function govRatio(n,d){return n+' / '+d+(d?' · '+Math.round(n/d*100)+'%':' · —')}
+function govMetrics(items){return '<div class="cms-knowledge-usage-metrics">'+items.map(([k,v])=>'<div><small>'+h(k)+'</small><strong>'+h(v)+'</strong></div>').join('')+'</div>'}
+function govDetails(title,body){return '<details class="cms-gov-section"><summary>'+h(title)+'</summary>'+body+'</details>'}
+function renderGovernance(r){
+ const base=r.baseline,k=r.knowledge;
+ const fields=Object.entries(base.kinds).map(([kind,data])=>govDetails(govKinds[kind]+' · '+data.total+' 条',govTable(['字段','存在率（不是验证率）'],Object.entries(data.field_presence).map(([key,v])=>[key,govRatio(v.present,v.total)]))));
+ const duplicateLabels={site_url:'网站 URL',site_name:'网站名称',module_title_same_site_category:'同站同分类模块标题',module_capture_same_site:'同站截图路径'};
+ const dup=Object.entries(r.duplicates).flatMap(([key,groups])=>groups.map(ids=>[duplicateLabels[key]||key,ids.join(' / ')]));
+ const variants=Object.entries(r.taxonomy.category_variants).flatMap(([kind,groups])=>groups.map(v=>[govKinds[kind],v.join(' / ')]));
+ const tagVariants=r.taxonomy.tag_variants.map(v=>['文章标签',v.join(' / ')]);
+ const coverage=Object.entries(r.coverage).map(([kind,x])=>[govKinds[kind],x.total,govRatio(x.research_present,x.research_possible),govRatio(x.with_research,x.total),govRatio(r.languages[kind].paired,x.total)]);
+ const industryRows=r.industries.map(x=>[x.industry,x.sites,x.modules,govRatio(x.sites_with_modules,x.sites)]);
+ const domains=r.taxonomy.domain_dictionary.map(t=>[t.zh,...Object.keys(base.kinds).map(kind=>base.kinds[kind].domain_counts[t.id]||0),k.approved_domains[t.id]||0]);
+ const rights=Object.entries(r.rights_declarations).map(([key,v])=>[({permitted:'已声明许可',restricted:'受限制',unknown:'未知',not_recorded:'未记录'})[key]||key,v]);
+ const recency=Object.entries(r.evidence_recency).map(([key,v])=>[({no_valid_date:'无有效观察日期',over_365_days:'超过 365 天',within_365_days:'365 天内'})[key]||key,v]);
+ const knowledgeStatusRows=Object.entries(k.statuses).map(([key,v])=>[knowledgeStatus[key]||key,v]);
+ const combined=[...base.issues,...r.additional_issues];
+ const codes=[...new Set(combined.map(x=>x.code))].sort();
+ $('#gov-result').innerHTML=govMetrics([...Object.entries(base.kinds).map(([kind,v])=>[govKinds[kind],v.total]),['已审核知识快照',k.approved_snapshots],['旧版研究档案',r.legacy_dossiers.total]])
+ +'<p class="cms-gov-note">'+h(r.note)+'</p>'
+ +'<h3>覆盖度与完整度</h3>'+govTable(['资源','数量','选填研究字段','有研究字段的资源','完整双语'],coverage)
+ +govDetails('行业分布 · '+r.industries.length+' 个已观察分类',govTable(['行业','网站','模块','已关联模块的网站'],industryRows))
+ +govDetails('知识领域分布',govTable(['领域',...Object.keys(base.kinds).map(kind=>govKinds[kind]),'已审核知识'],domains))
+ +govDetails('逐字段完整度',fields.join(''))
+ +govDetails('内部知识状态与旧档案',govTable(['状态','数量'],knowledgeStatusRows)+'<p>已审核快照 '+h(k.approved_snapshots)+' 条，其中有关联资源 '+h(k.approved_with_references)+' 条。旧版档案关联已发布网站 '+h(r.legacy_dossiers.linked_published_sites)+' / '+h(r.legacy_dossiers.total)+'。</p>'+govTable(['未关联网站的旧档案 ID'],r.legacy_dossiers.unlinked_ids.map(id=>[id])))
+ +'<h3>冗余与证据</h3>'
+ +govDetails('重复候选 · '+dup.length+' 组',govTable(['候选类型','资源 ID（须人工确认）'],dup))
+ +govDetails('分类及标签拼写候选 · '+(variants.length+tagVariants.length)+' 组',govTable(['类型','名称'],[...variants,...tagVariants])+govTable(['文章标签','使用次数'],Object.entries(r.taxonomy.tag_counts)))
+ +govDetails('证据日期与授权声明',govTable(['授权声明','资源数'],rights)+govTable(['证据最近观察日期','资源数'],recency))
+ +'<h3>待复查事项</h3><p class="cms-gov-note">基础审计 '+h(base.issue_count)+' 项；扩展审计 '+h(r.additional_issue_count)+' 项。同一资源可能有多个事项。'+(base.issues_truncated||r.additional_issues_truncated?'清单已截断，请勿视为全部问题。':'')+'</p>'
+ +'<div class="cms-governance-filters"><label>资源类型<select id="gov-kind"><option value="">全部</option>'+Object.entries(govKinds).map(([key,label])=>'<option value="'+key+'">'+h(label)+'</option>').join('')+'</select></label><label>事项<select id="gov-code"><option value="">全部</option>'+codes.map(key=>'<option value="'+h(key)+'">'+h(govCodes[key]||key)+'</option>').join('')+'</select></label></div><div id="gov-issues"></div><div class="cms-governance-toolbar"><button type="button" data-gov-prev>上一页</button><span id="gov-page"></span><button type="button" data-gov-next>下一页</button></div>';
+ govPage=0;renderGovIssues();
+}
+function renderGovIssues(){
+ if(!govReport)return;
+ const r=govReport,kind=$('#gov-kind').value,code=$('#gov-code').value;
+ const rows=[...r.baseline.issues,...r.additional_issues].filter(x=>(!kind||x.kind===kind)&&(!code||x.code===code));
+ govPage=Math.min(govPage,Math.max(0,Math.ceil(rows.length/30)-1));
+ const view=rows.slice(govPage*30,govPage*30+30);
+ $('#gov-issues').innerHTML=view.length?govTable(['资源类型','ID','事项','字段'],view.map(x=>[govKinds[x.kind]||x.kind,x.id,govCodes[x.code]||x.code,x.field])):'<p class="cms-gov-note">当前筛选无待复查事项。</p>';
+ $('#gov-page').textContent='已加载 '+rows.length+' 项 · 第 '+(govPage+1)+' / '+Math.max(1,Math.ceil(rows.length/30))+' 页';
+ $('[data-gov-prev]').disabled=govPage===0;$('[data-gov-next]').disabled=(govPage+1)*30>=rows.length;
+}
+async function openGovernance(){
+ if(!can('view'))return;
+ const dialog=$('#cms-governance-dialog');if(!dialog.open)dialog.showModal();
+ const status=$('#gov-status'),button=$('[data-gov-refresh]'),generation=++govGeneration;
+ button.disabled=true;status.textContent='正在读取真实资源并审计…';
+ try{
+   const r=await api('/api/admin/content/governance');
+   if(generation!==govGeneration||!dialog.open)return;
+   govReport=r;renderGovernance(r);status.textContent='审计日期 '+r.as_of+'（UTC）· 只读';
+ }catch(e){if(generation===govGeneration){status.textContent='审计失败：'+e.message;$('#gov-result').innerHTML='';govReport=null}}
+ finally{if(generation===govGeneration)button.disabled=false}
+}
+function installGovernance(){
+ const dialog=$('#cms-governance-dialog');
+ $('#cms-governance-open').addEventListener('click',openGovernance);
+ dialog.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.matches('[data-gov-close]'))dialog.close();
+   if(b.matches('[data-gov-refresh]'))openGovernance();
+   if(b.matches('[data-gov-prev]')){govPage=Math.max(0,govPage-1);renderGovIssues()}
+   if(b.matches('[data-gov-next]')){govPage++;renderGovIssues()}
+ });
+ dialog.addEventListener('change',e=>{if(e.target.matches('#gov-kind,#gov-code')){govPage=0;renderGovIssues()}});
+ dialog.addEventListener('close',()=>{govGeneration++;$('[data-gov-refresh]').disabled=false;govReport=null;$('#gov-result').innerHTML=''});
+}
+
 function installKnowledge(){
  const dialog=$('#cms-knowledge-dialog');
  document.addEventListener('click',e=>{const b=e.target.closest('[data-ai-rating]');if(b)submitAiFeedback(b)});
@@ -4153,5 +4231,6 @@ function installKnowledge(){
 }
 
 installKnowledge();
+installGovernance();
 boot();
 })();
