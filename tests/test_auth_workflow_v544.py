@@ -733,5 +733,54 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
             self.call("POST",endpoint,data,self.authed(owner,"POST"))
         self.assertEqual(stale.exception.status_code,409)
 
+    def test_approved_retrieval_scope_and_provenance(self):
+        from app import knowledge_entries as k
+        owner=self.register("retrieval-owner");self.owners.add(owner["id"])
+        outsider=self.register("retrieval-outsider")
+        self.base["sites"]["sample"]={"id":"sample","name":"Sample Robotics","url":"https://example.com","sector":"Industrial","summary":"Factory equipment"}
+        p={"title":"Technical specifications","type":"rule","domain":"ui-architecture","source_locale":"en",
+           "guidance":"Show specifications beside the product title.","applicability":"Industrial product detail pages",
+           "checks":["Specifications visible"],"references":[{"kind":"site","id":"sample"}],
+           "evidence":[{"url":"https://example.com","observed_on":"2026-11-01","claim":"Specification panel","type":"official-page"}]}
+        root="/api/admin/knowledge";item=root+"/{slug}";endpoint=root+"/retrieve"
+        for slug,payload in (("technical-specs",p),("draft-only",{**p,"title":"Private draft marker"})):
+            self.call("POST",root,k.Create(slug=slug,payload=payload),self.authed(owner,"POST"))
+        self.call("POST",item+"/submit","technical-specs",cms_routes.Change(expected_revision=1),self.authed(owner,"POST"))
+        self.call("POST",item+"/approve","technical-specs",cms_routes.Change(expected_revision=2),self.authed(owner,"POST"))
+        with self.assertRaises(HTTPException):self.call("GET",endpoint,self.authed(outsider))
+        result=self.call("GET",endpoint,self.authed(owner),"specifications robotics","ui-architecture","rule","en","site","sample")
+        self.assertEqual(result["total"],1)
+        found=result["items"][0]
+        self.assertEqual(found["id"],"technical-specs")
+        self.assertIn("title",found["matched_fields"])
+        self.assertIn("references",found["matched_fields"])
+        self.assertTrue(found["references"][0]["published"])
+        self.assertEqual(found["evidence"][0]["claim"],"Specification panel")
+        self.assertEqual(len(found["snapshot_sha256"]),64)
+        self.assertEqual(self.call("GET",endpoint,self.authed(owner),"Private draft marker")["total"],0)
+        self.assertEqual(self.call("GET",endpoint,self.authed(owner),"specifications absentword")["total"],0)
+        self.assertEqual(self.call("GET",endpoint,self.authed(owner),"specifications","","","zh")["total"],0)
+        self.call("PUT",item,"technical-specs",k.Draft(expected_revision=3,payload={**p,"guidance":"New unsaved public candidate"}),self.authed(owner,"PUT"))
+        self.assertEqual(self.call("GET",endpoint,self.authed(owner),"unsaved")["total"],0)
+        self.assertEqual(self.call("GET",endpoint,self.authed(owner),"specifications")["items"][0]["snapshot_sha256"],found["snapshot_sha256"])
+        with self.assertRaises(HTTPException):self.call("GET",endpoint,self.authed(owner),"","","","","","sample")
+        self.call("POST",item+"/archive","technical-specs",cms_routes.Change(expected_revision=4),self.authed(owner,"POST"))
+        self.assertEqual(self.call("GET",endpoint,self.authed(owner))["total"],0)
+
+    def test_retrieval_rank_and_bounds(self):
+        from app import knowledge_entries as k
+        rows=[]
+        for slug,title,guidance in (("a","Other","Navigation"),("z","Navigation","Other"),("zh","设计导航","清晰的信息架构")):
+            payload={"title":title,"guidance":guidance,"domain":"ui-architecture","type":"principle","source_locale":"zh" if slug=="zh" else "en"}
+            rows.append({"slug":slug,"status":"approved","approved_json":k.encode(payload),"approved_at":"2026-12-01"})
+        catalog={"sites":{},"modules":{},"patterns":{},"articles":{}}
+        result=k.approved_retrieval(rows,catalog,q="navigation",limit=1)
+        self.assertEqual(result["total"],2)
+        self.assertEqual(result["items"][0]["id"],"z")
+        self.assertEqual(k.approved_retrieval(rows,catalog,q="navigation",offset=1,limit=1)["items"][0]["id"],"a")
+        self.assertEqual(k.approved_retrieval(rows,catalog,q="信息架构")["items"][0]["id"],"zh")
+        with patch.object(k,"SEARCH_LIMIT",1):
+            self.assertTrue(k.approved_retrieval(rows,catalog)["scan_truncated"])
+
 if __name__=="__main__":
     unittest.main()
