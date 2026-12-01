@@ -91,13 +91,16 @@ def get_row(db,slug):
 def check_revision(row,expected):
     if row["revision"]!=expected:user_auth.error(409,"版本已更新，请重新打开")
 
+def similarity_grams(text):
+    text=re.sub(r"[\W_]+","",d.normalized(text))[:4000]
+    return {text[i:i+2] for i in range(len(text)-1)} if len(text)>1 else set()
+
+def gram_similarity(a,b):
+    return len(a&b)/len(a|b) if a and b else 0.0
+
 def similarity(a,b):
     """Conservative lexical candidates, not semantic equivalence."""
-    def grams(text):
-        text=re.sub(r"[\W_]+","",d.normalized(text))[:4000]
-        return {text[i:i+2] for i in range(len(text)-1)} if len(text)>1 else set()
-    a,b=grams(a),grams(b)
-    return len(a&b)/len(a|b) if a and b else 0.0
+    return gram_similarity(similarity_grams(a),similarity_grams(b))
 
 def similar_knowledge(payload,reference=None,exclude=None):
     cms.ensure_cms()
