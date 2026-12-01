@@ -899,5 +899,41 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         self.assertEqual(result["industries"][1]["module_categories"],{"Navigation":1})
         self.assertEqual(g.editorial_backlog({"sites":{}},[],{})["site_without_modules"],0)
 
+    def test_intake_check_includes_published_and_pending_without_merging(self):
+        owner=self.register("intake-owner");self.owners.add(owner["id"])
+        outsider=self.register("intake-outsider")
+        self.base["sites"]["existing"]={"id":"existing","name":"Example","url":"https://example.org/","sector":"Industrial","summary":"Published"}
+        self.call("POST","/api/admin/content",cms_routes.Create(kind="site",slug="pending-site",payload={**self.draft("pending-site","Pending"),"name":"Other","url":"https://www.example.org/products"}),self.authed(owner,"POST"))
+        path="/api/admin/content/intake-check"
+        result=self.call("GET",path,self.authed(owner),"site","Example","http://example.org")
+        self.assertEqual(result["total"],2)
+        self.assertEqual(result["items"][0]["id"],"existing")
+        self.assertIn("same_url",result["items"][0]["reasons"])
+        self.assertEqual(result["items"][1]["status"],"draft")
+        self.assertIn("same_host",result["items"][1]["reasons"])
+        self.assertEqual(self.call("GET",path,self.authed(owner),"site","Different","https://different.example")["total"],0)
+        with self.assertRaises(HTTPException):
+            self.call("GET",path,self.authed(outsider),"site","Example","https://example.org")
+        self.base["modules"]["module-a"]={"id":"module-a","title":"Navigation","site_id":"existing","category":"Navigation"}
+        self.base["modules"]["module-b"]={"id":"module-b","title":"Navigation","site_id":"another","category":"Navigation"}
+        found=self.call("GET",path,self.authed(owner),"module","Navigation","","existing","Navigation")
+        self.assertEqual([x["id"] for x in found["items"]],["module-a"])
+
+    def test_media_intake_optional_exact_byte_reuse(self):
+        import base64
+        from io import BytesIO
+        from PIL import Image
+        owner=self.register("media-reuse-owner");self.owners.add(owner["id"])
+        output=BytesIO();Image.new("RGB",(12,12),(10,20,30)).save(output,format="PNG")
+        data=base64.b64encode(output.getvalue()).decode()
+        endpoint="/api/admin/media"
+        first=self.call("POST",endpoint,cms_routes.MediaUpload(name="first.png",mime="image/png",content=data),self.authed(owner,"POST"))
+        reused=self.call("POST",endpoint,cms_routes.MediaUpload(name="second.png",mime="image/png",content=data,reuse_identical=True),self.authed(owner,"POST"))
+        self.assertTrue(reused["reused"])
+        self.assertEqual(reused["id"],first["id"])
+        self.assertEqual(reused["name"],"first.png")
+        separate=self.call("POST",endpoint,cms_routes.MediaUpload(name="third.png",mime="image/png",content=data),self.authed(owner,"POST"))
+        self.assertNotEqual(separate["id"],first["id"])
+
 if __name__=="__main__":
     unittest.main()
