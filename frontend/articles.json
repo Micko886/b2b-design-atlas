@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-01",
   "editorial_notice": "本栏目收录 B2BVisly 原创设计研究与方法文章，非实时新闻；案例分析属于编辑观察，商业表现和技术指标仅以可核实来源为准。",
   "categories": [
     {
@@ -3734,6 +3734,464 @@
         }
       },
       "seo_keywords": "制造业网站报价透明设计, 工业询价, 价格透明, 数字制造, RFQ"
+    },
+    {
+      "id": "industrial-configurator-cad-handoff",
+      "title": "工业产品配置器怎么设计？从选型参数到 CAD 交付",
+      "subtitle": "以真实选型资料为线索，研究如何把参数选择、型号确认与工程文件交付连成一条清晰的路径。",
+      "seo_title": "工业产品配置器与 CAD 下载的 UX 设计",
+      "seo_description": "参考 igus 线性技术目录与配置器说明、MISUMI CAD 下载指南，研究工业产品选型参数、配置状态、型号确认和工程文件交付。",
+      "seo_keywords": "工业产品配置器,CAD 下载,产品选型,B2B UX",
+      "category": "content",
+      "cover_site": "igus",
+      "tags": [
+        "产品配置器",
+        "CAD 下载",
+        "工业选型",
+        "信息架构"
+      ],
+      "takeaways": [
+        "先按工程任务缩小产品范围，再进入配置",
+        "将有效型号和选择条件与 CAD 文件绑定",
+        "明确不可选组合、文件版本和下载前提"
+      ],
+      "sections": [
+        {
+          "title": "一、先确定选型任务，再进入配置",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "igus 的线性导轨目录按多种导向系统划分入口，并列出产品与规格信息。MISUMI 的电子目录指南则说明了可配置零件和生成型号后的 CAD 获取方式。这两种公开资料分别提供了产品发现与工程交付的参考。本文依据公开页面文字研究信息组织，未实测配置器或下载流程。"
+            },
+            {
+              "type": "link",
+              "text": "igus · 线性导轨目录",
+              "url": "https://www.igus.com/drylin/linear-guide"
+            },
+            {
+              "type": "link",
+              "text": "MISUMI · 电子目录使用指南",
+              "url": "https://us.misumi-ec.com/guide/category/first/ecatalog.html"
+            }
+          ]
+        },
+        {
+          "title": "二、建立可追溯的配置状态",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "工程选型不应只是连续点击下拉框。建议将产品系列、安装条件、尺寸、材料与选配项分层；在每次修改后保留已选条件，并说明哪些条件需要重新确认。对互不兼容的组合给出具体原因和可行的替代入口，而不是默默清空选择。"
+            },
+            {
+              "type": "link",
+              "text": "igus · 线性执行器产品与配置入口",
+              "url": "https://www.igus.com/product/20567"
+            }
+          ]
+        },
+        {
+          "title": "三、让型号和文件一致",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "MISUMI 的公开 CAD 下载指南描述了围绕所选零件型号获取 CAD 数据的操作，并提供格式选择。设计时，应将确认后的型号、关键配置参数和对应文件放在同一上下文中。建议提供格式与版本提示，若文件仍在生成或需要登录，应明确反馈，不让用户误以为文件已经可用。"
+            },
+            {
+              "type": "link",
+              "text": "MISUMI · CAD 数据下载指南",
+              "url": "https://us.misumi-ec.com/guide/category/ecatalog/use_cad.html"
+            }
+          ]
+        },
+        {
+          "title": "四、用任务验收而不是只看视觉",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "从产品分类定位到满足约束的系列",
+                "调整一个参数后识别保留与失效的选项",
+                "确认型号与已选择的参数一致",
+                "识别 CAD 格式、版本与下载前提",
+                "返回修改后保持有效的配置上下文"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "这些是建议的验收任务，不代表已验证供应商系统的可用性、性能或兼容性。封面使用本站现有 igus 案例图，不是配置器实测截图。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "igus"
+        ],
+        [
+          "website",
+          "mcmaster-carr"
+        ],
+        [
+          "pattern",
+          "equipment-family-system"
+        ],
+        [
+          "pattern",
+          "specification-first-navigation"
+        ],
+        [
+          "article",
+          "industrial-product-model-comparison"
+        ],
+        [
+          "article",
+          "industrial-technical-download-center"
+        ]
+      ],
+      "reading_minutes": 4,
+      "published_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Designing industrial product configurators: from selection to CAD handoff",
+          "subtitle": "Connect parameter choices, model confirmation and engineering-file delivery into one clear procurement path.",
+          "seo_title": "Industrial Product Configurator and CAD Download UX",
+          "seo_description": "A study of product selection and CAD handoff using public igus catalogue and configurator information and MISUMI's CAD download guide.",
+          "seo_keywords": "industrial product configurator, CAD download, product selection, B2B UX",
+          "tags": [
+            "Product configurators",
+            "CAD downloads",
+            "Industrial selection",
+            "Information architecture"
+          ],
+          "takeaways": [
+            "Narrow the product family by engineering task before configuration",
+            "Bind the confirmed model and choices to its CAD file",
+            "Explain incompatible options, file versions and download prerequisites"
+          ],
+          "sections": [
+            {
+              "title": "1. Start with the selection task",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The igus linear-guide catalogue separates several guide-system families and lists products and specifications. MISUMI's public e-catalogue guide describes configurable components and access to CAD data after a part number is generated. These provide distinct references for discovery and engineering handoff. This study examines publicly accessible page text, not a hands-on test of configuration or downloads."
+                },
+                {
+                  "type": "link",
+                  "text": "igus · Linear guide catalogue",
+                  "url": "https://www.igus.com/drylin/linear-guide"
+                },
+                {
+                  "type": "link",
+                  "text": "MISUMI · E-catalogue guide",
+                  "url": "https://us.misumi-ec.com/guide/category/first/ecatalog.html"
+                }
+              ]
+            },
+            {
+              "title": "2. Keep configuration state traceable",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Engineering selection should be more than a sequence of dropdowns. Separate product family, installation constraints, dimensions, materials and options. Preserve selected values after each change and explain which conditions require confirmation again. Show why incompatible combinations are unavailable and offer valid alternatives rather than silently clearing selections."
+                },
+                {
+                  "type": "link",
+                  "text": "igus · Linear actuator product and configuration entry",
+                  "url": "https://www.igus.com/product/20567"
+                }
+              ]
+            },
+            {
+              "title": "3. Connect the model to its file",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "MISUMI's public CAD guide describes obtaining CAD data for a selected part number and choosing file formats. Keep the confirmed model, relevant parameters and corresponding file in one context. Explain format and version, and distinguish file generation or sign-in prerequisites from a ready download."
+                },
+                {
+                  "type": "link",
+                  "text": "MISUMI · CAD download guide",
+                  "url": "https://us.misumi-ec.com/guide/category/ecatalog/use_cad.html"
+                }
+              ]
+            },
+            {
+              "title": "4. Validate observable tasks, not appearance alone",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Find a product family matching the constraints",
+                    "Identify retained and invalidated options after changing a parameter",
+                    "Confirm that the model matches selected parameters",
+                    "Identify CAD format, version and download prerequisites",
+                    "Retain valid configuration context when returning to edit"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "These are proposed acceptance tasks, not verified supplier usability, performance or compatibility results. The cover is an existing igus case image, not a tested configurator screenshot."
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
+    },
+    {
+      "id": "industrial-dfm-guidance-before-rfq",
+      "title": "工业服务网站如何在询价前解释可制造性？",
+      "subtitle": "将加工约束、例外条件、文件准备和工程反馈组织成可行动的采购信息，而不把技术指南变成孤立文档。",
+      "seo_title": "制造服务网站 DFM 指南与询价前 UX 设计",
+      "seo_description": "以 Protolabs CNC 加工设计指南、精密加工公差说明与报价服务页面为公开参考，研究可制造性条件如何支持 B2B 采购决策。",
+      "seo_keywords": "DFM 设计指南,制造服务,工程约束,RFQ,B2B UX",
+      "category": "conversion",
+      "cover_site": "protolabs",
+      "tags": [
+        "可制造性",
+        "加工指南",
+        "工程反馈",
+        "询价体验"
+      ],
+      "takeaways": [
+        "明确不同加工服务的适用条件",
+        "将默认条件与特殊工程要求分开",
+        "在询价前解释资料准备和待确认事项"
+      ],
+      "sections": [
+        {
+          "title": "一、技术指南是采购入口的一部分",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Protolabs 的 CNC 铣削设计指南公开介绍可制造性相关设计注意事项，其精密加工公差页面进一步说明不同条件下的公差要求。加工服务页面还介绍提交三维 CAD 模型后获取报价与 DFM 反馈的路径。这些是供应商公开说明，不是独立验证的加工能力或实际报价结果。"
+            },
+            {
+              "type": "link",
+              "text": "Protolabs · CNC 铣削设计指南",
+              "url": "https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/"
+            },
+            {
+              "type": "link",
+              "text": "Protolabs · 精密加工公差说明",
+              "url": "https://www.protolabs.com/services/cnc-machining/precision-machining-tolerances/"
+            },
+            {
+              "type": "link",
+              "text": "Protolabs · CNC 加工报价服务",
+              "url": "https://www.protolabs.com/parts/cnc-machining/"
+            }
+          ]
+        },
+        {
+          "title": "二、按买方决策拆解信息层级",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "建议把指南分成服务选择、基本输入条件、默认适用范围、例外与确认路径四层。对不同工艺，不应复用没有上下文的通用参数表；重要技术条件应关联具体加工服务和原始说明。不要将典型值宣传为对每个项目的保证。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "信息层级",
+                  "应解决的问题"
+                ],
+                [
+                  "服务选择",
+                  "我的零件适合哪类工艺？"
+                ],
+                [
+                  "输入条件",
+                  "需要准备什么文件或材料要求？"
+                ],
+                [
+                  "默认范围",
+                  "哪些情况可直接按常规流程评估？"
+                ],
+                [
+                  "例外条件",
+                  "哪些要求需要额外工程确认？"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "三、将设计限制变成下一步行动",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "当用户不确定零件是否适合某项工艺时，建议在相关限制附近提供原始指南、示意说明、需要确认的问题和后续询价入口。对于缺少完整文件的访客，提供准备资料的路径；对于已有文件的访客，提供直接进入评估的路径。切勿把阅读指南当成正式工程确认。"
+            }
+          ]
+        },
+        {
+          "title": "四、建立不提交真实订单的验收任务",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "找到指定加工服务的设计限制和来源",
+                "区分默认范围与需要确认的特殊要求",
+                "定位接受的工程资料与下一步入口",
+                "明确反馈与正式报价之间的区别"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "本研究仅基于公开网页内容，不测试真实上传、订单或供应商工程反馈。封面采用本站现有 Protolabs 案例图。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "protolabs"
+        ],
+        [
+          "website",
+          "fictiv"
+        ],
+        [
+          "module",
+          "protolabs-service-intro"
+        ],
+        [
+          "module",
+          "fictiv-process-stages"
+        ],
+        [
+          "pattern",
+          "manufacturing-constraint-guidance"
+        ],
+        [
+          "article",
+          "industrial-rfq-journey"
+        ]
+      ],
+      "reading_minutes": 4,
+      "published_at": "2026-12-01",
+      "updated_at": "2026-12-01",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "How industrial service websites explain manufacturability before an RFQ",
+          "subtitle": "Turn machining constraints, exceptions, file preparation and engineering feedback into actionable procurement information.",
+          "seo_title": "DFM Guidance and Pre-RFQ UX for Manufacturing Services",
+          "seo_description": "A study of manufacturability guidance using Protolabs' public CNC milling guidelines, precision tolerance documentation and quotation service pages.",
+          "seo_keywords": "DFM guidance, manufacturing services, engineering constraints, RFQ, B2B UX",
+          "tags": [
+            "Manufacturability",
+            "Machining guidance",
+            "Engineering feedback",
+            "RFQ experience"
+          ],
+          "takeaways": [
+            "Clarify the conditions for each manufacturing service",
+            "Separate default conditions from special engineering requirements",
+            "Explain file preparation and unresolved requirements before quotation"
+          ],
+          "sections": [
+            {
+              "title": "1. Technical guidance belongs in procurement discovery",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Protolabs publishes CNC milling design considerations and a separate precision-machining tolerance page. Its machining service page describes a path from submitting a 3D CAD model to quotation and DFM feedback. These are public supplier statements, not independently verified manufacturing capability or actual quotation outcomes."
+                },
+                {
+                  "type": "link",
+                  "text": "Protolabs · CNC milling design guidelines",
+                  "url": "https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/"
+                },
+                {
+                  "type": "link",
+                  "text": "Protolabs · Precision machining tolerances",
+                  "url": "https://www.protolabs.com/services/cnc-machining/precision-machining-tolerances/"
+                },
+                {
+                  "type": "link",
+                  "text": "Protolabs · CNC machining quotation service",
+                  "url": "https://www.protolabs.com/parts/cnc-machining/"
+                }
+              ]
+            },
+            {
+              "title": "2. Organize information around buyer decisions",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Separate service selection, input requirements, default applicability and exceptions requiring confirmation. Do not reuse a generic specification table across unrelated processes. Connect important technical conditions to the relevant service and original documentation; do not present typical values as guarantees for every project."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Information level",
+                      "Question to answer"
+                    ],
+                    [
+                      "Service selection",
+                      "Which process suits my part?"
+                    ],
+                    [
+                      "Input requirements",
+                      "Which files or material requirements are needed?"
+                    ],
+                    [
+                      "Default applicability",
+                      "Which cases follow the standard evaluation path?"
+                    ],
+                    [
+                      "Exceptions",
+                      "Which requirements need further engineering review?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "3. Make design constraints actionable",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "When a buyer is unsure whether a part suits a process, offer original guidance, explanatory examples, questions to resolve and a quotation route near the relevant constraint. Provide a preparation route for visitors without complete files and a direct evaluation route for those with files. Reading guidance is not formal engineering confirmation."
+                }
+              ]
+            },
+            {
+              "title": "4. Validate tasks without submitting orders",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Locate design constraints and their original source",
+                    "Distinguish default scope from exceptional requirements",
+                    "Find engineering input requirements and next steps",
+                    "Distinguish engineering feedback from a formal quotation"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This study is based on public page content; it does not test actual uploads, orders or engineering responses. The cover uses an existing Protolabs case image."
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
     }
   ]
 }
