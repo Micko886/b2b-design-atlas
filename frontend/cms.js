@@ -915,7 +915,8 @@ function formField(spec,values,editable){
      +options.map(x=>'<option value="'+h(x.id)+'"'+(value===x.id?' selected':'')+'>'+h(x.name||x.id)+'</option>').join('')+'</select>';
  }
  else if((name==='category'&&state.kind==='module'||name==='family'&&state.kind==='pattern')&&type==='text'){
-   const options=Array.from(new Set((state.taxonomy[state.kind]||[]).filter(x=>typeof x==='string'&&x.trim()))).sort();
+   const canonical=(state.moduleCategoryDictionary?.groups||[]).map(x=>x.preferred);
+   const options=Array.from(new Set((state.kind==='module'&&canonical.length?canonical:state.taxonomy[state.kind]||[]).filter(x=>typeof x==='string'&&x.trim()))).sort();
    input='<input '+attr+disabled+' list="cms-existing-'+name+'" type="text" value="'+h(value)+'"'+(required?' required':'')+' placeholder="选择已有分类或输入新分类">'
      +'<datalist id="cms-existing-'+name+'">'+options.map(x=>'<option value="'+h(x)+'"></option>').join('')+'</datalist>';
  }
@@ -1958,6 +1959,10 @@ function updateCreateFields(){
  // An optional author uses createDefault's editorial byline.
  if(kind==='article')fields.push(['author','作者',false]);
  target.innerHTML=fields.map(([id,label,required])=>{
+  if(id==='sector'&&kind==='module'){
+   const labels=(state.moduleCategoryDictionary?.groups||[]).map(x=>x.preferred);const options=labels.length?labels:state.taxonomy.module||[];
+   return '<label>'+h(label)+'<input name="sector" list="cms-intake-module-categories" required maxlength="1800" placeholder="优先选择现有分类"><datalist id="cms-intake-module-categories">'+options.map(x=>'<option value="'+h(x)+'"></option>').join('')+'</datalist></label>';
+  }
   if(id==='site_id'&&state.siteChoices.length){
    return '<label>'+h(label)+'<select name="site_id" required><option value="">请选择已公开的网站</option>'
     +state.siteChoices.map(site=>'<option value="'+h(site.id)+'">'+h(site.name)+' · '+h(site.id)+'</option>').join('')+'</select></label>';
@@ -2773,6 +2778,7 @@ async function loadCmsTaxonomy(){
    api('/api/admin/content/taxonomy'),api('/api/admin/categories'),api('/api/admin/tags')
  ]);
  state.taxonomy=taxonomy.categories||{};
+ state.moduleCategoryDictionary=taxonomy.module_category_dictionary||{groups:[]};
  state.tagSuggestions=taxonomy.article_tags||[];
  state.categoryRecords=categories.items||[];
  state.tagRecords=tags.items||[];
@@ -3678,7 +3684,7 @@ function boot(){
  $('#cms-export').addEventListener('click',exportCms);
  $('#cms-new').addEventListener('click',async()=>{
    if(state.busy||state.dirty){message('请先保存当前草稿，或返回列表后再新建内容。',false);return}
-   if(state.kind==='article')try{await loadCmsTaxonomy()}catch(err){message(err.message,false)}
+   if(['article','module'].includes(state.kind))try{await loadCmsTaxonomy()}catch(err){message(err.message,false)}
    if(['module','article'].includes(state.kind))await loadSiteChoices();
    const form=$('#cms-create-form');form.reset();
    $('#cms-create-kind').value=state.kind;$('#cms-create-advanced').open=false;
@@ -3689,7 +3695,7 @@ function boot(){
  $('#cms-create-kind').addEventListener('change',async()=>{
   const kind=$('#cms-create-kind').value;
   if(['module','article'].includes(kind))await loadSiteChoices();
-  if(kind==='article')try{await loadCmsTaxonomy()}catch(err){message(err.message,false)}
+  if(['article','module'].includes(kind))try{await loadCmsTaxonomy()}catch(err){message(err.message,false)}
   if($('#cms-create-kind').value===kind)updateCreateFields();
  });
  $('#cms-create-fields').addEventListener('input',e=>{
@@ -4472,6 +4478,7 @@ function renderGovernance(r){
  $('#gov-result').innerHTML=govMetrics([...Object.entries(base.kinds).map(([kind,v])=>[govKinds[kind],v.total]),['已审核知识快照',k.approved_snapshots],['旧版研究档案',r.legacy_dossiers.total]])
  +'<p class="cms-gov-note">'+h(r.note)+'</p>'
  +govEditorialBacklog(r.editorial_backlog)
+ +(r.module_category_dictionary?govDetails('模块分类规范 · '+r.module_category_dictionary.variant_groups+' 组同名候选', '<p>'+h(r.module_category_dictionary.note)+'</p>'+govTable(['建议名称','资源数','现有名称'],r.module_category_dictionary.groups.map(x=>[x.preferred,x.count,x.variants.map(v=>v.label+' ('+v.count+')').join('、')]))):'')
  +'<h3>覆盖度与完整度</h3>'+govTable(['资源','数量','选填研究字段','有研究字段的资源','完整双语'],coverage)
  +govDetails('行业分布 · '+r.industries.length+' 个已观察分类',govTable(['行业','网站','模块','已关联模块的网站'],industryRows))
  +govDetails('知识领域分布',govTable(['领域',...Object.keys(base.kinds).map(kind=>govKinds[kind]),'已审核知识'],domains))
