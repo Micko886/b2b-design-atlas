@@ -177,7 +177,7 @@ def localized_document(full_path):
             base=re.split(r"[?#]",value,maxsplit=1)[0]
             return m[1]+'="/zh'+value+'"' if known(base) else m[0]
         # Keep language switch links explicit; rebase before restoring the switch.
-        body=re.sub(r'(href|data-link)="(/[^"]*)"',rebase,body)
+        body=re.sub(r'(href|data-link|action)="(/[^"]*)"',rebase,body)
         for lang_id in ("en","zh"):
             target=localized_path(path,lang_id) if known(path) else ("/zh/" if lang_id=="zh" else "/")
             body=re.sub(r'href="[^"]*" data-language="'+lang_id+'"', 'href="'+html.escape(target,quote=True)+'" data-language="'+lang_id+'"',body,count=1)

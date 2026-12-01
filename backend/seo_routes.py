@@ -414,11 +414,28 @@ def public_prerender(path, record, collection,language=None):
     item=entries.get(parts[1])
     if not isinstance(item,dict):return ""
     title=item.get("name") if kind=="websites" else item.get("title")
-    out=['<div class="shell listing seo-prerender"><nav aria-label="面包屑"><a href="/">首页</a> / <a href="/'
-         +kind+'">'+safe(PUBLIC[kind][0],130)+'</a></nav><article><h1>'+safe(title or parts[1],220)+'</h1>']
+    english=language=="en"
+    heading=safe(title or parts[1],220)
     image=content_image(kind,item,collection)
-    if image:
-        out.append('<figure><img src="'+safe(image,550)+'" loading="lazy" alt="'+safe(title or "页面研究截图",200)+'"></figure>')
+    back_label={"websites":"Websites","sections":"Sections","patterns":"Patterns","insights":"Insights"}[kind]
+    back='<a href="/'+kind+'">← '+back_label+'</a>'
+    figure=('<figure><img src="'+safe(image,550)+'" loading="eager" fetchpriority="high" decoding="async" alt="'+safe(title or "页面研究截图",200)+'"></figure>') if image else ""
+    if kind in ("websites","sections"):
+        owner=collection["sites"].get(item.get("site_id"),{}) if kind=="sections" else item
+        intro=item.get("summary") or item.get("lesson") or item.get("focus") or ""
+        specs=[]
+        for label,value in ((("Company" if english else "企业"),owner.get("name")),(("Industry" if english else "所属行业"),owner.get("sector")),(("Business focus" if english else "业务方向"),owner.get("focus")),(("Section" if english else "模块分类"),item.get("category"))):
+            if isinstance(value,str) and value.strip():specs.append('<div><dt>'+label+'</dt><dd>'+safe(value,500)+'</dd></div>')
+        visual=figure or '<div class="ssr-empty-cover">'+("Capture unavailable" if english else "暂无截图")+'</div>'
+        out=['<div class="shell dossier dossier-v38 ssr-detail"><div class="detail-back-row">'+back+'</div><article><div class="detail-top"><div class="detail-visual ssr-detail-visual">'+visual+'</div><div class="detail-overview"><div class="eyebrow">'+("WEBSITE RESEARCH" if kind=="websites" else "SECTION STUDY")+'</div><div class="detail-title-line"><h1>'+heading+'</h1></div>'+('<p class="detail-intro">'+safe(intro,2000)+'</p>' if intro else "")+'<dl class="specs">'+''.join(specs)+'</dl></div></div><div class="ssr-detail-body">']
+    elif kind=="patterns":
+        out=['<div class="shell pattern-study ssr-detail"><div class="breadcrumb">'+back+'</div><article><div class="pattern-study-head"><div><span class="eyebrow">'+safe(item.get("family") or "DESIGN PATTERN",160)+'</span><h1>'+heading+'</h1>'+_paragraph(item.get("question"))+'</div></div><div class="ssr-pattern-cover">'+figure+'</div><div class="ssr-detail-body">']
+    else:
+        meta=[]
+        if item.get("author"):meta.append('<span>'+safe(item["author"],150)+'</span>')
+        date=valid_date(item.get("published_at"))
+        if date:meta.append('<time datetime="'+date+'">'+date+'</time>')
+        out=['<div class="shell insight-article ssr-detail"><nav class="insight-breadcrumb">'+back+'</nav><article><header class="insight-article-header"><span class="eyebrow">'+safe(item.get("category") or "INSIGHTS",150)+'</span><h1>'+heading+'</h1>'+_paragraph(item.get("subtitle"))+'<div class="insight-article-meta">'+''.join(meta)+'</div></header><div class="ssr-insight-cover">'+figure+'</div><div class="insight-prose ssr-detail-body ssr-article-body">']
     if kind=="websites":
         for key,label in (("sector","行业"),("summary","研究概述"),("focus","业务聚焦"),
                           ("model","商业模式"),("visual_style","视觉风格"),("takeaway","设计启示")):
@@ -516,7 +533,7 @@ def public_prerender(path, record, collection,language=None):
     from app import seo_directory
     lang=item.get("_content_locale","zh")
     out.append(seo_directory.aggregate_backlinks(path,collection,lang if lang in ("en","zh") else "zh"))
-    out.append('</article>'+nav+'</div>')
+    out.append('</div></article>'+nav+'</div>')
     return ''.join(out)
 
 
@@ -668,6 +685,24 @@ def seo_schema(path,record,collection,canonical,image):
     return {**base,"@graph":[article,breadcrumbs]}
 
 
+def route_first_paint(path, found, language):
+    """Safe anonymous shell for private routes and a real 404; never embeds account data."""
+    english=language=="en"
+    key=path.strip("/")
+    labels={"account":("Your account","个人中心"),"collections":("Your saved references","我的收藏"),"discover":("Your saved references","我的收藏"),"board":("Your research board","研究工作台"),"compare":("Compare websites","网站对比"),"login":("Sign in","登录账户"),"register":("Create an account","注册账户"),"forgot-password":("Recover your account","找回密码"),"reset-password":("Reset your password","设置新密码")}
+    if not found:
+        heading="Page not found" if english else "页面走丢了，灵感还在这里。"
+        desc="This reference may have moved. Continue exploring the design library." if english else "这个链接可能已更改或移除。你可以继续探索设计资源库。"
+        return '<div class="missing-landing"><div class="shell"><section class="missing-stage"><div class="missing-left"><div class="missing-small">ERROR 404 · LOST REFERENCE</div><div class="missing-number" aria-hidden="true">404<span class="missing-number-dot">.</span></div><h1>'+heading+'</h1><p>'+desc+'</p><div class="missing-actions"><a class="access-primary" href="/">'+("Back to home ↗" if english else "返回首页 ↗")+'</a><a class="access-secondary" href="/websites">Websites ↗</a></div></div></section></div></div>'
+    if key not in labels:return ""
+    heading=labels[key][0 if english else 1]
+    status="Checking account access…" if english else "正在确认账户状态…"
+    if key in ("login","register","forgot-password","reset-password"):
+        intro="Save references and organize your own design research." if english else "收藏优质案例，建立自己的设计研究板。"
+        return '<div class="shell auth-page"><div class="auth-aside"><span class="eyebrow">YOUR B2BVISLY LIBRARY</span><h1>'+heading+'</h1><p>'+intro+'</p></div><section class="auth-card ssr-account-shell" aria-busy="true"><span class="eyebrow">ACCOUNT</span><h2>'+heading+'</h2><p role="status">'+status+'</p><div class="ssr-field-placeholder" aria-hidden="true"></div><div class="ssr-field-placeholder" aria-hidden="true"></div></section></div>'
+    return '<div class="shell account-page ssr-account-shell" aria-busy="true"><div class="account-head"><div><span class="eyebrow">YOUR REFERENCE LIBRARY</span><h1>'+heading+'</h1><p role="status">'+status+'</p></div></div><div class="ssr-account-placeholder" aria-hidden="true"></div></div>'
+
+
 def seo_document(full_path,collection_override=None,language=None):
     clean="/"+full_path.strip("/") if full_path.strip("/") else "/"
     parts=[part for part in clean.strip("/").split("/") if part]
@@ -734,6 +769,8 @@ def seo_document(full_path,collection_override=None,language=None):
         extras+='<script id="atlas-collection-links" type="application/json">'+link_data+'</script>'
     template=template.replace("</head>",extras+"</head>",1)
     prerender=public_prerender(clean,record,collection,language)
+    if not prerender and (not found or not record["indexed"]):
+        prerender=route_first_paint(clean,found,language)
     if prerender:
         if standalone_en:prerender=seo_standalone_locale.body_en(prerender)
         template=template.replace('<div class="shell loading">正在加载设计资源…</div>',prerender,1)

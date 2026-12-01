@@ -1426,3 +1426,12 @@ body{color:var(--ink);background:#fff;font-family:Inter,"Noto Sans CJK SC",ui-sa
 
 /* The initial home hero uses the established production layout. */
 .ssr-home .ssr-home-content{padding-top:24px}.ssr-home .hero-search button{cursor:pointer}.ssr-home .hero-visual:empty{display:none}.ssr-home .home-quick-nav{margin-bottom:8px}
+
+/* V134.3: detail first paint uses production layout and visible research text. */
+.ssr-detail article{min-width:0}.ssr-detail-visual figure,.ssr-pattern-cover figure,.ssr-insight-cover figure{margin:0;border-radius:12px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.ssr-detail-visual figure img,.ssr-pattern-cover figure img,.ssr-insight-cover figure img{width:100%;height:auto;display:block}
+.ssr-detail-visual figure{min-height:0}.ssr-detail-visual figure img{aspect-ratio:1.6;object-fit:cover;object-position:top}
+.ssr-empty-cover{aspect-ratio:1.6;display:grid;place-items:center;border-radius:12px;background:var(--soft);color:var(--muted)}
+.ssr-detail-body{margin:35px 0 48px;line-height:1.8;color:var(--ink)}.ssr-detail-body section{margin:24px 0}.ssr-detail-body h2{font-size:clamp(20px,2.1vw,28px);letter-spacing:-.025em;line-height:1.3;margin:0 0 12px}.ssr-detail-body h3{font-size:18px;margin:16px 0 8px}.ssr-detail-body p,.ssr-detail-body li{font-size:14px;line-height:1.8;color:var(--muted)}.ssr-detail-body ul{padding-left:22px}.ssr-detail-body a{color:var(--blue)}.ssr-detail-body figure{margin:18px 0}.ssr-detail-body figure img{display:block;max-width:100%;height:auto}.ssr-detail-body table{display:block;overflow:auto;max-width:100%}
+.ssr-insight-cover{margin:38px 0 0}.ssr-article-body{max-width:730px;margin:48px auto}.ssr-pattern-cover{max-width:900px;margin:24px 0}.ssr-account-shell{min-height:300px}.ssr-field-placeholder{height:45px;margin:16px 0;background:var(--soft);border:1px solid var(--line);border-radius:9px}.ssr-account-placeholder{height:240px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+@media(max-width:680px){.ssr-detail-body{margin-top:24px}.ssr-insight-cover{margin-top:24px}.ssr-article-body{margin:28px auto}.ssr-account-shell{min-height:220px}}

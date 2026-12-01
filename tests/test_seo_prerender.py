@@ -94,6 +94,21 @@ class SeoPrerenderTests(unittest.TestCase):
         self.assertIn('class="hero-area"',self.html(""))
         self.assertIn('class="shell home-quick-nav"',self.html(""))
 
+    def test_detail_routes_and_private_shell_have_initial_layout(self):
+        for route,cls in (("websites/acme","detail-top"),("sections/acme-hero","detail-top"),("patterns/trust-first","pattern-study-head"),("insights/sample","insight-article-header")):
+            with self.subTest(route=route):
+                page=self.html(route)
+                self.assertIn('class="'+cls+'"',page)
+                self.assertIn('ssr-detail',page)
+                self.assertNotIn("正在加载设计资源…",page)
+        for route in ("login","register","forgot-password","reset-password","account","collections","board","compare"):
+            with self.subTest(route=route):
+                page=self.html(route)
+                self.assertIn("ssr-account-shell",page)
+                self.assertIn('name="robots" content="noindex, follow"',page)
+                self.assertNotIn("Acme Manufacturing",page)
+        self.assertIn('class="missing-landing"',self.html("not-a-real-page"))
+
     def test_site_has_actual_cms_cover_and_original_source(self):
         body = self.html("websites/acme")
         self.assertIn("可验证的工业制造案例", body)
