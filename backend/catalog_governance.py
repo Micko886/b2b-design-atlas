@@ -200,6 +200,54 @@ def media_report(catalog,base,load_uploaded):
             "issues":issues[:500],"issues_truncated":len(issues)>500,
             "note":"仅检查已发布网站及模块截图和网站图集；尺寸阈值沿用 V79，低像素不是模糊判定。SHA-256 相同表示文件字节一致，不代表需要删除。未检查项不计为损坏。不联网、不修改图片。"}
 
+def evidence_report(catalog,today=None):
+    """Field-level published evidence observations; no network validation."""
+    today=today or datetime.now(timezone.utc).date()
+    counts=Counter();types=Counter();rows=[];resources=Counter()
+    for kind,collection in d.COLLECTIONS.items():
+        for slug,item in sorted(catalog.get(collection,{}).items()):
+            if not isinstance(item,dict):continue
+            resources["total"]+=1
+            meta=item.get(d.META)
+            entries=meta.get("evidence",[]) if isinstance(meta,dict) else []
+            if not isinstance(entries,list):
+                resources["invalid_evidence_list"]+=1
+                continue
+            if not entries:
+                resources["no_evidence"]+=1
+                continue
+            resources["with_evidence"]+=1
+            seen=set()
+            for index,e in enumerate(entries):
+                field=e.get("field") if isinstance(e,dict) else None
+                typ=e.get("type") if isinstance(e,dict) else None
+                url=e.get("url") if isinstance(e,dict) else None
+                observed=e.get("observed_on") if isinstance(e,dict) else None
+                valid=(isinstance(e,dict) and set(e)=={"field","type","url","observed_on"}
+                       and isinstance(field,str) and field not in (d.META,"id","translations")
+                       and d.present(item.get(field)) and isinstance(typ,str) and typ in d.EVIDENCE
+                       and d.source_url(url) and d.valid_date(observed))
+                if not valid:status="invalid"
+                else:
+                    key=(field,typ,url,observed)
+                    when=date.fromisoformat(observed)
+                    if key in seen:status="duplicate"
+                    elif when>today:status="future"
+                    elif (today-when).days>365:status="review_due"
+                    else:status="within_365_days"
+                    seen.add(key)
+                counts[status]+=1
+                if isinstance(typ,str) and typ in d.EVIDENCE:types[typ]+=1
+                if status!="within_365_days":
+                    rows.append({"kind":kind,"id":slug,"field":field if isinstance(field,str) else "",
+                                 "type":typ if isinstance(typ,str) and typ in d.EVIDENCE else "",
+                                 "observed_on":observed if d.valid_date(observed) else "",
+                                 "status":status,"index":index})
+    return {"resources":dict(resources),"status_counts":dict(counts),"type_counts":dict(types),
+            "total_evidence":sum(counts.values()),"review_count":len(rows),"review_items":rows[:500],
+            "review_items_truncated":len(rows)>500,
+            "note":"逐条统计已发布字段证据；新证据不会覆盖其他旧证据。365 天是人工复查阈值，不代表失效；来源真实性和授权须人工核实。未登记证据不代表错误。"}
+
 def current_report():
     cms.ensure_cms()
     catalog=cms.seo_routes.catalog()
@@ -214,7 +262,8 @@ def current_report():
     with user_auth.db() as db:
         media=media_report(catalog,cms.seo_routes.BASE,load_uploaded)
     result["media"]=media
-    result["version"]="140.7"
+    result["evidence"]=evidence_report(catalog)
+    result["version"]="140.8"
     result["additional_issue_count"]+=media["issue_count"]
     combined=Counter(result["additional_issue_counts"])
     combined.update(media["issue_counts"])
