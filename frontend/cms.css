@@ -1681,3 +1681,6 @@ body.cms-editor-active .cms-edit-quick-actions{display:flex;align-items:center;g
 .cms-research-ai button:disabled{opacity:.55;cursor:wait}
 .cms-research-ai [data-resource-ai-status],.cms-research-ai [data-resource-ai-preview] p{font-size:12px;line-height:1.65;color:var(--muted-strong);white-space:pre-wrap;overflow-wrap:anywhere}
 .cms-resource-ai-suggestion{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:13px}
+
+/* V139.7–8: choose one research input explicitly. */
+.cms-research-ai-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.cms-research-ai [data-resource-ai-preview]{overflow-wrap:anywhere}

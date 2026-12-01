@@ -1371,31 +1371,47 @@ const translationLabels={name:'网站名称',title:'标题',summary:'简介',foc
 /* V137: one optional research panel, driven by the server's field dictionary. */
 // V139.5–6: preview research extracted from the published resource only.
 const resourceAI=new WeakMap();
-async function generateResourceResearch(panel){
+async function generateResourceResearch(panel,task='research'){
  const item=state.selected;
- if(!item||!can('edit')||!['site','module'].includes(item.kind))return;
- const status=$('[data-resource-ai-status]',panel),preview=$('[data-resource-ai-preview]',panel),button=$('[data-resource-ai-generate]',panel);
- if(button.disabled)return;
- button.disabled=true;preview.hidden=true;resourceAI.delete(panel);status.textContent='正在检查模型配置…';
+ if(!item||!can('edit')||(!['site','module'].includes(item.kind)&&task!=='classify'))return;
+ const status=$('[data-resource-ai-status]',panel),preview=$('[data-resource-ai-preview]',panel),buttons=$('[data-resource-ai-generate]',panel);
+ if(buttons.some(b=>b.disabled))return;
+ buttons.forEach(b=>b.disabled=true);preview.hidden=true;resourceAI.delete(panel);status.textContent='正在检查模型配置…';
  try{
    const c=await api('/api/admin/knowledge-ai/status');
    if(!panel.isConnected||state.selected!==item)return;
    if(!c.enabled){status.textContent='AI 服务尚未启用，可继续手动研究。';return}
-   if(!confirm('使用 '+c.provider+' / '+c.model+' 分析当前资源已发布的部分文字，消耗一次调用额度。不会发送当前草稿或截图。继续？')){status.textContent='已取消';return}
+   if(task==='vision'&&!c.vision_enabled){status.textContent='视觉功能尚未启用；需要支持图片的模型与独立视觉开关。';return}
+   const scope=task==='vision'?'已发布且已声明许可的内置截图（请确认拥有向模型供应商传输及处理该图的权利）':'已发布的部分文字';
+   if(!confirm('使用 '+c.provider+' / '+c.model+' 分析当前资源的'+scope+'，消耗一次调用额度。不会发送当前草稿。继续？')){status.textContent='已取消';return}
    status.textContent='正在生成研究建议…';
    const language=$('#cms-translation-source')?.value==='zh'?'zh':'en';
-   const result=await api('/api/admin/knowledge-ai/research',{method:'POST',body:JSON.stringify({kind:item.kind,id:item.slug,language})});
+   const result=await api('/api/admin/knowledge-ai/'+task,{method:'POST',body:JSON.stringify({kind:item.kind,id:item.slug,language})});
    if(!panel.isConnected||state.selected!==item)return;
+   if(task==='classify'){
+     const tax=item.research_taxonomy||[],domains=(result.domains||[]).filter(id=>tax.some(t=>t.id===id));
+     resourceAI.set(panel,{item,domains,language,task});
+     preview.innerHTML='<p>'+h(result.note)+'</p>'+domains.map(id=>'<p>'+h(tax.find(t=>t.id===id)?.zh||id)+'</p>').join('')+(domains.length?'<button type="button" data-resource-ai-apply>添加建议领域（保留已有选择）</button>':'<p>现有文字不足以支持分类建议。</p>');
+     preview.hidden=false;status.textContent='分类建议已生成，尚未应用。';return
+   }
    const fields=item.research_fields||[],suggestions=Object.entries(result.suggestions||{}).filter(([key,value])=>fields.some(f=>f.id===key)&&typeof value==='string'&&value.trim());
-   resourceAI.set(panel,{item,suggestions,language});
-   preview.innerHTML='<p>'+h(result.note)+'</p>'+suggestions.map(([key,value])=>'<div class="cms-resource-ai-suggestion"><strong>'+h(fields.find(f=>f.id===key)?.zh||key)+'</strong><p>'+h(value)+'</p></div>').join('')+(suggestions.length?'<button type="button" data-resource-ai-apply>填入空白研究字段</button>':'<p>现有公开文字不足以支持新增研究字段，请补充真实研究资料。</p>');
+   resourceAI.set(panel,{item,suggestions,language,task});
+   preview.innerHTML='<p>'+h(result.note)+'</p>'+(result.source?'<p>截图：'+h(result.source.path)+' · '+h(result.source.width)+' × '+h(result.source.height)+'<br>SHA-256: '+h(result.source.sha256)+'</p>':'')+suggestions.map(([key,value])=>'<div class="cms-resource-ai-suggestion"><strong>'+h(fields.find(f=>f.id===key)?.zh||key)+'</strong><p>'+h(value)+'</p></div>').join('')+(suggestions.length?'<button type="button" data-resource-ai-apply>填入空白研究字段</button>':'<p>现有公开文字不足以支持新增研究字段，请补充真实研究资料。</p>');
    preview.hidden=false;status.textContent='生成 '+suggestions.length+' 项待核实建议，尚未应用。';
  }catch(e){if(panel.isConnected)status.textContent=e.message}
- finally{if(button.isConnected)button.disabled=false}
+ finally{buttons.forEach(b=>{if(b.isConnected)b.disabled=false})}
 }
 function applyResourceResearch(panel){
  const data=resourceAI.get(panel);
  if(!data||state.selected!==data.item||!can('edit'))return;
+ if(data.task==='classify'){
+   const checks=$('[data-research-domain]',panel).filter(el=>!el.disabled&&!el.checked&&data.domains.includes(el.dataset.researchDomain));
+   if(!checks.length){$('[data-resource-ai-status]',panel).textContent='没有需要新增的领域';return}
+   if(!confirm('添加 '+checks.length+' 个知识领域并保存草稿？保留已有分类。'))return;
+   checks.forEach(el=>el.checked=true);
+   resourceAI.delete(panel);$('[data-resource-ai-preview]',panel).hidden=true;
+   $('[data-resource-ai-status]',panel).textContent='已添加建议领域，请核实后审核。';markDraftDirty();return
+ }
  if(($('#cms-translation-source')?.value==='zh'?'zh':'en')!==data.language){$('[data-resource-ai-status]',panel).textContent='原文语言已变化，请重新生成';return}
  const updates=data.suggestions.map(([key,value])=>[document.getElementById('field-'+key),value]).filter(([el])=>el&&panel.contains(el)&&!el.disabled&&!el.value.trim());
  if(!updates.length){$('[data-resource-ai-status]',panel).textContent='没有可填入的空白字段';return}
@@ -1421,7 +1437,7 @@ function researchPanel(item,values,editable){
  return '<details class="cms-easy-advanced cms-research-panel"><summary>专业研究 <span>选填 · '+count+' / '+fields.length+' 个研究字段</span></summary>'
   +'<p class="cms-research-note">仅填写有依据的观察，不重复基础简介、设计启示和已有研究档案。内容随草稿审核发布，发布后可公开访问；不要填写私密信息。</p>'
   +(old?'<details class="cms-research-legacy"><summary>已有深度研究档案（只读参考）</summary><div class="cms-research-legacy-grid">'+old+'</div><p>保留原始研究，不自动复制或覆盖。</p></details>':'')
-  +(editable&&['site','module'].includes(item.kind)?'<details class="cms-research-ai"><summary>AI 辅助研究 <small>仅分析已发布文字</small></summary><p class="cms-research-note">模型不会访问官网或截图，不会自动生成证据。请先预览并核实，应用时仅填空白字段。</p><button type="button" data-resource-ai-generate>生成研究建议</button><p data-resource-ai-status role="status" aria-live="polite"></p><div data-resource-ai-preview hidden></div></details>':'')
+  +(editable?'<details class="cms-research-ai"><summary>AI 辅助研究 <small>仅分析已发布资料</small></summary><p class="cms-research-note">按任务选择文字、截图或知识领域推荐。截图需核实授权；不访问实时官网，不自动生成证据，不覆盖已有内容。</p><div class="cms-research-ai-actions">'+(['site','module'].includes(item.kind)?'<button type="button" data-resource-ai-generate="research">文字研究</button><button type="button" data-resource-ai-generate="vision">截图视觉分析</button>':'')+'<button type="button" data-resource-ai-generate="classify">知识领域推荐</button></div><p data-resource-ai-status role="status" aria-live="polite"></p><div data-resource-ai-preview hidden></div></details>':'')
   +'<div class="cms-research-meta"><label>研究成熟度<select id="cms-research-level"'+locked+'>'+opts([['basic','基础收录'],['structured','结构化研究'],['deep','深度研究']],meta.research_level)+'</select></label>'
   +'<label>授权声明<select id="cms-research-rights"'+locked+'>'+opts([['unknown','未知'],['restricted','受限制'],['permitted','已声明许可']],meta.rights)+'</select></label></div>'
   +'<div class="cms-research-domains"><strong>知识领域</strong><div>'+tax.map(t=>'<label><input type="checkbox" id="research-domain-'+h(t.id)+'" data-research-domain="'+h(t.id)+'"'+(selected.includes(t.id)?' checked':'')+locked+'> '+h(t.zh)+'</label>').join('')+'</div></div>'
@@ -3996,7 +4012,7 @@ function installKnowledge(){
  document.addEventListener('click',e=>{
    const b=e.target.closest('[data-resource-ai-generate],[data-resource-ai-apply]');if(!b)return;
    const panel=b.closest('.cms-research-panel');if(!panel)return;
-   if(b.matches('[data-resource-ai-generate]'))generateResourceResearch(panel);else applyResourceResearch(panel);
+   if(b.matches('[data-resource-ai-generate]'))generateResourceResearch(panel,b.dataset.resourceAiGenerate||'research');else applyResourceResearch(panel);
  });
  document.addEventListener('click',e=>{const b=e.target.closest('[data-resource-knowledge]');if(b&&can('view')&&state.selected){openKnowledge({kind:state.selected.kind,id:state.selected.slug});}});
  $('#cms-knowledge-open').addEventListener('click',()=>openKnowledge());
