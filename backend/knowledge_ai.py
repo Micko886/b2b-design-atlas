@@ -3,7 +3,9 @@ Only selected published text leaves the service; no tools, image uploads, or wri
 """
 import json
 import os
-from datetime import datetime, timezone
+import uuid
+from time import monotonic
+from datetime import datetime, timezone, timedelta
 from urllib.request import Request as HTTPRequest, build_opener, HTTPRedirectHandler
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
@@ -12,7 +14,15 @@ from app import cms_routes as cms, user_auth, design_knowledge as d, knowledge_e
 
 SCHEMA=["""CREATE TABLE IF NOT EXISTS atlas_ai_daily_usage (
     day TEXT PRIMARY KEY, calls INTEGER NOT NULL
-)"""]
+)""",
+"""CREATE TABLE IF NOT EXISTS atlas_ai_request_log (
+    id TEXT PRIMARY KEY, day TEXT NOT NULL, model TEXT NOT NULL,
+    state TEXT NOT NULL CHECK(state IN ('pending','success','failed')),
+    input_tokens INTEGER, output_tokens INTEGER, duration_ms INTEGER,
+    created_at TEXT NOT NULL
+)""",
+"""CREATE INDEX IF NOT EXISTS atlas_ai_request_log_day ON atlas_ai_request_log(day,state)"""
+]
 # Fixed official endpoint; future adapters must define their own server-side allowlist.
 ENDPOINT="https://api.openai.com/v1/responses"
 class NoRedirect(HTTPRedirectHandler):
@@ -31,14 +41,54 @@ def config():
     enabled=os.getenv("ATLAS_AI_ENABLED","").lower() in ("1","true","yes") and bool(key and model)
     return enabled,key,model,limit
 
-def reserve(limit):
+def reserve(limit,model):
     """Atomic database-backed global UTC daily request cap, including failures."""
     day=datetime.now(timezone.utc).date().isoformat()
+    request_id=str(uuid.uuid4())
     cms.ensure_cms()
     with user_auth.db() as db:
         db.execute("INSERT INTO atlas_ai_daily_usage(day,calls) VALUES(?,0) ON CONFLICT(day) DO NOTHING",(day,))
         changed=db.execute("UPDATE atlas_ai_daily_usage SET calls=calls+1 WHERE day=? AND calls<?",(day,limit))
         if changed.rowcount!=1:user_auth.error(429,"今日 AI 请求额度已用完（UTC 日期）")
+        db.execute("""INSERT INTO atlas_ai_request_log(id,day,model,state,created_at)
+            VALUES(?,?,?,'pending',?)""",(request_id,day,model,cms.utc_now()))
+    return request_id
+
+def token_usage(data):
+    usage=data.get("usage")
+    if not isinstance(usage,dict):return {}
+    result={}
+    for key in ("input_tokens","output_tokens"):
+        value=usage.get(key)
+        if type(value) is int and 0<=value<=100000000:result[key]=value
+    return result
+
+def finish(request_id,state,usage,started):
+    with user_auth.db() as db:
+        db.execute("""UPDATE atlas_ai_request_log SET state=?,input_tokens=?,output_tokens=?,duration_ms=?
+            WHERE id=? AND state='pending'""",(state,usage.get("input_tokens"),usage.get("output_tokens"),
+            max(0,int((monotonic()-started)*1000)),request_id))
+
+def usage_summary(days,limit):
+    today=datetime.now(timezone.utc).date()
+    start=(today-timedelta(days=days-1)).isoformat()
+    cms.ensure_cms()
+    with user_auth.db() as db:
+        counters=db.all("SELECT day,calls FROM atlas_ai_daily_usage WHERE day>=? AND day<=?",(start,today.isoformat()))
+        logs=db.all("""SELECT day,state,COUNT(*) AS calls,SUM(input_tokens) AS input_tokens,SUM(output_tokens) AS output_tokens,
+            SUM(CASE WHEN input_tokens IS NOT NULL AND output_tokens IS NOT NULL THEN 1 ELSE 0 END) AS measured
+            FROM atlas_ai_request_log WHERE day>=? AND day<=? GROUP BY day,state""",(start,today.isoformat()))
+    rows={ (today-timedelta(days=i)).isoformat():{"day":(today-timedelta(days=i)).isoformat(),"requests":0,"success":0,"failed":0,"pending":0,"untracked":0,"input_tokens":0,"output_tokens":0,"measured":0} for i in range(days) }
+    for row in counters:rows[row["day"]]["requests"]=row["calls"]
+    for row in logs:
+        target=rows[row["day"]];target[row["state"]]+=row["calls"]
+        for key in ("input_tokens","output_tokens","measured"):target[key]+=row[key] or 0
+    for row in rows.values():row["untracked"]=max(0,row["requests"]-row["success"]-row["failed"]-row["pending"])
+    current=rows[today.isoformat()]
+    return {"today":current,"remaining":max(0,limit-current["requests"]),"daily_limit":limit,
+            "days":list(reversed(list(rows.values()))),"timezone":"UTC","max_output_tokens":1800,
+            "note":"仅统计本服务记录的请求；历史未记录及失败请求的 token 可能未知，不代表免费。实际费用以供应商账单为准。"}
+
 
 def resource_excerpt(kind,item):
     fields={
@@ -91,7 +141,7 @@ def request_model(key,model,excerpt,language):
         if data.get("status")!="completed":raise ValueError("incomplete response")
         parts=[c["text"] for item in data.get("output",[]) if item.get("type")=="message"
                for c in item.get("content",[]) if c.get("type")=="output_text" and isinstance(c.get("text"),str)]
-        return normalize_suggestion(json.loads("".join(parts)))
+        return normalize_suggestion(json.loads("".join(parts))),token_usage(data)
     except Exception:
         # Do not return or log upstream body, request, key or raw model output.
         user_auth.error(502,"模型请求失败或返回格式无效，请检查服务配置与额度")
@@ -101,7 +151,15 @@ def register_routes(app:FastAPI):
     def status(request:Request):
         cms.require_admin(request,permission="view")
         enabled,_,model,limit=config()
-        return {"enabled":enabled,"provider":"openai","model":model if enabled else None,"daily_limit":limit}
+        return {"enabled":enabled,"provider":"openai","model":model if enabled else None,"daily_limit":limit,
+                "switch_on":os.getenv("ATLAS_AI_ENABLED","").lower() in ("1","true","yes"),
+                "key_configured":bool(os.getenv("ATLAS_AI_API_KEY","").strip()),"model_configured":bool(model)}
+
+    @app.get("/api/admin/knowledge-ai/usage",include_in_schema=False)
+    def usage(request:Request,days:int=7):
+        cms.require_admin(request,permission="view")
+        if days not in (7,30):user_auth.error(422,"仅支持最近 7 或 30 天")
+        return usage_summary(days,config()[3])
 
     @app.get("/api/admin/knowledge-ai/resources",include_in_schema=False)
     def resources(request:Request,kind:Literal["site","module","pattern","article"]="site",q:str="",offset:int=0,limit:int=30):
@@ -127,7 +185,13 @@ def register_routes(app:FastAPI):
         if not isinstance(item,dict):user_auth.error(404,"没有找到已发布资源")
         excerpt=resource_excerpt(data.kind,item)
         if not excerpt:user_auth.error(422,"没有可供分析的文本")
-        reserve(limit)
-        result=request_model(key,model,excerpt,data.language)
+        request_id=reserve(limit,model);started=monotonic()
+        try:
+            result,usage=request_model(key,model,excerpt,data.language)
+        except Exception:
+            # Failures consume quota. Unknown token usage stays null.
+            finish(request_id,"failed",{},started)
+            raise
+        finish(request_id,"success",usage,started)
         return {"suggestion":result,"reference":{"kind":data.kind,"id":data.id},
                 "model":model,"requires_review":True,"note":"模型仅依据已发布目录文字提出建议，未检查真实网站或截图。不得将其作为独立证据。"}

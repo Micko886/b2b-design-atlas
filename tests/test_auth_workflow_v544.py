@@ -432,7 +432,7 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
         with patch.object(ai,"config",return_value=(False,"","",1)),patch.object(ai,"request_model") as model:
             with self.assertRaises(HTTPException):self.call("POST",root+"/suggest",data,self.authed(owner,"POST"))
             model.assert_not_called()
-        with patch.object(ai,"config",return_value=(True,"test-only","test-model",1)),patch.object(ai,"request_model",return_value={"title":"Rule","guidance":"Example","type":"rule","domain":"ui-architecture","checks":[]}) as model:
+        with patch.object(ai,"config",return_value=(True,"test-only","test-model",1)),patch.object(ai,"request_model",return_value=({"title":"Rule","guidance":"Example","type":"rule","domain":"ui-architecture","checks":[]},{"input_tokens":120,"output_tokens":40})) as model:
             with self.assertRaises(HTTPException):self.call("POST",root+"/suggest",data,self.authed(owner,"POST",csrf=False))
             result=self.call("POST",root+"/suggest",data,self.authed(owner,"POST"))
             self.assertTrue(result["requires_review"])
@@ -441,9 +441,43 @@ class AuthenticatedWorkflowTests(unittest.TestCase):
             with self.assertRaises(HTTPException) as capped:self.call("POST",root+"/suggest",data,self.authed(owner,"POST"))
             self.assertEqual(capped.exception.status_code,429)
             model.assert_called_once()
+            usage=self.call("GET",root+"/usage",self.authed(owner),7)
+            self.assertEqual(usage["today"]["requests"],1)
+            self.assertEqual(usage["today"]["success"],1)
+            self.assertEqual(usage["today"]["input_tokens"],120)
+            self.assertEqual(usage["today"]["output_tokens"],40)
+            self.assertEqual(usage["remaining"],0)
         self.assertEqual(self.call("GET","/api/admin/knowledge",self.authed(owner))["total"],0)
         sanitized=ai.normalize_suggestion({"title":"Rule","guidance":"Example","type":"rule","domain":"ui-architecture","checks":[],"evidence":[{"url":"https://fake.example"}]})
         self.assertNotIn("evidence",sanitized)
+
+    def test_knowledge_reverse_relation_and_diff(self):
+        from app import knowledge_entries as k
+        owner=self.register("relation-owner");self.owners.add(owner["id"])
+        self.base["sites"]["sample"]={"id":"sample","name":"Sample"}
+        root="/api/admin/knowledge";item=root+"/{slug}"
+        payload={"title":"Rule","type":"rule","domain":"ui-architecture","source_locale":"en","references":[{"kind":"site","id":"sample"}]}
+        self.call("POST",root,k.Create(slug="rule",payload=payload),self.authed(owner,"POST"))
+        related=self.call("GET",root+"/related",self.authed(owner),"site","sample",0,30)
+        self.assertEqual(related["total"],1)
+        self.assertFalse(related["items"][0]["approved_reference"])
+        self.call("PUT",item,"rule",k.Draft(expected_revision=1,payload={**payload,"guidance":"New text"}),self.authed(owner,"PUT"))
+        diff=self.call("GET",item+"/diff","rule",self.authed(owner),1)
+        self.assertEqual(diff["changed"],[{"field":"guidance","before":None,"after":"New text"}])
+
+    def test_ai_failure_keeps_quota_and_unknown_tokens(self):
+        from app import knowledge_ai as ai
+        owner=self.register("ai-failure-owner");self.owners.add(owner["id"])
+        self.base["sites"]["sample"]={"id":"sample","name":"Sample"}
+        root="/api/admin/knowledge-ai"
+        with patch.object(ai,"config",return_value=(True,"test-key","test-model",2)),patch.object(ai,"request_model",side_effect=HTTPException(502,"mock")):
+            with self.assertRaises(HTTPException):
+                self.call("POST",root+"/suggest",ai.SuggestionRequest(kind="site",id="sample"),self.authed(owner,"POST"))
+            usage=self.call("GET",root+"/usage",self.authed(owner),7)
+            self.assertEqual(usage["today"]["failed"],1)
+            self.assertEqual(usage["today"]["measured"],0)
+            self.assertEqual(usage["remaining"],1)
+        self.assertEqual(ai.token_usage({"usage":{"input_tokens":True,"output_tokens":-1}}),{})
 
 if __name__=="__main__":
     unittest.main()

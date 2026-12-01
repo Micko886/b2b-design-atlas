@@ -112,6 +112,40 @@ def register_routes(app:FastAPI):
                 "status":row["status"],"revision":row["revision"],"updated_at":row["updated_at"],"has_approved":bool(row["approved_json"])})
         return {"items":items[offset:offset+limit],"total":len(items),"offset":offset,"limit":limit}
 
+    @app.get("/api/admin/knowledge/related",include_in_schema=False)
+    def related(request:Request,kind:Literal["site","module","pattern","article"],id:str,offset:int=0,limit:int=30):
+        cms.require_admin(request,permission="view");cms.ensure_cms()
+        if not cms.SLUG.fullmatch(id) or not 0<=offset<=100000 or not 1<=limit<=100:invalid("关联查询参数无效")
+        with user_auth.db() as db:
+            rows=db.all("SELECT slug,status,revision,draft_json,approved_json FROM atlas_design_knowledge ORDER BY updated_at DESC,slug")
+        items=[]
+        ref={"kind":kind,"id":id}
+        for row in rows:
+            draft=cms.parse_json(row["draft_json"]);approved=cms.parse_json(row["approved_json"]) or {}
+            in_draft=ref in draft.get("references",[])
+            in_approved=ref in approved.get("references",[])
+            if in_draft or in_approved:
+                items.append({"slug":row["slug"],"title":draft["title"],"status":row["status"],"revision":row["revision"],
+                    "draft_reference":in_draft,"approved_reference":in_approved})
+        return {"items":items[offset:offset+limit],"total":len(items),"offset":offset,"limit":limit}
+
+    @app.get("/api/admin/knowledge/{slug}/diff",include_in_schema=False)
+    def diff(slug:str,request:Request,revision:int=0):
+        cms.require_admin(request,permission="view");cms.ensure_cms()
+        if revision<0:invalid("版本号无效")
+        with user_auth.db() as db:
+            row=get_row(db,slug)
+            if revision:
+                history=db.one("SELECT snapshot_json FROM atlas_design_knowledge_history WHERE slug=? AND revision=?",(slug,revision))
+                if not history:user_auth.error(404,"历史版本不存在")
+                baseline=cms.parse_json(history["snapshot_json"])
+            else:baseline=cms.parse_json(row["approved_json"])
+        current=cms.parse_json(row["draft_json"])
+        fields=[{"field":key,"before":(baseline or {}).get(key),"after":current.get(key)}
+                for key in sorted(set(baseline or {})|set(current)) if (baseline or {}).get(key)!=current.get(key)]
+        return {"baseline":"history" if revision else "approved","baseline_exists":baseline is not None,
+                "revision":row["revision"],"changed":fields}
+
     @app.get("/api/admin/knowledge/{slug}",include_in_schema=False)
     def detail(slug:str,request:Request):
         cms.require_admin(request,permission="view");cms.ensure_cms()
