@@ -94,6 +94,14 @@ class SeoPrerenderTests(unittest.TestCase):
         self.assertIn('class="hero-area"',self.html(""))
         self.assertIn('class="shell home-quick-nav"',self.html(""))
 
+    def test_home_editorial_cards_have_real_counts_and_links(self):
+        page=self.html("")
+        for route in ("websites","sections","patterns"):
+            self.assertIn('class="quick-card quick-'+route+'"',page)
+            self.assertIn('href="/'+route+'" data-link="/'+route+'"',page)
+        self.assertEqual(page.count('class="quick-count">1</span>'),3)
+        self.assertEqual(page.count('class="quick-footer"'),3)
+
     def test_detail_routes_and_private_shell_have_initial_layout(self):
         for route,cls in (("websites/acme","detail-top"),("sections/acme-hero","detail-top"),("patterns/trust-first","pattern-study-head"),("insights/sample","insight-article-header")):
             with self.subTest(route=route):
