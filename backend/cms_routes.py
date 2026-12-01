@@ -476,11 +476,12 @@ def cleaned(kind,slug,payload):
         user_auth.error(422,"内容原始语言必须为 en 或 zh。")
     if "translations" in result:
         from app.locale_content import FIELDS,SEO
+        from app.design_knowledge import research_keys
         translations=result["translations"]
         if not isinstance(translations,dict) or any(lang not in ("en","zh") for lang in translations):
             user_auth.error(422,"翻译语言仅支持 EN / ZH。")
         for lang,fields in translations.items():
-            if not isinstance(fields,dict) or any(key not in FIELDS[kind]+SEO for key in fields):
+            if not isinstance(fields,dict) or any(key not in FIELDS[kind]+SEO+research_keys(kind) for key in fields):
                 user_auth.error(422,"翻译仅允许文本字段，不能修改资源关联和身份。")
             for key,value in fields.items():
                 if key=="sections":
@@ -526,6 +527,7 @@ def cleaned(kind,slug,payload):
             user_auth.error(422,"关联模块 ID 格式无效。")
     from app import design_knowledge
     try:
+        design_knowledge.validate_research(kind,result)
         design_knowledge.validate_metadata(result)
     except ValueError as exc:
         user_auth.error(422,str(exc))
@@ -707,7 +709,16 @@ def cms_item(kind,slug,session):
     base=base_item(kind,slug)
     if not row and not base:user_auth.error(404,"内容不存在。")
     published=published_baseline_for_editor(kind,slug,row,base)
+    from app import design_knowledge
+    legacy={}
+    if kind=="site":
+        dossiers=seo_routes.read_json(seo_routes.STATIC/"assets"/"research.json",{})
+        if isinstance(dossiers,dict) and isinstance(dossiers.get(slug),dict):
+            legacy={k:v for k,v in dossiers[slug].items() if k in ("audience","style","fonts","colors","structure","fit","sources","checked")}
     return {
+        "research_fields":design_knowledge.research_fields(kind),
+        "research_taxonomy":design_knowledge.taxonomy(),
+        "legacy_research":legacy,
         "kind":kind,"slug":slug,"source":"cms" if row else "repository",
         "status":row["status"] if row else "source",
         "revision":row["revision"] if row else 0,
@@ -989,7 +1000,8 @@ def register_cms_routes(app: FastAPI):
         require_admin(request,permission="view")
         from app import design_knowledge as knowledge
         return {"schema":knowledge.metadata_schema(),"taxonomy":knowledge.taxonomy(),
-                "existing_required":knowledge.REQUIRED,"existing_optional":knowledge.OPTIONAL,"field":knowledge.META}
+                "existing_required":knowledge.REQUIRED,"existing_optional":knowledge.OPTIONAL,
+                "research_fields":knowledge.RESEARCH_FIELDS,"field":knowledge.META}
 
     @app.get("/api/admin/content/knowledge-audit",include_in_schema=False)
     def knowledge_audit(request:Request):

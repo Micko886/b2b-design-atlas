@@ -20,6 +20,155 @@ OPTIONAL={
     "pattern":("compare","when","modules"),
     "article":("tags","takeaways","references","cover_site","published_at"),
 }
+RESEARCH_FIELDS={
+  "site": [
+    {
+      "id": "research_audience",
+      "zh": "目标用户",
+      "group": "商业与用户"
+    },
+    {
+      "id": "research_user_tasks",
+      "zh": "主要用户任务",
+      "group": "商业与用户"
+    },
+    {
+      "id": "research_layout",
+      "zh": "页面布局与信息层级",
+      "group": "视觉与界面"
+    },
+    {
+      "id": "research_typography",
+      "zh": "字体与排版观察",
+      "group": "视觉与界面"
+    },
+    {
+      "id": "research_color",
+      "zh": "色彩体系观察",
+      "group": "视觉与界面"
+    },
+    {
+      "id": "research_interaction",
+      "zh": "交互与导航体验",
+      "group": "体验与质量"
+    },
+    {
+      "id": "research_conversion",
+      "zh": "转化路径",
+      "group": "体验与质量"
+    },
+    {
+      "id": "research_responsive",
+      "zh": "响应式观察",
+      "group": "体验与质量"
+    },
+    {
+      "id": "research_accessibility",
+      "zh": "无障碍观察",
+      "group": "体验与质量"
+    },
+    {
+      "id": "research_limitations",
+      "zh": "设计不足与限制",
+      "group": "体验与质量"
+    }
+  ],
+  "module": [
+    {
+      "id": "research_page_type",
+      "zh": "所在页面类型",
+      "group": "结构与目标"
+    },
+    {
+      "id": "research_layout",
+      "zh": "布局与组件结构",
+      "group": "结构与目标"
+    },
+    {
+      "id": "research_objective",
+      "zh": "模块功能目标",
+      "group": "结构与目标"
+    },
+    {
+      "id": "research_visual",
+      "zh": "视觉层级与排版",
+      "group": "视觉与体验"
+    },
+    {
+      "id": "research_interaction",
+      "zh": "交互与状态",
+      "group": "视觉与体验"
+    },
+    {
+      "id": "research_responsive",
+      "zh": "响应式表现",
+      "group": "视觉与体验"
+    },
+    {
+      "id": "research_applicability",
+      "zh": "适用条件",
+      "group": "设计评价"
+    },
+    {
+      "id": "research_limitations",
+      "zh": "局限与注意事项",
+      "group": "设计评价"
+    }
+  ],
+  "pattern": [
+    {
+      "id": "research_implementation",
+      "zh": "实现建议",
+      "group": "设计实现"
+    },
+    {
+      "id": "research_exceptions",
+      "zh": "不适用条件",
+      "group": "设计实现"
+    },
+    {
+      "id": "research_anti_pattern",
+      "zh": "常见反面做法",
+      "group": "质量验收"
+    },
+    {
+      "id": "research_acceptance",
+      "zh": "验收标准",
+      "group": "质量验收"
+    }
+  ],
+  "article": [
+    {
+      "id": "research_scope",
+      "zh": "研究范围",
+      "group": "研究方法"
+    },
+    {
+      "id": "research_method",
+      "zh": "研究方法",
+      "group": "研究方法"
+    },
+    {
+      "id": "research_limitations",
+      "zh": "研究局限",
+      "group": "研究方法"
+    }
+  ]
+}
+RESEARCH_MAX=1800
+def research_fields(kind):
+    return [dict(x) for x in RESEARCH_FIELDS.get(kind,[])]
+
+def research_keys(kind):
+    return [x["id"] for x in RESEARCH_FIELDS.get(kind,[])]
+
+def validate_research(kind,payload):
+    allowed=set(research_keys(kind))
+    for key,value in payload.items():
+        if isinstance(key,str) and key.startswith("research_"):
+            if key not in allowed or not isinstance(value,str) or len(value)>RESEARCH_MAX:
+                raise ValueError("研究字段不适用于当前资源或内容过长："+key)
+
 TERMS={
     "visual-design":("Visual design","视觉设计",[]),
     "ui-architecture":("UI architecture","界面结构",[]),
@@ -125,7 +274,7 @@ def audit(catalog):
             if not isinstance(item,dict):issue(kind,slug,"invalid_record","record");continue
             counts["records"]+=1
             if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,110}",slug) or item.get("id")!=slug:issue(kind,slug,"identity_mismatch","id")
-            for f in REQUIRED[kind]+OPTIONAL[kind]:
+            for f in REQUIRED[kind]+OPTIONAL[kind]+tuple(research_keys(kind)):
                 if present(item.get(f)):fields[f]+=1
                 elif f in REQUIRED[kind]:issue(kind,slug,"missing_required",f)
             category=item.get(attr)
@@ -161,7 +310,7 @@ def audit(catalog):
                     if meta.get("evidence"):counts["records_with_evidence_links"]+=1
                     if meta.get("rights") in ("permitted","restricted"):counts["rights_declarations"]+=1
         total=counts["records"]
-        stats[kind]={"total":total,"field_presence":{f:{"present":fields[f],"total":total} for f in REQUIRED[kind]+OPTIONAL[kind]},
+        stats[kind]={"total":total,"field_presence":{f:{"present":fields[f],"total":total} for f in REQUIRED[kind]+OPTIONAL[kind]+tuple(research_keys(kind))},
             "metadata_records":counts["metadata_records"],"declared_research_levels":dict(levels),
             "records_with_evidence_links":counts["records_with_evidence_links"],"rights_declarations":counts["rights_declarations"],
             "domain_counts":{k:domains[k] for k in TERMS},"observed_categories":dict(sorted(observed.items()))}

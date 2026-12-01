@@ -1,5 +1,6 @@
 """V100: locale overlays are text-only, immutable projections of published snapshots."""
 import re,json
+from app.design_knowledge import research_keys
 FIELDS={"site":["name","summary","focus","model","takeaway","visual_style","design_strengths","capture_label"],"module":["title","summary","lesson"],"pattern":["title","question","principle","compare","when"],"article":["title","subtitle","author","tags","takeaways","sections"]}
 REQUIRED={"site":["name","summary"],"module":["title","lesson"],"pattern":["title","question","principle"],"article":["title","subtitle","author","sections"]}
 SEO=["seo_title","seo_description","seo_keywords"]
@@ -66,6 +67,12 @@ def project(kind,item,lang):
     for key in FIELDS[kind]+SEO:
         if key in alt:result[key]=alt[key]
         elif key in SEO:result.pop(key,None)
+    # Optional research does not affect translation completeness.
+    for key in research_keys(kind):
+        if key in item and isinstance(alt.get(key),str) and alt[key].strip():
+            result[key]=alt[key]
+        else:
+            result.pop(key,None)
     result["_content_locale"]=lang
     return detail_keywords(kind,result)
 def project_catalog(catalog,lang):

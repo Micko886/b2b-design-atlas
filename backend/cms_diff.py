@@ -5,22 +5,36 @@ script/HTML output; the frontend is responsible for HTML escaping.
 """
 from __future__ import annotations
 from difflib import SequenceMatcher
+import json
+from app.design_knowledge import META,research_keys
 from fastapi import FastAPI,Request
 from app import cms_routes,user_auth
+
+def research_lines(kind,payload):
+    lines=[key+"  ·  "+str(payload[key]) for key in research_keys(kind) if payload.get(key)]
+    meta=payload.get(META)
+    if isinstance(meta,dict):
+        for key in sorted(meta):
+            value=meta[key]
+            if key=="evidence" and isinstance(value,list):
+                lines.extend("研究证据  ·  "+json.dumps(x,ensure_ascii=False,sort_keys=True) for x in value)
+            else:
+                lines.append("研究元数据 "+key+"  ·  "+json.dumps(value,ensure_ascii=False,sort_keys=True))
+    return lines
 
 def content_lines(kind,payload):
     if not isinstance(payload,dict):return []
     if kind!="article":
-        result=[]
+        result=research_lines(kind,payload)
         for key in sorted(payload):
-            if key in ("id",):continue
+            if key in ("id",META) or key in research_keys(kind):continue
             value=payload[key]
             if isinstance(value,(str,int,float,bool)):
                 result.append(key+"  ·  "+str(value))
             elif isinstance(value,list):
                 result.append(key+"  ·  "+", ".join(map(str,value[:15]))[:250])
         return result[:180]
-    lines=[]
+    lines=research_lines(kind,payload)
     for key in ("title","subtitle","seo_title","seo_description","author","category"):
         if payload.get(key):lines.append(key+"  ·  "+str(payload[key]))
     for i,section in enumerate(payload.get("sections",[])[:40],1):
