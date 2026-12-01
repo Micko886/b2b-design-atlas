@@ -39,7 +39,7 @@ def clean(slug,payload):
     if not isinstance(slug,str) or not cms.SLUG.fullmatch(slug):invalid("知识标识无效")
     if not isinstance(payload,dict) or set(payload)-FIELDS:invalid("知识字段无效")
     if payload.get("id",slug)!=slug or payload.get("schema_version",d.VERSION)!=d.VERSION:invalid("知识标识或版本无效")
-    if payload.get("type") not in TYPES or payload.get("domain") not in d.TERMS:invalid("请选择知识类型和领域")
+    if not isinstance(payload.get("type"),str) or payload["type"] not in TYPES or not isinstance(payload.get("domain"),str) or payload["domain"] not in d.TERMS:invalid("请选择知识类型和领域")
     if payload.get("source_locale") not in ("en","zh"):invalid("请选择原文语言")
     out={"id":slug,"schema_version":d.VERSION,"type":payload["type"],"domain":payload["domain"],"source_locale":payload["source_locale"]}
     for key,limit in TEXT.items():

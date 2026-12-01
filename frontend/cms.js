@@ -3733,6 +3733,7 @@ function boot(){
        const role=await api('/api/admin/team/me');
        state.role=role.role;state.capabilities=role.capabilities||[];
        setCmsRole();
+       $('#cms-knowledge-open').hidden=!can('view');
        try{await loadCmsTaxonomy()}catch(err){console.warn('分类列表读取失败',err.message)}
      }
      const routeParams=new URLSearchParams(location.search);
@@ -3752,5 +3753,124 @@ function boot(){
    }
  })();
 }
+
+/* V138: private knowledge workspace; never uses public catalog writes. */
+const knowledge={schema:null,item:null,dirty:false,busy:false,offset:0,total:0};
+const knowledgeStatus={draft:'草稿',review:'待审核',approved:'已审核',archived:'已归档'};
+const knowledgeRoot='/api/admin/knowledge';
+const knowledgeLabels={site:'网站案例',module:'页面模块',pattern:'设计模式',article:'研究文章'};
+const knowledgeEvidenceLabels={'official-page':'官网页面',capture:'截图观察',measurement:'实测数据','published-reference':'公开参考资料'};
+function knowledgeNote(s){$('#knowledge-status').textContent=s}
+function knowledgeOptions(rows,value){return rows.map(([k,v])=>'<option value="'+h(k)+'"'+(k===value?' selected':'')+'>'+h(v)+'</option>').join('')}
+function knowledgeCanLeave(){return !knowledge.busy&&(!knowledge.dirty||confirm('放弃尚未保存的知识修改？'))}
+async function openKnowledge(){
+ if(!can('view'))return;
+ const d=$('#cms-knowledge-dialog');if(!d.open)d.showModal();
+ knowledgeNote('正在读取知识中心…');
+ try{knowledge.schema=await api(knowledgeRoot+'/schema');knowledge.offset=0;await knowledgeList()}catch(e){knowledgeNote(e.message)}
+}
+async function knowledgeList(){
+ knowledge.dirty=false;knowledge.item=null;
+ $('#knowledge-editor-pane').hidden=true;$('#knowledge-list-pane').hidden=false;
+ const query=new URLSearchParams({q:$('#knowledge-query').value.trim(),status:$('#knowledge-filter').value,offset:String(knowledge.offset),limit:'30'});
+ knowledgeNote('正在读取知识…');
+ try{
+   const r=await api(knowledgeRoot+'?'+query);
+   knowledge.total=r.total;
+   $('#knowledge-items').innerHTML=(r.items||[]).map(x=>'<button class="cms-knowledge-item" type="button" data-knowledge-id="'+h(x.slug)+'"><div><strong>'+h(x.title)+'</strong><small>'+h(knowledge.schema.types[x.type]||x.type)+' · '+h(knowledge.schema.domains.find(d=>d.id===x.domain)?.zh||x.domain)+'</small></div><span>'+h(knowledgeStatus[x.status]||x.status)+' · v'+h(x.revision)+'</span></button>').join('')||'<p class="cms-knowledge-empty">暂无知识条目。可先积累有证据的设计规则、方法和反面案例。</p>';
+   $('#knowledge-count').textContent='共 '+r.total+' 条';
+   $('[data-knowledge-prev]').disabled=knowledge.offset===0;
+   $('[data-knowledge-next]').disabled=knowledge.offset+30>=r.total;
+   $('[data-knowledge-new]').hidden=!can('edit');
+   knowledgeNote('');
+ }catch(e){knowledgeNote(e.message)}
+}
+function knowledgeEvidenceRow(e={},editable=true){
+ const disabled=editable?'':' disabled';
+ return '<div class="cms-knowledge-evidence-row" data-k-evidence><label>证据类型<select data-k-type'+disabled+'>'+knowledgeOptions(knowledge.schema.evidence_types.map(k=>[k,knowledgeEvidenceLabels[k]||k]),e.type||'published-reference')+'</select></label><label>观察日期<input data-k-date type="date" value="'+h(e.observed_on||'')+'"'+disabled+'></label><label class="cms-k-full">来源 URL<input data-k-url type="url" maxlength="2000" value="'+h(e.url||'')+'"'+disabled+' placeholder="https://…"></label><label class="cms-k-full">支持的具体论点<textarea data-k-claim maxlength="1000" rows="2"'+disabled+'>'+h(e.claim||'')+'</textarea></label>'+(editable?'<button type="button" data-k-remove>移除证据</button>':'')+'</div>';
+}
+function knowledgeReferenceRow(r={},editable=true){
+ const disabled=editable?'':' disabled';
+ return '<div class="cms-knowledge-ref-row" data-k-reference><label>资源类型<select data-k-kind'+disabled+'>'+knowledgeOptions(knowledge.schema.reference_kinds.map(k=>[k,knowledgeLabels[k]||k]),r.kind||'site')+'</select></label><label>资源 ID<input data-k-id maxlength="111" value="'+h(r.id||'')+'"'+disabled+' placeholder="例如 fictiv"></label>'+(editable?'<button type="button" data-k-remove>移除</button>':'')+'</div>';
+}
+function renderKnowledge(item){
+ knowledge.item=item;knowledge.dirty=false;
+ const p=item.payload||{},editable=can('edit'),disabled=editable?'':' disabled';
+ const field=(key,label,rows,max)=>'<label>'+label+'<textarea id="knowledge-'+key+'" rows="'+rows+'" maxlength="'+max+'"'+disabled+'>'+h(p[key]||'')+'</textarea></label>';
+ const existing=!!item.slug,review=can('review');
+ const previous=item.approved?'<details class="cms-knowledge-history"><summary>上次审核通过的快照</summary><pre>'+h(JSON.stringify(item.approved,null,2))+'</pre></details>':'';
+ const history=(item.history||[]).map(v=>'<div><span>v'+h(v.revision)+' · '+h(({create:'新建',save:'修改',submit:'提交审核',approve:'通过审核',reject:'退回',archive:'归档',restore:'恢复'})[v.action]||v.action)+' · '+h(v.created_at)+'</span>'+(v.reason?'<p>'+h(v.reason)+'</p>':'')+(editable?'<button type="button" data-k-restore="'+h(v.revision)+'">恢复为草稿</button>':'')+'</div>').join('');
+ $('#knowledge-editor').innerHTML='<button type="button" data-knowledge-back>← 返回知识列表</button><h3>'+h(existing?p.title:'新建知识')+'</h3><p>'+h(existing?(knowledgeStatus[item.status]||item.status)+' · v'+item.revision:'尚未保存')+'</p>'
+  +'<form id="knowledge-form" class="cms-knowledge-form"><label>知识 ID<input id="knowledge-slug" value="'+h(item.slug||'')+'" maxlength="111" placeholder="responsive-card"'+(existing||!editable?' disabled':'')+'></label><label>知识标题<input id="knowledge-title" value="'+h(p.title||'')+'" maxlength="160"'+disabled+'></label><div class="cms-knowledge-grid"><label>知识类型<select id="knowledge-type"'+disabled+'>'+knowledgeOptions(Object.entries(knowledge.schema.types),p.type||'rule')+'</select></label><label>领域<select id="knowledge-domain"'+disabled+'>'+knowledgeOptions(knowledge.schema.domains.map(d=>[d.id,d.zh]),p.domain||'ui-architecture')+'</select></label><label>原文语言<select id="knowledge-locale"'+disabled+'>'+knowledgeOptions([['en','English'],['zh','中文']],p.source_locale||'zh')+'</select></label></div>'
+  +field('guidance','核心知识 / 设计指导',4,4000)+field('applicability','适用条件',3,2000)+field('limitations','限制与例外',3,2000)+field('implementation','实现建议',3,3000)
+  +'<label>验收标准（每行一条）<textarea id="knowledge-checks" rows="3"'+disabled+'>'+h((p.checks||[]).join('\n'))+'</textarea></label>'
+  +'<section class="cms-knowledge-section"><h4>关联资源</h4><p>填写现有网站、模块、模式或文章的稳定 ID；提交审核时校验是否存在且已发布。</p><div id="knowledge-refs">'+(p.references||[]).map(r=>knowledgeReferenceRow(r,editable)).join('')+'</div>'+(editable?'<button type="button" data-k-add-ref>＋ 关联资源</button>':'')+'</section>'
+  +'<section class="cms-knowledge-section"><h4>研究证据</h4><p>至少一条来源与具体论点，审核员需核实真实性；不自动生成证据。</p><div id="knowledge-evidence">'+(p.evidence||[]).map(e=>knowledgeEvidenceRow(e,editable)).join('')+'</div>'+(editable?'<button type="button" data-k-add-evidence>＋ 添加证据</button>':'')+'</section>'
+  +'<div class="cms-dialog-actions cms-knowledge-actions">'+(editable?'<button type="submit">保存草稿</button>':'')+(editable&&existing&&item.status==='draft'?'<button type="button" data-k-action="submit">提交审核</button>':'')+(review&&existing&&item.status==='review'?'<button type="button" data-k-action="approve">审核通过</button><button type="button" data-k-action="reject">退回修改</button>':'')+(review&&existing&&item.approved?'<button type="button" data-k-action="archive">归档</button>':'')+'</div></form>'+previous+(history?'<details class="cms-knowledge-history"><summary>版本记录</summary>'+history+'</details>':'');
+ $('#knowledge-list-pane').hidden=true;$('#knowledge-editor-pane').hidden=false;
+}
+function readKnowledge(){
+ const value=id=>$('#knowledge-'+id).value.trim();
+ return {title:value('title'),type:value('type'),domain:value('domain'),source_locale:value('locale'),guidance:value('guidance'),applicability:value('applicability'),limitations:value('limitations'),implementation:value('implementation'),checks:value('checks').split('\n').map(x=>x.trim()).filter(Boolean),references:$$('[data-k-reference]').map(r=>({kind:$('[data-k-kind]',r).value,id:$('[data-k-id]',r).value.trim()})),evidence:$$('[data-k-evidence]').map(r=>({type:$('[data-k-type]',r).value,observed_on:$('[data-k-date]',r).value,url:$('[data-k-url]',r).value.trim(),claim:$('[data-k-claim]',r).value.trim()}))};
+}
+async function selectKnowledge(slug){
+ knowledgeNote('读取知识…');
+ try{renderKnowledge(await api(knowledgeRoot+'/'+encodeURIComponent(slug)));knowledgeNote('')}catch(e){knowledgeNote(e.message)}
+}
+async function mutateKnowledge(action,revision){
+ if(knowledge.busy)return;
+ const item=knowledge.item;if(!item)return;
+ if(action!=='save'&&knowledge.dirty){knowledgeNote('请先保存当前修改，再执行审核或恢复。');return}
+ let reason='';
+ if(action==='reject'){reason=prompt('请输入退回原因（至少 4 字）')||'';if(reason.trim().length<4)return}
+ if(action==='archive'&&!confirm('归档后，已审核快照将不再可用。确定继续？'))return;
+ if(action==='restore'&&!confirm('将历史版本恢复为新草稿？'))return;
+ knowledge.busy=true;knowledgeNote('正在提交…');
+ const controls=$$('#knowledge-editor button,#knowledge-editor input,#knowledge-editor select,#knowledge-editor textarea').map(el=>[el,el.disabled]);
+ let persisted=false;
+ try{
+   let path=knowledgeRoot,method='POST',body;
+   if(action==='save'){
+     const payload=readKnowledge();
+     if(item.slug){path+='/'+encodeURIComponent(item.slug);method='PUT';body={payload,expected_revision:item.revision}}
+     else body={slug:$('#knowledge-slug').value.trim(),payload};
+   }else{path+='/'+encodeURIComponent(item.slug)+'/'+action;body={expected_revision:item.revision};if(action==='reject')body.reason=reason;if(action==='restore')body.revision=revision}
+   controls.forEach(([el])=>el.disabled=true);
+   const r=await api(path,{method,body:JSON.stringify(body)});persisted=true;knowledge.dirty=false;
+   // If the refresh fails, keep the committed ID/revision to prevent duplicate creation.
+   knowledge.item={...item,slug:r.slug,revision:r.revision,status:r.status,payload:body.payload||item.payload};
+   renderKnowledge(knowledge.item);
+   await selectKnowledge(r.slug);
+ }catch(e){knowledgeNote((persisted?'保存成功，刷新失败：':'操作未完成：')+e.message)}
+ finally{knowledge.busy=false;controls.forEach(([el,old])=>{if(el.isConnected)el.disabled=old})}
+}
+function installKnowledge(){
+ const dialog=$('#cms-knowledge-dialog');
+ $('#cms-knowledge-open').addEventListener('click',openKnowledge);
+ dialog.addEventListener('cancel',e=>{if(!knowledgeCanLeave())e.preventDefault()});
+ dialog.addEventListener('close',()=>{knowledge.dirty=false;knowledge.item=null;$('#knowledge-editor').innerHTML=''});
+ dialog.addEventListener('input',e=>{if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
+ dialog.addEventListener('change',e=>{if(e.target.closest('#knowledge-form'))knowledge.dirty=true});
+ dialog.addEventListener('submit',e=>{if(e.target.id==='knowledge-form'){e.preventDefault();mutateKnowledge('save')}});
+ dialog.addEventListener('click',e=>{
+   if(knowledge.busy)return;
+   const b=e.target.closest('button');if(!b)return;
+   if(b.matches('[data-knowledge-close]')){if(knowledgeCanLeave())dialog.close();return}
+   if(b.matches('[data-knowledge-back]')){if(knowledgeCanLeave())knowledgeList();return}
+   if(b.matches('[data-knowledge-search]')){knowledge.offset=0;knowledgeList();return}
+   if(b.matches('[data-knowledge-prev]')){knowledge.offset=Math.max(0,knowledge.offset-30);knowledgeList();return}
+   if(b.matches('[data-knowledge-next]')){knowledge.offset+=30;knowledgeList();return}
+   if(b.matches('[data-knowledge-new]')&&can('edit')){renderKnowledge({payload:{}});return}
+   if(b.dataset.knowledgeId){selectKnowledge(b.dataset.knowledgeId);return}
+   if(b.matches('[data-k-add-evidence]')&&can('edit')){if($$('[data-k-evidence]').length>=24){knowledgeNote('最多 24 条证据');return}$('#knowledge-evidence').insertAdjacentHTML('beforeend',knowledgeEvidenceRow());knowledge.dirty=true;return}
+   if(b.matches('[data-k-add-ref]')&&can('edit')){if($$('[data-k-reference]').length>=40){knowledgeNote('最多 40 条关联');return}$('#knowledge-refs').insertAdjacentHTML('beforeend',knowledgeReferenceRow());knowledge.dirty=true;return}
+   if(b.matches('[data-k-remove]')&&can('edit')){b.closest('[data-k-evidence],[data-k-reference]')?.remove();knowledge.dirty=true;return}
+   if(b.dataset.kAction){mutateKnowledge(b.dataset.kAction);return}
+   if(b.dataset.kRestore){mutateKnowledge('restore',Number(b.dataset.kRestore));return}
+ });
+ window.addEventListener('beforeunload',e=>{if(knowledge.dirty){e.preventDefault();e.returnValue=''}});
+}
+
+installKnowledge();
 boot();
 })();
