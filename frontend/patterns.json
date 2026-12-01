@@ -130,7 +130,8 @@
     "modules": [
       "keyence-hero",
       "beckhoff-hero",
-      "mcmaster-carr-hero"
+      "mcmaster-carr-hero",
+      "keyence-detail"
     ],
     "source_locale": "en",
     "translations": {
@@ -222,7 +223,8 @@
     "modules": [
       "formlabs-industry-usecases",
       "caracol-am-detail",
-      "materialise-detail"
+      "materialise-detail",
+      "sick-detail"
     ],
     "source_locale": "en",
     "translations": {
@@ -314,7 +316,8 @@
     "modules": [
       "ramp-hero",
       "retool-hero",
-      "mercury-hero"
+      "mercury-hero",
+      "onshape-detail"
     ],
     "source_locale": "en",
     "translations": {
