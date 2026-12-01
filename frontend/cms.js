@@ -1022,7 +1022,7 @@ function siteEditorForm(values,editable){
  +'<div id="cms-site-image-empty"'+(picture?' hidden':'')+'>还没有设置封面图片</div></div>'
  +'<input id="field-screenshot_url" data-field="screenshot_url" data-type="text" type="hidden" value="'+h(raw)+'">'
  +(editable&&can('media')?'<button type="button" class="cms-easy-upload" data-editor-pick-media="field-screenshot_url">上传或更换图片</button>':'')
- +'<small>支持 JPG、PNG、WebP；已有图片也可从媒体库选用。</small></aside></div>'
+ +'<small>支持 JPG、PNG、WebP；完全相同的上传图片会复用媒体记录。</small>'+(editable?'<button type="button" data-capture-evidence>记录封面截图来源</button>':'')+'</aside></div>'
  +'<details class="cms-easy-advanced cms-easy-gallery"><summary>添加更多页面截图 <span>选填 · 默认只展示一张案例封面</span></summary><section class="cms-gallery-editor"><div class="cms-gallery-heading"><div><strong>页面截图 <span id="cms-gallery-count">'+(Array.isArray(values.gallery)?values.gallery.length:0)+' 张</span></strong><p>添加产品页、方案页等图片；可调整顺序、重命名或设为主封面。</p></div>'
  +(editable&&can('media')?'<button type="button" data-gallery-add>＋ 添加截图</button>':'')+'</div>'
  +'<input id="field-gallery" type="hidden" data-field="gallery" data-type="json" value="'+h(JSON.stringify(Array.isArray(values.gallery)?values.gallery:[]))+'">'
@@ -1038,7 +1038,7 @@ function easyImagePreview(field,values,editable,explanation){
   +'<div id="cms-site-image-empty"'+(valid?' hidden':'')+'>暂未添加图片</div></div>'
   +'<input type="hidden" id="field-'+field+'" data-field="'+field+'" data-type="text" value="'+h(url)+'">'
   +(editable&&can('media')?'<button type="button" class="cms-easy-upload" data-editor-pick-media="field-'+field+'">选择或上传图片</button>':'')
-  +'<small>从媒体库选择现有图片，或上传 JPG、PNG、WebP。</small></aside>';
+  +'<small>从媒体库选择现有图片，或上传 JPG、PNG、WebP。</small>'+(editable&&field==='screenshot_url'?'<button type="button" data-capture-evidence>记录截图来源</button>':'')+'</aside>';
 }
 function simpleEditorForm(kind,values,editable){
  let title='基本信息',description='',basic=[],extra=[],aside='';
@@ -1427,6 +1427,24 @@ function applyResourceResearch(panel){
 
 /* V140.8: explicit evidence edits, serialized by the existing draft workflow. */
 const resourceEvidenceTypes={'official-page':'官网页面',capture:'截图观察',measurement:'实测数据','published-reference':'公开参考资料'};
+
+function openCaptureEvidence(){
+ if(!can('edit')||!state.selected)return;
+ const shot=$('#field-screenshot_url')?.value;
+ if(!validSiteShot(shot)){message('请先选择真实截图，再记录来源。',false);return}
+ const panel=$('.cms-research-panel'),section=panel&&$('.cms-resource-evidence',panel);
+ if(!section){message('当前资源没有证据编辑区。',false);return}
+ panel.open=true;
+ $('[data-re-reset]',section)?.click();
+ const field=$('[data-re-field]',section),type=$('[data-re-type]',section),url=$('[data-re-url]',section);
+ if(!Array.from(field.options).some(x=>x.value==='screenshot_url'))field.add(new Option('截图','screenshot_url'));
+ field.value='screenshot_url';type.value='capture';
+ // Homepage is a hint for site covers only; module source may be a distinct page.
+ url.value=$('#field-url')?.value||'';
+ $('[data-re-status]',section).textContent='请核对原始页面 URL，并填写真实采集日期，再应用证据。未自动确认截图来源。';
+ section.scrollIntoView({block:'start'});url.focus({preventScroll:true});
+}
+
 function resourceEvidencePanel(item,values,editable){
  const meta=values.design_knowledge_meta||{},rows=Array.isArray(meta.evidence)?meta.evidence:[];
  const choices=new Map((fieldSpecs[item.kind]||[]).map(x=>[x[0],x[1]]));
@@ -2721,14 +2739,14 @@ async function uploadMedia(files){
        const reader=new FileReader();reader.onerror=()=>reject(Error('文件读取失败'));
        reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.readAsDataURL(file);
      });
-     const saved=await api('/api/admin/media',{method:'POST',body:JSON.stringify({name:file.name,mime:file.type,content:base64})});
+     const saved=await api('/api/admin/media',{method:'POST',body:JSON.stringify({name:file.name,mime:file.type,content:base64,reuse_identical:true})});
      lastUrl=saved.url||'';
-     if(lastUrl)uploadedUrls.push(lastUrl);
+     if(lastUrl&&!uploadedUrls.includes(lastUrl))uploadedUrls.push(lastUrl);
      uploaded++;
      const q=saved.quality;
      const dimensions=q&&q.width&&q.height?' · '+q.width+' × '+q.height+' px':'';
      const small=Array.isArray(q?.warnings)&&q.warnings.includes('low_pixels');
-     message((file!==original?'已优化并上传：':'媒体已保存：')+file.name+dimensions+(small?' · 截图尺寸偏小，建议核对用途':''));
+     message((saved.reused?'已复用相同图片：':file!==original?'已优化并上传：':'媒体已保存：')+file.name+dimensions+(small?' · 截图尺寸偏小，建议核对用途':''));
    }catch(err){failed++;console.error('[CMS] media upload failed',err);message(original.name+' 上传失败：'+err.message,false)}
  }
  picker.disabled=false;dropzone.disabled=false;
@@ -4519,6 +4537,7 @@ function installKnowledge(){
    const panel=b.closest('.cms-research-panel');if(!panel)return;
    if(b.matches('[data-resource-ai-generate]'))generateResourceResearch(panel,b.dataset.resourceAiGenerate||'research');else applyResourceResearch(panel);
  });
+ document.addEventListener('click',e=>{if(e.target.closest('[data-capture-evidence]'))openCaptureEvidence()});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-re-edit],[data-re-remove],[data-re-apply],[data-re-reset]');if(b)resourceEvidenceClick(b)});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-resource-knowledge]');if(b&&can('view')&&state.selected){openKnowledge({kind:state.selected.kind,id:state.selected.slug});}});
  $('#cms-knowledge-open').addEventListener('click',()=>openKnowledge());
