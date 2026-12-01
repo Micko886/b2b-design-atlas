@@ -129,6 +129,86 @@ class SimilarRequest(BaseModel):
     guidance:str=Field(default="",max_length=4000)
     exclude:str|None=None
 
+
+# V141: bounded, deterministic retrieval over reviewed knowledge, not drafts.
+SEARCH_LIMIT=1000
+SEARCH_WEIGHTS={"title":8,"guidance":5,"applicability":4,"limitations":3,
+                "implementation":3,"checks":3,"evidence_claims":2,"references":2,"id":2}
+
+def search_terms(text):
+    # Chinese phrases remain intact; English terms are normalized words.
+    return list(dict.fromkeys(re.findall(r"[^\W_]+",d.normalized(text))))
+
+def search_text(value):
+    if isinstance(value,str):return d.normalized(value)
+    if isinstance(value,list):return " ".join(d.normalized(v) for v in value if isinstance(v,str))
+    return ""
+
+def term_matches(term,text):
+    if re.search(r"[\u3400-\u9fff]",term):return term in text
+    return bool(re.search(r"(?<![a-z0-9])"+re.escape(term)+r"(?![a-z0-9])",text))
+
+def approved_retrieval(rows,catalog,q="",domain="",kind="",locale="",reference_kind="",reference_id="",offset=0,limit=20):
+    import hashlib
+    terms=search_terms(q)
+    candidates=[];invalid_rows=0;scanned=0
+    for row in rows[:SEARCH_LIMIT]:
+        if row["status"]=="archived" or not row["approved_json"]:continue
+        scanned+=1
+        try:p=cms.parse_json(row["approved_json"])
+        except (ValueError,TypeError):invalid_rows+=1;continue
+        if not isinstance(p,dict) or not isinstance(p.get("title"),str) or not p["title"].strip():
+            invalid_rows+=1;continue
+        if domain and p.get("domain")!=domain or kind and p.get("type")!=kind or locale and p.get("source_locale")!=locale:continue
+        refs=[];ref_text=[]
+        for ref in p.get("references",[]) if isinstance(p.get("references"),list) else []:
+            if not isinstance(ref,dict):continue
+            rk,rid=ref.get("kind"),ref.get("id")
+            if not isinstance(rk,str) or rk not in d.COLLECTIONS or not isinstance(rid,str):continue
+            resource=catalog.get(d.COLLECTIONS[rk],{}).get(rid)
+            exists=isinstance(resource,dict)
+            name=(resource.get("name") or resource.get("title") or rid) if exists else rid
+            name=name if isinstance(name,str) else rid
+            refs.append({"kind":rk,"id":rid,"title":name,"published":exists})
+            if exists:ref_text.extend((rid,name))
+        if reference_kind and not any(x["kind"]==reference_kind and x["published"] and (not reference_id or x["id"]==reference_id) for x in refs):continue
+        evidence=[]
+        for e in p.get("evidence",[]) if isinstance(p.get("evidence"),list) else []:
+            if isinstance(e,dict) and d.source_url(e.get("url")) and d.valid_date(e.get("observed_on")) and isinstance(e.get("claim"),str) and isinstance(e.get("type"),str) and e["type"] in d.EVIDENCE:
+                evidence.append({k:e[k] for k in ("url","observed_on","claim","type")})
+        texts={key:search_text(p.get(key)) for key in ("title","guidance","applicability","limitations","implementation","checks")}
+        texts.update(id=search_text(row["slug"]),references=search_text(ref_text),evidence_claims=search_text([e["claim"] for e in evidence]))
+        hits={key:[term for term in terms if term_matches(term,text)] for key,text in texts.items()}
+        matched=set(t for values in hits.values() for t in values)
+        if terms and not all(t in matched for t in terms):continue
+        score=sum(SEARCH_WEIGHTS[key]*len(values) for key,values in hits.items())
+        if terms and d.normalized(q)==texts["title"]:score+=20
+        if terms and d.normalized(q)==texts["id"]:score+=20
+        candidates.append({"id":row["slug"],"title":p["title"],"domain":p.get("domain"),"type":p.get("type"),
+                           "source_locale":p.get("source_locale"),"guidance":p.get("guidance",""),
+                           "applicability":p.get("applicability",""),"limitations":p.get("limitations",""),
+                           "implementation":p.get("implementation",""),"checks":p.get("checks",[]),
+                           "references":refs,"evidence":evidence,"approved_at":row.get("approved_at"),
+                           "snapshot_sha256":hashlib.sha256(encode(p).encode("utf-8")).hexdigest(),
+                           "matched_fields":[key for key,values in hits.items() if values],"score":score})
+    candidates.sort(key=lambda x:(-x["score"],x["id"]))
+    return {"items":candidates[offset:offset+limit],"total":len(candidates),"offset":offset,"limit":limit,
+            "scanned_snapshots":scanned,"scan_truncated":len(rows)>SEARCH_LIMIT,"invalid_snapshots":invalid_rows,
+            "method":"weighted-lexical-v1","scope":"internal-approved-snapshots",
+            "note":"只检索未归档的已审核快照，所有查询词均需命中；分数是词项匹配排序，不是知识质量或事实置信度。关联资源来自当前已发布目录，证据须人工核实；暂不支持跨语言语义检索。"}
+
+def search_approved(q="",domain="",kind="",locale="",reference_kind="",reference_id="",offset=0,limit=20):
+    if (len(q)>160 or (q.strip() and not search_terms(q)) or (domain and domain not in d.TERMS)
+        or (kind and kind not in TYPES) or locale not in ("","en","zh")
+        or (reference_kind and reference_kind not in d.COLLECTIONS)
+        or (reference_id and (not reference_kind or not cms.SLUG.fullmatch(reference_id)))
+        or not 0<=offset<=100000 or not 1<=limit<=20):
+        invalid("检索参数无效")
+    cms.ensure_cms()
+    with user_auth.db() as db:
+        rows=db.all("SELECT slug,status,approved_json,approved_at FROM atlas_design_knowledge WHERE status<>'archived' AND approved_json IS NOT NULL ORDER BY slug LIMIT ?",(SEARCH_LIMIT+1,))
+    return approved_retrieval(rows,cms.seo_routes.catalog(),q,domain,kind,locale,reference_kind,reference_id,offset,limit)
+
 def register_routes(app:FastAPI):
     @app.post("/api/admin/knowledge/similar",include_in_schema=False)
     def similar(data:SimilarRequest,request:Request):
@@ -136,6 +216,11 @@ def register_routes(app:FastAPI):
         if not data.title.strip() and not data.guidance.strip():invalid("请先填写标题或核心知识")
         if data.exclude and not cms.SLUG.fullmatch(data.exclude):invalid("知识 ID 无效")
         return similar_knowledge({"title":data.title,"guidance":data.guidance},exclude=data.exclude)
+
+    @app.get("/api/admin/knowledge/retrieve",include_in_schema=False)
+    def retrieve(request:Request,q:str="",domain:str="",kind:str="",locale:str="",reference_kind:str="",reference_id:str="",offset:int=0,limit:int=20):
+        cms.require_admin(request,permission="view")
+        return search_approved(q,domain,kind,locale,reference_kind,reference_id,offset,limit)
 
     @app.get("/api/admin/knowledge/schema",include_in_schema=False)
     def schema(request:Request):
