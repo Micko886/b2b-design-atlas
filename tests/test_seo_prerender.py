@@ -103,6 +103,16 @@ class SeoPrerenderTests(unittest.TestCase):
         self.assertIn('href="/websites?sector=Robotics%20%26%20Automation"',body)
         self.assertNotIn('class="industry-tile industry-health"',body)
 
+    def test_home_industry_gallery_has_five_real_sector_covers(self):
+        for slug,sector in (("fictiv","Manufacturing"),("universal-robots","Industrial Automation"),("vast","Aerospace & Space"),("vestas","Energy"),("retool","Enterprise Software")):
+            self.collection["sites"][slug]={"id":slug,"name":slug,"sector":sector,"screenshot_url":"/screenshots/sites/"+slug+".webp"}
+        body=self.html("")
+        self.assertIn('class="industry-gallery industry-count-5"',body)
+        self.assertEqual(body.count('class="industry-gallery-media"'),5)
+        self.assertEqual(body.count('class="industry-gallery-caption"'),5)
+        for slug in ("fictiv","universal-robots","vast","vestas","retool"):
+            self.assertIn('src="/screenshots/sites/'+slug+'.webp"',body)
+
     def test_home_editorial_cards_have_real_counts_and_links(self):
         page=self.html("")
         for route in ("websites","sections","patterns"):

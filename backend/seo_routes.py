@@ -349,33 +349,43 @@ def citing_articles(collection,kind,slug,limit=6):
 
 
 def _home_industry_index(collection, language):
-    """The same published-sector counts and exact filter links as the client."""
+    """Editorial gallery; only actual published screenshots and exact sector counts."""
     english=language=="en"
     groups=(
-        ("manufacturing","工业制造","Manufacturing",["manufacturing","工业制造","制造"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 20V10l6 3V9l6 4V5h5v15zM7 17h2m3 0h2m3 0h1\"/></svg>"),
-        ("robotics","机器人与自动化","Robotics & automation",["robotics","automation","机器人","自动化"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 20h14M8 20v-4l4-3m0 0 4-5m-4 5 5 2m-1-7 3-3m0 0 2 1m-2-1 0-2\"/><circle cx=\"12\" cy=\"13\" r=\"2\"/><circle cx=\"16\" cy=\"8\" r=\"2\"/></svg>"),
-        ("aerospace","航天科技","Aerospace",["aerospace","space","航天","航空"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 15c-2 0-4 2-4 5 3 0 5-2 5-4m-3-4L4 11l4-4 5-1m-1 11 1 3 4-4 1-5m-9 3c3-8 8-10 12-10 0 4-2 9-10 12z\"/><circle cx=\"16\" cy=\"9\" r=\"1.5\"/></svg>"),
-        ("energy","新能源","Clean energy",["energy","新能源","能源"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 5 13h6l-1 9 9-12h-6z\"/></svg>"),
-        ("software","企业软件","Enterprise software",["software","企业软件","软件"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 8h18M7 12l-2 2 2 2m10-4 2 2-2 2m-3-5-4 7\"/></svg>"),
-        ("health","医疗科技","Medical technology",["health","medical","医疗","健康"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M5 12h4l2-4 3 8 2-4h3\"/></svg>"),
+        ("manufacturing","工业制造","Manufacturing",["manufacturing","工业制造","制造"],["fictiv","prima-power","hadrian","machina-labs"]),
+        ("robotics","机器人与自动化","Robotics & automation",["robotics","automation","机器人","自动化"],["universal-robots","figure-robotics","kuka"]),
+        ("aerospace","航天科技","Aerospace",["aerospace","space","航天","航空"],["vast","saronic"]),
+        ("energy","新能源","Clean energy",["energy","新能源","能源"],["vestas","ge-vernova","helion"]),
+        ("software","企业软件","Enterprise software",["software","企业软件","软件"],["retool","mercury","ramp"]),
     )
-    arrow="<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18 18 6M8 6h10v10\"/></svg>"
+    arrow="<svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18 18 6M8 6h10v10\"/></svg>"
     sites=list(collection.get("sites",{}).values())
     used=set()
     tiles=[]
-    for identifier,zh,en,terms,icon in groups:
-        sector=next((item["sector"] for item in sites if isinstance(item.get("sector"),str) and item["sector"] not in used and any(term in item["sector"].lower() for term in terms)),None)
-        if not sector:continue
+    for identifier,zh,en,terms,preferred in groups:
+        matching=[item for item in sites if isinstance(item.get("sector"),str) and item["sector"] not in used and any(term in item["sector"].lower() for term in terms)]
+        if not matching:continue
+        chosen=next((item for slug in preferred for item in matching if item.get("id")==slug),matching[0])
+        sector=chosen["sector"]
         used.add(sector)
-        count=sum(1 for item in sites if item.get("sector")==sector)
+        members=[item for item in sites if item.get("sector")==sector]
+        cover_item=next((item for slug in preferred for item in members if item.get("id")==slug and public_image(item.get("screenshot_url"))),None)
+        if cover_item is None:cover_item=next((item for item in members if public_image(item.get("screenshot_url"))),None)
+        cover=public_image(cover_item.get("screenshot_url")) if cover_item else None
+        if cover:
+            alt=str(cover_item.get("name") or "")+(" website design reference" if english else " 网站设计参考")
+            visual='<img src="'+safe(cover,650)+'" alt="'+safe(alt,220)+'" loading="lazy" decoding="async">'
+        else:
+            visual='<span class="industry-gallery-unavailable">'+("Capture unavailable" if english else "暂无截图")+'</span>'
+        count=len(members)
         url="/websites?sector="+quote(sector,safe="")
-        unit=("website" if count==1 else "websites") if english else "个网站案例"
-        tiles.append('<a class="industry-tile industry-'+identifier+'" href="'+safe(url,650)+'" data-link="'+safe(url,650)+'"><div class="industry-tile-top"><span class="industry-icon">'+icon+'</span><span class="industry-number">'+str(len(tiles)+1).zfill(2)+'</span></div><strong>'+safe(en if english else zh,100)+'</strong><div class="industry-tile-footer"><small><span class="industry-reference-count">'+str(count)+'</span> '+unit+'</small><b aria-hidden="true">'+arrow+'</b></div></a>')
+        unit=("reference" if count==1 else "references") if english else "个网站案例"
+        tiles.append('<a class="industry-tile industry-'+identifier+'" href="'+safe(url,650)+'" data-link="'+safe(url,650)+'"><div class="industry-gallery-media">'+visual+'</div><div class="industry-gallery-caption"><div><strong>'+safe(en if english else zh,100)+'</strong><small><span class="industry-reference-count">'+str(count)+'</span> '+unit+'</small></div><b aria-hidden="true">'+arrow+'</b></div></a>')
     if not tiles:return ""
     title="Explore design across industries" if english else "跨行业探索设计"
     desc="Find design approaches informed by industry and business context." if english else "从行业与业务背景出发，发现更多值得借鉴的表达方式。"
     all_label="View all ↗" if english else "查看全部 ↗"
-    return '<section class="shell content-section industries"><div class="eyebrow">06 / INDUSTRIES</div><div class="section-heading"><div><h2>'+title+'</h2><p>'+desc+'</p></div><a href="/websites" data-link="/websites">'+all_label+'</a></div><div class="industry-tiles industry-index industry-count-'+str(len(tiles))+'">'+''.join(tiles)+'</div></section>'
+    return '<section class="shell content-section industries"><div class="eyebrow">06 / INDUSTRIES</div><div class="section-heading"><div><h2>'+title+'</h2><p>'+desc+'</p></div><a href="/websites" data-link="/websites">'+all_label+'</a></div><div class="industry-gallery industry-count-'+str(len(tiles))+'">'+''.join(tiles)+'</div></section>'
 
 
 def public_prerender(path, record, collection,language=None):
