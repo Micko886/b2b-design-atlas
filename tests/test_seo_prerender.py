@@ -94,6 +94,15 @@ class SeoPrerenderTests(unittest.TestCase):
         self.assertIn('class="hero-area"',self.html(""))
         self.assertIn('class="shell home-quick-nav"',self.html(""))
 
+    def test_home_industry_index_uses_exact_published_sector_count(self):
+        self.collection["sites"]["second"]={"id":"second","name":"Second","sector":"Manufacturing"}
+        self.collection["sites"]["robot"]={"id":"robot","name":"Robot","sector":"Robotics & Automation"}
+        body=self.html("")
+        self.assertIn('industry-count-2',body)
+        self.assertIn('industry-reference-count">2</span>',body)
+        self.assertIn('href="/websites?sector=Robotics%20%26%20Automation"',body)
+        self.assertNotIn('class="industry-tile industry-health"',body)
+
     def test_home_editorial_cards_have_real_counts_and_links(self):
         page=self.html("")
         for route in ("websites","sections","patterns"):

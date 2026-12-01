@@ -348,6 +348,36 @@ def citing_articles(collection,kind,slug,limit=6):
     return result[:limit]
 
 
+def _home_industry_index(collection, language):
+    """The same published-sector counts and exact filter links as the client."""
+    english=language=="en"
+    groups=(
+        ("manufacturing","工业制造","Manufacturing",["manufacturing","工业制造","制造"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 20V10l6 3V9l6 4V5h5v15zM7 17h2m3 0h2m3 0h1\"/></svg>"),
+        ("robotics","机器人与自动化","Robotics & automation",["robotics","automation","机器人","自动化"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 20h14M8 20v-4l4-3m0 0 4-5m-4 5 5 2m-1-7 3-3m0 0 2 1m-2-1 0-2\"/><circle cx=\"12\" cy=\"13\" r=\"2\"/><circle cx=\"16\" cy=\"8\" r=\"2\"/></svg>"),
+        ("aerospace","航天科技","Aerospace",["aerospace","space","航天","航空"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 15c-2 0-4 2-4 5 3 0 5-2 5-4m-3-4L4 11l4-4 5-1m-1 11 1 3 4-4 1-5m-9 3c3-8 8-10 12-10 0 4-2 9-10 12z\"/><circle cx=\"16\" cy=\"9\" r=\"1.5\"/></svg>"),
+        ("energy","新能源","Clean energy",["energy","新能源","能源"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 5 13h6l-1 9 9-12h-6z\"/></svg>"),
+        ("software","企业软件","Enterprise software",["software","企业软件","软件"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 8h18M7 12l-2 2 2 2m10-4 2 2-2 2m-3-5-4 7\"/></svg>"),
+        ("health","医疗科技","Medical technology",["health","medical","医疗","健康"],"<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M5 12h4l2-4 3 8 2-4h3\"/></svg>"),
+    )
+    arrow="<svg viewBox=\"0 0 24 24\" width=\"25\" height=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18 18 6M8 6h10v10\"/></svg>"
+    sites=list(collection.get("sites",{}).values())
+    used=set()
+    tiles=[]
+    for identifier,zh,en,terms,icon in groups:
+        sector=next((item["sector"] for item in sites if isinstance(item.get("sector"),str) and item["sector"] not in used and any(term in item["sector"].lower() for term in terms)),None)
+        if not sector:continue
+        used.add(sector)
+        count=sum(1 for item in sites if item.get("sector")==sector)
+        url="/websites?sector="+quote(sector,safe="")
+        unit=("website" if count==1 else "websites") if english else "个网站案例"
+        tiles.append('<a class="industry-tile industry-'+identifier+'" href="'+safe(url,650)+'" data-link="'+safe(url,650)+'"><div class="industry-tile-top"><span class="industry-icon">'+icon+'</span><span class="industry-number">'+str(len(tiles)+1).zfill(2)+'</span></div><strong>'+safe(en if english else zh,100)+'</strong><div class="industry-tile-footer"><small><span class="industry-reference-count">'+str(count)+'</span> '+unit+'</small><b aria-hidden="true">'+arrow+'</b></div></a>')
+    if not tiles:return ""
+    title="Explore design across industries" if english else "跨行业探索设计"
+    desc="Find design approaches informed by industry and business context." if english else "从行业与业务背景出发，发现更多值得借鉴的表达方式。"
+    all_label="View all ↗" if english else "查看全部 ↗"
+    return '<section class="shell content-section industries"><div class="eyebrow">06 / INDUSTRIES</div><div class="section-heading"><div><h2>'+title+'</h2><p>'+desc+'</p></div><a href="/websites" data-link="/websites">'+all_label+'</a></div><div class="industry-tiles industry-index industry-count-'+str(len(tiles))+'">'+''.join(tiles)+'</div></section>'
+
+
 def public_prerender(path, record, collection,language=None):
     """Serve meaningful, escaped body text without relying on JavaScript execution.
 
@@ -405,7 +435,7 @@ def public_prerender(path, record, collection,language=None):
         for route,key,label,zh,en_label,verb_zh,unit_zh,verb_en,unit_en,icon in quick_cards:
             quick.append('<a href="/'+route+'" data-link="/'+route+'" class="quick-card quick-'+route+'"><span class="quick-icon">'+icon+'</span><span class="quick-copy"><strong>'+label+'</strong><small>'+safe(en_label if english else zh,100)+'</small></span><span class="quick-footer"><em>'+(verb_en if english else verb_zh)+' <span class="quick-count">'+str(len(collection[key]))+'</span> '+(unit_en if english else unit_zh)+'</em><b aria-hidden="true">'+quick_arrow+'</b></span></a>')
         hero=('<div class="home-v38 ssr-home"><section class="hero-area"><div class="shell hero-grid"><div class="hero-left"><span class="eyebrow">B2B VISUAL RESEARCH LIBRARY</span><h1>'+heading+'</h1>'+_paragraph(desc)+'<form class="hero-search" action="/websites" method="get"><span aria-hidden="true">⌕</span><input name="q" aria-label="'+safe(searchlabel,160)+'" placeholder="'+safe(searchlabel,160)+'"><button>'+button+'</button></form><div class="hero-popular"><a href="/websites">Websites</a><a href="/sections">Sections</a><a href="/patterns">Patterns</a><a href="/insights">Insights</a></div></div><div class="hero-right"><div class="hero-visual">'+''.join(previews)+'</div><div class="hero-caption"><span>● CURATED REFERENCES</span><strong>'+('Real design references' if english else '真正值得收藏的设计案例')+'</strong></div></div></div></section><section class="shell home-quick-nav">'+''.join(quick)+'</section>')
-        return hero+'<div class="shell listing seo-prerender ssr-home-content">'+nav+seo_directory.aggregate_backlinks(path,collection,language or "zh")+'<div class="ssr-home-catalog">'+''.join(groups)+'</div></div></div>'
+        return hero+'<div class="shell listing seo-prerender ssr-home-content">'+nav+seo_directory.aggregate_backlinks(path,collection,language or "zh")+'<div class="ssr-home-catalog">'+''.join(groups)+'</div></div>'+_home_industry_index(collection,language)+'</div>'
     kind=parts[0]
     if kind not in sections:return ""
     entries=collection[sections[kind]]

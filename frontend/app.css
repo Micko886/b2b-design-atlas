@@ -1463,3 +1463,23 @@ body{color:var(--ink);background:#fff;font-family:Inter,"Noto Sans CJK SC",ui-sa
 @media(max-width:950px){.home-v38>.home-quick-nav{gap:10px}.home-v38>.home-quick-nav>.quick-card{padding:17px 15px 13px;min-height:187px;gap:10px}}
 @media(max-width:680px){.home-v38>.home-quick-nav{gap:10px;padding-top:20px}.home-v38>.home-quick-nav>.quick-card{grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:9px;min-height:0;padding:14px 15px 11px}.home-v38>.home-quick-nav .quick-copy strong{font-size:20px}.home-v38>.home-quick-nav .quick-copy small{font-size:12px}.home-v38>.home-quick-nav .quick-footer{grid-column:1/-1;padding-top:8px}.home-v38>.home-quick-nav .quick-footer b{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.home-v38>.home-quick-nav>.quick-card,.home-v38>.home-quick-nav .quick-footer b,.home-v38>.home-quick-nav>.quick-card::before,.home-v38>.home-quick-nav>.quick-card::after{transition:none}.home-v38>.home-quick-nav>.quick-card:hover,.home-v38>.home-quick-nav>.quick-card:hover .quick-footer b{transform:none}}
+
+/* V135.1: compact editorial industry index, separate from the primary entries. */
+.home-v38 .industry-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0;border:1px solid #e2e8f2;border-radius:15px;overflow:hidden;background:#fff}
+.home-v38 .industry-index>.industry-tile{display:flex;flex-direction:column;gap:13px;min-height:172px;min-width:0;padding:20px 17px 16px;border:0;border-right:1px solid #e6eaf2;border-radius:0;background:#fff;color:var(--ink);transition:background .18s ease}
+.home-v38 .industry-index>.industry-tile:last-child{border-right:0}
+.home-v38 .industry-index>.industry-tile:hover{background:#f3f6fd}
+.home-v38 .industry-index>.industry-tile:focus-visible{outline:2px solid #3157ce;outline-offset:-3px}
+.home-v38 .industry-index .industry-tile-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.home-v38 .industry-index .industry-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:11px;border:1px solid #e0e6f4;background:#f1f4fb;color:#3157b8}
+.home-v38 .industry-index .industry-number{font-size:10px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.08em;color:#74839d}
+.home-v38 .industry-index .industry-tile>strong{font-size:clamp(15px,1.35vw,19px);font-weight:730;letter-spacing:-.035em;line-height:1.25;overflow-wrap:anywhere}
+.home-v38 .industry-index .industry-tile-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid #edf0f5}
+.home-v38 .industry-index .industry-tile-footer small{font-size:11px;line-height:1.3;color:#69778b}
+.home-v38 .industry-index .industry-reference-count{font-size:13px;font-weight:750;color:#354d80;font-variant-numeric:tabular-nums}
+.home-v38 .industry-index .industry-tile-footer b{display:grid;place-items:center;color:#3157b8;flex:none;transition:transform .18s ease}
+.home-v38 .industry-index .industry-tile-footer b svg{width:17px;height:17px}
+.home-v38 .industry-index>.industry-tile:hover .industry-tile-footer b{transform:translate(2px,-2px)}
+@media(max-width:1050px) and (min-width:681px){.home-v38 .industry-index{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#e6eaf2}.home-v38 .industry-index>.industry-tile{grid-column:span 2;border:0;min-height:154px}.home-v38 .industry-count-5>.industry-tile:nth-child(n+4),.home-v38 .industry-count-4>.industry-tile{grid-column:span 3}.home-v38 .industry-count-2>.industry-tile{grid-column:span 3}.home-v38 .industry-count-1>.industry-tile{grid-column:1/-1}}
+@media(max-width:680px){.home-v38 .industry-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#e6eaf2;border-radius:12px}.home-v38 .industry-index>.industry-tile{border:0;min-height:133px;padding:13px 13px 11px;gap:9px}.home-v38 .industry-index .industry-icon{width:34px;height:34px;border-radius:8px}.home-v38 .industry-index .industry-icon svg{width:21px;height:21px}.home-v38 .industry-index .industry-tile>strong{font-size:15px}.home-v38 .industry-index .industry-tile-footer{padding-top:8px}.home-v38 .industry-count-5>.industry-tile:last-child,.home-v38 .industry-count-3>.industry-tile:last-child,.home-v38 .industry-count-1>.industry-tile{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.home-v38 .industry-index>.industry-tile,.home-v38 .industry-index .industry-tile-footer b{transition:none}.home-v38 .industry-index>.industry-tile:hover .industry-tile-footer b{transform:none}}
