@@ -17,7 +17,17 @@ def main():
         source_file=BASE/item["source_file"]
         raw=source_file.read_bytes()
         assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==item["git_blob"], sid
-        row=next(r for r in source["sites"] if r["id"]==sid)
+        matches=[r for r in source["sites"] if r["id"]==sid]
+        if matches:
+            assert len(matches)==1,sid
+            row=matches[0]
+            if "site" in item:
+                assert row.get("url")==item["site"]["url"],sid
+        else:
+            row=dict(item["site"])
+            assert row["id"]==sid and row["url"]==item["source_url"],sid
+            assert not any(r.get("domain")==row.get("domain") for r in source["sites"]),sid
+            source["sites"].append(row)
         module=dict(item["module"])
         assert module["site_id"]==sid
         cover=BASE/"screenshots/sites"/(sid+".webp")

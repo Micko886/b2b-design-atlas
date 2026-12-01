@@ -67,6 +67,78 @@
           }
         }
       }
+    },
+    {
+      "id": "thk",
+      "source_url": "https://www.thk.com/us/en/products/lm_guide/selection/",
+      "captured_at": "2026-12-01T06:50:15Z",
+      "source_file": "screenshots/research/thk-selection-v144.jpg",
+      "git_blob": "9cce287ac11c277f2353d67d46cc16ba22f44041",
+      "site": {
+        "id": "thk",
+        "name": "THK",
+        "url": "https://www.thk.com/us/en/products/lm_guide/selection/",
+        "domain": "thk.com",
+        "sector": "Industrial Components",
+        "focus": "Linear motion components and engineering selection resources",
+        "model": "Industrial component manufacturing and technical product support",
+        "summary": "THK's public LM Guide selection page presents engineering decisions as a sequence of numbered cards. It shows operating conditions, preliminary model selection, applied load and equivalent load, with links to detailed guidance. A persistent utility rail exposes design tools, CAD, life calculation, catalogues and manuals. This case documents the visible page, not validated calculations or completed selection.",
+        "takeaway": "Turn technical decisions into an explicit sequence and place links to engineering resources alongside the task. Keep technical instructions distinct from product promotion.",
+        "visual_style": "Neutral gray cards, strong red action accents, generous spacing and numbered stages",
+        "design_strengths": [
+          "Numbered selection steps with concise descriptions",
+          "Persistent access to engineering documents and tools",
+          "Breadcrumbs situate the guide in the product hierarchy"
+        ],
+        "featured": false,
+        "curation_batch": "v144-reviewed",
+        "source_locale": "en",
+        "seo_title": "THK industrial website design: engineering selection workflow",
+        "seo_description": "A real capture of THK's LM Guide selection criteria page, showing structured engineering stages and contextual CAD, catalogue and calculation tools.",
+        "seo_keywords": "THK, industrial website design, engineering selection, product guidance, B2B UX",
+        "translations": {
+          "zh": {
+            "name": "THK",
+            "focus": "直线运动部件与工程选型资料",
+            "model": "工业零部件制造与技术选型支持",
+            "summary": "THK 的 LM Guide 公开选型页面采用编号卡片串联工程决策，展示工况设置、初步型号选择、作用载荷和等效载荷，并提供详细说明入口。右侧固定工具栏包含设计工具、CAD、寿命计算、目录与手册。本案例记录可见页面，不代表已验证计算结果或完整选型流程。",
+            "takeaway": "将技术决策拆解为清晰的步骤，并在任务附近提供工程资料入口；将技术说明与产品宣传区分开。",
+            "visual_style": "中性灰卡片、红色行动强调、留白与编号阶段",
+            "design_strengths": [
+              "带简洁说明的编号选型步骤",
+              "工程资料和工具持续可达",
+              "面包屑明确当前产品与选型层级"
+            ],
+            "seo_title": "THK 工业网站设计：工程选型流程",
+            "seo_description": "基于 THK LM Guide 选型页面真实截图，研究工程决策步骤和 CAD、目录、计算工具入口。",
+            "seo_keywords": "THK,工业网站设计,工程选型,产品指南,B2B UX"
+          }
+        }
+      },
+      "module": {
+        "id": "thk-lm-guide-selection-flow",
+        "site_id": "thk",
+        "title": "Engineering selection as a numbered decision flow",
+        "category": "Navigation",
+        "type": "Technical selection guide",
+        "url": "https://www.thk.com/us/en/products/lm_guide/selection/",
+        "summary": "Four visible numbered stages explain setting conditions, selecting a type, applied load and equivalent load. Each card has a concise description and a red detail-entry indicator. The page is a guide rather than a tested interactive configurator.",
+        "lesson": "Present engineering decisions in dependency order and explain the question or input at each stage before linking to detailed guidance. Do not imply that the guide guarantees a valid selection.",
+        "crop_px": [
+          180,
+          275,
+          1320,
+          965
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "编号式工程选型决策流程",
+            "summary": "可见的四个编号阶段依次解释工况设置、类型选择、作用载荷与等效载荷。卡片包含简洁说明与红色详情入口。该页面属于选型指南，并非本次已测试的交互配置器。",
+            "lesson": "按工程决策依赖关系组织步骤，在进入详细说明前交代每一步的问题和所需输入，不暗示指南能够保证选型正确。"
+          }
+        }
+      }
     }
   ]
 }
