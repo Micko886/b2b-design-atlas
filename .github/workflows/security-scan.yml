@@ -1,0 +1,51 @@
+name: Sensitive data audit
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '37 3 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+
+jobs:
+  git-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan fetched Git history (no finding details in public logs)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull "$GITLEAKS_IMAGE"
+          rc=0
+          docker run --rm --network none -v "$PWD:/repo:ro" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            "$GITLEAKS_IMAGE" git --log-opts="--all" --redact=100 --exit-code=42 --max-decode-depth=3 /repo >/dev/null 2>&1 || rc=$?
+          case "$rc" in
+            0) echo "Git history: no matching secret patterns detected." ;;
+            42) echo "::error::Potential secret findings detected. Investigate privately."; exit 1 ;;
+            *) echo "::error::History scan incomplete (scanner exit $rc)."; exit 1 ;;
+          esac
+  historical-archives:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan historical archive blobs and sensitive member names
+        run: |
+          docker pull "$GITLEAKS_IMAGE"
+          python3 scripts/audit_historical_archives.py
