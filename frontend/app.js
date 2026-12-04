@@ -167,11 +167,10 @@ function growthScroll(){
  const doc=document.documentElement,scrollable=Math.max(1,doc.scrollHeight-innerHeight);
  const percent=100*scrollY/scrollable;
  for(const depth of [25,50,75,90])if(percent>=depth&&!scrollSent.has(depth)){
-   scrollSent.add(depth);growthSend('scroll',path,'',depth);window.atlasGoogleAnalytics?.event('content_scroll',depth)
+   scrollSent.add(depth);growthSend('scroll',path,'',depth)
  }
 }
 function analyticsPage(){
- window.atlasGoogleAnalytics?.page();
  const path=logicalPath(),now=Date.now();
  if(path===lastAnalyticsPath&&now-lastAnalyticsAt<8000)return;
  lastAnalyticsPath=path;lastAnalyticsAt=now;
@@ -180,7 +179,6 @@ function analyticsPage(){
 }
 function analyticsSearch(value){
  clearTimeout(searchAnalyticsTimer);
- const searchOrigin=location.pathname;
  const query=String(value||'').trim();
  const searchPath=logicalPath().startsWith('/insights')?'/insights':logicalPath().startsWith('/sections')?'/sections':'/websites';
  if(query.length<2||query.length>60)return;
@@ -189,10 +187,9 @@ function analyticsSearch(value){
    if(sentSearchTerms.has(searchPath+'|'+cleaned))return;
    sentSearchTerms.add(searchPath+'|'+cleaned);
    analyticsEvent('search',cleaned,searchPath);growthSend('search',searchPath);
-   if(location.pathname===searchOrigin)window.atlasGoogleAnalytics?.event('search_use');
  },1200);
 }
-function go(to){let next=new URL(locale.href(to,locale.current()),location.origin);if(next.origin!==location.origin){location.href=to;return}if(/^\/(directory|topics|methodology)(\/|$)/.test(locale.split(next.pathname).path)){location.assign(next.href);return}if(document.querySelector('meta[name="atlas-google-tracking"]')){const publicNext=isPublicVisualRoute(locale.split(next.pathname).path);if((window.atlasGoogleAnalytics&&!publicNext)||(!window.atlasGoogleAnalytics&&publicNext)){persistPendingFavorite(next);location.assign(next.href);return}}if(!isPublicVisualRoute(locale.split(next.pathname).path)&&!state.authReady&&initialAuthTask){initialAuthTask.then(()=>go(to));return}history.pushState({},'',next.pathname+next.search+next.hash);render();analyticsPage();if(next.hash)requestAnimationFrame(scrollToCurrentHash);else window.scrollTo(0,0)}
+function go(to){let next=new URL(locale.href(to,locale.current()),location.origin);if(next.origin!==location.origin){location.href=to;return}if(/^\/(directory|topics|methodology)(\/|$)/.test(locale.split(next.pathname).path)){location.assign(next.href);return}if(!isPublicVisualRoute(locale.split(next.pathname).path)&&!state.authReady&&initialAuthTask){initialAuthTask.then(()=>go(to));return}history.pushState({},'',next.pathname+next.search+next.hash);render();analyticsPage();if(next.hash)requestAnimationFrame(scrollToCurrentHash);else window.scrollTo(0,0)}
 function setQuery(k,v){const u=new URL(location.href);if(v)u.searchParams.set(k,v);else u.searchParams.delete(k);history.replaceState({},'',u.pathname+u.search+u.hash);locale.sync()}
 function decodeFilters(){let u=new URLSearchParams(location.search);state.q=u.get('q')||'';state.sector=u.get('sector')||'';state.category=u.get('category')||'';state.style=u.get('style')||'';state.color=u.get('color')||'';state.sort=u.get('sort')||'curated';state.density=u.get('density')||'standard';for(const k of ['siteType','audienceTerm','structureTerm','styleTag','researchOnly'])state[k]=u.get(k)||''}
 function colorFamily(c){if(!/^#[0-9a-fA-F]{6}$/.test(c||''))return '';let [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;if(max<50)return 'Black';if(min>218)return 'White';if(d<29)return 'Gray';let a=(max===r?(g-b)/d:max===g?2+(b-r)/d:4+(r-g)/d)*60;if(a<0)a+=360;return a<15||a>=345?'Red':a<48?'Orange':a<70?'Yellow':a<165?'Green':a<250?'Blue':a<300?'Purple':'Pink'}
@@ -610,21 +607,6 @@ function normalizeNext(v){
  try{if(!v||v.startsWith('//'))return '/account';const u=new URL(v,location.origin);return u.origin===location.origin&&u.pathname.startsWith('/')?u.pathname+u.search:'/account'}catch{return '/account'}
 }
 function authDestination(){return normalizeNext(new URLSearchParams(location.search).get('next')||'/account')}
-const pendingFavoriteStorage='atlas-pending-favorite-v1';
-function persistPendingFavorite(next){
- const pending=state.pendingFavorite;
- if(!pending||locale.split(next.pathname).path!=='/login')return;
- if(!/^(site|module|pattern|article):[a-z0-9][a-z0-9-]{0,110}$/.test(pending.key)||!['saved','board'].includes(pending.collection))return;
- try{sessionStorage.setItem(pendingFavoriteStorage,JSON.stringify({key:pending.key,collection:pending.collection,expires:Date.now()+600000,destination:normalizeNext(next.searchParams.get('next')||'/account')}))}catch(_){}
-}
-function takePendingFavorite(){
- const inMemory=state.pendingFavorite;state.pendingFavorite=null;
- let saved=null;
- try{saved=JSON.parse(sessionStorage.getItem(pendingFavoriteStorage)||'null');sessionStorage.removeItem(pendingFavoriteStorage)}catch(_){}
- if(inMemory)return inMemory;
- if(!saved||saved.expires<Date.now()||saved.destination!==authDestination()||!['saved','board'].includes(saved.collection)||!/^(site|module|pattern|article):[a-z0-9][a-z0-9-]{0,110}$/.test(saved.key))return null;
- return {key:saved.key,collection:saved.collection};
-}
 async function api(url,options={}){
  const headers={'Content-Type':'application/json',...options.headers};
  if(state.auth?.csrf_token)headers['X-CSRF-Token']=state.auth.csrf_token;
@@ -737,13 +719,11 @@ async function submitAuth(form){
   const me=await api('/api/auth/'+(register?'register':'login'),{method:'POST',body:JSON.stringify(payload)});
   state.auth=me;await loadLibrary();
   notify(register?'注册成功，已登录':'登录成功');
-  const pending=takePendingFavorite();
+  const pending=state.pendingFavorite;state.pendingFavorite=null;
   const next=authDestination();
   if(next==='/admin'||next.startsWith('/admin/'))location.assign(next);
-  else {
-   if(pending&&!state[pending.collection].includes(pending.key))await toggleIn(pending.key,pending.collection);
-   go(next);
-  }
+  else go(next);
+  if(pending&&!next.startsWith('/admin'))await toggleIn(pending.key,pending.collection);
  }catch(e){if(err){err.textContent=t(e.message);err.hidden=false}else notify(e.message)}
  finally{if(button)button.disabled=false}
 }
@@ -764,7 +744,7 @@ async function submitPassword(form){
 async function logOut(){
  try{await api('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){notify(e.message);return}
  state.auth={authenticated:false,user:null,csrf_token:''};
- state.saved=[];state.board=[];state.notesByKey={};state.folders=[];state.folderItems={};state.annotations={};state.pendingFavorite=null;try{sessionStorage.removeItem(pendingFavoriteStorage)}catch(_){}
+ state.saved=[];state.board=[];state.notesByKey={};state.folders=[];state.folderItems={};state.annotations={};state.pendingFavorite=null;
  notify('已安全退出登录');go('/');
 }
 async function importLegacy(){
@@ -1011,7 +991,7 @@ function refreshSeo(section,parts,isMissing){
  document.head.appendChild(schema);
 }
 function render(){decodeFilters();const parts=logicalPath().split('/').filter(Boolean),section=parts[0]||'home';let html;if(section==='home'&&!parts.length)html=homeView();else if(section==='websites'&&!parts[1])html=listView('websites');else if(section==='sections'&&!parts[1])html=listView('sections');else if(section==='patterns'&&!parts[1])html=patternsView();else if(section==='insights'&&!parts[1])html=insightsIndex();else if(section==='insights'&&parts.length===2){let a=articleBy(parts[1]);html=a?insightArticle(a):notFound();}else if(section==='websites'&&parts.length===2){let s=site(parts[1]);html=s?detailView(s):notFound()}else if(section==='sections'&&parts.length===2){let m=moduleBy(parts[1]);html=m&&site(m.site_id)?detailView(site(m.site_id),m):notFound()}else if(section==='patterns'&&parts.length===2){let p=pattern(parts[1]);html=p?patternDetail(p):notFound()}else if(section==='compare'&&parts.length===1)html=compareView();else if(section==='forgot-password'&&parts.length===1)html=recoveryView(false);else if(section==='reset-password'&&parts.length===1)html=recoveryView(true);else if(section==='account'&&parts.length===1)html=accountView();else if(section==='login'&&parts.length===1)html=authView(false);else if(section==='register'&&parts.length===1)html=authView(true);else if(section==='board'&&parts.length===1)html=boardView();else if((section==='collections'||section==='discover')&&parts.length===1)html=collectionsView();else html=notFound();const isMissing=html.includes('class="missing-landing"');app.innerHTML=html+(!isMissing&&parts.length?relatedCollectionLinks('/'+parts.join('/')):'');document.title=isMissing?'404 · 页面未找到 · B2BVisly':section==='account'?'个人中心 · B2BVisly':section==='login'?'登录 · B2BVisly':section==='register'?'注册 · B2BVisly':section==='insights'&&parts[1]?(articleBy(parts[1])?.title||'文章')+' · B2BVisly':(section==='insights'?'资讯与研究':section==='home'?'Discover':titleCase(section))+' · B2BVisly';let robots=$('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=isMissing?'noindex, follow':'index, follow';const desc=$('meta[name="description"]');if(desc)desc.content=isMissing?'页面不存在或已被移动。继续探索 B2BVisly 的 B2B Websites、Sections、Patterns 和 Insights。':section==='insights'&&parts[1]?(articleBy(parts[1])?.subtitle||'B2BVisly 设计研究'):section==='insights'?'B2BVisly 资讯与研究：B2B 网站案例、设计方法、视觉系统与转化策略。':'A visual research library of B2B websites, sections and design patterns.';refreshSeo(section,parts,isMissing);$$('.desktop-nav a').forEach(x=>x.classList.toggle('active',x.dataset.nav===section));$('#saved-count').hidden=!loggedIn()||!state.saved.length;$('#saved-count').textContent=state.saved.length;const acc=$('.account-nav');if(acc){acc.classList.toggle('is-logged-in',loggedIn());acc.title=loggedIn()?t('个人中心')+' · '+state.auth.user.display_name:t('登录 / 注册');}$('#mobile-menu').hidden=true;$('.mobile-menu-button')?.setAttribute('aria-expanded','false');if(section==='websites'&&!parts[1]||section==='sections'&&!parts[1])renderResults();if(section==='insights'&&!parts[1])renderInsightResults();localize(app);if(parts[1]&&['websites','sections','patterns','insights'].includes(section)){const item=section==='websites'?site(parts[1]):section==='sections'?moduleBy(parts[1]):section==='patterns'?pattern(parts[1]):articleBy(parts[1]);if(item&&!item._translation_complete){const notice=document.createElement('p');notice.className='locale-original-notice';notice.textContent=en()?'Editorial content is shown in its original language while translation is being prepared.':'当前内容保留原文，中文翻译尚未完成。';app.prepend(notice)}}}
-function updateListing(k,v){if(k!=='q'&&state[k]!==v)window.atlasGoogleAnalytics?.event('filter_apply',k);if(k==='q'){state.q=v;setQuery('q',v)}else{state[k]=v;setQuery(k,v)}if(k==='category'||k==='sector'){const target=k==='category'?'category':'sector';$$('.category-nav [data-action="category"]').forEach(x=>x.classList.toggle('active',x.dataset.value===v));let sel=$('.listing-controls [data-field="'+target+'"]');if(sel)sel.value=v}if(k==='density')$$('[data-action=density]').forEach(b=>b.classList.toggle('active',b.dataset.value===v));renderResults()}
+function updateListing(k,v){if(k==='q'){state.q=v;setQuery('q',v)}else{state[k]=v;setQuery(k,v)}if(k==='category'||k==='sector'){const target=k==='category'?'category':'sector';$$('.category-nav [data-action="category"]').forEach(x=>x.classList.toggle('active',x.dataset.value===v));let sel=$('.listing-controls [data-field="'+target+'"]');if(sel)sel.value=v}if(k==='density')$$('[data-action=density]').forEach(b=>b.classList.toggle('active',b.dataset.value===v));renderResults()}
 let overlayOpener=null;
 function overlayFocusable(){return Array.from(overlay.querySelectorAll('.overlay-body a[href],.overlay-body button:not([disabled]),.overlay-body input:not([disabled]),.overlay-body summary')).filter(el=>el.getClientRects().length)}
 function showOverlay(markup){
@@ -1073,7 +1053,6 @@ async function toggleIn(k,collection){
   if(on)await api('/api/me/library/'+collection+'/'+kind+'/'+slug,{method:'DELETE'});
   else await api('/api/me/library',{method:'POST',body:JSON.stringify({collection,key:k})});
   await loadLibrary();
-  if(collection==='saved'||collection==='board')window.atlasGoogleAnalytics?.event((collection==='saved'?'collection':'board')+'_'+(on?'remove':'add'),kind);
   notify(on?'已移除':'已保存到个人账号');render();
  }catch(e){
   if(e.status===401){state.auth={authenticated:false,user:null,csrf_token:''};state.pendingFavorite={key:k,collection};go('/login?next='+encodeURIComponent(location.pathname+location.search))}
@@ -1085,9 +1064,8 @@ document.addEventListener('click',ev=>{
  const external=ev.target.closest('a[href]');
  if(external&&/^\/(websites|sections|patterns|insights)(\/|$)/.test(logicalPath())){
    try{const dest=new URL(external.href,location.origin);
-     if(/^https?:$/.test(dest.protocol)&&dest.origin!==location.origin){
-       growthSend('external_click',location.pathname);window.atlasGoogleAnalytics?.event('outbound_click');
-     }
+     if(/^https?:$/.test(dest.protocol)&&dest.origin!==location.origin)
+       growthSend('external_click',location.pathname);
    }catch(_){}
  }
  let link=ev.target.closest('a[data-link]');if(link){
@@ -1097,7 +1075,7 @@ document.addEventListener('click',ev=>{
    if(/^\/(websites|sections|patterns|insights)\/[a-z0-9-]+$/.test(destination))
      growthSend('content_click',location.pathname,destination);
    ev.preventDefault();closeOverlay(false);go(destination);return
- }let target=ev.target.closest('[data-action]');if(!target)return;let a=target.dataset.action,k=target.dataset.key,v=target.dataset.value;if(a==='save')toggleIn(k,'saved');else if(a==='board')toggleIn(k,'board');else if(a==='compare-toggle')toggleCompare(target.dataset.siteId);else if(a==='compare-clear')clearCompare();else if(a==='comparison-save')saveComparison();else if(a==='comparison-update')saveComparison(target.dataset.id);else if(a==='comparison-delete')deleteComparison(target.dataset.id);else if(a==='comparison-export')exportComparison();else if(a==='preview'){growthSend('preview',location.pathname);window.atlasGoogleAnalytics?.event('content_preview');quickPreview(k)}else if(a==='image')expandImage();else if(a==='global-search')globalSearch();else if(a==='close-overlay')closeOverlay();else if(a==='mobile-menu'){const n=$('#mobile-menu');n.hidden=!n.hidden;target.setAttribute('aria-expanded',String(!n.hidden))}else if(a==='copy'){navigator.clipboard?.writeText(v).then(()=>notify(v+' copied'),()=>notify('Copy unavailable'))}else if(a==='density')updateListing('density',v);else if(a==='category')updateListing(logicalPath().startsWith('/sections')?'category':'sector',v);else if(a==='filter-remove'){updateListing(target.dataset.field,'');$$('[data-field="'+target.dataset.field+'"]').forEach(input=>input.value='')}else if(a==='reset-filters'){go(location.pathname)}else if(a==='thumb'){let n=Number(target.dataset.index),x=currentScreens[n];if(!x)return;currentScreen=n;const image=$('#detail-image'),hero=$('#detail-hero'),meta=captureDimensions(x.url);hero.classList.remove('visual-load-failed');hero.removeAttribute('data-image-status');hero.dataset.index=n;hero.querySelector('span').textContent=x.url?t('⤢ 放大查看'):(en()?'Capture unavailable':'暂无截图');if(meta){image.width=meta.width;image.height=meta.height}else{image.removeAttribute('width');image.removeAttribute('height')}image.alt=t(x.label);image.src=x.url||'/assets/visual-placeholder.svg';$('#capture-label').textContent=t(x.label);$('#capture-size').textContent=captureSizeLabel(x.url);$('#capture-source').href=x.source;$$('.capture-thumbs button').forEach((b,i)=>{b.classList.toggle('selected',i===n);b.setAttribute('aria-pressed',String(i===n))})}else if(a==='anchor'){ev.preventDefault();const id=target.dataset.target,section=document.getElementById(id);if(section){history.replaceState(history.state,'',location.pathname+location.search+'#'+encodeURIComponent(id));const toc=target.closest('.insight-mobile-toc');if(toc)toc.open=false;section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});if(section.hasAttribute('tabindex'))section.focus({preventScroll:true})}}else if(a==='share-article'){const u=location.href;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(u).then(()=>notify('文章链接已复制'),()=>notify('复制失败，请从地址栏复制'))}else notify('请从地址栏复制文章链接')}else if(a==='folder-delete')folderDelete(target.dataset.folderid);else if(a==='folder-remove-item')folderRemove(target.dataset.folderid,k);else if(a==='export-personal')personalExport();else if(a==='logout')logOut();else if(a==='import-legacy')importLegacy();else if(a==='export-board')exportBoard()});
+ }let target=ev.target.closest('[data-action]');if(!target)return;let a=target.dataset.action,k=target.dataset.key,v=target.dataset.value;if(a==='save')toggleIn(k,'saved');else if(a==='board')toggleIn(k,'board');else if(a==='compare-toggle')toggleCompare(target.dataset.siteId);else if(a==='compare-clear')clearCompare();else if(a==='comparison-save')saveComparison();else if(a==='comparison-update')saveComparison(target.dataset.id);else if(a==='comparison-delete')deleteComparison(target.dataset.id);else if(a==='comparison-export')exportComparison();else if(a==='preview'){growthSend('preview',location.pathname);quickPreview(k)}else if(a==='image')expandImage();else if(a==='global-search')globalSearch();else if(a==='close-overlay')closeOverlay();else if(a==='mobile-menu'){const n=$('#mobile-menu');n.hidden=!n.hidden;target.setAttribute('aria-expanded',String(!n.hidden))}else if(a==='copy'){navigator.clipboard?.writeText(v).then(()=>notify(v+' copied'),()=>notify('Copy unavailable'))}else if(a==='density')updateListing('density',v);else if(a==='category')updateListing(logicalPath().startsWith('/sections')?'category':'sector',v);else if(a==='filter-remove'){updateListing(target.dataset.field,'');$$('[data-field="'+target.dataset.field+'"]').forEach(input=>input.value='')}else if(a==='reset-filters'){go(location.pathname)}else if(a==='thumb'){let n=Number(target.dataset.index),x=currentScreens[n];if(!x)return;currentScreen=n;const image=$('#detail-image'),hero=$('#detail-hero'),meta=captureDimensions(x.url);hero.classList.remove('visual-load-failed');hero.removeAttribute('data-image-status');hero.dataset.index=n;hero.querySelector('span').textContent=x.url?t('⤢ 放大查看'):(en()?'Capture unavailable':'暂无截图');if(meta){image.width=meta.width;image.height=meta.height}else{image.removeAttribute('width');image.removeAttribute('height')}image.alt=t(x.label);image.src=x.url||'/assets/visual-placeholder.svg';$('#capture-label').textContent=t(x.label);$('#capture-size').textContent=captureSizeLabel(x.url);$('#capture-source').href=x.source;$$('.capture-thumbs button').forEach((b,i)=>{b.classList.toggle('selected',i===n);b.setAttribute('aria-pressed',String(i===n))})}else if(a==='anchor'){ev.preventDefault();const id=target.dataset.target,section=document.getElementById(id);if(section){history.replaceState(history.state,'',location.pathname+location.search+'#'+encodeURIComponent(id));const toc=target.closest('.insight-mobile-toc');if(toc)toc.open=false;section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});if(section.hasAttribute('tabindex'))section.focus({preventScroll:true})}}else if(a==='share-article'){const u=location.href;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(u).then(()=>notify('文章链接已复制'),()=>notify('复制失败，请从地址栏复制'))}else notify('请从地址栏复制文章链接')}else if(a==='folder-delete')folderDelete(target.dataset.folderid);else if(a==='folder-remove-item')folderRemove(target.dataset.folderid,k);else if(a==='export-personal')personalExport();else if(a==='logout')logOut();else if(a==='import-legacy')importLegacy();else if(a==='export-board')exportBoard()});
 // V60: missing screenshots get a neutral placeholder, never another company's image.
 document.addEventListener('error',ev=>{
  const image=ev.target;
