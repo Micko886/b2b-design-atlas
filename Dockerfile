@@ -48,7 +48,6 @@ RUN python /srv/atlas/install_auth.py
 COPY frontend/index.html /srv/atlas/static/index.html
 COPY frontend/app.css /srv/atlas/static/assets/app.css
 COPY frontend/app.js /srv/atlas/static/assets/app.js
-COPY frontend/google-analytics.js /srv/atlas/static/assets/google-analytics.js
 COPY frontend/locale.js /srv/atlas/static/assets/locale.js
 COPY frontend/visual-placeholder.svg /srv/atlas/static/assets/visual-placeholder.svg
 COPY frontend/b2bvisly-logo.svg frontend/b2bvisly-logo-dark.svg frontend/b2bvisly-icon.svg /srv/atlas/static/assets/
@@ -113,7 +112,6 @@ COPY \
     tests/test_cms_v532.py \
     tests/test_cms_v542.py \
     tests/test_seo_prerender.py \
-    tests/test_google_tracking.py \
     tests/test_unified_seo.py \
     tests/test_seo_audit.py \
     tests/test_page_seo_v57.py \
@@ -171,7 +169,6 @@ RUN bash -n /srv/atlas/scripts/backup-postgres.sh /srv/atlas/scripts/verify-post
  && python -m unittest discover -s /srv/atlas/tests -p "test_cms_v532.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_cms_v542.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_seo_prerender.py" -v \
- && python -m unittest discover -s /srv/atlas/tests -p "test_google_tracking.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_unified_seo.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_seo_audit.py" -v \
  && python -m unittest discover -s /srv/atlas/tests -p "test_page_seo_v57.py" -v \
