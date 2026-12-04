@@ -19,6 +19,7 @@ class NoRedirect(HTTPRedirectHandler):
 OPENER = build_opener(NoRedirect)
 ORIGIN = os.environ.get("PREVIEW_URL", "https://b2b-design-atlas-preview.onrender.com").rstrip("/")
 EXPECTED = os.environ.get("EXPECTED_SHA", "").strip().lower()
+STAGING = os.environ.get("EXPECT_STAGING", "") == "1"
 RESULTS = []
 
 
@@ -35,6 +36,7 @@ def fetch(path: str, extra_headers=None):
         ORIGIN + path,
         headers={"Accept": "application/json,text/html,*/*",
                  "Cache-Control": "no-cache",
+                 "Accept-Encoding": "identity",
                  "User-Agent": "Atlas-Preview-Smoke/1.0", **(extra_headers or {})},
         method="GET",
     )
@@ -47,6 +49,13 @@ def fetch(path: str, extra_headers=None):
     except HTTPError as error:
         with error:
             return error.code, error.headers, error.read(2048)
+
+
+def weak_etag(value):
+    # RFC 9110 weak comparison for GET If-None-Match. Missing or malformed
+    # validators are not equivalent, and a different opaque value still fails.
+    tag=(value or "").strip().removeprefix("W/")
+    return tag if re.fullmatch(r'"[a-f0-9]{64}"',tag) else None
 
 
 def as_json(body):
@@ -75,8 +84,13 @@ def main():
     status, _, _ = fetch("/api/health")
     check(status == 200, "application health endpoint returns 200")
 
-    status, _, body = fetch("/")
+    status, headers, body = fetch("/")
     check(status == 200 and bool(body.strip()), "public homepage is accessible")
+    if STAGING:
+        check("noindex" in headers.get("X-Robots-Tag", "").lower()
+              and "nofollow" in headers.get("X-Robots-Tag", "").lower()
+              and "no-store" in headers.get("Cache-Control", ""),
+              "staging homepage is excluded from indexing and HTML caching")
 
     status, _, body = fetch("/api/auth/me")
     me = as_json(body)
@@ -164,10 +178,16 @@ def main():
           ORIGIN + "/insights/industrial-rfq-journey" in locs,
           "public sitemap contains indexable case and research URLs")
 
-    status, _, body = fetch("/robots.txt")
-    check(status == 200 and ("Sitemap: " + ORIGIN + "/sitemap.xml").encode() in body
-          and b"Disallow: /admin" in body,
-          "robots.txt provides canonical sitemap and admin exclusion")
+    status, headers, body = fetch("/robots.txt")
+    if STAGING:
+        check(status == 200 and b"Disallow: /admin" in body
+              and not re.search(rb"(?im)^sitemap:", body)
+              and "no-store" in headers.get("Cache-Control", ""),
+              "staging robots.txt excludes admin and advertises no sitemap")
+    else:
+        check(status == 200 and ("Sitemap: " + ORIGIN + "/sitemap.xml").encode() in body
+              and b"Disallow: /admin" in body,
+              "robots.txt provides canonical sitemap and admin exclusion")
     status, _, body = fetch("/llms.txt")
     check(status == 200 and b"/sitemap.xml" in body
           and b"/websites)" in body,
@@ -189,8 +209,19 @@ def main():
               f"{path} returns a published representation ETag")
         if etag:
             code,revalidated,response_body=fetch(path,{"If-None-Match":etag})
-            check(code==304 and not response_body and revalidated.get("ETag")==etag,
+            returned=revalidated.get("ETag","")
+            matches=weak_etag(etag) is not None and weak_etag(returned)==weak_etag(etag)
+            if code != 304 or response_body or not matches:
+                print(f"REVALIDATION_DIAG {path} status={code} bytes={len(response_body)} "
+                      f"sent_etag={etag!r} returned_etag={returned!r} "
+                      f"cache_control={revalidated.get('Cache-Control', '')}")
+            check(code==304 and not response_body and matches,
                   f"{path} supports conditional revalidation without a body")
+            stale_code,stale_headers,stale_body=fetch(path,{"If-None-Match":'W/"atlas-stale-validator"'})
+            check(stale_code==200 and bool(stale_body)
+                  and weak_etag(etag) is not None
+                  and weak_etag(stale_headers.get("ETag"))==weak_etag(etag),
+                  f"{path} returns the published body for an unmatched validator")
 
     # V85: cross-check deployed article, topic, canonical, citation and discovery.
     v82_paths=("/insights/industrial-technical-download-center",

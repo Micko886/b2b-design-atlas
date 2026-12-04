@@ -736,11 +736,14 @@ def public_catalog_response(payload,if_none_match=""):
              "X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin",
              "X-Frame-Options":"DENY"}
     response=JSONResponse(payload,headers=headers)
-    tag='"'+hashlib.sha256(response.body).hexdigest()+'"'
+    # The published JSON may be compressed by the serving proxy. A weak
+    # validator identifies the same content across different transfer encodings.
+    opaque='"'+hashlib.sha256(response.body).hexdigest()+'"'
+    tag="W/"+opaque
     response.headers["ETag"]=tag
     # GET If-None-Match uses weak comparison; unchanged content returns no body.
     supplied={part.strip().removeprefix("W/") for part in if_none_match.split(",")}
-    if tag in supplied or "*" in supplied:
+    if opaque in supplied or "*" in supplied:
         return Response(status_code=304,headers={**headers,"ETag":tag})
     return response
 
