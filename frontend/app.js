@@ -192,7 +192,7 @@ function analyticsSearch(value){
    if(location.pathname===searchOrigin)window.atlasGoogleAnalytics?.event('search_use');
  },1200);
 }
-function go(to){let next=new URL(locale.href(to,locale.current()),location.origin);if(next.origin!==location.origin){location.href=to;return}if(/^\/(directory|topics|methodology)(\/|$)/.test(locale.split(next.pathname).path)){location.assign(next.href);return}if(document.querySelector('meta[name="atlas-google-tracking"]')){const publicNext=isPublicVisualRoute(locale.split(next.pathname).path);if((window.atlasGoogleAnalytics&&!publicNext)||(!window.atlasGoogleAnalytics&&publicNext)){location.assign(next.href);return}}if(!isPublicVisualRoute(locale.split(next.pathname).path)&&!state.authReady&&initialAuthTask){initialAuthTask.then(()=>go(to));return}history.pushState({},'',next.pathname+next.search+next.hash);render();analyticsPage();if(next.hash)requestAnimationFrame(scrollToCurrentHash);else window.scrollTo(0,0)}
+function go(to){let next=new URL(locale.href(to,locale.current()),location.origin);if(next.origin!==location.origin){location.href=to;return}if(/^\/(directory|topics|methodology)(\/|$)/.test(locale.split(next.pathname).path)){location.assign(next.href);return}if(document.querySelector('meta[name="atlas-google-tracking"]')){const publicNext=isPublicVisualRoute(locale.split(next.pathname).path);if((window.atlasGoogleAnalytics&&!publicNext)||(!window.atlasGoogleAnalytics&&publicNext)){persistPendingFavorite(next);location.assign(next.href);return}}if(!isPublicVisualRoute(locale.split(next.pathname).path)&&!state.authReady&&initialAuthTask){initialAuthTask.then(()=>go(to));return}history.pushState({},'',next.pathname+next.search+next.hash);render();analyticsPage();if(next.hash)requestAnimationFrame(scrollToCurrentHash);else window.scrollTo(0,0)}
 function setQuery(k,v){const u=new URL(location.href);if(v)u.searchParams.set(k,v);else u.searchParams.delete(k);history.replaceState({},'',u.pathname+u.search+u.hash);locale.sync()}
 function decodeFilters(){let u=new URLSearchParams(location.search);state.q=u.get('q')||'';state.sector=u.get('sector')||'';state.category=u.get('category')||'';state.style=u.get('style')||'';state.color=u.get('color')||'';state.sort=u.get('sort')||'curated';state.density=u.get('density')||'standard';for(const k of ['siteType','audienceTerm','structureTerm','styleTag','researchOnly'])state[k]=u.get(k)||''}
 function colorFamily(c){if(!/^#[0-9a-fA-F]{6}$/.test(c||''))return '';let [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;if(max<50)return 'Black';if(min>218)return 'White';if(d<29)return 'Gray';let a=(max===r?(g-b)/d:max===g?2+(b-r)/d:4+(r-g)/d)*60;if(a<0)a+=360;return a<15||a>=345?'Red':a<48?'Orange':a<70?'Yellow':a<165?'Green':a<250?'Blue':a<300?'Purple':'Pink'}
@@ -610,6 +610,21 @@ function normalizeNext(v){
  try{if(!v||v.startsWith('//'))return '/account';const u=new URL(v,location.origin);return u.origin===location.origin&&u.pathname.startsWith('/')?u.pathname+u.search:'/account'}catch{return '/account'}
 }
 function authDestination(){return normalizeNext(new URLSearchParams(location.search).get('next')||'/account')}
+const pendingFavoriteStorage='atlas-pending-favorite-v1';
+function persistPendingFavorite(next){
+ const pending=state.pendingFavorite;
+ if(!pending||locale.split(next.pathname).path!=='/login')return;
+ if(!/^(site|module|pattern|article):[a-z0-9][a-z0-9-]{0,110}$/.test(pending.key)||!['saved','board'].includes(pending.collection))return;
+ try{sessionStorage.setItem(pendingFavoriteStorage,JSON.stringify({key:pending.key,collection:pending.collection,expires:Date.now()+600000,destination:normalizeNext(next.searchParams.get('next')||'/account')}))}catch(_){}
+}
+function takePendingFavorite(){
+ const inMemory=state.pendingFavorite;state.pendingFavorite=null;
+ let saved=null;
+ try{saved=JSON.parse(sessionStorage.getItem(pendingFavoriteStorage)||'null');sessionStorage.removeItem(pendingFavoriteStorage)}catch(_){}
+ if(inMemory)return inMemory;
+ if(!saved||saved.expires<Date.now()||saved.destination!==authDestination()||!['saved','board'].includes(saved.collection)||!/^(site|module|pattern|article):[a-z0-9][a-z0-9-]{0,110}$/.test(saved.key))return null;
+ return {key:saved.key,collection:saved.collection};
+}
 async function api(url,options={}){
  const headers={'Content-Type':'application/json',...options.headers};
  if(state.auth?.csrf_token)headers['X-CSRF-Token']=state.auth.csrf_token;
@@ -722,11 +737,11 @@ async function submitAuth(form){
   const me=await api('/api/auth/'+(register?'register':'login'),{method:'POST',body:JSON.stringify(payload)});
   state.auth=me;await loadLibrary();
   notify(register?'注册成功，已登录':'登录成功');
-  const pending=state.pendingFavorite;state.pendingFavorite=null;
+  const pending=takePendingFavorite();
   const next=authDestination();
   if(next==='/admin'||next.startsWith('/admin/'))location.assign(next);
   else {
-   if(pending)await toggleIn(pending.key,pending.collection);
+   if(pending&&!state[pending.collection].includes(pending.key))await toggleIn(pending.key,pending.collection);
    go(next);
   }
  }catch(e){if(err){err.textContent=t(e.message);err.hidden=false}else notify(e.message)}
@@ -749,7 +764,7 @@ async function submitPassword(form){
 async function logOut(){
  try{await api('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){notify(e.message);return}
  state.auth={authenticated:false,user:null,csrf_token:''};
- state.saved=[];state.board=[];state.notesByKey={};state.folders=[];state.folderItems={};state.annotations={};state.pendingFavorite=null;
+ state.saved=[];state.board=[];state.notesByKey={};state.folders=[];state.folderItems={};state.annotations={};state.pendingFavorite=null;try{sessionStorage.removeItem(pendingFavoriteStorage)}catch(_){}
  notify('已安全退出登录');go('/');
 }
 async function importLegacy(){
