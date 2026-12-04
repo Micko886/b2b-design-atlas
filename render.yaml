@@ -1,13 +1,17 @@
+# Staging only. Production is managed independently on Alibaba Cloud.
+# Existing Render service settings must be reviewed before applying this Blueprint.
 services:
   - type: web
     name: b2b-design-atlas-preview
     runtime: docker
+    branch: develop
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
-    domains:
-      - b2bvisly.com
-    # Set ATLAS_PUBLIC_ORIGIN=https://b2bvisly.com after DNS and TLS verification.
     envVars:
       - key: ATLAS_DB_PATH
         value: /srv/atlas/data/atlas.sqlite3
+      - key: ATLAS_ENV
+        value: staging
+      - key: ATLAS_PUBLIC_ORIGIN
+        value: https://b2b-design-atlas-preview.onrender.com

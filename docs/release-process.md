@@ -11,7 +11,7 @@
 2. Set ATLAS_ENV=staging and ATLAS_PUBLIC_ORIGIN=https://b2b-design-atlas-preview.onrender.com on Render only.
 3. Confirm Render uses its own database and media storage. Do not copy production credentials or production personal data to staging. Do not connect staging to the Alibaba database. The existing Render database must be reviewed for retained personal data and expiry before reuse.
 4. In GitHub protect main, require a pull request and the Develop regression / regression check, disallow force pushes and deletion. Check the rule applies to maintainers as appropriate. Do not require an unavailable status check before the workflow has run.
-5. Review the existing render.yaml before enabling Blueprint auto-sync: it still declares the former production domain. Do not attach the production domain to Render.
+5. The staging render.yaml declares develop and the preview origin, with no production custom domain. Review the Blueprint plan before applying or enabling auto-sync. Do not attach the production domain to Render.
 
 ## Each release
 
@@ -33,4 +33,4 @@ After Render switches to develop and deploys the exact candidate SHA, run from t
 EXPECTED_SHA="$(git rev-parse HEAD)" EXPECT_STAGING=1 python scripts/verify-preview-smoke.py
 ```
 
-This read-only check verifies the candidate identity, public catalog, protected routes, staging noindex, and the existing asset/ETag contracts. Do not treat a stale preview build as an acceptance of a newer candidate. Do not waive ETag failures; inspect the status, response length, and validator diagnostics first. The legacy main-triggered preview verification must be reconfigured to target develop before it can serve as a required live staging gate.
+This read-only check verifies the candidate identity, public catalog, protected routes, staging noindex, and the existing asset/ETag contracts. Do not treat a stale preview build as an acceptance of a newer candidate. Do not waive ETag failures; inspect the status, response length, and validator diagnostics first. The Preview Deployment Verification workflow now targets develop and checks the exact live SHA with EXPECT_STAGING=1. The workflow remains ineffective until the existing Render service actually switches to develop. A main pull request must be reviewed against the exact tested develop head; the live check is not automatically a required branch rule.
