@@ -820,6 +820,7 @@ def seo_document(full_path,collection_override=None,language=None):
         if standalone_en:prerender=seo_standalone_locale.body_en(prerender)
         template=template.replace('<div class="shell loading">正在加载设计资源…</div>',prerender,1)
     headers={"Cache-Control":"no-cache","X-Robots-Tag":"noindex" if not record["indexed"] else "index, follow"}
+    template=google_tracking_markup(template,found and record["indexed"])
     return HTMLResponse(template,status_code=200 if found else 404,headers=headers)
 
 # V73: single shared source for crawler documents and optional platform proof.
@@ -852,6 +853,25 @@ def is_staging_environment():
     """Explicit staging flag and the dedicated Render preview service."""
     return (os.getenv("ATLAS_ENV", "").strip().lower() == "staging"
             or os.getenv("RENDER_SERVICE_NAME", "") == "b2b-design-atlas-preview")
+
+
+def google_tracking_markup(template, public_page):
+    """Enable only an explicit production container, never staging or private HTML."""
+    if is_staging_environment() or os.getenv("ATLAS_ENV","").strip().lower()!="production":
+        return template
+    if os.getenv("ATLAS_GTM_ENABLED","").strip().lower() not in ("1","true"):
+        return template
+    container=os.getenv("ATLAS_GTM_ID","").strip()
+    origin=os.getenv("ATLAS_PUBLIC_ORIGIN","").strip().rstrip("/")
+    if not re.fullmatch(r"GTM-[A-Z0-9]{4,20}",container):
+        return template
+    if not re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?",origin):
+        return template
+    markup='<meta name="atlas-google-tracking" content="enabled">'
+    if public_page:
+        markup+=('<script src="/assets/google-analytics.js?v=1" defer data-gtm-id="'
+                 +container+'" data-origin="'+html.escape(origin,quote=True)+'"></script>')
+    return template.replace("</head>",markup+"</head>",1)
 
 
 def robots_document():
