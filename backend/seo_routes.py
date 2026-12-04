@@ -869,7 +869,7 @@ def google_tracking_markup(template, public_page):
         return template
     markup='<meta name="atlas-google-tracking" content="enabled">'
     if public_page:
-        markup+=('<script src="/assets/google-analytics.js?v=1" defer data-gtm-id="'
+        markup+=('<script src="/assets/google-analytics.js?v=2" defer data-gtm-id="'
                  +container+'" data-origin="'+html.escape(origin,quote=True)+'"></script>')
     return template.replace("</head>",markup+"</head>",1)
 
