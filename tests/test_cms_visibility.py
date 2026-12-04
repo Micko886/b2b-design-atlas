@@ -31,25 +31,7 @@ class ContentVisibilityTests(unittest.TestCase):
         self.assertEqual(first.headers["cache-control"],"no-cache")
         self.assertEqual(json.loads(first.body),payload)
         self.assertNotIn("set-cookie",first.headers)
-        self.assertRegex(tag,r'^W/"[a-f0-9]{64}"
-        self.assertEqual(updated.status_code,200)
-        self.assertNotEqual(updated.headers["etag"],tag)
-
-    def test_draft_never_leaks_new_resource(self):
-        self.assertEqual(published_overrides([entry("draft", slug="new")], set()), {})
-
-    def test_published_snapshot_stays_visible_during_subsequent_edit(self):
-        key = ("article", "original-article")
-        snapshot = {"id": "original-article", "title": "Previously published"}
-        self.assertEqual(
-            published_overrides([entry("draft", json.dumps(snapshot))], set()),
-            {key: snapshot},
-        )
-
-
-if __name__ == "__main__":
-    unittest.main()
-)
+        self.assertRegex(tag,r'^W/"[a-f0-9]{64}"\Z')
         for supplied in (tag, tag.removeprefix("W/"), "*", '"other", '+tag):
             with self.subTest(supplied=supplied):
                 same=public_catalog_response(payload,supplied)
