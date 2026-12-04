@@ -1,0 +1,56 @@
+name: Develop regression
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-develop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and run Dockerfile regression tests
+        run: docker build --platform linux/amd64 -t atlas-develop:test .
+      - name: Verify staging and production SEO isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker logs --tail 50 atlas-verify || true; docker rm -f atlas-verify >/dev/null 2>&1 || true' EXIT
+          start() {
+            docker run -d --name atlas-verify -p 127.0.0.1:18082:8000 "$@" atlas-develop:test
+            for i in $(seq 1 60); do
+              if curl -fsS --max-time 5 http://127.0.0.1:18082/ -D /tmp/atlas-headers -o /tmp/atlas-home; then
+                grep -qi B2BVisly /tmp/atlas-home
+                return 0
+              fi
+              sleep 2
+            done
+            return 1
+          }
+          start -e ATLAS_ENV=staging -e ATLAS_PUBLIC_ORIGIN=https://b2b-design-atlas-preview.onrender.com
+          grep -qi '^x-robots-tag: noindex, nofollow' /tmp/atlas-headers
+          curl -fsS http://127.0.0.1:18082/robots.txt -D /tmp/atlas-robots-headers -o /tmp/atlas-robots
+          grep -qi '^cache-control: no-store' /tmp/atlas-robots-headers
+          if grep -qi '^sitemap:' /tmp/atlas-robots; then exit 1; fi
+          docker rm -f atlas-verify
+          start -e RENDER_SERVICE_NAME=b2b-design-atlas-preview
+          grep -qi '^x-robots-tag: noindex, nofollow' /tmp/atlas-headers
+          docker rm -f atlas-verify
+          start -e ATLAS_ENV=production -e ATLAS_PUBLIC_ORIGIN=https://b2bvisly.com
+          grep -qi '^x-robots-tag: index, follow' /tmp/atlas-headers
+          curl -fsS http://127.0.0.1:18082/robots.txt -o /tmp/atlas-robots
+          grep -Fx 'Sitemap: https://b2bvisly.com/sitemap.xml' /tmp/atlas-robots
+          grep -Fx 'Sitemap: https://b2bvisly.com/sitemap-zh.xml' /tmp/atlas-robots

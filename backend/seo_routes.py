@@ -848,7 +848,18 @@ def verification_meta_tags():
     return "".join(result)
 
 
+def is_staging_environment():
+    """Explicit staging flag and the dedicated Render preview service."""
+    return (os.getenv("ATLAS_ENV", "").strip().lower() == "staging"
+            or os.getenv("RENDER_SERVICE_NAME", "") == "b2b-design-atlas-preview")
+
+
 def robots_document():
+    if is_staging_environment():
+        # Allow public crawling so search engines can observe X-Robots-Tag.
+        # Do not advertise production or preview sitemaps here.
+        return ("User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n"
+                "Disallow: /account\nDisallow: /collections\nDisallow: /board\n")
     return ("User-agent: *\nDisallow: /admin\nDisallow: /api/admin\nDisallow: /account"
             "\nDisallow: /collections\nDisallow: /board\nDisallow: /login"
             "\nDisallow: /register\nDisallow: /forgot-password"
@@ -934,6 +945,9 @@ def register_seo_routes(app:FastAPI):
         response=await call_next(request)
         policy=screenshot_cache_policy(request.url.path,request.method,response.status_code,response.headers.get("content-type",""))
         if policy:response.headers["Cache-Control"]=policy
+        if is_staging_environment():
+            response.headers["X-Robots-Tag"]="noindex, nofollow"
+            response.headers["Cache-Control"]="no-store"
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["Referrer-Policy"]="strict-origin-when-cross-origin"
         response.headers["X-Frame-Options"]="DENY"
