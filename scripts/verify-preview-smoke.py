@@ -36,6 +36,7 @@ def fetch(path: str, extra_headers=None):
         ORIGIN + path,
         headers={"Accept": "application/json,text/html,*/*",
                  "Cache-Control": "no-cache",
+                 "Accept-Encoding": "identity",
                  "User-Agent": "Atlas-Preview-Smoke/1.0", **(extra_headers or {})},
         method="GET",
     )
@@ -48,6 +49,13 @@ def fetch(path: str, extra_headers=None):
     except HTTPError as error:
         with error:
             return error.code, error.headers, error.read(2048)
+
+
+def weak_etag(value):
+    # RFC 9110 weak comparison for GET If-None-Match. Missing or malformed
+    # validators are not equivalent, and a different opaque value still fails.
+    tag=(value or "").strip().removeprefix("W/")
+    return tag if re.fullmatch(r'"[a-f0-9]{64}"',tag) else None
 
 
 def as_json(body):
@@ -201,12 +209,19 @@ def main():
               f"{path} returns a published representation ETag")
         if etag:
             code,revalidated,response_body=fetch(path,{"If-None-Match":etag})
-            if code != 304 or response_body or revalidated.get("ETag") != etag:
+            returned=revalidated.get("ETag","")
+            matches=weak_etag(etag) is not None and weak_etag(returned)==weak_etag(etag)
+            if code != 304 or response_body or not matches:
                 print(f"REVALIDATION_DIAG {path} status={code} bytes={len(response_body)} "
-                      f"etag_match={revalidated.get('ETag') == etag} "
+                      f"sent_etag={etag!r} returned_etag={returned!r} "
                       f"cache_control={revalidated.get('Cache-Control', '')}")
-            check(code==304 and not response_body and revalidated.get("ETag")==etag,
+            check(code==304 and not response_body and matches,
                   f"{path} supports conditional revalidation without a body")
+            stale_code,stale_headers,stale_body=fetch(path,{"If-None-Match":'W/"atlas-stale-validator"'})
+            check(stale_code==200 and bool(stale_body)
+                  and weak_etag(etag) is not None
+                  and weak_etag(stale_headers.get("ETag"))==weak_etag(etag),
+                  f"{path} returns the published body for an unmatched validator")
 
     # V85: cross-check deployed article, topic, canonical, citation and discovery.
     v82_paths=("/insights/industrial-technical-download-center",
