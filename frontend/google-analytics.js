@@ -28,6 +28,9 @@
       atlas_page_referrer:previous||safeReferrer(),atlas_language:location.pathname.match(/^\/zh(?:\/|$)/)?'zh':'en'};
     window.dataLayer=window.dataLayer||[];
     if(!loaded){
+      // Consent Mode signals are queued locally before the container starts.
+      function gtag(){window.dataLayer.push(arguments)}
+      gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       window.dataLayer.push(context);
       window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
       const script=document.createElement('script');
@@ -67,7 +70,8 @@
     actions.append(deny,allow);panel.append(copy,actions);
     (document.querySelector('.footer-bottom')||document.body).append(button);
     document.body.append(panel);show(!choice());page();
-    window.addEventListener('storage',event=>{if(event.key===key&&event.newValue!=='granted'&&loaded){consent=false;location.reload()}});
+    window.addEventListener('storage',event=>{if(event.key===key&&event.newValue!=='granted'){consent=false;if(loaded)location.reload()}});
+    window.addEventListener('pageshow',event=>{if(event.persisted&&loaded&&(choice()!=='granted'||optedOut()))location.reload()});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
