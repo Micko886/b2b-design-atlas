@@ -171,6 +171,7 @@ function growthScroll(){
  }
 }
 function analyticsPage(){
+ window.atlasGoogleAnalytics?.page();
  const path=logicalPath(),now=Date.now();
  if(path===lastAnalyticsPath&&now-lastAnalyticsAt<8000)return;
  lastAnalyticsPath=path;lastAnalyticsAt=now;
@@ -189,7 +190,7 @@ function analyticsSearch(value){
    analyticsEvent('search',cleaned,searchPath);growthSend('search',searchPath);
  },1200);
 }
-function go(to){let next=new URL(locale.href(to,locale.current()),location.origin);if(next.origin!==location.origin){location.href=to;return}if(/^\/(directory|topics|methodology)(\/|$)/.test(locale.split(next.pathname).path)){location.assign(next.href);return}if(!isPublicVisualRoute(locale.split(next.pathname).path)&&!state.authReady&&initialAuthTask){initialAuthTask.then(()=>go(to));return}history.pushState({},'',next.pathname+next.search+next.hash);render();analyticsPage();if(next.hash)requestAnimationFrame(scrollToCurrentHash);else window.scrollTo(0,0)}
+function go(to){let next=new URL(locale.href(to,locale.current()),location.origin);if(next.origin!==location.origin){location.href=to;return}if(/^\/(directory|topics|methodology)(\/|$)/.test(locale.split(next.pathname).path)){location.assign(next.href);return}if(document.querySelector('meta[name="atlas-google-tracking"]')){const publicNext=isPublicVisualRoute(locale.split(next.pathname).path);if((window.atlasGoogleAnalytics&&!publicNext)||(!window.atlasGoogleAnalytics&&publicNext)){location.assign(next.href);return}}if(!isPublicVisualRoute(locale.split(next.pathname).path)&&!state.authReady&&initialAuthTask){initialAuthTask.then(()=>go(to));return}history.pushState({},'',next.pathname+next.search+next.hash);render();analyticsPage();if(next.hash)requestAnimationFrame(scrollToCurrentHash);else window.scrollTo(0,0)}
 function setQuery(k,v){const u=new URL(location.href);if(v)u.searchParams.set(k,v);else u.searchParams.delete(k);history.replaceState({},'',u.pathname+u.search+u.hash);locale.sync()}
 function decodeFilters(){let u=new URLSearchParams(location.search);state.q=u.get('q')||'';state.sector=u.get('sector')||'';state.category=u.get('category')||'';state.style=u.get('style')||'';state.color=u.get('color')||'';state.sort=u.get('sort')||'curated';state.density=u.get('density')||'standard';for(const k of ['siteType','audienceTerm','structureTerm','styleTag','researchOnly'])state[k]=u.get(k)||''}
 function colorFamily(c){if(!/^#[0-9a-fA-F]{6}$/.test(c||''))return '';let [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;if(max<50)return 'Black';if(min>218)return 'White';if(d<29)return 'Gray';let a=(max===r?(g-b)/d:max===g?2+(b-r)/d:4+(r-g)/d)*60;if(a<0)a+=360;return a<15||a>=345?'Red':a<48?'Orange':a<70?'Yellow':a<165?'Green':a<250?'Blue':a<300?'Purple':'Pink'}
