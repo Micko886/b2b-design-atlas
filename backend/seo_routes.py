@@ -820,6 +820,17 @@ def seo_document(full_path,collection_override=None,language=None):
         if standalone_en:prerender=seo_standalone_locale.body_en(prerender)
         template=template.replace('<div class="shell loading">正在加载设计资源…</div>',prerender,1)
     headers={"Cache-Control":"no-cache","X-Robots-Tag":"noindex" if not record["indexed"] else "index, follow"}
+    # Optional Google Tag Manager: one container, public pages only, never staging.
+    gtm_id=os.getenv("ATLAS_GTM_ID","").strip()
+    if found and record["indexed"] and not is_staging_environment() and re.fullmatch(r"GTM-[A-Z0-9]{4,20}",gtm_id):
+        gtm="""<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','%s');</script>
+<!-- End Google Tag Manager -->""" % gtm_id
+        template=template.replace("<head>","<head>"+gtm,1)
     return HTMLResponse(template,status_code=200 if found else 404,headers=headers)
 
 # V73: single shared source for crawler documents and optional platform proof.
