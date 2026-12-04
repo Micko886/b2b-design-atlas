@@ -1520,3 +1520,23 @@ body{color:var(--ink);background:#fff;font-family:Inter,"Noto Sans CJK SC",ui-sa
  .home-v38>.home-quick-nav .quick-copy small,.home-v38>.home-quick-nav .quick-footer em{font-size:clamp(12px,3.7cqi,13px)}
 }
 @media(max-height:520px) and (min-width:681px){.home-v38>.hero-area>.hero-grid{padding-block:20px}.home-v38>.hero-area .hero-visual{height:clamp(190px,49vh,270px)}}
+
+/* V145 — compact mobile header. Keep secondary tools in the existing navigation. */
+@media(max-width:850px){
+ .topbar{height:60px}
+ .topbar-inner{width:calc(100% - 32px);max-width:none;gap:12px;justify-content:space-between}
+ .topbar-inner .brand{min-width:0;flex:0 1 auto}
+ .topbar-inner .brand-lockup{width:clamp(128px,42vw,160px);max-width:100%;height:auto}
+ .topbar-inner .brand-descriptor,.topbar-inner .desktop-nav,.topbar-tools>.language-switch,.topbar-tools>.bookmark-nav,.topbar-tools>.workspace-link,.topbar-tools>.account-nav{display:none}
+ .topbar-tools{margin-left:auto;gap:4px;flex:0 0 auto}
+ .topbar-tools>.icon-button{width:44px;height:44px;flex:0 0 44px}
+ .topbar-tools>.mobile-menu-button{display:grid}
+ .topbar-tools>.icon-button:focus-visible,.mobile-nav>a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ .mobile-nav{top:60px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 16px}
+ .mobile-nav>a{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600}
+ .mobile-nav>a:hover{background:var(--soft)}
+ .mobile-nav>a[href$="/collections"]{margin-top:8px;border-top:1px solid var(--line);border-radius:0}
+ .mobile-nav .mobile-language-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;margin-top:8px;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+ .mobile-nav .language-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:46px;padding:6px 10px;font-size:12px}
+}
+@media(min-width:851px){.topbar .mobile-nav{display:none}}
