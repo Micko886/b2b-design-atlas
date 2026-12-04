@@ -947,7 +947,9 @@ def register_seo_routes(app:FastAPI):
         if policy:response.headers["Cache-Control"]=policy
         if is_staging_environment():
             response.headers["X-Robots-Tag"]="noindex, nofollow"
-            response.headers["Cache-Control"]="no-store"
+            if (request.url.path == "/robots.txt"
+                    or response.headers.get("content-type","").split(";",1)[0] == "text/html"):
+                response.headers["Cache-Control"]="no-store"
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["Referrer-Policy"]="strict-origin-when-cross-origin"
         response.headers["X-Frame-Options"]="DENY"

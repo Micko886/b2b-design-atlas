@@ -45,6 +45,10 @@ jobs:
           curl -fsS http://127.0.0.1:18082/robots.txt -D /tmp/atlas-robots-headers -o /tmp/atlas-robots
           grep -qi '^cache-control: no-store' /tmp/atlas-robots-headers
           if grep -qi '^sitemap:' /tmp/atlas-robots; then exit 1; fi
+          curl -fsS http://127.0.0.1:18082/assets/responsive-media-v116.json -D /tmp/atlas-media-headers -o /tmp/atlas-media
+          grep -qi '^cache-control: no-cache' /tmp/atlas-media-headers
+          curl -fsS http://127.0.0.1:18082/screenshots/sites/vast.webp -D /tmp/atlas-media-headers -o /tmp/atlas-image
+          grep -qi '^cache-control: no-cache' /tmp/atlas-media-headers
           docker rm -f atlas-verify
           start -e RENDER_SERVICE_NAME=b2b-design-atlas-preview
           grep -qi '^x-robots-tag: noindex, nofollow' /tmp/atlas-headers

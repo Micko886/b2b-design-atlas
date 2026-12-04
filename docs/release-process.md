@@ -24,3 +24,13 @@
 The staging response header X-Robots-Tag: noindex, nofollow allows crawlers to see the noindex directive. It is not access control and does not guarantee immediate removal of already indexed URLs. Do not expose real customer data in a public staging environment.
 
 No workflow on develop publishes a production image.
+
+## Live staging acceptance
+
+After Render switches to develop and deploys the exact candidate SHA, run from the matching Git checkout:
+
+```sh
+EXPECTED_SHA="$(git rev-parse HEAD)" EXPECT_STAGING=1 python scripts/verify-preview-smoke.py
+```
+
+This read-only check verifies the candidate identity, public catalog, protected routes, staging noindex, and the existing asset/ETag contracts. Do not treat a stale preview build as an acceptance of a newer candidate. Do not waive ETag failures; inspect the status, response length, and validator diagnostics first. The legacy main-triggered preview verification must be reconfigured to target develop before it can serve as a required live staging gate.
