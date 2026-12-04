@@ -43,6 +43,17 @@ class GoogleTrackingTests(unittest.TestCase):
         self.assertIn("atlas_page_view",js)
         self.assertIn("globalPrivacyControl",js)
         self.assertIn("window.atlasGoogleAnalytics?.page()",app)
+        for event in ("atlas_search_use","atlas_filter_apply","atlas_content_preview",
+                      "atlas_outbound_click","atlas_content_scroll","atlas_collection_add",
+                      "atlas_collection_remove","atlas_board_add","atlas_board_remove",
+                      "atlas_language_switch"):
+            self.assertIn(event,js)
+        self.assertIn("Object.prototype.hasOwnProperty.call(events,name)",js)
+        self.assertIn("persistPendingFavorite(next)",app)
+        self.assertIn("takePendingFavorite()",app)
+        self.assertIn("saved.destination!==authDestination()",app)
+        self.assertNotIn("event('search_use',cleaned)",app)
+        self.assertNotIn("event('outbound_click',dest",app)
 
 if __name__=="__main__":
     unittest.main()
