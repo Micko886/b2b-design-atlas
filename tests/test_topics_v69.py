@@ -91,6 +91,10 @@ class TopicLandingV69(unittest.TestCase):
         for topic,site,module in (
             ("engineering-software","ptc","ptc-creo-cad-hero"),
             ("energy-technology","ess","ess-solutions-portfolio-intro"),
+            ("additive-manufacturing","formlabs","formlabs-professional-printer-cards"),
+            ("metrology","mitutoyo","mitutoyo-measurement-portfolio-hero"),
+            ("industrial-materials-components","hexcel","hexcel-carbon-fiber-material-hero"),
+            ("aerospace-advanced-manufacturing","varda","varda-platform-split-story"),
         ):
             with self.subTest(topic=topic):
                 self.assertEqual(self.get("topics/"+topic)[0],404)
