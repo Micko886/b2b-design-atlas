@@ -1,6 +1,6 @@
 """V69: editorial industry topic landing pages backed by approved public studies.
 
-No keyword-driven page factory. Only three individually authored, source-backed
+No keyword-driven page factory. Only individually authored, source-backed
 topics appear while their flagship study AND cited website remain published.
 """
 from __future__ import annotations
@@ -30,6 +30,18 @@ TOPICS={
         "lead":"自动化设备的选型可能从型号、系统兼容性或目标任务开始。有效的网站结构应让不同角色找到同一个方案的组成关系，而非只看到漂亮的产品图。",
         "questions":["能否按设备、应用任务与系统架构进入？","产品规格、兼容性及集成步骤是否可交叉查找？","方案说明是否明确来源与适用边界？"]
     }
+    ,"semiconductor":{
+    "article": "industry-semiconductor-web-experience",
+    "name": "半导体设备",
+    "title": "半导体设备网站设计案例与技术信息研究",
+    "description": "通过 ASML 和 Lam Research 的真实案例，研究技术首屏、设备产品组合及工程信息的组织方式。",
+    "lead": "半导体设备官网需要在技术视觉与专业信息之间建立连接。访客既需要理解设备属于哪个技术领域，也需要找到可进一步核对的产品和技术资料。",
+    "questions": [
+        "技术首屏是否清楚解释设备所属领域？",
+        "产品组合能否支持已知型号和探索式查找？",
+        "技术视觉与可核验工程资料是否明确区分？"
+    ]
+}
 }
 # V83: individually selected supporting studies; not keyword-generated pages.
 SUPPORTING_STUDIES={
@@ -121,7 +133,7 @@ def record(parts,collection):
     if parts==["topics"]:
         if not live_topics(collection):return None
         return {"title":"B2B 行业网站研究专题",
-                "description":"按制造业、机器人和工业自动化三个有公开案例和引用依据的研究专题，探索网站信息架构、信任证据和转化路径。",
+                "description":"通过有公开案例和引用依据的行业研究专题，探索网站信息架构、技术视觉、信任证据和转化路径。",
                 "path":"/topics","indexed":True,"kind":"topic"}
     if len(parts)!=2 or parts[0]!="topics":return None
     slug=parts[1]
@@ -130,7 +142,7 @@ def record(parts,collection):
     info=TOPICS[slug]
     return {"title":info["title"],"description":info["description"],
             "path":"/topics/"+slug,"indexed":True,"kind":"topic",
-            "keywords":{"manufacturing":"制造业网站设计案例, 制造业官网, RFQ询价, 加工能力","robotics":"机器人网站设计案例, 产品演示, 能力边界, 机器人官网","automation":"工业自动化网站设计, 设备选型, 系统架构, 系统集成"}[slug],
+            "keywords":{"manufacturing":"制造业网站设计案例, 制造业官网, RFQ询价, 加工能力","robotics":"机器人网站设计案例, 产品演示, 能力边界, 机器人官网","automation":"工业自动化网站设计, 设备选型, 系统架构, 系统集成","semiconductor":"半导体设备网站设计, 半导体官网, 技术视觉, 产品组合"}[slug],
             "topic":slug}
 
 
