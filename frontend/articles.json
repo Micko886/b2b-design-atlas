@@ -4798,6 +4798,258 @@
           "author": "B2BVisly 编辑部"
         }
       }
+    },
+    {
+      "id": "industry-semiconductor-web-experience",
+      "title": "半导体设备网站设计：让复杂技术与产品体系可理解",
+      "subtitle": "对照 ASML 和 Lam Research 的真实截图，研究设备技术首屏、产品组合和工程信息架构。",
+      "seo_title": "半导体设备网站设计案例与技术信息架构研究",
+      "seo_description": "通过 ASML 与 Lam Research 的真实官网截图，对照半导体设备技术首屏、产品组合介绍与工程信息架构，区分可见设计观察和待验证的设备性能，并提供可执行的网站设计评审清单。",
+      "seo_keywords": "半导体设备网站设计, 光刻设备官网, 工业产品组合, B2B UX, 技术信息架构",
+      "industry_topic": "semiconductor",
+      "category": "cases",
+      "cover_site": "asml",
+      "tags": [
+        "半导体",
+        "行业专题",
+        "技术视觉",
+        "产品组合"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 6,
+      "takeaways": [
+        "技术首屏需要明确技术名称与产品语境。",
+        "产品组合总览应帮助不同访客找到适合自己的查找路径。",
+        "技术视觉与可验证工程资料需要分层。",
+        "通过真实访问任务评估信息架构，而非推断转化效果。"
+      ],
+      "sections": [
+        {
+          "title": "一、从信息任务出发，而非单纯追求视觉冲击",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "已审核的 ASML EUV 系列页通过紫色调设备图像与聚焦标题建立技术语境；Lam Research 产品总览则以晶圆主题图像和双栏编辑式介绍呈现产品组合。这两张真实截图体现不同的访问起点：访客可能已知道某项技术，也可能需要了解陌生供应商的产品范围。半导体设备官网应区分这些信息任务，而不是将所有访客强行引入相同的目录。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方页面 · ASML",
+              "url": "https://www.asml.com/en/products/euv-lithography-systems"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方页面 · Lam Research",
+              "url": "https://www.lamresearch.com/products/our-products/"
+            }
+          ]
+        },
+        {
+          "title": "二、技术图像需要建立明确语境",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "技术专属图像比泛化的未来科技装饰更有助于访客识别主题。ASML 的截图将技术名称和介绍文案直接置于相关设备视觉之上。首屏应承担定位作用：明确技术名称、用易于理解的语言介绍其角色，并提供进一步了解产品信息的路径。不能根据富有冲击力的设备照片推断技术优势。"
+            }
+          ]
+        },
+        {
+          "title": "三、让复杂产品组合具有可读层级",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Lam Research 的截图使用行业专属视觉并承接易读介绍。设计启示是在要求访客选择具体设备之前，先解释产品组合的范围。可以测试初次访问者能否识别技术分类、工程人员能否找到已知产品、采购人员能否定位相关联系入口。这些属于建议的评估任务，不代表已经测量该网站的实际效果。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "访客意图",
+                  "建议页面结构"
+                ],
+                [
+                  "理解技术",
+                  "聚焦技术首屏与易懂介绍"
+                ],
+                [
+                  "探索产品范围",
+                  "产品组合总览与明确系列标签"
+                ],
+                [
+                  "评估产品",
+                  "权威规格、文档与联系入口"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "四、区分营销语境与工程证据",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "产品摄影、示意图和介绍文字有助于解释供应商的业务，但不能证明设备的吞吐量、良率、精度、运行时间或商业条款。技术资料应明确来源与日期，需要工程团队确认的适用条件也应注明。本研究截图于2026年12月9日审核，仅观察可见界面，未进行技术或采购验证。"
+            }
+          ]
+        },
+        {
+          "title": "五、可执行的设计评审清单",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "访客能否不依赖装饰性图像理解技术系列？",
+                "已知型号与探索型访客是否有不同的入口？",
+                "产品组合标签是否符合目标客户的认知？",
+                "技术声明是否可追溯至权威文档？",
+                "联系入口是否清晰且不暗示已经确认工程适用性？"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "将首屏、产品组合和技术文档视为一套连续信息架构，从真实访问任务出发记录信息不足的位置。已审核的页面模块作为视觉参考，而不是性能基准。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "asml"
+        ],
+        [
+          "website",
+          "lam-research"
+        ],
+        [
+          "module",
+          "asml-euv-technology-hero"
+        ],
+        [
+          "module",
+          "lam-research-portfolio-introduction"
+        ],
+        [
+          "article",
+          "technical-spec-content-architecture"
+        ],
+        [
+          "article",
+          "product-navigation-families"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Semiconductor Equipment Website Design: Making Complex Technology Understandable",
+          "subtitle": "Study technical heroes, equipment portfolios and engineering information architecture using reviewed ASML and Lam Research captures.",
+          "seo_title": "Semiconductor Equipment Website Design Examples and Technical UX",
+          "seo_description": "Study ASML and Lam Research website examples, technology heroes, equipment portfolios and technical information architecture with a practical design checklist.",
+          "seo_keywords": "semiconductor equipment website design, lithography website, industrial product portfolio, technical UX, B2B design",
+          "tags": [
+            "Semiconductor",
+            "Industry research",
+            "Technical imagery",
+            "Product portfolio"
+          ],
+          "takeaways": [
+            "Technology heroes should establish the technology and product context.",
+            "Portfolio overviews should support distinct visitor discovery paths.",
+            "Separate technical imagery from verifiable engineering documentation.",
+            "Evaluate information architecture through realistic tasks, not assumed conversions."
+          ],
+          "sections": [
+            {
+              "title": "1. Begin with the information task, not the visual effect",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The reviewed ASML EUV family page uses a violet-toned equipment visual and a focused headline. Lam Research's product overview introduces a portfolio with wafer imagery and a two-column editorial introduction. The two captures illustrate different starting points: a visitor may already know a technology family, or need to establish the scope of an unfamiliar supplier. A useful semiconductor equipment website separates these information tasks rather than forcing every visitor into the same product catalogue."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official page · ASML",
+                  "url": "https://www.asml.com/en/products/euv-lithography-systems"
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official page · Lam Research",
+                  "url": "https://www.lamresearch.com/products/our-products/"
+                }
+              ]
+            },
+            {
+              "title": "2. Use technical imagery to establish context",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A technology-specific image can orient a specialist faster than generic futuristic decoration. ASML's captured hero places the technology name and introductory copy directly over a related equipment visual. Treat the hero as an orientation layer: identify the technology, explain its role in plain language, and make the route to deeper product information explicit. Do not assume that a visually impressive equipment image proves a technical advantage."
+                }
+              ]
+            },
+            {
+              "title": "3. Give the portfolio a readable hierarchy",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Lam Research's captured page uses an industry-specific visual followed by a readable introduction. The editorial lesson is to make portfolio scope understandable before asking visitors to choose individual systems. A designer can test whether a first-time visitor can identify the technology categories, whether an engineer can reach a known product, and whether a buyer can find a relevant point of contact. These are proposed evaluation tasks, not measurements of the reviewed website."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Visitor intent",
+                      "Useful page structure"
+                    ],
+                    [
+                      "Understand the technology",
+                      "Focused technology hero and plain-language introduction"
+                    ],
+                    [
+                      "Explore product scope",
+                      "Portfolio overview and meaningful family labels"
+                    ],
+                    [
+                      "Evaluate a product",
+                      "Authoritative specifications, documentation and contact path"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "4. Distinguish marketing context from engineering evidence",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Product photography, diagrams and introductory text explain a supplier's offering. They do not establish verified throughput, yield, precision, uptime or commercial terms. Keep the source and date of technical documents visible, and make it clear when applicability must be confirmed with an engineering team. The captures were reviewed on 9 December 2026; the interfaces were observed visually, without technical or procurement testing."
+                }
+              ]
+            },
+            {
+              "title": "5. A practical design review checklist",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Can visitors identify the technology family without interpreting decorative imagery?",
+                    "Can known-model and exploratory visitors find separate starting points?",
+                    "Are portfolio labels meaningful to the intended buyer?",
+                    "Can technical claims be traced to authoritative documents?",
+                    "Is the contact route clear without implying guaranteed engineering fit?"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Review the hero, portfolio and documentation paths as one connected information architecture. Begin with a realistic visitor task and record where the available information becomes insufficient. Use the reviewed interface sections as visual references, not as performance benchmarks."
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
     }
   ]
 }
