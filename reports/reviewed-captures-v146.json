@@ -715,6 +715,401 @@
           }
         }
       }
+    },
+    {
+      "id": "ess",
+      "source_url": "https://essinc.com/solutions/",
+      "artifact_id": 16243599059,
+      "artifact_file": "ess-01.webp",
+      "sha256": "23b9027462c9a3a8d0de81a14acd2dfd03209999fe93f3bf1ae95628fe64099d",
+      "captured_at": "2026-12-09T03:16:02.806002+00:00",
+      "source_file": "screenshots/research/ess-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1580,
+        930
+      ],
+      "site": {
+        "id": "ess",
+        "name": "ESS",
+        "url": "https://essinc.com/solutions/",
+        "domain": "essinc.com",
+        "sector": "Energy Storage",
+        "focus": "Energy storage solutions",
+        "model": "Energy technology manufacturer",
+        "summary": "A rounded wide equipment photograph introduces the solutions page, followed by a split introduction and expert-contact links. The visible content is a design reference, not evidence of product performance.",
+        "takeaway": "Pair real equipment imagery with a concise solution introduction and a clear consultation route.",
+        "visual_style": "White canvas, blue headings and rounded photography",
+        "design_strengths": [
+          "Equipment photography",
+          "Two-column introduction",
+          "Visible contact path"
+        ],
+        "featured": false,
+        "curation_batch": "v147-reviewed",
+        "source_locale": "en",
+        "seo_title": "ESS industrial website design: Equipment photography and solution portfolio introduction",
+        "seo_description": "A rounded wide equipment photograph introduces the solutions page, followed by a split introduction and expert-contact links. The visible content is a design reference, not evidence of product performance.",
+        "seo_keywords": "ESS, industrial website design, B2B UX, Solution introduction",
+        "translations": {
+          "zh": {
+            "name": "ESS",
+            "focus": "储能解决方案",
+            "model": "能源技术设备制造商",
+            "summary": "大圆角横幅设备实拍引出解决方案页，下方采用双栏介绍并设置专家联系入口。可见内容仅作为设计参考，不证明产品性能。",
+            "takeaway": "将真实设备图像、简洁方案介绍与清晰的咨询路径组合。",
+            "visual_style": "白色画布、蓝色标题与圆角摄影",
+            "design_strengths": [
+              "设备实拍",
+              "双栏介绍",
+              "可见咨询路径"
+            ],
+            "seo_title": "ESS 工业网站设计：设备摄影与解决方案组合介绍",
+            "seo_description": "大圆角横幅设备实拍引出解决方案页，下方采用双栏介绍并设置专家联系入口。可见内容仅作为设计参考，不证明产品性能。",
+            "seo_keywords": "ESS,工业网站设计,B2B UX,设备摄影与解决方案组合介绍"
+          }
+        }
+      },
+      "module": {
+        "id": "ess-solutions-portfolio-intro",
+        "site_id": "ess",
+        "title": "Equipment photography and solution portfolio introduction",
+        "category": "Hero",
+        "type": "Solution introduction",
+        "url": "https://essinc.com/solutions/",
+        "summary": "A rounded wide equipment photograph introduces the solutions page, followed by a split introduction and expert-contact links. The visible content is a design reference, not evidence of product performance.",
+        "lesson": "Pair real equipment imagery with a concise solution introduction and a clear consultation route.",
+        "crop_px": [
+          175,
+          120,
+          1405,
+          790
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "设备摄影与解决方案组合介绍",
+            "summary": "大圆角横幅设备实拍引出解决方案页，下方采用双栏介绍并设置专家联系入口。可见内容仅作为设计参考，不证明产品性能。",
+            "lesson": "将真实设备图像、简洁方案介绍与清晰的咨询路径组合。"
+          }
+        }
+      }
+    },
+    {
+      "id": "formlabs",
+      "source_url": "https://formlabs.com/3d-printers/professional/",
+      "artifact_id": 16243829204,
+      "artifact_file": "formlabs-01.webp",
+      "sha256": "fb757b8ad3cb643708f9311fe3db6443ca96c2c966fc9510e78922a2cf6211b8",
+      "captured_at": "2026-12-09T03:17:31.840687+00:00",
+      "source_file": "screenshots/research/formlabs-v146-reviewed.webp",
+      "cover_crop_px": null,
+      "site": {
+        "id": "formlabs",
+        "name": "Formlabs",
+        "url": "https://formlabs.com/3d-printers/professional/",
+        "domain": "formlabs.com",
+        "sector": "Additive Manufacturing",
+        "focus": "Professional 3D printers",
+        "model": "Additive manufacturing equipment provider",
+        "summary": "Three printer cards use isolated product photography, short model descriptions and distinct Buy Now and Learn More actions. The interface is documented visually; purchase and comparison behavior were not tested.",
+        "takeaway": "Use consistent model cards and separate commercial intent from information exploration.",
+        "visual_style": "Neutral card grid with orange equipment photography",
+        "design_strengths": [
+          "Consistent model cards",
+          "Distinct commercial and detail actions",
+          "Readable short descriptions"
+        ],
+        "featured": false,
+        "curation_batch": "v147-reviewed",
+        "source_locale": "en",
+        "seo_title": "Formlabs industrial website design: Consistent printer cards with purchase and exploration actions",
+        "seo_description": "Three printer cards use isolated product photography, short model descriptions and distinct Buy Now and Learn More actions. The interface is documented visually; purchase and comparison behavior were not tested.",
+        "seo_keywords": "Formlabs, industrial website design, B2B UX, Product card grid",
+        "translations": {
+          "zh": {
+            "name": "Formlabs",
+            "focus": "专业3D打印设备",
+            "model": "增材制造设备供应商",
+            "summary": "三张打印机卡片使用独立产品摄影、简洁型号说明与购买和了解更多入口。本研究记录可见界面，不验证购买和比较交互。",
+            "takeaway": "用统一的型号卡片区分购买意图与信息探索。",
+            "visual_style": "中性色卡片网格与橙色设备摄影",
+            "design_strengths": [
+              "统一型号卡片",
+              "购买与详情独立入口",
+              "易读简短说明"
+            ],
+            "seo_title": "Formlabs 工业网站设计：统一打印机卡片与购买探索双路径",
+            "seo_description": "三张打印机卡片使用独立产品摄影、简洁型号说明与购买和了解更多入口。本研究记录可见界面，不验证购买和比较交互。",
+            "seo_keywords": "Formlabs,工业网站设计,B2B UX,统一打印机卡片与购买探索双路径"
+          }
+        }
+      },
+      "module": {
+        "id": "formlabs-professional-printer-cards",
+        "site_id": "formlabs",
+        "title": "Consistent printer cards with purchase and exploration actions",
+        "category": "Product listing",
+        "type": "Product card grid",
+        "url": "https://formlabs.com/3d-printers/professional/",
+        "summary": "Three printer cards use isolated product photography, short model descriptions and distinct Buy Now and Learn More actions. The interface is documented visually; purchase and comparison behavior were not tested.",
+        "lesson": "Use consistent model cards and separate commercial intent from information exploration.",
+        "crop_px": [
+          70,
+          315,
+          1515,
+          840
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "统一打印机卡片与购买探索双路径",
+            "summary": "三张打印机卡片使用独立产品摄影、简洁型号说明与购买和了解更多入口。本研究记录可见界面，不验证购买和比较交互。",
+            "lesson": "用统一的型号卡片区分购买意图与信息探索。"
+          }
+        }
+      }
+    },
+    {
+      "id": "hexcel",
+      "source_url": "https://www.hexcel.com/products/carbon-fiber/",
+      "artifact_id": 16245001459,
+      "artifact_file": "hexcel-01.webp",
+      "sha256": "c0cddc32c999aeb3a45210401ca1eb94fbe4edebbb22140886bd21317544c405",
+      "captured_at": "2026-12-09T03:18:19.989684+00:00",
+      "source_file": "screenshots/research/hexcel-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1580,
+        985
+      ],
+      "site": {
+        "id": "hexcel",
+        "name": "Hexcel",
+        "url": "https://www.hexcel.com/products/carbon-fiber/",
+        "domain": "hexcel.com",
+        "sector": "Industrial Materials",
+        "focus": "Carbon fiber materials",
+        "model": "Industrial materials manufacturer",
+        "summary": "A dark carbon-fiber texture fills the viewport behind a white headline, supporting copy and team-contact action. The visual communicates material identity rather than verifying the advertised properties.",
+        "takeaway": "When physical products are visually abstract, use a recognizable material macro image to establish category context.",
+        "visual_style": "Dark material texture with restrained white typography",
+        "design_strengths": [
+          "Material-specific visual",
+          "High-contrast headline",
+          "Focused contact action"
+        ],
+        "featured": false,
+        "curation_batch": "v147-reviewed",
+        "source_locale": "en",
+        "seo_title": "Hexcel industrial website design: Material texture as the product hero",
+        "seo_description": "A dark carbon-fiber texture fills the viewport behind a white headline, supporting copy and team-contact action. The visual communicates material identity rather than verifying the advertised properties.",
+        "seo_keywords": "Hexcel, industrial website design, B2B UX, Material product hero",
+        "translations": {
+          "zh": {
+            "name": "Hexcel",
+            "focus": "碳纤维材料",
+            "model": "工业材料制造商",
+            "summary": "深色碳纤维纹理覆盖首屏，搭配白色标题、说明和团队联系入口。视觉传递材质身份，不验证宣传性能。",
+            "takeaway": "对于形态抽象的材料产品，用具辨识度的材质微距图建立品类语境。",
+            "visual_style": "深色材质纹理与克制白色排版",
+            "design_strengths": [
+              "材质专属视觉",
+              "高对比标题",
+              "聚焦联系入口"
+            ],
+            "seo_title": "Hexcel 工业网站设计：材质纹理作为产品首屏",
+            "seo_description": "深色碳纤维纹理覆盖首屏，搭配白色标题、说明和团队联系入口。视觉传递材质身份，不验证宣传性能。",
+            "seo_keywords": "Hexcel,工业网站设计,B2B UX,材质纹理作为产品首屏"
+          }
+        }
+      },
+      "module": {
+        "id": "hexcel-carbon-fiber-material-hero",
+        "site_id": "hexcel",
+        "title": "Material texture as the product hero",
+        "category": "Hero",
+        "type": "Material product hero",
+        "url": "https://www.hexcel.com/products/carbon-fiber/",
+        "summary": "A dark carbon-fiber texture fills the viewport behind a white headline, supporting copy and team-contact action. The visual communicates material identity rather than verifying the advertised properties.",
+        "lesson": "When physical products are visually abstract, use a recognizable material macro image to establish category context.",
+        "crop_px": [
+          0,
+          100,
+          1580,
+          985
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "材质纹理作为产品首屏",
+            "summary": "深色碳纤维纹理覆盖首屏，搭配白色标题、说明和团队联系入口。视觉传递材质身份，不验证宣传性能。",
+            "lesson": "对于形态抽象的材料产品，用具辨识度的材质微距图建立品类语境。"
+          }
+        }
+      }
+    },
+    {
+      "id": "mitutoyo",
+      "source_url": "https://www.mitutoyo.com/products-and-solutions/",
+      "artifact_id": 16244143274,
+      "artifact_file": "mitutoyo-02.webp",
+      "sha256": "2c32348b850649eb21d6ec66e64d91712fe39946f1197da6a25875d5a64b1e3f",
+      "captured_at": "2026-12-09T03:17:06.099677+00:00",
+      "source_file": "screenshots/research/mitutoyo-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1580,
+        990
+      ],
+      "site": {
+        "id": "mitutoyo",
+        "name": "Mitutoyo",
+        "url": "https://www.mitutoyo.com/products-and-solutions/",
+        "domain": "mitutoyo.com",
+        "sector": "Metrology",
+        "focus": "Precision measurement equipment",
+        "model": "Metrology equipment manufacturer",
+        "summary": "A dark split hero pairs a measurement-in-use photograph with a product portfolio heading and Explore Products action. A product group heading and category imagery follow below.",
+        "takeaway": "Connect an authentic tool-in-use image with the next product discovery step.",
+        "visual_style": "Dark angular panels with orange action accents",
+        "design_strengths": [
+          "Measurement-in-use photo",
+          "Portfolio introduction",
+          "Visible product group entry"
+        ],
+        "featured": false,
+        "curation_batch": "v147-reviewed",
+        "source_locale": "en",
+        "seo_title": "Mitutoyo industrial website design: Measurement-in-use hero and product group navigation",
+        "seo_description": "A dark split hero pairs a measurement-in-use photograph with a product portfolio heading and Explore Products action. A product group heading and category imagery follow below.",
+        "seo_keywords": "Mitutoyo, industrial website design, B2B UX, Product portfolio hero",
+        "translations": {
+          "zh": {
+            "name": "Mitutoyo",
+            "focus": "精密测量设备",
+            "model": "测量设备制造商",
+            "summary": "深色分屏首屏结合实测场景图、产品组合标题与探索产品入口，下方承接产品分组标题和分类图像。",
+            "takeaway": "将真实工具使用场景与下一步产品查找路径连接。",
+            "visual_style": "深色斜切面板与橙色行动强调",
+            "design_strengths": [
+              "实测场景摄影",
+              "产品组合介绍",
+              "可见产品分组入口"
+            ],
+            "seo_title": "Mitutoyo 工业网站设计：实测场景首屏与产品分组导航",
+            "seo_description": "深色分屏首屏结合实测场景图、产品组合标题与探索产品入口，下方承接产品分组标题和分类图像。",
+            "seo_keywords": "Mitutoyo,工业网站设计,B2B UX,实测场景首屏与产品分组导航"
+          }
+        }
+      },
+      "module": {
+        "id": "mitutoyo-measurement-portfolio-hero",
+        "site_id": "mitutoyo",
+        "title": "Measurement-in-use hero and product group navigation",
+        "category": "Hero",
+        "type": "Product portfolio hero",
+        "url": "https://www.mitutoyo.com/products-and-solutions/",
+        "summary": "A dark split hero pairs a measurement-in-use photograph with a product portfolio heading and Explore Products action. A product group heading and category imagery follow below.",
+        "lesson": "Connect an authentic tool-in-use image with the next product discovery step.",
+        "crop_px": [
+          0,
+          180,
+          1580,
+          700
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "实测场景首屏与产品分组导航",
+            "summary": "深色分屏首屏结合实测场景图、产品组合标题与探索产品入口，下方承接产品分组标题和分类图像。",
+            "lesson": "将真实工具使用场景与下一步产品查找路径连接。"
+          }
+        }
+      }
+    },
+    {
+      "id": "parker",
+      "source_url": "https://ipd.parker.com/category/all-categories",
+      "artifact_id": 16244123458,
+      "artifact_file": "parker-01.webp",
+      "sha256": "f5034459c7ca8e43465825d2ea76cc247d8c5586323f52e4b94f7609f30dbb50",
+      "captured_at": "2026-12-09T03:17:34.631757+00:00",
+      "source_file": "screenshots/research/parker-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1580,
+        900
+      ],
+      "site": {
+        "id": "parker",
+        "name": "Parker Hannifin",
+        "url": "https://ipd.parker.com/category/all-categories",
+        "domain": "parker.com",
+        "sector": "Industrial Components",
+        "focus": "Instrumentation components",
+        "model": "Industrial components manufacturer",
+        "summary": "A compact directory shows four category cards with isolated component photos, text links and a keyword or part-number search above. This is a functional navigation reference rather than a premium visual-design recommendation.",
+        "takeaway": "Keep part-number search and recognizable product categories close to one another for different discovery intents.",
+        "visual_style": "Utilitarian white catalog with yellow search accents",
+        "design_strengths": [
+          "Part-number search",
+          "Recognizable category photos",
+          "Compact navigation"
+        ],
+        "featured": false,
+        "curation_batch": "v147-reviewed",
+        "source_locale": "en",
+        "seo_title": "Parker Hannifin industrial website design: Compact instrumentation category grid",
+        "seo_description": "A compact directory shows four category cards with isolated component photos, text links and a keyword or part-number search above. This is a functional navigation reference rather than a premium visual-design recommendation.",
+        "seo_keywords": "Parker Hannifin, industrial website design, B2B UX, Category grid",
+        "translations": {
+          "zh": {
+            "name": "Parker Hannifin",
+            "focus": "仪表元器件",
+            "model": "工业元器件制造商",
+            "summary": "紧凑目录包含四张分类卡片，使用独立元器件照片及文本链接，上方设关键词或料号搜索。本案例作为功能导航参考，而非高端视觉设计推荐。",
+            "takeaway": "将料号搜索与可辨识的产品分类放在相近区域，支持不同查找意图。",
+            "visual_style": "实用白色目录与黄色搜索强调",
+            "design_strengths": [
+              "料号搜索",
+              "可辨识分类照片",
+              "紧凑导航"
+            ],
+            "seo_title": "Parker Hannifin 工业网站设计：紧凑的仪表元器件分类网格",
+            "seo_description": "紧凑目录包含四张分类卡片，使用独立元器件照片及文本链接，上方设关键词或料号搜索。本案例作为功能导航参考，而非高端视觉设计推荐。",
+            "seo_keywords": "Parker Hannifin,工业网站设计,B2B UX,紧凑的仪表元器件分类网格"
+          }
+        }
+      },
+      "module": {
+        "id": "parker-instrumentation-category-grid",
+        "site_id": "parker",
+        "title": "Compact instrumentation category grid",
+        "category": "Product listing",
+        "type": "Category grid",
+        "url": "https://ipd.parker.com/category/all-categories",
+        "summary": "A compact directory shows four category cards with isolated component photos, text links and a keyword or part-number search above. This is a functional navigation reference rather than a premium visual-design recommendation.",
+        "lesson": "Keep part-number search and recognizable product categories close to one another for different discovery intents.",
+        "crop_px": [
+          215,
+          180,
+          1370,
+          700
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "紧凑的仪表元器件分类网格",
+            "summary": "紧凑目录包含四张分类卡片，使用独立元器件照片及文本链接，上方设关键词或料号搜索。本案例作为功能导航参考，而非高端视觉设计推荐。",
+            "lesson": "将料号搜索与可辨识的产品分类放在相近区域，支持不同查找意图。"
+          }
+        }
+      }
     }
   ]
 }
