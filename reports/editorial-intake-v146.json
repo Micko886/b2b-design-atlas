@@ -1,0 +1,88 @@
+{
+  "schema": "atlas-editorial-intake-v146",
+  "checked_at": "2026-12-09",
+  "scope": "Machine vision and industrial automation; review-only, not public catalog",
+  "candidates": [
+    {
+      "id": "basler",
+      "name": "Basler",
+      "sector": "Machine Vision",
+      "url": "https://www.baslerweb.com/en-us/tools/camera-selector/",
+      "pages": [
+        {
+          "url": "https://www.baslerweb.com/en-us/tools/camera-selector/",
+          "task": "Study guided camera selection versus direct specification filters. Capture the actual tool state, not a loading placeholder.",
+          "task_zh": "相机引导选型与参数筛选的双入口，检查真实工具界面而非加载占位。",
+          "type": "Product selection"
+        },
+        {
+          "url": "https://www.baslerweb.com/en/learning/camera-selection/",
+          "task": "Study educational decision sequence and links to product selection.",
+          "task_zh": "选型知识的决策顺序与产品入口。",
+          "type": "Technical guide"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public page retrieved 2026-12-09; text reviewed, visual review and live browser capture pending; no live CMS deduplication confirmed."
+    },
+    {
+      "id": "cognex-support",
+      "name": "Cognex",
+      "sector": "Machine Vision",
+      "url": "https://support.cognex.com/en/products/in-sight-3900",
+      "pages": [
+        {
+          "url": "https://support.cognex.com/en/products/in-sight-3900",
+          "task": "Study model-specific support navigation, software, technical documentation and help resources; reject incomplete loading.",
+          "task_zh": "按型号组织软件、技术资料及帮助资源；排除加载不完整页面。",
+          "type": "Technical support"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public page retrieved 2026-12-09; text reviewed, visual review and live browser capture pending; no live CMS deduplication confirmed."
+    },
+    {
+      "id": "beckhoff",
+      "name": "Beckhoff",
+      "sector": "Industrial Software",
+      "url": "https://www.beckhoff.com/en-us/products/automation/twincat/",
+      "existing_site": "beckhoff",
+      "pages": [
+        {
+          "url": "https://www.beckhoff.com/en-us/products/automation/twincat/",
+          "task": "Study modular automation software presentation and links to versions, licensing and platform requirements; preserve existing site cover.",
+          "task_zh": "模块化工业软件展示与版本、授权、平台要求入口；保留原有案例封面。",
+          "type": "Software product page"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public page retrieved 2026-12-09; text reviewed, visual review and live browser capture pending; no live CMS deduplication confirmed."
+    },
+    {
+      "id": "pilz",
+      "name": "Pilz",
+      "sector": "Industrial Automation",
+      "url": "https://www.pilz.com/en-US/products",
+      "pages": [
+        {
+          "url": "https://www.pilz.com/en-US/products",
+          "task": "Study product family and industry navigation for safety automation.",
+          "task_zh": "安全自动化的产品家族与行业入口。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://www.pilz.com/en-US/products/we-automate-safely/safety-solutions",
+          "task": "Study how solution content separates new automation, existing equipment and retrofit contexts without treating marketing claims as engineering approval.",
+          "task_zh": "区分新设备、现有设备和改造的方案内容，不将营销声明当作工程确认。",
+          "type": "Solution page"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public page retrieved 2026-12-09; text reviewed, visual review and live browser capture pending; no live CMS deduplication confirmed."
+    }
+  ]
+}
