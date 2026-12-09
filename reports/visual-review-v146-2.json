@@ -1,0 +1,100 @@
+{
+  "schema": "atlas-visual-review-v146-2",
+  "reviewed_at": "2026-12-09",
+  "review_scope": "Native 1600x1000 WebP, downloaded and visually inspected; SHA256 matched all 8 capture manifests. Review decisions are not publication approval.",
+  "items": [
+    {
+      "run": 48214939344,
+      "artifact": 16241569045,
+      "site": "dmg-mori",
+      "page": 2,
+      "sha256": "9ee0282246d4eba5ca97ea94ae6b65ef150eccfec157009384da6550e030d7d8",
+      "status": "module_candidate",
+      "crop_px": [
+        0,
+        165,
+        1580,
+        1000
+      ],
+      "observation": "Five NTX model thumbnails above dark product hero, unit switch, labeled specifications. Use broader crop [0,165,1580,1000] after checking lower contact widget and bottom edge; no engineering claims verified.",
+      "next": "Confirm exact module boundaries (minimum height 330) and deduplicate current catalog."
+    },
+    {
+      "run": 48214939344,
+      "artifact": 16242479821,
+      "site": "mazak",
+      "page": 1,
+      "sha256": "9968f70f31ae5dbf2ee46cffb45c866d09c8ea38b775ca25fa1b8146f8cc043b",
+      "status": "module_candidate",
+      "crop_px": [
+        120,
+        195,
+        1450,
+        880
+      ],
+      "observation": "White product category grid with eight distinct product silhouettes, readable category labels. Crop excludes bottom consent strip and subsequent heading.",
+      "next": "Verify current catalog and create bilingual module."
+    },
+    {
+      "run": 48214939344,
+      "artifact": 16242890903,
+      "site": "trumpf",
+      "page": 2,
+      "sha256": "55ce5a4596ddff360906e55086dcc47b35043c489cbeae3cc092f88332cc6b55",
+      "status": "module_candidate",
+      "crop_px": [
+        70,
+        100,
+        1510,
+        880
+      ],
+      "observation": "Large laser cutting close-up with overlapping white explanatory panel. English copy visible; no header visible, so module only.",
+      "next": "Verify current catalog and create bilingual module."
+    },
+    {
+      "run": 48214939344,
+      "artifact": 16243171011,
+      "site": "dmg-mori",
+      "page": 1,
+      "sha256": "0a97c6a0a72603c7e9d4326d0d20169beae10d66384136ef4b40cd123d1633e4",
+      "status": "recapture_needed",
+      "reason": "Central privacy modal obscures content."
+    },
+    {
+      "run": 48214939344,
+      "artifact": 16242053051,
+      "site": "mazak",
+      "page": 2,
+      "sha256": "cfb12a23d48d7f9c48a07bbad3585cd3a4adae41e0734977b2e75ba6054924d2",
+      "status": "recapture_needed",
+      "reason": "Large consent banner covers lower portion."
+    },
+    {
+      "run": 48214939344,
+      "artifact": 16241034413,
+      "site": "trumpf",
+      "page": 1,
+      "sha256": "717e537e1a5077582cabb12e7c3089d9987cc29f750a3aa5b02196237d0b2f4e",
+      "status": "recapture_needed",
+      "reason": "Mixed German and English content on US English route; incomplete navigation."
+    },
+    {
+      "run": 48214635698,
+      "artifact": 16242758192,
+      "site": "beckhoff",
+      "page": 1,
+      "sha256": "3087f9ac95f322178c4b26c844f9076cfecab5349f073ee70403cdbaa3d7fbf3",
+      "status": "recapture_needed",
+      "reason": "Central privacy modal."
+    },
+    {
+      "run": 48214635698,
+      "artifact": 16242643629,
+      "site": "cognex-support",
+      "page": 1,
+      "sha256": "78462b3494a35b970f1289b920921ce338ddcc7ad942a832f9c1717c47dc6e2b",
+      "status": "rejected",
+      "reason": "Vercel Security Checkpoint, not a product/support page. Do not bypass."
+    }
+  ]
+}
