@@ -1,0 +1,352 @@
+{
+  "schema": "atlas-visual-review-v147",
+  "reviewed_at": "2026-12-09",
+  "source_run": 48219511123,
+  "review_method": "All 24 artifact ZIPs downloaded. Image dimensions and SHA256 verified against their manifests; human-readable contact sheets reviewed visually. Candidate status does not authorize publishing.",
+  "summary": {
+    "captures": 24,
+    "visual_candidates": 8,
+    "priority_candidates": 5,
+    "reserve_candidates": 3,
+    "privacy_recapture": 11,
+    "incomplete_reject": 5
+  },
+  "captures": [
+    {
+      "candidate_page": "parker-2",
+      "artifact_id": 16245626048,
+      "artifact_name": "v146-final-review-parker-2",
+      "decision": "visual_candidate",
+      "priority": "reserve",
+      "observation": "Fittings subcategory grid; closely related to Parker category page",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "eos-2",
+      "artifact_id": 16245555476,
+      "artifact_name": "v146-final-review-eos-2",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Central consent dialog and dimmed page",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "mitutoyo-1",
+      "artifact_id": 16245395560,
+      "artifact_name": "v146-final-review-mitutoyo-1",
+      "decision": "reject_incomplete_content",
+      "priority": null,
+      "observation": "Blank page",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "bloom-energy-2",
+      "artifact_id": 16245385460,
+      "artifact_name": "v146-final-review-bloom-energy-2",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Privacy panel overlaps system diagram",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "zeiss-2",
+      "artifact_id": 16245171660,
+      "artifact_name": "v146-final-review-zeiss-2",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Central privacy dialog and dimmed page",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "eos-1",
+      "artifact_id": 16245130882,
+      "artifact_name": "v146-final-review-eos-1",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Central consent dialog and dimmed page",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "hexcel-1",
+      "artifact_id": 16245001459,
+      "artifact_name": "v146-final-review-hexcel-1",
+      "decision": "visual_candidate",
+      "priority": "priority",
+      "observation": "Full-bleed carbon fiber material visual and concise headline",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "form-energy-2",
+      "artifact_id": 16244982308,
+      "artifact_name": "v146-final-review-form-energy-2",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Cookie banner overlaps factory imagery and text",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "markforged-1",
+      "artifact_id": 16244903174,
+      "artifact_name": "v146-final-review-markforged-1",
+      "decision": "reject_incomplete_content",
+      "priority": null,
+      "observation": "Loading indicator and missing article body",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "sandvik-2",
+      "artifact_id": 16244883205,
+      "artifact_name": "v146-final-review-sandvik-2",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Consent dialog and dimmed page",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "markforged-2",
+      "artifact_id": 16244883134,
+      "artifact_name": "v146-final-review-markforged-2",
+      "decision": "reject_incomplete_content",
+      "priority": null,
+      "observation": "Loading indicator and missing article body",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "hexcel-2",
+      "artifact_id": 16244612624,
+      "artifact_name": "v146-final-review-hexcel-2",
+      "decision": "visual_candidate",
+      "priority": "reserve",
+      "observation": "Technical resource hub with distinctive blue header and introductory text",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "sandvik-1",
+      "artifact_id": 16244592647,
+      "artifact_name": "v146-final-review-sandvik-1",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Consent dialog and dimmed page",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "zeiss-1",
+      "artifact_id": 16244357849,
+      "artifact_name": "v146-final-review-zeiss-1",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Privacy overlay visible during rendering",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "formlabs-2",
+      "artifact_id": 16244154168,
+      "artifact_name": "v146-final-review-formlabs-2",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Cookie panel obscures comparison rows",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "mitutoyo-2",
+      "artifact_id": 16244143274,
+      "artifact_name": "v146-final-review-mitutoyo-2",
+      "decision": "visual_candidate",
+      "priority": "priority",
+      "observation": "Measurement equipment hero and product category entry",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "parker-1",
+      "artifact_id": 16244123458,
+      "artifact_name": "v146-final-review-parker-1",
+      "decision": "visual_candidate",
+      "priority": "priority",
+      "observation": "Instrumentation category grid with isolated product photography",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "skf-2",
+      "artifact_id": 16244113913,
+      "artifact_name": "v146-final-review-skf-2",
+      "decision": "reject_incomplete_content",
+      "priority": null,
+      "observation": "Heading only; technical content missing",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "form-energy-1",
+      "artifact_id": 16244014066,
+      "artifact_name": "v146-final-review-form-energy-1",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Cookie banner obscures lower content",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "ess-2",
+      "artifact_id": 16244013992,
+      "artifact_name": "v146-final-review-ess-2",
+      "decision": "visual_candidate",
+      "priority": "reserve",
+      "observation": "Product introduction with headline, description and CTA",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "bloom-energy-1",
+      "artifact_id": 16243859014,
+      "artifact_name": "v146-final-review-bloom-energy-1",
+      "decision": "recapture_privacy_overlay",
+      "priority": null,
+      "observation": "Privacy panel obscures lower-right image",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "formlabs-1",
+      "artifact_id": 16243829204,
+      "artifact_name": "v146-final-review-formlabs-1",
+      "decision": "visual_candidate",
+      "priority": "priority",
+      "observation": "Professional printer cards with product photos and distinct purchase and detail paths",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "ess-1",
+      "artifact_id": 16243599059,
+      "artifact_name": "v146-final-review-ess-1",
+      "decision": "visual_candidate",
+      "priority": "priority",
+      "observation": "Solutions hero, equipment photography and portfolio introduction",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    },
+    {
+      "candidate_page": "skf-1",
+      "artifact_id": 16243534436,
+      "artifact_name": "v146-final-review-skf-1",
+      "decision": "reject_incomplete_content",
+      "priority": null,
+      "observation": "Header only; product body blank",
+      "native_dimensions": [
+        1600,
+        1000
+      ],
+      "sha256_matches_manifest": true,
+      "publication_status": "not_published"
+    }
+  ]
+}
