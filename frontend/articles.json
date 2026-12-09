@@ -1705,6 +1705,10 @@
                   "点击 CTA 才发现需要准备的资料"
                 ]
               ]
+            },
+            {
+              "type": "paragraph",
+              "text": "**新增案例对照（2026 年 12 月 9 日）：** DMG MORI 的 NTX 页面在规格区域上方保留同系列机型缩略图，并提供可见的单位切换；Mazak 用设备类别照片帮助识别产品入口；TRUMPF 以加工场景图承接产品系列介绍。Varda 则以分屏图文呈现陌生的先进制造平台。四个案例分别对应已知型号、设备分类、工艺语境和新技术理解四类信息任务。它们并非同一种采购流程；截图仅证明当时可见的页面表达，不能证明选型准确性或实际转化率。"
             }
           ]
         },
@@ -1811,6 +1815,38 @@
         [
           "article",
           "industry-automation-web-experience"
+        ],
+        [
+          "website",
+          "dmg-mori"
+        ],
+        [
+          "module",
+          "dmg-mori-ntx-series-specs"
+        ],
+        [
+          "website",
+          "mazak"
+        ],
+        [
+          "module",
+          "mazak-machine-category-grid"
+        ],
+        [
+          "website",
+          "trumpf"
+        ],
+        [
+          "module",
+          "trumpf-laser-process-hero"
+        ],
+        [
+          "website",
+          "varda"
+        ],
+        [
+          "module",
+          "varda-platform-split-story"
         ]
       ],
       "source_locale": "zh",
@@ -1902,6 +1938,10 @@
                       "Revealing prerequisites only after clicking a CTA"
                     ]
                   ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Additional case comparison (9 December 2026):** DMG MORI retains model-family thumbnails above the NTX specification area and shows a unit selector. Mazak uses recognizable machine-category photographs to orient discovery; TRUMPF pairs process imagery with a product-family introduction. Varda uses a split-screen story to introduce an unfamiliar manufacturing platform. These examples address known-model lookup, category exploration, process context and understanding emerging technology respectively. The captured interfaces do not establish selection accuracy or conversion performance."
                 }
               ]
             },
@@ -1982,7 +2022,8 @@
           ],
           "author": "B2BVisly Editorial"
         }
-      }
+      },
+      "updated_at": "2026-12-09"
     },
     {
       "id": "industry-robotics-web-experience",
@@ -2111,6 +2152,10 @@
                 "案例区：任务背景、环境条件、展示与已知限制",
                 "技术资料：可核验的规格、发布日期及文档链接"
               ]
+            },
+            {
+              "type": "paragraph",
+              "text": "**新增工业机器人案例对照：** KUKA 的 KR QUANTEC 系列页用设备场景图与系列标题建立产品语境；FANUC 的机器人目录则展示筛选入口与型号卡片。前者适合进入产品族，后者更接近多型号查找任务。设计时可将系列叙事与结构化型号目录连接，但要保留载荷、工作范围、安装条件等技术资料的正式核对路径。截图不能证明筛选功能准确或设备适用性。"
             }
           ]
         },
@@ -2195,6 +2240,22 @@
         [
           "article",
           "industry-automation-web-experience"
+        ],
+        [
+          "website",
+          "kuka"
+        ],
+        [
+          "module",
+          "kuka-kr-quantec-family-hero"
+        ],
+        [
+          "website",
+          "fanuc"
+        ],
+        [
+          "module",
+          "fanuc-robot-filter-catalog"
         ]
       ],
       "source_locale": "zh",
@@ -2318,6 +2379,10 @@
                     "Cases: task context, environment, demonstration and known constraints",
                     "Technical resources: verifiable specifications, publication dates and links"
                   ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Additional industrial robot comparison:** KUKA's KR QUANTEC page establishes family context with an in-context equipment image and a family heading. FANUC's robot catalogue exposes filters and model cards. The first supports family exploration; the second addresses discovery across multiple models. Connect family storytelling with structured model navigation while preserving access to authoritative payload, reach and installation documentation. A screenshot does not validate filter accuracy or application fit."
                 }
               ]
             },
@@ -2376,7 +2441,8 @@
           ],
           "author": "B2BVisly Editorial"
         }
-      }
+      },
+      "updated_at": "2026-12-09"
     },
     {
       "id": "industry-automation-web-experience",
@@ -2506,6 +2572,10 @@
               "type": "link",
               "text": "官方依据 · Vention 方案应用与实施服务",
               "url": "https://vention.com/applications"
+            },
+            {
+              "type": "paragraph",
+              "text": "**新增软硬件入口对照：** PTC Creo 产品首屏用工程场景视觉解释软件定位，提供试用与购买的不同入口；FANUC 目录提供面向机器人型号查找的筛选和卡片。软件评估与硬件选型不应强行使用同一转化路径：前者可明确试用条件与版本信息，后者应优先支持参数核对、系列关系和适配资料。本段为可见界面观察，未执行购买、试用或选型验证。"
             }
           ]
         },
@@ -2589,9 +2659,25 @@
         [
           "article",
           "industrial-technical-download-center"
+        ],
+        [
+          "website",
+          "ptc"
+        ],
+        [
+          "module",
+          "ptc-creo-cad-hero"
+        ],
+        [
+          "website",
+          "fanuc"
+        ],
+        [
+          "module",
+          "fanuc-robot-filter-catalog"
         ]
       ],
-      "updated_at": "2026-11-29",
+      "updated_at": "2026-12-09",
       "source_locale": "zh",
       "translations": {
         "en": {
@@ -2714,6 +2800,10 @@
                   "type": "link",
                   "text": "Official source · Vention applications and implementation services",
                   "url": "https://vention.com/applications"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Additional software and hardware entry comparison:** PTC Creo introduces engineering software with a domain-specific hero and distinct trial and purchase paths. FANUC exposes filters and cards for robot discovery. Software evaluation and hardware selection should not be forced into the same conversion flow: the former can clarify trial conditions and editions, while the latter should prioritize specification checks, family relationships and applicability documentation. These are visible-interface observations; no purchase, trial or engineering selection was tested."
                 }
               ]
             },
@@ -4706,6 +4796,1648 @@
             }
           ],
           "author": "B2BVisly 编辑部"
+        }
+      }
+    },
+    {
+      "id": "industry-semiconductor-web-experience",
+      "title": "半导体设备网站设计：让复杂技术与产品体系可理解",
+      "subtitle": "对照 ASML 和 Lam Research 的真实截图，研究设备技术首屏、产品组合和工程信息架构。",
+      "seo_title": "半导体设备网站设计案例与技术信息架构研究",
+      "seo_description": "通过 ASML 与 Lam Research 的真实官网截图，对照半导体设备技术首屏、产品组合介绍与工程信息架构，区分可见设计观察和待验证的设备性能，并提供可执行的网站设计评审清单。",
+      "seo_keywords": "半导体设备网站设计, 光刻设备官网, 工业产品组合, B2B UX, 技术信息架构",
+      "industry_topic": "semiconductor",
+      "category": "cases",
+      "cover_site": "asml",
+      "tags": [
+        "半导体",
+        "行业专题",
+        "技术视觉",
+        "产品组合"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 6,
+      "takeaways": [
+        "技术首屏需要明确技术名称与产品语境。",
+        "产品组合总览应帮助不同访客找到适合自己的查找路径。",
+        "技术视觉与可验证工程资料需要分层。",
+        "通过真实访问任务评估信息架构，而非推断转化效果。"
+      ],
+      "sections": [
+        {
+          "title": "一、从信息任务出发，而非单纯追求视觉冲击",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "已审核的 ASML EUV 系列页通过紫色调设备图像与聚焦标题建立技术语境；Lam Research 产品总览则以晶圆主题图像和双栏编辑式介绍呈现产品组合。这两张真实截图体现不同的访问起点：访客可能已知道某项技术，也可能需要了解陌生供应商的产品范围。半导体设备官网应区分这些信息任务，而不是将所有访客强行引入相同的目录。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方页面 · ASML",
+              "url": "https://www.asml.com/en/products/euv-lithography-systems"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方页面 · Lam Research",
+              "url": "https://www.lamresearch.com/products/our-products/"
+            }
+          ]
+        },
+        {
+          "title": "二、技术图像需要建立明确语境",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "技术专属图像比泛化的未来科技装饰更有助于访客识别主题。ASML 的截图将技术名称和介绍文案直接置于相关设备视觉之上。首屏应承担定位作用：明确技术名称、用易于理解的语言介绍其角色，并提供进一步了解产品信息的路径。不能根据富有冲击力的设备照片推断技术优势。"
+            }
+          ]
+        },
+        {
+          "title": "三、让复杂产品组合具有可读层级",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Lam Research 的截图使用行业专属视觉并承接易读介绍。设计启示是在要求访客选择具体设备之前，先解释产品组合的范围。可以测试初次访问者能否识别技术分类、工程人员能否找到已知产品、采购人员能否定位相关联系入口。这些属于建议的评估任务，不代表已经测量该网站的实际效果。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "访客意图",
+                  "建议页面结构"
+                ],
+                [
+                  "理解技术",
+                  "聚焦技术首屏与易懂介绍"
+                ],
+                [
+                  "探索产品范围",
+                  "产品组合总览与明确系列标签"
+                ],
+                [
+                  "评估产品",
+                  "权威规格、文档与联系入口"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "四、区分营销语境与工程证据",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "产品摄影、示意图和介绍文字有助于解释供应商的业务，但不能证明设备的吞吐量、良率、精度、运行时间或商业条款。技术资料应明确来源与日期，需要工程团队确认的适用条件也应注明。本研究截图于2026年12月9日审核，仅观察可见界面，未进行技术或采购验证。"
+            }
+          ]
+        },
+        {
+          "title": "五、可执行的设计评审清单",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "访客能否不依赖装饰性图像理解技术系列？",
+                "已知型号与探索型访客是否有不同的入口？",
+                "产品组合标签是否符合目标客户的认知？",
+                "技术声明是否可追溯至权威文档？",
+                "联系入口是否清晰且不暗示已经确认工程适用性？"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "将首屏、产品组合和技术文档视为一套连续信息架构，从真实访问任务出发记录信息不足的位置。已审核的页面模块作为视觉参考，而不是性能基准。"
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "asml"
+        ],
+        [
+          "website",
+          "lam-research"
+        ],
+        [
+          "module",
+          "asml-euv-technology-hero"
+        ],
+        [
+          "module",
+          "lam-research-portfolio-introduction"
+        ],
+        [
+          "article",
+          "technical-spec-content-architecture"
+        ],
+        [
+          "article",
+          "product-navigation-families"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Semiconductor Equipment Website Design: Making Complex Technology Understandable",
+          "subtitle": "Study technical heroes, equipment portfolios and engineering information architecture using reviewed ASML and Lam Research captures.",
+          "seo_title": "Semiconductor Equipment Website Design Examples and Technical UX",
+          "seo_description": "Study ASML and Lam Research website examples, technology heroes, equipment portfolios and technical information architecture with a practical design checklist.",
+          "seo_keywords": "semiconductor equipment website design, lithography website, industrial product portfolio, technical UX, B2B design",
+          "tags": [
+            "Semiconductor",
+            "Industry research",
+            "Technical imagery",
+            "Product portfolio"
+          ],
+          "takeaways": [
+            "Technology heroes should establish the technology and product context.",
+            "Portfolio overviews should support distinct visitor discovery paths.",
+            "Separate technical imagery from verifiable engineering documentation.",
+            "Evaluate information architecture through realistic tasks, not assumed conversions."
+          ],
+          "sections": [
+            {
+              "title": "1. Begin with the information task, not the visual effect",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The reviewed ASML EUV family page uses a violet-toned equipment visual and a focused headline. Lam Research's product overview introduces a portfolio with wafer imagery and a two-column editorial introduction. The two captures illustrate different starting points: a visitor may already know a technology family, or need to establish the scope of an unfamiliar supplier. A useful semiconductor equipment website separates these information tasks rather than forcing every visitor into the same product catalogue."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official page · ASML",
+                  "url": "https://www.asml.com/en/products/euv-lithography-systems"
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official page · Lam Research",
+                  "url": "https://www.lamresearch.com/products/our-products/"
+                }
+              ]
+            },
+            {
+              "title": "2. Use technical imagery to establish context",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A technology-specific image can orient a specialist faster than generic futuristic decoration. ASML's captured hero places the technology name and introductory copy directly over a related equipment visual. Treat the hero as an orientation layer: identify the technology, explain its role in plain language, and make the route to deeper product information explicit. Do not assume that a visually impressive equipment image proves a technical advantage."
+                }
+              ]
+            },
+            {
+              "title": "3. Give the portfolio a readable hierarchy",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Lam Research's captured page uses an industry-specific visual followed by a readable introduction. The editorial lesson is to make portfolio scope understandable before asking visitors to choose individual systems. A designer can test whether a first-time visitor can identify the technology categories, whether an engineer can reach a known product, and whether a buyer can find a relevant point of contact. These are proposed evaluation tasks, not measurements of the reviewed website."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Visitor intent",
+                      "Useful page structure"
+                    ],
+                    [
+                      "Understand the technology",
+                      "Focused technology hero and plain-language introduction"
+                    ],
+                    [
+                      "Explore product scope",
+                      "Portfolio overview and meaningful family labels"
+                    ],
+                    [
+                      "Evaluate a product",
+                      "Authoritative specifications, documentation and contact path"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "4. Distinguish marketing context from engineering evidence",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Product photography, diagrams and introductory text explain a supplier's offering. They do not establish verified throughput, yield, precision, uptime or commercial terms. Keep the source and date of technical documents visible, and make it clear when applicability must be confirmed with an engineering team. The captures were reviewed on 9 December 2026; the interfaces were observed visually, without technical or procurement testing."
+                }
+              ]
+            },
+            {
+              "title": "5. A practical design review checklist",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Can visitors identify the technology family without interpreting decorative imagery?",
+                    "Can known-model and exploratory visitors find separate starting points?",
+                    "Are portfolio labels meaningful to the intended buyer?",
+                    "Can technical claims be traced to authoritative documents?",
+                    "Is the contact route clear without implying guaranteed engineering fit?"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Review the hero, portfolio and documentation paths as one connected information architecture. Begin with a realistic visitor task and record where the available information becomes insufficient. Use the reviewed interface sections as visual references, not as performance benchmarks."
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
+    },
+    {
+      "id": "industry-engineering-software-web-experience",
+      "title": "工业工程软件网站设计：从产品认知到试用评估",
+      "subtitle": "以 PTC Creo 的真实案例为基础，研究工程软件首屏、试用与购买入口、版本资料和评估路径。",
+      "seo_title": "PTC Creo 网站设计分析：工程软件首屏与试用购买路径",
+      "seo_description": "以 PTC Creo 的真实案例为基础，研究工程软件首屏、试用与购买入口、版本资料和评估路径。 本篇提供可执行的设计评审任务，区分可见界面与未经核验的工程性能。",
+      "seo_keywords": "工业工程软件网站设计, CAD 官网, 软件试用 UX, B2B 软件评估",
+      "industry_topic": "engineering-software",
+      "category": "cases",
+      "cover_site": "ptc",
+      "tags": [
+        "工程软件",
+        "CAD",
+        "软件评估",
+        "行业研究"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 5,
+      "takeaways": [
+        "首屏应明确软件任务语境。",
+        "试用与购买对应不同的访问意图。",
+        "版本资料和评估条件应容易查找。",
+        "软件表现需要独立任务测试验证。"
+      ],
+      "sections": [
+        {
+          "title": "一、真实案例：首屏如何解释软件用途",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "已审核的 PTC Creo 产品页以深色工程视觉配合简洁产品定位，首屏可见试用与购买两个行动入口。本研究只记录2026年12月9日采集的界面，不代表验证了实际软件性能或试用流程。对工程软件，首屏的首要任务是让访客辨认工具解决什么工作问题；产品界面、工程模型或工作场景可以提供语境，但不应替代清楚的用途说明。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方来源 · PTC Creo",
+              "url": "https://www.ptc.com/en/products/creo"
+            }
+          ]
+        },
+        {
+          "title": "二、让试用与购买对应不同意图",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "试用与购买入口并列，是本案例可直接观察的设计选择。建议进一步检查每个入口前后是否说明授权范围、试用条件、所需系统和后续步骤。处于早期评估的工程师可能需要了解示例工作流，而已有采购意向的访客更需要版本、价格咨询及授权渠道。不能仅凭两个按钮推断转化率或试用完成率。"
+            }
+          ]
+        },
+        {
+          "title": "三、软件能力需要任务导向的信息结构",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "建议把软件内容拆分为工作任务、工具功能、版本或模块、支持与评估条件。任务入口应帮助不熟悉软件术语的人定位内容；专业人员则应能直接查找已知功能或版本。下面的表格是编辑提出的设计评估框架，而不是对 Creo 所有功能或授权方式的确认。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "访问意图",
+                  "建议内容入口"
+                ],
+                [
+                  "理解用途",
+                  "工作任务与产品介绍"
+                ],
+                [
+                  "技术评估",
+                  "功能、文档、试用条件"
+                ],
+                [
+                  "采购评估",
+                  "版本、授权与商业咨询"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "四、工程证据与商业表达的边界",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "软件官网常用精美模型或效果图说明工作成果，但这些图像不能证明计算精度、兼容性或节省工时。建议在功能说明附近链接正式文档、适用版本和更新时间；如果试用条件或价格需要联系销售，应明确标注，而不是制造即时可用的暗示。对软件采用的研究应由实际任务测试和工程团队核验支持。"
+            }
+          ]
+        },
+        {
+          "title": "五、工程软件网站评审任务",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "选择一个具体的工程任务，让使用者从首屏找到产品能力说明、评估入口与所需资料，再请采购人员找到商业咨询路径。记录信息缺失而非假设所有按钮都能正常工作。该方法可用于后续案例对照，但本篇目前仅以一张已审核的 Creo 模块作为直接视觉证据。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "首屏是否明确软件适用的工程任务？",
+                "试用和购买是否具有清晰的独立路径？",
+                "评估条件、版本资料和支持资源是否容易查找？"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "ptc"
+        ],
+        [
+          "module",
+          "ptc-creo-cad-hero"
+        ],
+        [
+          "article",
+          "technical-spec-content-architecture"
+        ],
+        [
+          "article",
+          "industrial-product-model-comparison"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Engineering Software Website Design: From Product Discovery to Evaluation",
+          "subtitle": "A focused PTC Creo case study on engineering software heroes, trial and purchase paths, edition information and evaluation UX.",
+          "seo_title": "PTC Creo Website Design Study: Software Trial and Purchase Paths",
+          "seo_description": "An annotated PTC Creo interface study with a role-based evaluation checklist, covering software positioning, distinct commercial actions and evidence boundaries.",
+          "seo_keywords": "engineering software website design, CAD website, software trial UX, B2B software evaluation",
+          "tags": [
+            "Engineering software",
+            "CAD",
+            "Software evaluation",
+            "Industry research"
+          ],
+          "takeaways": [
+            "Establish the engineering task in the hero.",
+            "Trial and purchase serve different visitor intentions.",
+            "Make edition and evaluation information discoverable.",
+            "Validate software performance through independent task testing."
+          ],
+          "sections": [
+            {
+              "title": "1. Case observation: communicate the software's purpose",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The reviewed PTC Creo page combines a dark engineering visual with a concise product proposition and visible trial and purchase actions. The capture documents the interface observed on 9 December 2026, not verified software performance or trial behavior. An engineering software hero should establish the work problem the tool addresses; interface imagery, engineering models and work scenes can provide context, but should not replace a clear description."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official source · PTC Creo",
+                  "url": "https://www.ptc.com/en/products/creo"
+                }
+              ]
+            },
+            {
+              "title": "2. Match evaluation and purchase to different intentions",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The parallel trial and purchase entry points are visible design choices. Review whether each route explains licensing scope, evaluation prerequisites, system needs and the next step. An engineer early in evaluation may need a sample workflow; a buyer ready to act may need edition details, pricing inquiries and licensing channels. Two buttons alone do not establish conversion or trial completion rates."
+                }
+              ]
+            },
+            {
+              "title": "3. Organize software capabilities around work tasks",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A proposed content structure separates work tasks, tool capabilities, editions or modules, and support and evaluation requirements. Task-led entry points help visitors unfamiliar with terminology; specialists should be able to find known features or editions directly. The table is an editorial review framework, not a confirmation of all Creo features or licensing arrangements."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Visitor intent",
+                      "Recommended content route"
+                    ],
+                    [
+                      "Understand the tool",
+                      "Work tasks and product introduction"
+                    ],
+                    [
+                      "Technical evaluation",
+                      "Capabilities, documentation and trial requirements"
+                    ],
+                    [
+                      "Purchase evaluation",
+                      "Editions, licensing and commercial contact"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "4. Separate engineering evidence from commercial messaging",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Engineering software sites often use polished models or output images to illustrate work. Those visuals do not establish computational accuracy, compatibility or time savings. Link formal documentation, applicable versions and dates near feature explanations. Where trials or pricing require sales contact, say so rather than implying immediate availability. Adoption research needs actual task testing and engineering verification."
+                }
+              ]
+            },
+            {
+              "title": "5. Engineering software website review tasks",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Choose a concrete engineering task and ask a visitor to find the capability explanation, evaluation route and required information. Ask a buyer to find a commercial contact path. Record missing information rather than assuming every control works. This method can guide future comparisons; the present study uses one reviewed Creo section as direct visual evidence."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Does the hero identify the engineering task?",
+                    "Are trial and purchase paths distinct?",
+                    "Can visitors find evaluation requirements, edition information and support?"
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
+    },
+    {
+      "id": "industry-energy-technology-web-experience",
+      "title": "新能源技术网站设计：从设备摄影到方案咨询",
+      "subtitle": "以 ESS 储能解决方案页为真实案例，研究设备摄影、方案介绍、应用信息与专家咨询入口。",
+      "seo_title": "ESS 储能官网设计分析：设备视觉与方案咨询路径",
+      "seo_description": "以 ESS 储能解决方案页为真实案例，研究设备摄影、方案介绍、应用信息与专家咨询入口。 本篇提供可执行的设计评审任务，区分可见界面与未经核验的工程性能。",
+      "seo_keywords": "新能源网站设计, 储能官网设计, 工业设备摄影, 解决方案 UX",
+      "industry_topic": "energy-technology",
+      "category": "cases",
+      "cover_site": "ess",
+      "tags": [
+        "新能源",
+        "储能",
+        "解决方案",
+        "行业研究"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 5,
+      "takeaways": [
+        "设备摄影应服务于技术语境。",
+        "方案介绍需要承接可查找的技术资料。",
+        "不同角色需要不同信息深度。",
+        "技术性能和商业结果不能由截图推断。"
+      ],
+      "sections": [
+        {
+          "title": "一、真实案例：设备照片为方案建立语境",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "已审核的 ESS 解决方案页使用宽幅圆角设备摄影，随后通过双栏介绍和可见专家联系入口组织内容。该截图于2026年12月9日采集，仅证明当时可见的设计表达。对于陌生的储能技术，真实设备照片可以帮助访客形成形态与应用语境，但不能证明设备的容量、安全性或运营结果。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方来源 · ESS",
+              "url": "https://essinc.com/solutions/"
+            }
+          ]
+        },
+        {
+          "title": "二、把方案介绍和设备信息连接起来",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "方案页不应仅是品牌故事或产品宣传。建议使用清晰的标题、简洁的应用说明和进一步了解入口，让初次访问者先理解业务范围，再定位需要核对的技术资料。ESS 的截图体现摄影与编辑式介绍相结合的方式；后续具体产品与应用信息是否充分，需要沿官方资料进一步检查。"
+            }
+          ]
+        },
+        {
+          "title": "三、不同角色需要不同层次的内容",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "工程人员可能需要核对设备规格、集成条件与适用边界；项目负责人需要明确方案与目标场景之间的联系；采购人员关心咨询步骤、交付信息和商业条件。下列对照表是设计建议，并非已验证的 ESS 服务或产品能力。可将这些任务对应到产品资料、应用场景与专家咨询等可预测的入口。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "访问角色",
+                  "建议内容"
+                ],
+                [
+                  "工程人员",
+                  "规格、集成条件、技术文档"
+                ],
+                [
+                  "项目负责人",
+                  "应用范围、方案组成、待确认条件"
+                ],
+                [
+                  "采购人员",
+                  "咨询步骤、商业联系、交付信息"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "四、避免用设备图像暗示技术保证",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "能源技术网站的信任感不应只依赖设备外观或宏大的环境画面。有关性能、成本、运行条件或环境影响的声明应有明确来源和适用范围；未经核验的参数不能从图片、编辑观察或同类产品推断。专家联系入口可用于需要进一步确认的事项，并提前解释访客需要准备哪些基本问题。"
+            }
+          ]
+        },
+        {
+          "title": "五、能源技术网站评审清单",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "评审时先选取一种实际应用任务，检查首屏能否解释方案类型，产品资料能否进一步支持技术核对，咨询入口是否清晰。区分可见页面表达与尚未验证的业务表现。本专题目前以 ESS 已审核的解决方案模块为直接视觉证据，其他品牌待取得完整真实截图后再扩展对比。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "设备摄影是否说明方案所属的技术语境？",
+                "方案介绍能否帮助访客定位需要核对的信息？",
+                "咨询入口是否区分一般了解和技术评估？"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "ess"
+        ],
+        [
+          "module",
+          "ess-solutions-portfolio-intro"
+        ],
+        [
+          "article",
+          "industrial-rfq-journey"
+        ],
+        [
+          "article",
+          "b2b-trust-signals"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Energy Technology Website Design: From Equipment Imagery to Solution Inquiries",
+          "subtitle": "A focused ESS storage solution case study on equipment photography, solution introductions, application information and expert consultation.",
+          "seo_title": "ESS Energy Storage Website Design Study: Imagery and Consultation",
+          "seo_description": "An annotated ESS solutions-page study on equipment imagery and role-based information needs, with practical review tasks and clear limits on technical claims.",
+          "seo_keywords": "energy technology website design, energy storage website, equipment photography, solution UX",
+          "tags": [
+            "Energy technology",
+            "Energy storage",
+            "Solutions",
+            "Industry research"
+          ],
+          "takeaways": [
+            "Equipment photography should establish technology context.",
+            "Connect solution introductions to discoverable technical resources.",
+            "Support different information depths for different roles.",
+            "Do not infer technical performance or business outcomes from screenshots."
+          ],
+          "sections": [
+            {
+              "title": "1. Case observation: equipment imagery establishes context",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The reviewed ESS solutions page uses wide, rounded equipment photography, followed by a two-column introduction and visible expert contact entry points. The capture from 9 December 2026 documents the visible design. For unfamiliar storage technologies, equipment photography can establish a sense of form and context, but cannot establish capacity, safety or operational outcomes."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official source · ESS",
+                  "url": "https://essinc.com/solutions/"
+                }
+              ]
+            },
+            {
+              "title": "2. Connect the solution introduction to equipment information",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A solution page should be more than brand storytelling or product promotion. Use clear headings, concise application context and routes into further information so first-time visitors can understand the offering before locating technical documents. The ESS capture illustrates photography paired with editorial introduction; the completeness of downstream product and application information requires further official-source review."
+                }
+              ]
+            },
+            {
+              "title": "3. Provide information layers for different visitor roles",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Engineers may need specifications, integration requirements and applicability boundaries; project managers need to understand the relation between a solution and the intended scenario; buyers need inquiry steps, delivery information and commercial conditions. The table proposes a design framework, not verified ESS product or service capabilities. Map these tasks to predictable routes into product documents, applications and expert consultation."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Visitor role",
+                      "Recommended content"
+                    ],
+                    [
+                      "Engineer",
+                      "Specifications, integration requirements, technical documents"
+                    ],
+                    [
+                      "Project manager",
+                      "Application scope, system composition, open conditions"
+                    ],
+                    [
+                      "Buyer",
+                      "Inquiry steps, commercial contact, delivery information"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "4. Avoid implying guarantees through equipment imagery",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Trust should not depend solely on equipment appearance or dramatic environmental imagery. Performance, cost, operating conditions and environmental claims require explicit sources and scope. Unverified parameters must not be inferred from photographs, editorial observations or similar products. Expert contact routes can support questions requiring confirmation, with guidance on the information visitors should prepare."
+                }
+              ]
+            },
+            {
+              "title": "5. Energy technology website review checklist",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Start with a realistic application task. Check whether the hero explains the solution type, whether product resources support further technical evaluation, and whether the inquiry path is clear. Distinguish visible presentation from unverified business performance. This study currently uses the reviewed ESS solution section as direct visual evidence; further brands require complete, reviewed captures before comparative claims."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Does equipment imagery establish the solution context?",
+                    "Does the introduction help visitors identify information to verify?",
+                    "Does the inquiry path distinguish general discovery from technical evaluation?"
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
+    },
+    {
+      "id": "industry-additive-manufacturing-web-experience",
+      "title": "Formlabs 官网设计：专业打印机目录与双行动入口",
+      "subtitle": "以 Formlabs 专业打印机目录为真实案例，研究设备卡片、型号查找和购买与详情的双路径。",
+      "seo_title": "Formlabs 官网设计：专业打印机目录与双行动入口",
+      "seo_description": "分析 Formlabs 已审核的专业打印机目录，提供设备卡片、型号区分和行动入口的评审任务，不将可见界面当作设备性能证据。",
+      "seo_keywords": "工业3D打印网站设计, 增材制造官网, 产品卡片, 设备选型",
+      "industry_topic": "additive-manufacturing",
+      "category": "cases",
+      "cover_site": "formlabs",
+      "tags": [
+        "工业3D打印",
+        "行业专题",
+        "B2B UX"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 5,
+      "takeaways": [
+        "统一设备卡片的视觉层级。",
+        "将型号识别与技术规格核对分开。",
+        "区分购买与信息探索意图。"
+      ],
+      "sections": [
+        {
+          "title": "1. 设备卡片的真实观察",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "已审核的 Formlabs 专业打印机目录截图中，三张产品卡片使用独立设备照片、简短型号介绍，以及 Buy Now 和 Learn More 两种行动入口。统一的卡片骨架可以降低跨型号阅读成本，但截图不证明购买路径、库存状态或选型功能已经实际测试。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方来源 · Formlabs",
+              "url": "https://formlabs.com/3d-printers/professional/"
+            }
+          ]
+        },
+        {
+          "title": "2. 视觉一致不等于参数一致",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "设备照片适合帮助访客识别外观和系列，但图像尺寸不一定反映机器实际尺寸。不同打印工艺、材料支持、成型范围与后处理要求，应在正式产品资料中说明。设计者可以统一卡片布局，同时允许不同设备具有真正有区分度的参数字段，避免用视觉整齐掩盖关键差异。"
+            }
+          ]
+        },
+        {
+          "title": "3. 把探索和采购分开",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "已经明确型号的客户可能希望直接进入商业路径，尚未确定工艺的工程人员则需要查看详情与技术条件。将两种动作并列是一种可见设计选择。建议让购买入口明确实际下一步，而详情入口提供完整资料和比较方式；不能根据按钮文案推断销售转化或交付承诺。"
+            }
+          ]
+        },
+        {
+          "title": "4. 型号比较的内容结构",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "下表是面向增材制造设备网站的编辑建议，而不是 Formlabs 现有功能清单。产品系列页负责快速定位，详情页承接规格与限制，正式文档则用于核对材料和应用条件。应允许用户返回系列上下文，并明确资料所属型号和版本。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "访问任务",
+                  "建议页面内容"
+                ],
+                [
+                  "识别设备",
+                  "统一型号名称与设备摄影"
+                ],
+                [
+                  "比较候选",
+                  "关键差异、正式规格资料"
+                ],
+                [
+                  "准备采购",
+                  "明确行动入口、待确认条件"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "5. 可执行的设计评审",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "用一个真实但不含敏感信息的打印需求测试目录：找到候选设备、定位适用材料资料、理解详情与购买入口的不同作用。记录缺失信息和查找障碍，再由工程团队核对技术要求。本文目前以单个已审核模块为直接视觉证据，不声称完成了多品牌性能比较。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "设备卡片能否清楚识别型号？",
+                "购买与了解详情是否有独立入口？",
+                "材料、工艺和设备适用条件是否容易核对？"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "formlabs"
+        ],
+        [
+          "module",
+          "formlabs-professional-printer-cards"
+        ],
+        [
+          "article",
+          "industrial-product-model-comparison"
+        ],
+        [
+          "article",
+          "product-navigation-families"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Formlabs Website Design Study: Professional Printer Cards",
+          "subtitle": "Study Formlabs professional printer cards, model discovery and distinct purchase and product-detail paths.",
+          "seo_title": "Formlabs Website Design Study: Professional Printer Cards",
+          "seo_description": "An annotated Formlabs printer catalogue study with review tasks for model differentiation, card hierarchy and commercial actions.",
+          "seo_keywords": "additive manufacturing website design, 3D printer website, product cards, equipment discovery",
+          "tags": [
+            "Additive manufacturing",
+            "Industry research",
+            "B2B UX"
+          ],
+          "takeaways": [
+            "Keep equipment-card hierarchy consistent.",
+            "Separate model recognition from specification verification.",
+            "Distinguish purchasing from information discovery."
+          ],
+          "sections": [
+            {
+              "title": "1. Observed printer card design",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The reviewed Formlabs professional printer catalogue shows three cards with isolated device photography, short model descriptions, and separate Buy Now and Learn More actions. A consistent card structure can reduce the effort of scanning models. The capture does not establish that purchasing, inventory or selection functions were tested."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official source · Formlabs",
+                  "url": "https://formlabs.com/3d-printers/professional/"
+                }
+              ]
+            },
+            {
+              "title": "2. Visual consistency is not specification equivalence",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Product photography supports recognition, but image dimensions need not reflect physical machine dimensions. Printing processes, supported materials, build ranges and post-processing requirements belong in authoritative documentation. Keep the card layout consistent while permitting genuinely differentiating fields for each model."
+                }
+              ]
+            },
+            {
+              "title": "3. Separate exploration from purchasing",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Visitors who know a model may want a commercial route, while engineers who are still assessing a process need details and technical conditions. Parallel actions are an observable design choice. Make the purchasing next step explicit and provide complete documentation from the exploration path; button labels do not establish sales performance or delivery promises."
+                }
+              ]
+            },
+            {
+              "title": "4. A structure for model comparison",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The table proposes an editorial structure for additive manufacturing websites rather than a list of existing Formlabs functions. Family pages support orientation, detail pages explain specifications and limitations, and authoritative documentation supports verification of materials and applications. Preserve family context and identify the model and document version."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Visitor task",
+                      "Recommended content"
+                    ],
+                    [
+                      "Recognize equipment",
+                      "Consistent model names and photography"
+                    ],
+                    [
+                      "Compare candidates",
+                      "Key differences and formal specifications"
+                    ],
+                    [
+                      "Prepare purchase",
+                      "Clear action and outstanding requirements"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "5. Practical design review",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Test the catalogue with a realistic, non-sensitive printing requirement: identify candidate equipment, locate material information and distinguish detail exploration from purchasing. Record missing information and discovery obstacles, then verify technical requirements with an engineering team. This study uses one reviewed section, not a multi-brand performance comparison."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Can visitors identify models from the cards?",
+                    "Are purchase and detail exploration distinct?",
+                    "Can material, process and equipment requirements be verified?"
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
+    },
+    {
+      "id": "industry-metrology-web-experience",
+      "title": "Mitutoyo 官网设计：实测场景与产品组合入口",
+      "subtitle": "以 Mitutoyo 的产品与解决方案页为真实案例，研究实测场景、设备分类和测量资料查找。",
+      "seo_title": "Mitutoyo 官网设计：实测场景与产品组合入口",
+      "seo_description": "从 Mitutoyo 已审核的产品组合截图出发，研究设备使用场景、产品类别与测量技术资料的连接，提供可执行的信息查找评审任务。",
+      "seo_keywords": "工业测量网站设计, 精密测量设备官网, 产品导航, 检测设备 UX",
+      "industry_topic": "metrology",
+      "category": "cases",
+      "cover_site": "mitutoyo",
+      "tags": [
+        "工业检测与测量",
+        "行业专题",
+        "B2B UX"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 5,
+      "takeaways": [
+        "使用场景建立技术语境。",
+        "产品分类支持不同起点。",
+        "将精度等技术声明留给正式资料验证。"
+      ],
+      "sections": [
+        {
+          "title": "1. 从真实使用场景进入产品",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Mitutoyo 已审核的产品与解决方案页采用深色分屏构图，将测量使用场景与产品组合标题、Explore Products 行动结合，下方承接产品分组信息。可见设计将具体工作情境与进一步探索放在一起，帮助访客理解此处是产品入口，而不是独立的品牌宣传画面。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方来源 · Mitutoyo",
+              "url": "https://www.mitutoyo.com/products-and-solutions/"
+            }
+          ]
+        },
+        {
+          "title": "2. 从任务到设备类别",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "测量客户可能知道仪器名称，也可能只知道待测对象、尺寸或检测目标。产品分类应支持已知设备与探索任务两种路径。建议把设备类别的名称、代表性图像和简洁用途说明组合在一起；对于专业分类，需要保留正式资料入口，不能依赖照片来推断测量方法。"
+            }
+          ]
+        },
+        {
+          "title": "3. 精密设备需要可核对的信息",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "仪器摄影能够说明形态与使用语境，但不能证明精度、量程、校准状态或适用标准。建议把技术规格、测量条件、文档版本和支持入口放在容易查找的位置。如果使用场景图包含工件或操作人员，应明确它是示意、演示还是实际应用证据。"
+            }
+          ]
+        },
+        {
+          "title": "4. 为不同角色组织查找路径",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "下表为检测测量网站的评审建议，并非 Mitutoyo 功能覆盖或性能的独立核验。工程人员通常需要精确参数和条件，质量负责人需要过程与资料，采购人员需要确认型号及商业联系。不要在首屏堆叠所有资料，而是让这些信息能够沿明确路径逐层查找。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "角色",
+                  "主要查找任务"
+                ],
+                [
+                  "工程人员",
+                  "规格、测量条件、型号"
+                ],
+                [
+                  "质量负责人",
+                  "应用说明、校准及资料"
+                ],
+                [
+                  "采购人员",
+                  "系列确认、咨询入口"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "5. 使用任务验证信息结构",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "选择一种常见测量需求，检查访客能否由产品组合进入候选仪器类别、定位正式资料并识别仍需技术确认的事项。本篇直接证据来自2026年12月9日审核的一张真实模块截图，未实际操作设备或测量网站转化表现。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "场景摄影能否说明测量任务？",
+                "产品分组能否帮助不同用户定位设备？",
+                "精度、量程及适用条件是否有正式依据？"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "mitutoyo"
+        ],
+        [
+          "module",
+          "mitutoyo-measurement-portfolio-hero"
+        ],
+        [
+          "article",
+          "technical-spec-content-architecture"
+        ],
+        [
+          "article",
+          "industrial-product-model-comparison"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Mitutoyo Website Design Study: Measurement Context and Portfolio Discovery",
+          "subtitle": "Study Mitutoyo's product portfolio, measurement-in-use imagery, equipment discovery and technical information paths.",
+          "seo_title": "Mitutoyo Website Design Study: Measurement Context and Portfolio Discovery",
+          "seo_description": "A reviewed Mitutoyo interface study with practical tasks for connecting measurement-in-use imagery, portfolio categories and authoritative technical information.",
+          "seo_keywords": "metrology website design, precision measurement equipment website, instrument navigation, industrial UX",
+          "tags": [
+            "Industrial metrology",
+            "Industry research",
+            "B2B UX"
+          ],
+          "takeaways": [
+            "Use measurement imagery to establish context.",
+            "Support different product discovery starting points.",
+            "Verify accuracy and other technical claims through authoritative sources."
+          ],
+          "sections": [
+            {
+              "title": "1. Start with equipment in use",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The reviewed Mitutoyo products-and-solutions page combines a dark split hero, measurement-in-use photography, a portfolio heading and an Explore Products action. Product grouping follows below. This visible composition connects a concrete work context with further discovery instead of presenting an isolated brand image."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official source · Mitutoyo",
+                  "url": "https://www.mitutoyo.com/products-and-solutions/"
+                }
+              ]
+            },
+            {
+              "title": "2. Map tasks to instrument families",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Measurement buyers may know an instrument name or only the object, dimension or inspection objective. Support both known-instrument lookup and exploratory tasks. Pair meaningful category names with representative imagery and short purpose descriptions, while retaining access to authoritative documents for specialist classification."
+                }
+              ]
+            },
+            {
+              "title": "3. Precision equipment requires verifiable information",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Instrument photography can establish form and use context, but cannot verify accuracy, range, calibration or standards compliance. Make specifications, measurement conditions, document versions and support routes discoverable. Clarify whether imagery represents an illustration, demonstration or documented application."
+                }
+              ]
+            },
+            {
+              "title": "4. Organize discovery for different roles",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The table proposes review tasks for metrology websites, not an independent validation of Mitutoyo capabilities. Engineers need parameters and conditions, quality teams need process and documentation, and buyers need model confirmation and commercial contact. Use predictable information layers instead of placing everything in the hero."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Role",
+                      "Primary discovery task"
+                    ],
+                    [
+                      "Engineer",
+                      "Specifications, conditions and model"
+                    ],
+                    [
+                      "Quality manager",
+                      "Application, calibration and documentation"
+                    ],
+                    [
+                      "Buyer",
+                      "Family confirmation and contact"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "5. Validate navigation with a realistic task",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Choose a realistic measurement requirement and check whether visitors can move from the portfolio to a candidate instrument family, find formal documentation and identify open technical questions. Direct evidence is one genuine section reviewed on 9 December 2026; neither instrument operation nor website conversion was tested."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Does in-use photography establish the measurement task?",
+                    "Can different visitors find the right instrument family?",
+                    "Are accuracy, range and applicability traceable to formal sources?"
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
+    },
+    {
+      "id": "industry-industrial-materials-components-web-experience",
+      "title": "Hexcel 与 Parker 官网对照：材质首屏与元器件目录",
+      "subtitle": "对照 Hexcel 的碳纤维材质首屏与 Parker 的元器件分类目录，研究材料叙事与结构化产品查找。",
+      "seo_title": "Hexcel 与 Parker 官网对照：材质首屏与元器件目录",
+      "seo_description": "对照两张已审核真实截图，分析碳纤维材质视觉、仪表元器件分类网格和料号搜索的不同信息任务，附设计评审建议。",
+      "seo_keywords": "工业材料网站设计, 元器件官网设计, 碳纤维, 料号搜索, B2B 产品目录",
+      "industry_topic": "industrial-materials-components",
+      "category": "cases",
+      "cover_site": "hexcel",
+      "tags": [
+        "工业材料与元器件",
+        "行业专题",
+        "B2B UX"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 5,
+      "takeaways": [
+        "材质视觉服务于产品识别。",
+        "结构化目录支持料号和类别两种起点。",
+        "技术参数与商业条件需要独立核对。"
+      ],
+      "sections": [
+        {
+          "title": "1. 两种不同的工业产品视觉",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Hexcel 的碳纤维页面以深色材质纹理、白色标题与联系入口建立产品身份；Parker 的仪表元器件目录使用独立产品照片、分类链接，以及可见关键词或料号搜索。前者适合解释难以通过单个零件辨认的材料，后者服务于具体产品查找。两张截图均已审核，但未测试目录检索或联系方式。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方来源 · Hexcel",
+              "url": "https://www.hexcel.com/products/carbon-fiber/"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方来源 · Parker Hannifin",
+              "url": "https://ipd.parker.com/category/all-categories"
+            }
+          ]
+        },
+        {
+          "title": "2. 材质摄影不是性能证据",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "材料的纹理、纤维形态和加工图像可以提供直观语境，但不能证明强度、耐温、重量或适用性。设计建议是让首屏建立材料类别与核心用途，再进入正式规格、形态、应用及条件说明。宏观材质图需要来源和清晰标题，避免只留下抽象装饰。"
+            }
+          ]
+        },
+        {
+          "title": "3. 目录应同时服务料号与类别",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Parker 的可见目录将搜索与分类网格放在相近位置，体现两个不同起点：客户可能持有料号，也可能只知道接头、仪表等产品类型。类别图片应帮助识别，搜索输入应说明可接受的信息。进一步的筛选、兼容性或零件替代能力，需要实际操作核实，不能从截图推断。"
+            }
+          ]
+        },
+        {
+          "title": "4. 不同内容层次的对照",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "下表总结两种可见页面的不同设计任务，并提出后续资料组织建议。材料页应逐步解释品类、形态和技术资料；元器件目录应保留分类上下文、型号和正式规格的关联。视觉风格没有唯一优劣，关键是能否支持访问者实际工作。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "信息任务",
+                  "材料页面",
+                  "元器件目录"
+                ],
+                [
+                  "建立语境",
+                  "材质纹理、产品类别",
+                  "类别照片、名称"
+                ],
+                [
+                  "查找产品",
+                  "形态、应用和资料",
+                  "料号、分类和型号"
+                ],
+                [
+                  "核对条件",
+                  "正式材料规格",
+                  "正式零件参数"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "5. 面向采购信息的实际评审",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "分别设置一个材料了解任务和一个已知料号查找任务，观察用户能否定位正式资料、联系路径以及需进一步确认的信息。不要把公开页面展示当作工程适配、库存、价格或交付的独立证明。Hexcel 为材质视觉参考，Parker 为功能型目录参考，并非统一视觉排名。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "材质视觉是否清楚传递产品身份？",
+                "料号搜索与分类入口是否容易定位？",
+                "可见设计与产品性能是否明确区分？"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "hexcel"
+        ],
+        [
+          "module",
+          "hexcel-carbon-fiber-material-hero"
+        ],
+        [
+          "website",
+          "parker"
+        ],
+        [
+          "module",
+          "parker-instrumentation-category-grid"
+        ],
+        [
+          "article",
+          "product-navigation-families"
+        ],
+        [
+          "article",
+          "technical-spec-content-architecture"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Hexcel and Parker Website Design: Material Heroes and Component Catalogues",
+          "subtitle": "Compare Hexcel's carbon-fiber material hero with Parker's instrumentation category grid to study material storytelling and structured product discovery.",
+          "seo_title": "Hexcel and Parker Website Design: Material Heroes and Component Catalogues",
+          "seo_description": "Two reviewed interface captures illustrate different discovery tasks: carbon-fiber material storytelling and instrumentation category and part-number navigation.",
+          "seo_keywords": "industrial materials website design, components website, carbon fiber, part number search, B2B catalogue",
+          "tags": [
+            "Industrial materials and components",
+            "Industry research",
+            "B2B UX"
+          ],
+          "takeaways": [
+            "Use material imagery to establish product identity.",
+            "Support both part-number and category entry.",
+            "Verify technical specifications and commercial conditions independently."
+          ],
+          "sections": [
+            {
+              "title": "1. Two different industrial product presentations",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Hexcel's carbon-fiber page uses a dark material texture, white heading and contact action to establish product identity. Parker's instrumentation catalogue uses isolated component photographs, category links and visible keyword or part-number search. The former explains an abstract material; the latter supports concrete discovery. Both captures were reviewed, but search and contact behavior were not tested."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official source · Hexcel",
+                  "url": "https://www.hexcel.com/products/carbon-fiber/"
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official source · Parker Hannifin",
+                  "url": "https://ipd.parker.com/category/all-categories"
+                }
+              ]
+            },
+            {
+              "title": "2. Material imagery is not performance evidence",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Texture, fiber form and processing imagery can establish context but cannot verify strength, temperature resistance, weight or application fit. Use the hero to establish material identity and purpose, then connect it to formal specifications, forms, applications and conditions. Give macro imagery a clear label and source."
+                }
+              ]
+            },
+            {
+              "title": "3. Support both part numbers and categories",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Parker's visible catalogue places search near a category grid, supporting two entry intentions: a visitor may have a part number or know only the component type. Category imagery should aid recognition, while search should explain accepted input. Filtering, compatibility and substitution behavior require actual testing, not inference from screenshots."
+                }
+              ]
+            },
+            {
+              "title": "4. Compare information layers",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The table distinguishes the tasks illustrated by the two interfaces and proposes downstream information structure. Material pages should explain category, form and technical documents; component catalogues should connect category context, models and specifications. Visual style alone does not establish quality; the visitor's task matters."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Information task",
+                      "Material page",
+                      "Component catalogue"
+                    ],
+                    [
+                      "Establish context",
+                      "Texture and material category",
+                      "Category imagery and names"
+                    ],
+                    [
+                      "Find products",
+                      "Forms, applications and documents",
+                      "Part numbers, categories and models"
+                    ],
+                    [
+                      "Verify conditions",
+                      "Formal material specifications",
+                      "Formal component specifications"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "5. Review procurement information tasks",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Set one material-discovery task and one known-part-number lookup task. Observe whether visitors can locate formal documents, a contact route and questions requiring confirmation. Public presentation does not independently establish engineering fit, stock, price or delivery. Hexcel is a material-visual reference and Parker a functional catalogue reference, not a visual ranking."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Does material imagery establish the product identity?",
+                    "Are part-number search and category entry easy to locate?",
+                    "Is visible design distinguished from product performance?"
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
+    },
+    {
+      "id": "industry-aerospace-advanced-manufacturing-web-experience",
+      "title": "Varda 官网设计：分屏技术平台叙事与探索入口",
+      "subtitle": "以 Varda 的先进制造平台页面为真实案例，研究陌生技术的分屏叙事、视觉语境与进一步探索路径。",
+      "seo_title": "Varda 官网设计：分屏技术平台叙事与探索入口",
+      "seo_description": "分析 Varda 已审核平台页面的轨道图像、分屏内容、标题与探索入口，研究如何解释陌生先进制造概念，不验证科学和工程声明。",
+      "seo_keywords": "航空航天网站设计, 先进制造官网, 技术品牌叙事, 工业平台 UX",
+      "industry_topic": "aerospace-advanced-manufacturing",
+      "category": "cases",
+      "cover_site": "varda",
+      "tags": [
+        "航空航天与先进制造",
+        "行业专题",
+        "B2B UX"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 5,
+      "takeaways": [
+        "分屏构图将视觉语境与解释连接。",
+        "陌生技术需要明确业务对象。",
+        "区分公司陈述、视觉观察与独立证据。"
+      ],
+      "sections": [
+        {
+          "title": "1. 真实案例：技术平台的分屏构图",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Varda 已审核的平台页面以左侧轨道图像、右侧深蓝文字面板构成分屏，橙色标题与可见链接建立清楚的信息层级。这种布局把视觉语境和进一步阅读路径放在同一屏幕上。本研究只记录公开页面的设计表达，不验证轨道制造、科学实验或工程能力。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方来源 · Varda Space Industries",
+              "url": "https://www.varda.com/platform"
+            }
+          ]
+        },
+        {
+          "title": "2. 解释陌生概念而非堆叠科技符号",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "先进制造面向的访问者可能不了解专业技术名称，因此首屏要先明确业务是什么、面向哪些需求以及从哪里继续了解。图像可以建立行业认知，但需要与标题、简介和具体链接配合。对于概念图、模拟画面和实拍，应按实际来源说明，不能用视觉推断技术成熟度。"
+            }
+          ]
+        },
+        {
+          "title": "3. 将平台叙事连接到业务任务",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "分屏表达适合先建立概念，再提供不同深度的探索入口。设计者应检查读者能否理解平台角色、可能的业务范围和进一步咨询所需信息；专业访问者则需要通往正式资料的可预测路径。Varda 的截图可作为构图和层级参考，不证明链接背后的全部内容已验证。"
+            }
+          ]
+        },
+        {
+          "title": "4. 让视觉、业务和证据形成层级",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "下表给出先进制造平台网站的内容组织建议，不是对 Varda 服务覆盖的核验。首页先建立理解，平台与应用内容解释业务对象，正式来源支持进一步评估。应在研究说明中区分企业陈述、可见界面和独立证据。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "内容层次",
+                  "页面目标"
+                ],
+                [
+                  "视觉语境",
+                  "辨认技术领域和业务对象"
+                ],
+                [
+                  "平台说明",
+                  "解释概念、应用与范围"
+                ],
+                [
+                  "资料与咨询",
+                  "核对出处、待确认事项"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "5. 以业务理解任务验收页面",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "让首次访问者从首屏复述平台提供的业务，并指出进一步了解或咨询的入口；让专业人员判断哪些资料还需要核对。记录理解障碍，不假设业务合作成功。本篇以2026年12月9日审核的 Varda 模块为直接证据，其他航空航天品牌在获得合格截图后再补充。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "首屏能否让访客识别平台的业务对象？",
+                "概念图像与真实业务说明是否有明确关系？",
+                "访客能否进一步了解应用和资料来源？"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "varda"
+        ],
+        [
+          "module",
+          "varda-platform-split-story"
+        ],
+        [
+          "article",
+          "industrial-photography-and-3d"
+        ],
+        [
+          "article",
+          "b2b-homepage-value-proposition"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Varda Website Design Study: Split-Screen Platform Storytelling",
+          "subtitle": "Study Varda's reviewed platform page, split-screen storytelling, visual context and further exploration paths for unfamiliar technology.",
+          "seo_title": "Varda Website Design Study: Split-Screen Platform Storytelling",
+          "seo_description": "A reviewed Varda platform interface study on split-screen imagery, headings and exploration routes for unfamiliar advanced manufacturing concepts, without validating scientific claims.",
+          "seo_keywords": "aerospace website design, advanced manufacturing website, technology storytelling, industrial platform UX",
+          "tags": [
+            "Aerospace and advanced manufacturing",
+            "Industry research",
+            "B2B UX"
+          ],
+          "takeaways": [
+            "Connect visual context and explanation through split composition.",
+            "Make unfamiliar technology's offering explicit.",
+            "Distinguish company statements, visual observations and independent evidence."
+          ],
+          "sections": [
+            {
+              "title": "1. Observed split-screen platform composition",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The reviewed Varda platform page pairs orbital imagery on the left with a deep-blue text panel on the right. An orange headline and visible links establish hierarchy. The split screen connects visual context and further reading within the same composition. This study documents presentation, not orbital manufacturing, scientific experiments or engineering capabilities."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official source · Varda Space Industries",
+                  "url": "https://www.varda.com/platform"
+                }
+              ]
+            },
+            {
+              "title": "2. Explain unfamiliar concepts rather than stacking technology symbols",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Visitors to advanced manufacturing websites may not know specialist terminology. The hero should identify the offering, relevant needs and next information route. Imagery establishes industry context but needs a clear heading, introduction and specific links. Label concepts, simulations and photography according to their source; visuals do not establish technology readiness."
+                }
+              ]
+            },
+            {
+              "title": "3. Connect platform storytelling to business tasks",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Split-screen presentation can establish a concept before offering different depths of exploration. Review whether readers understand the platform's role, offering scope and information needed for further inquiry. Specialist visitors need predictable access to formal documentation. The Varda capture is a composition and hierarchy reference, not verification of all downstream content."
+                }
+              ]
+            },
+            {
+              "title": "4. Layer visuals, business context and evidence",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The table proposes a content structure for advanced manufacturing websites, not verification of Varda's service scope. The homepage establishes understanding, platform and application content explain the offering, and authoritative sources support further evaluation. Distinguish company statements, observed interfaces and independent evidence."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Information layer",
+                      "Page objective"
+                    ],
+                    [
+                      "Visual context",
+                      "Identify technology and offering"
+                    ],
+                    [
+                      "Platform explanation",
+                      "Explain concept, applications and scope"
+                    ],
+                    [
+                      "Documents and inquiry",
+                      "Verify sources and open questions"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "5. Review the page with a business-understanding task",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Ask a first-time visitor to explain the offering and identify the next exploration or contact route. Ask a specialist which information still requires verification. Record comprehension barriers without assuming commercial success. The direct evidence is the Varda section reviewed on 9 December 2026; further aerospace brands require approved captures."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Can visitors identify the platform's offering from the hero?",
+                    "Do conceptual visuals connect clearly to business explanations?",
+                    "Can visitors explore applications and information sources?"
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
         }
       }
     }
