@@ -400,6 +400,321 @@
           }
         }
       }
+    },
+    {
+      "id": "asml",
+      "source_url": "https://www.asml.com/en/products/euv-lithography-systems",
+      "artifact_id": 16244190498,
+      "artifact_file": "asml-02.webp",
+      "sha256": "489a84deeca65e3404a075b6b58f942c7928733915c06124cfee7e584fa94606",
+      "captured_at": "2026-12-09T02:52:51.952836+00:00",
+      "source_file": "screenshots/research/asml-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1580,
+        735
+      ],
+      "site": {
+        "id": "asml",
+        "name": "ASML",
+        "url": "https://www.asml.com/en/products/euv-lithography-systems",
+        "domain": "asml.com",
+        "sector": "Semiconductor Equipment",
+        "focus": "Lithography equipment",
+        "model": "Semiconductor equipment manufacturer",
+        "summary": "The EUV product-family hero overlays a concise heading and introductory copy on a violet-toned technical equipment visual. The crop excludes the cookie banner below the hero. This is a visual communication study, not validation of the equipment's performance.",
+        "takeaway": "Use a distinctive technology visual and a specific family heading to orient visitors before deeper technical explanation.",
+        "visual_style": "Violet engineering imagery with white typography",
+        "design_strengths": [
+          "Specific technology heading",
+          "Contextual equipment visual",
+          "Clear introductory hierarchy"
+        ],
+        "featured": false,
+        "curation_batch": "v146-reviewed",
+        "source_locale": "en",
+        "seo_title": "ASML industrial website design: Technical imagery and a focused technology headline",
+        "seo_description": "The EUV product-family hero overlays a concise heading and introductory copy on a violet-toned technical equipment visual. The crop excludes the cookie banner below the hero. This is a visual communication study, not validation of the equipment's performance.",
+        "seo_keywords": "ASML, industrial website design, B2B UX, Technology product hero",
+        "translations": {
+          "zh": {
+            "name": "ASML",
+            "focus": "光刻设备",
+            "model": "半导体设备制造商",
+            "summary": "EUV 产品系列首屏在紫色调的技术设备图像上叠加简洁标题与介绍文案。裁切排除首屏下方的 Cookie 提示。本研究仅关注视觉传播，不验证设备性能。",
+            "takeaway": "通过有辨识度的技术图像和明确的产品系列标题建立上下文，再展开技术解释。",
+            "visual_style": "紫色工程图像与白色排版",
+            "design_strengths": [
+              "明确技术标题",
+              "场景化设备图像",
+              "清晰介绍层级"
+            ],
+            "seo_title": "ASML 工业网站设计：技术图像与聚焦的技术标题",
+            "seo_description": "EUV 产品系列首屏在紫色调的技术设备图像上叠加简洁标题与介绍文案。裁切排除首屏下方的 Cookie 提示。本研究仅关注视觉传播，不验证设备性能。",
+            "seo_keywords": "ASML,工业网站设计,B2B UX,技术图像与聚焦的技术标题"
+          }
+        }
+      },
+      "module": {
+        "id": "asml-euv-technology-hero",
+        "site_id": "asml",
+        "title": "Technical imagery and a focused technology headline",
+        "category": "Hero",
+        "type": "Technology product hero",
+        "url": "https://www.asml.com/en/products/euv-lithography-systems",
+        "summary": "The EUV product-family hero overlays a concise heading and introductory copy on a violet-toned technical equipment visual. The crop excludes the cookie banner below the hero. This is a visual communication study, not validation of the equipment's performance.",
+        "lesson": "Use a distinctive technology visual and a specific family heading to orient visitors before deeper technical explanation.",
+        "crop_px": [
+          0,
+          0,
+          1580,
+          735
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "技术图像与聚焦的技术标题",
+            "summary": "EUV 产品系列首屏在紫色调的技术设备图像上叠加简洁标题与介绍文案。裁切排除首屏下方的 Cookie 提示。本研究仅关注视觉传播，不验证设备性能。",
+            "lesson": "通过有辨识度的技术图像和明确的产品系列标题建立上下文，再展开技术解释。"
+          }
+        }
+      }
+    },
+    {
+      "id": "lam-research",
+      "source_url": "https://www.lamresearch.com/products/our-products/",
+      "artifact_id": 16243995461,
+      "artifact_file": "lam-research-01.webp",
+      "sha256": "9dcc99144555effcf66e210785e841f276695e3c4b56c699ad2fc4348cdb4219",
+      "captured_at": "2026-12-09T02:52:31.020339+00:00",
+      "source_file": "screenshots/research/lam-research-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1580,
+        950
+      ],
+      "site": {
+        "id": "lam-research",
+        "name": "Lam Research",
+        "url": "https://www.lamresearch.com/products/our-products/",
+        "domain": "lamresearch.com",
+        "sector": "Semiconductor Equipment",
+        "focus": "Semiconductor manufacturing equipment",
+        "model": "Industrial technology manufacturer",
+        "summary": "A wafer-inspired hero introduces the product portfolio, followed by a two-column editorial section with a compact heading and explanatory paragraphs. The screenshot documents the visible presentation, not verified technical performance.",
+        "takeaway": "Combine a recognizable industry visual with a structured editorial introduction so the reader moves from the portfolio context to detailed explanations.",
+        "visual_style": "Dark wafer imagery and white editorial content",
+        "design_strengths": [
+          "Industry-specific visual",
+          "Two-column editorial layout",
+          "Clear portfolio context"
+        ],
+        "featured": false,
+        "curation_batch": "v146-reviewed",
+        "source_locale": "en",
+        "seo_title": "Lam Research industrial website design: Wafer-inspired visuals and a two-column portfolio introduction",
+        "seo_description": "A wafer-inspired hero introduces the product portfolio, followed by a two-column editorial section with a compact heading and explanatory paragraphs. The screenshot documents the visible presentation, not verified technical performance.",
+        "seo_keywords": "Lam Research, industrial website design, B2B UX, Portfolio introduction",
+        "translations": {
+          "zh": {
+            "name": "Lam Research",
+            "focus": "半导体制造设备",
+            "model": "工业技术设备制造商",
+            "summary": "产品组合页使用晶圆主题首屏，下方双栏编辑式区域由简短标题与说明段落组成。截图记录可见表达，不验证技术性能。",
+            "takeaway": "将具有行业辨识度的视觉与结构化介绍结合，让读者从产品组合背景进入详细说明。",
+            "visual_style": "深色晶圆图像与白色编辑式内容",
+            "design_strengths": [
+              "行业专属视觉",
+              "双栏编辑式布局",
+              "明确产品组合背景"
+            ],
+            "seo_title": "Lam Research 工业网站设计：晶圆视觉与双栏产品组合介绍",
+            "seo_description": "产品组合页使用晶圆主题首屏，下方双栏编辑式区域由简短标题与说明段落组成。截图记录可见表达，不验证技术性能。",
+            "seo_keywords": "Lam Research,工业网站设计,B2B UX,晶圆视觉与双栏产品组合介绍"
+          }
+        }
+      },
+      "module": {
+        "id": "lam-research-portfolio-introduction",
+        "site_id": "lam-research",
+        "title": "Wafer-inspired visuals and a two-column portfolio introduction",
+        "category": "Hero",
+        "type": "Portfolio introduction",
+        "url": "https://www.lamresearch.com/products/our-products/",
+        "summary": "A wafer-inspired hero introduces the product portfolio, followed by a two-column editorial section with a compact heading and explanatory paragraphs. The screenshot documents the visible presentation, not verified technical performance.",
+        "lesson": "Combine a recognizable industry visual with a structured editorial introduction so the reader moves from the portfolio context to detailed explanations.",
+        "crop_px": [
+          0,
+          0,
+          1580,
+          950
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "晶圆视觉与双栏产品组合介绍",
+            "summary": "产品组合页使用晶圆主题首屏，下方双栏编辑式区域由简短标题与说明段落组成。截图记录可见表达，不验证技术性能。",
+            "lesson": "将具有行业辨识度的视觉与结构化介绍结合，让读者从产品组合背景进入详细说明。"
+          }
+        }
+      }
+    },
+    {
+      "id": "ptc",
+      "source_url": "https://www.ptc.com/en/products/creo",
+      "artifact_id": 16244011790,
+      "artifact_file": "ptc-01.webp",
+      "sha256": "52ab82d9be2b462261aa2b62790a5578b8019c91e2efcd9954dce1373e50913f",
+      "captured_at": "2026-12-09T03:01:03.792904+00:00",
+      "source_file": "screenshots/research/ptc-v146-reviewed.webp",
+      "cover_crop_px": null,
+      "site": {
+        "id": "ptc",
+        "name": "PTC",
+        "url": "https://www.ptc.com/en/products/creo",
+        "domain": "ptc.com",
+        "sector": "Industrial Software",
+        "focus": "CAD software",
+        "model": "Industrial software provider",
+        "summary": "The Creo product hero pairs a concise value proposition with a dark industrial design visual and distinct trial and purchase buttons. The visible navigation below introduces product information. No trial or purchasing action was executed.",
+        "takeaway": "Make the software's purpose legible with a domain-specific visual, and distinguish evaluation from purchase at the point of intent.",
+        "visual_style": "Dark engineering visual and green action accents",
+        "design_strengths": [
+          "Domain-specific imagery",
+          "Distinct trial and purchase CTAs",
+          "Product-focused hierarchy"
+        ],
+        "featured": false,
+        "curation_batch": "v146-reviewed",
+        "source_locale": "en",
+        "seo_title": "PTC industrial website design: Engineering software hero with trial and purchase paths",
+        "seo_description": "The Creo product hero pairs a concise value proposition with a dark industrial design visual and distinct trial and purchase buttons. The visible navigation below introduces product information. No trial or purchasing action was executed.",
+        "seo_keywords": "PTC, industrial website design, B2B UX, Software product hero",
+        "translations": {
+          "zh": {
+            "name": "PTC",
+            "focus": "CAD 工程软件",
+            "model": "工业软件供应商",
+            "summary": "Creo 产品首屏将简洁的价值主张与深色工业设计图像结合，提供独立试用和购买按钮；下方导航引导进入产品信息。本研究未执行试用或购买。",
+            "takeaway": "使用行业专属视觉解释软件用途，并在行动入口区分评估与购买意图。",
+            "visual_style": "深色工程视觉与绿色行动强调",
+            "design_strengths": [
+              "领域专属图像",
+              "独立试用与购买入口",
+              "聚焦产品的层级"
+            ],
+            "seo_title": "PTC 工业网站设计：工程软件首屏与试用购买路径",
+            "seo_description": "Creo 产品首屏将简洁的价值主张与深色工业设计图像结合，提供独立试用和购买按钮；下方导航引导进入产品信息。本研究未执行试用或购买。",
+            "seo_keywords": "PTC,工业网站设计,B2B UX,工程软件首屏与试用购买路径"
+          }
+        }
+      },
+      "module": {
+        "id": "ptc-creo-cad-hero",
+        "site_id": "ptc",
+        "title": "Engineering software hero with trial and purchase paths",
+        "category": "Hero",
+        "type": "Software product hero",
+        "url": "https://www.ptc.com/en/products/creo",
+        "summary": "The Creo product hero pairs a concise value proposition with a dark industrial design visual and distinct trial and purchase buttons. The visible navigation below introduces product information. No trial or purchasing action was executed.",
+        "lesson": "Make the software's purpose legible with a domain-specific visual, and distinguish evaluation from purchase at the point of intent.",
+        "crop_px": [
+          0,
+          180,
+          1580,
+          680
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "工程软件首屏与试用购买路径",
+            "summary": "Creo 产品首屏将简洁的价值主张与深色工业设计图像结合，提供独立试用和购买按钮；下方导航引导进入产品信息。本研究未执行试用或购买。",
+            "lesson": "使用行业专属视觉解释软件用途，并在行动入口区分评估与购买意图。"
+          }
+        }
+      }
+    },
+    {
+      "id": "varda",
+      "source_url": "https://www.varda.com/platform",
+      "artifact_id": 16243988881,
+      "artifact_file": "varda-01.webp",
+      "sha256": "2b51bed7746dae60dd501eb53844627d0e2cb10ada6b9ac6c915197c27a4dd6e",
+      "captured_at": "2026-12-09T03:05:16.843235+00:00",
+      "source_file": "screenshots/research/varda-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1580,
+        870
+      ],
+      "site": {
+        "id": "varda",
+        "name": "Varda Space Industries",
+        "url": "https://www.varda.com/platform",
+        "domain": "varda.com",
+        "sector": "Advanced Manufacturing",
+        "focus": "Orbital materials research and manufacturing",
+        "model": "Advanced manufacturing technology provider",
+        "summary": "The platform page uses a two-column composition, with an orbital image on the left and a blue text panel with orange heading and visible links on the right. This is a study of the commercial presentation, not a validation of the scientific or engineering claims.",
+        "takeaway": "Use a concrete visual to establish the context of an unfamiliar technology, with a concise heading and distinct routes for further exploration.",
+        "visual_style": "Deep blue grid layout and orange type",
+        "design_strengths": [
+          "Split-screen composition",
+          "Distinctive color contrast",
+          "Focused platform navigation"
+        ],
+        "featured": false,
+        "curation_batch": "v146-reviewed",
+        "source_locale": "en",
+        "seo_title": "Varda Space Industries industrial website design: Split-screen platform story with clear research paths",
+        "seo_description": "The platform page uses a two-column composition, with an orbital image on the left and a blue text panel with orange heading and visible links on the right. This is a study of the commercial presentation, not a validation of the scientific or engineering claims.",
+        "seo_keywords": "Varda Space Industries, industrial website design, B2B UX, Platform product hero",
+        "translations": {
+          "zh": {
+            "name": "Varda Space Industries",
+            "focus": "轨道材料研究与制造",
+            "model": "先进制造技术供应商",
+            "summary": "平台页面采用双栏构图，左侧为轨道图像，右侧深蓝面板使用橙色标题及可见链接。本研究关注商业表达，不验证科学或工程声明。",
+            "takeaway": "用具体图像建立陌生技术的语境，并以简洁标题和独立入口支持进一步探索。",
+            "visual_style": "深蓝网格布局与橙色文字",
+            "design_strengths": [
+              "分屏构图",
+              "鲜明色彩对比",
+              "聚焦平台的导航"
+            ],
+            "seo_title": "Varda Space Industries 工业网站设计：分屏平台叙事与清晰研究路径",
+            "seo_description": "平台页面采用双栏构图，左侧为轨道图像，右侧深蓝面板使用橙色标题及可见链接。本研究关注商业表达，不验证科学或工程声明。",
+            "seo_keywords": "Varda Space Industries,工业网站设计,B2B UX,分屏平台叙事与清晰研究路径"
+          }
+        }
+      },
+      "module": {
+        "id": "varda-platform-split-story",
+        "site_id": "varda",
+        "title": "Split-screen platform story with clear research paths",
+        "category": "Hero",
+        "type": "Platform product hero",
+        "url": "https://www.varda.com/platform",
+        "summary": "The platform page uses a two-column composition, with an orbital image on the left and a blue text panel with orange heading and visible links on the right. This is a study of the commercial presentation, not a validation of the scientific or engineering claims.",
+        "lesson": "Use a concrete visual to establish the context of an unfamiliar technology, with a concise heading and distinct routes for further exploration.",
+        "crop_px": [
+          0,
+          0,
+          1580,
+          870
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "分屏平台叙事与清晰研究路径",
+            "summary": "平台页面采用双栏构图，左侧为轨道图像，右侧深蓝面板使用橙色标题及可见链接。本研究关注商业表达，不验证科学或工程声明。",
+            "lesson": "用具体图像建立陌生技术的语境，并以简洁标题和独立入口支持进一步探索。"
+          }
+        }
+      }
     }
   ]
 }
