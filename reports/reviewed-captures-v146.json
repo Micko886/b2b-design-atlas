@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "status": "visually_reviewed",
+  "native_size": [
+    1600,
+    1000
+  ],
+  "captures": [
+    {
+      "id": "dmg-mori",
+      "source_url": "https://us.dmgmori.com/products/machines/turning/turn-mill/ntx/ntx-2500",
+      "artifact_id": 16241569045,
+      "artifact_file": "dmg-mori-02.webp",
+      "sha256": "9ee0282246d4eba5ca97ea94ae6b65ef150eccfec157009384da6550e030d7d8",
+      "captured_at": "2026-12-09T02:40:41.981051+00:00",
+      "source_file": "screenshots/research/dmg-mori-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1450,
+        890
+      ],
+      "site": {
+        "id": "dmg-mori",
+        "name": "DMG MORI",
+        "url": "https://us.dmgmori.com/products/machines/turning/turn-mill/ntx/ntx-2500",
+        "domain": "dmgmori.com",
+        "sector": "Manufacturing",
+        "focus": "Machine tools and turn-mill systems",
+        "model": "Machine tool manufacturer",
+        "summary": "Five machine thumbnails provide a series-level context above the dark NTX 2500 product presentation. The visible specification list includes a metric/imperial switch. This capture records the visible interface, not tested unit conversion or machine capabilities.",
+        "takeaway": "Maintain model context and put unit choice next to technical specifications; distinguish a visible control from tested behavior.",
+        "visual_style": "Neutral machine thumbnails above a dark product panel",
+        "design_strengths": [
+          "Model family thumbnails",
+          "Readable specification labels",
+          "Visible unit switch"
+        ],
+        "featured": false,
+        "curation_batch": "v146-reviewed",
+        "source_locale": "en",
+        "seo_title": "DMG MORI industrial website design: Product family and unit-aware specifications",
+        "seo_description": "Five machine thumbnails provide a series-level context above the dark NTX 2500 product presentation. The visible specification list includes a metric/imperial switch. This capture records the visible interface, not tested unit conversion or machine capabilities.",
+        "seo_keywords": "DMG MORI, industrial website design, B2B UX, Product detail",
+        "translations": {
+          "zh": {
+            "name": "DMG MORI",
+            "focus": "机床与车铣复合设备",
+            "model": "工业机床制造商",
+            "summary": "五个机型缩略图在深色 NTX 2500 产品展示上方提供系列上下文；可见参数区有公制与英制切换。截图记录可见界面，不验证单位换算或设备能力。",
+            "takeaway": "保持型号上下文，将单位选择紧邻技术参数；区分可见控件与已经验证的交互。",
+            "visual_style": "中性机型缩略图与深色产品面板",
+            "design_strengths": [
+              "机型系列缩略图",
+              "清晰参数标签",
+              "可见单位切换"
+            ],
+            "seo_title": "DMG MORI 工业网站设计：产品系列与单位化参数展示",
+            "seo_description": "五个机型缩略图在深色 NTX 2500 产品展示上方提供系列上下文；可见参数区有公制与英制切换。截图记录可见界面，不验证单位换算或设备能力。",
+            "seo_keywords": "DMG MORI,工业网站设计,B2B UX,产品系列与单位化参数展示"
+          }
+        }
+      },
+      "module": {
+        "id": "dmg-mori-ntx-series-specs",
+        "site_id": "dmg-mori",
+        "title": "Product family and unit-aware specifications",
+        "category": "Product detail",
+        "type": "Product detail",
+        "url": "https://us.dmgmori.com/products/machines/turning/turn-mill/ntx/ntx-2500",
+        "summary": "Five machine thumbnails provide a series-level context above the dark NTX 2500 product presentation. The visible specification list includes a metric/imperial switch. This capture records the visible interface, not tested unit conversion or machine capabilities.",
+        "lesson": "Maintain model context and put unit choice next to technical specifications; distinguish a visible control from tested behavior.",
+        "crop_px": [
+          0,
+          165,
+          1450,
+          890
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "产品系列与单位化参数展示",
+            "summary": "五个机型缩略图在深色 NTX 2500 产品展示上方提供系列上下文；可见参数区有公制与英制切换。截图记录可见界面，不验证单位换算或设备能力。",
+            "lesson": "保持型号上下文，将单位选择紧邻技术参数；区分可见控件与已经验证的交互。"
+          }
+        }
+      }
+    },
+    {
+      "id": "mazak",
+      "source_url": "https://www.mazak.com/us-en/products/",
+      "artifact_id": 16242479821,
+      "artifact_file": "mazak-01.webp",
+      "sha256": "9968f70f31ae5dbf2ee46cffb45c866d09c8ea38b775ca25fa1b8146f8cc043b",
+      "captured_at": "2026-12-09T02:40:53.358787+00:00",
+      "source_file": "screenshots/research/mazak-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1580,
+        890
+      ],
+      "site": {
+        "id": "mazak",
+        "name": "Mazak",
+        "url": "https://www.mazak.com/us-en/products/",
+        "domain": "mazak.com",
+        "sector": "Manufacturing",
+        "focus": "CNC machine tools and machining processes",
+        "model": "Industrial equipment manufacturer",
+        "summary": "Eight visible machine-tool categories pair equipment imagery with short labels, including five-axis machining, turning and additive manufacturing. This is a navigation study, not a verified selection workflow.",
+        "takeaway": "Pair consistent product silhouettes with readable category names so users can distinguish equipment families before opening detail pages.",
+        "visual_style": "White canvas, isolated machine photography, orange brand accents",
+        "design_strengths": [
+          "Consistent image framing",
+          "Process-oriented categories",
+          "Clear family labels"
+        ],
+        "featured": false,
+        "curation_batch": "v146-reviewed",
+        "source_locale": "en",
+        "seo_title": "Mazak industrial website design: Machine tool discovery through recognizable category images",
+        "seo_description": "Eight visible machine-tool categories pair equipment imagery with short labels, including five-axis machining, turning and additive manufacturing. This is a navigation study, not a verified selection workflow.",
+        "seo_keywords": "Mazak, industrial website design, B2B UX, Product navigation",
+        "translations": {
+          "zh": {
+            "name": "Mazak",
+            "focus": "数控机床与加工工艺",
+            "model": "工业设备制造商",
+            "summary": "可见八类机床使用设备图像和简洁标签，包括五轴加工、车削与增材制造。该研究关注导航，不代表已验证选型流程。",
+            "takeaway": "统一设备图像尺度并使用清晰类别名称，帮助用户在进入详情前识别设备系列。",
+            "visual_style": "白色背景、独立机床实拍、橙色品牌强调",
+            "design_strengths": [
+              "统一图片构图",
+              "工艺导向分类",
+              "清晰系列标签"
+            ],
+            "seo_title": "Mazak 工业网站设计：通过真实设备图像识别机床类别",
+            "seo_description": "可见八类机床使用设备图像和简洁标签，包括五轴加工、车削与增材制造。该研究关注导航，不代表已验证选型流程。",
+            "seo_keywords": "Mazak,工业网站设计,B2B UX,通过真实设备图像识别机床类别"
+          }
+        }
+      },
+      "module": {
+        "id": "mazak-machine-category-grid",
+        "site_id": "mazak",
+        "title": "Machine tool discovery through recognizable category images",
+        "category": "Navigation",
+        "type": "Product navigation",
+        "url": "https://www.mazak.com/us-en/products/",
+        "summary": "Eight visible machine-tool categories pair equipment imagery with short labels, including five-axis machining, turning and additive manufacturing. This is a navigation study, not a verified selection workflow.",
+        "lesson": "Pair consistent product silhouettes with readable category names so users can distinguish equipment families before opening detail pages.",
+        "crop_px": [
+          120,
+          195,
+          1450,
+          880
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "通过真实设备图像识别机床类别",
+            "summary": "可见八类机床使用设备图像和简洁标签，包括五轴加工、车削与增材制造。该研究关注导航，不代表已验证选型流程。",
+            "lesson": "统一设备图像尺度并使用清晰类别名称，帮助用户在进入详情前识别设备系列。"
+          }
+        }
+      }
+    },
+    {
+      "id": "trumpf",
+      "source_url": "https://www.trumpf.com/en_US/products/machines-systems/2d-laser-cutting-machines/",
+      "artifact_id": 16242890903,
+      "artifact_file": "trumpf-02.webp",
+      "sha256": "55ce5a4596ddff360906e55086dcc47b35043c489cbeae3cc092f88332cc6b55",
+      "captured_at": "2026-12-09T02:41:04.451440+00:00",
+      "source_file": "screenshots/research/trumpf-v146-reviewed.webp",
+      "cover_crop_px": [
+        70,
+        100,
+        1510,
+        880
+      ],
+      "site": {
+        "id": "trumpf",
+        "name": "TRUMPF",
+        "url": "https://www.trumpf.com/en_US/products/machines-systems/2d-laser-cutting-machines/",
+        "domain": "trumpf.com",
+        "sector": "Manufacturing",
+        "focus": "Laser cutting systems and sheet metal equipment",
+        "model": "Industrial machine manufacturer",
+        "summary": "The visible product-family page uses a close-up of laser processing with an overlapping white explanatory panel. The crop documents the section rather than the complete homepage or verified machining performance.",
+        "takeaway": "Use process photography to explain what a machine does; keep the explanatory text independently readable and connect it to the specific product family.",
+        "visual_style": "Detailed industrial close-up and white editorial panel",
+        "design_strengths": [
+          "Process-specific imagery",
+          "Overlapping explanatory panel",
+          "Focused product-family copy"
+        ],
+        "featured": false,
+        "curation_batch": "v146-reviewed",
+        "source_locale": "en",
+        "seo_title": "TRUMPF industrial website design: Process photography paired with a product-family introduction",
+        "seo_description": "The visible product-family page uses a close-up of laser processing with an overlapping white explanatory panel. The crop documents the section rather than the complete homepage or verified machining performance.",
+        "seo_keywords": "TRUMPF, industrial website design, B2B UX, Product family hero",
+        "translations": {
+          "zh": {
+            "name": "TRUMPF",
+            "focus": "激光切割系统与钣金设备",
+            "model": "工业设备制造商",
+            "summary": "产品系列页使用激光加工特写与叠放的白色说明面板。本裁切记录页面模块，而非完整首页或已经验证的加工性能。",
+            "takeaway": "用加工过程摄影解释设备用途；保证说明文字独立可读，并关联具体产品系列。",
+            "visual_style": "工业加工特写与白色编辑式面板",
+            "design_strengths": [
+              "工艺专属图像",
+              "叠放说明面板",
+              "聚焦产品系列的文案"
+            ],
+            "seo_title": "TRUMPF 工业网站设计：加工过程摄影与产品系列说明",
+            "seo_description": "产品系列页使用激光加工特写与叠放的白色说明面板。本裁切记录页面模块，而非完整首页或已经验证的加工性能。",
+            "seo_keywords": "TRUMPF,工业网站设计,B2B UX,加工过程摄影与产品系列说明"
+          }
+        }
+      },
+      "module": {
+        "id": "trumpf-laser-process-hero",
+        "site_id": "trumpf",
+        "title": "Process photography paired with a product-family introduction",
+        "category": "Hero",
+        "type": "Product family hero",
+        "url": "https://www.trumpf.com/en_US/products/machines-systems/2d-laser-cutting-machines/",
+        "summary": "The visible product-family page uses a close-up of laser processing with an overlapping white explanatory panel. The crop documents the section rather than the complete homepage or verified machining performance.",
+        "lesson": "Use process photography to explain what a machine does; keep the explanatory text independently readable and connect it to the specific product family.",
+        "crop_px": [
+          70,
+          100,
+          1510,
+          880
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "加工过程摄影与产品系列说明",
+            "summary": "产品系列页使用激光加工特写与叠放的白色说明面板。本裁切记录页面模块，而非完整首页或已经验证的加工性能。",
+            "lesson": "用加工过程摄影解释设备用途；保证说明文字独立可读，并关联具体产品系列。"
+          }
+        }
+      }
+    },
+    {
+      "id": "kuka",
+      "source_url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-quantec",
+      "artifact_id": 16241369578,
+      "artifact_file": "kuka-01.webp",
+      "sha256": "c6de70298cd1ec0224ed52d310b6b17eed596c6fc4f9b7ec485dad6fad65f9e0",
+      "captured_at": "2026-12-09T02:43:55.929675+00:00",
+      "source_file": "screenshots/research/kuka-v146-reviewed.webp",
+      "cover_crop_px": null,
+      "site": {
+        "id": "kuka",
+        "name": "KUKA",
+        "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-quantec",
+        "domain": "kuka.com",
+        "sector": "Robotics",
+        "focus": "Industrial robots",
+        "model": "Industrial robotics manufacturer",
+        "summary": "A wide photograph shows an orange robot near industrial equipment; an overlapping white panel contains the KR QUANTEC family heading, breadcrumb and introductory copy. This is a visible presentation study, not a verification of payload or reach.",
+        "takeaway": "Combine recognizable real-world application imagery with an explicit family name and location in the product hierarchy.",
+        "visual_style": "Orange robot photography and centered white text panel",
+        "design_strengths": [
+          "Contextual imagery",
+          "Product-family heading",
+          "Breadcrumb navigation"
+        ],
+        "featured": false,
+        "curation_batch": "v146-reviewed",
+        "source_locale": "en",
+        "seo_title": "KUKA industrial website design: Robot family introduction with in-context photography",
+        "seo_description": "A wide photograph shows an orange robot near industrial equipment; an overlapping white panel contains the KR QUANTEC family heading, breadcrumb and introductory copy. This is a visible presentation study, not a verification of payload or reach.",
+        "seo_keywords": "KUKA, industrial website design, B2B UX, Product family hero",
+        "translations": {
+          "zh": {
+            "name": "KUKA",
+            "focus": "工业机器人",
+            "model": "工业机器人制造商",
+            "summary": "宽幅图片展示工业设备旁的橙色机器人，叠放白色面板包含 KR QUANTEC 系列标题、面包屑和介绍文字。本研究仅记录可见展示，不验证负载或臂展。",
+            "takeaway": "将可识别的实际应用场景与明确的系列名称、产品层级定位结合。",
+            "visual_style": "橙色机器人实拍与居中白色文本面板",
+            "design_strengths": [
+              "场景化图片",
+              "产品系列标题",
+              "面包屑导航"
+            ],
+            "seo_title": "KUKA 工业网站设计：机器人系列介绍与真实应用场景",
+            "seo_description": "宽幅图片展示工业设备旁的橙色机器人，叠放白色面板包含 KR QUANTEC 系列标题、面包屑和介绍文字。本研究仅记录可见展示，不验证负载或臂展。",
+            "seo_keywords": "KUKA,工业网站设计,B2B UX,机器人系列介绍与真实应用场景"
+          }
+        }
+      },
+      "module": {
+        "id": "kuka-kr-quantec-family-hero",
+        "site_id": "kuka",
+        "title": "Robot family introduction with in-context photography",
+        "category": "Hero",
+        "type": "Product family hero",
+        "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-quantec",
+        "summary": "A wide photograph shows an orange robot near industrial equipment; an overlapping white panel contains the KR QUANTEC family heading, breadcrumb and introductory copy. This is a visible presentation study, not a verification of payload or reach.",
+        "lesson": "Combine recognizable real-world application imagery with an explicit family name and location in the product hierarchy.",
+        "crop_px": [
+          0,
+          100,
+          1580,
+          890
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "机器人系列介绍与真实应用场景",
+            "summary": "宽幅图片展示工业设备旁的橙色机器人，叠放白色面板包含 KR QUANTEC 系列标题、面包屑和介绍文字。本研究仅记录可见展示，不验证负载或臂展。",
+            "lesson": "将可识别的实际应用场景与明确的系列名称、产品层级定位结合。"
+          }
+        }
+      }
+    },
+    {
+      "id": "fanuc",
+      "source_url": "https://www.fanucamerica.com/products/robot",
+      "artifact_id": 16243340913,
+      "artifact_file": "fanuc-01.webp",
+      "sha256": "f8f657d5132451d598057c21a0a1f4a4e6c7c947ef5f9edc068dd6c876c65baf",
+      "captured_at": "2026-12-09T02:43:56.187846+00:00",
+      "source_file": "screenshots/research/fanuc-v146-reviewed.webp",
+      "cover_crop_px": [
+        0,
+        0,
+        1580,
+        990
+      ],
+      "site": {
+        "id": "fanuc",
+        "name": "FANUC",
+        "url": "https://www.fanucamerica.com/products/robot",
+        "domain": "fanucamerica.com",
+        "sector": "Robotics",
+        "focus": "Industrial robots and automation",
+        "model": "Industrial robotics manufacturer",
+        "summary": "Below the industrial robots hero, the visible catalogue combines a search field, controller series, payload, axes and reach filters with model cards. The screenshot shows initial results and available controls, not tested filter results or engineering suitability.",
+        "takeaway": "Make technical filters explicit and place results beside the controls; separate category discovery from confirmed model suitability.",
+        "visual_style": "Yellow industrial photography, white catalogue cards and compact filter panel",
+        "design_strengths": [
+          "Visible engineering filters",
+          "Model image cards",
+          "Search beside catalogue results"
+        ],
+        "featured": false,
+        "curation_batch": "v146-reviewed",
+        "source_locale": "en",
+        "seo_title": "FANUC industrial website design: Robot discovery with specification filters and model cards",
+        "seo_description": "Below the industrial robots hero, the visible catalogue combines a search field, controller series, payload, axes and reach filters with model cards. The screenshot shows initial results and available controls, not tested filter results or engineering suitability.",
+        "seo_keywords": "FANUC, industrial website design, B2B UX, Product filtering",
+        "translations": {
+          "zh": {
+            "name": "FANUC",
+            "focus": "工业机器人与自动化",
+            "model": "工业机器人制造商",
+            "summary": "工业机器人首屏下方的目录展示搜索、控制器系列、负载、轴数与臂展筛选，以及型号卡片。截图记录初始结果及可见控件，不验证筛选结果或工程适用性。",
+            "takeaway": "明确展示技术筛选条件，并在控件旁呈现结果；将类别发现与已确认型号适用性区分。",
+            "visual_style": "黄色工业摄影、白色目录卡片及紧凑筛选区",
+            "design_strengths": [
+              "可见工程筛选",
+              "型号图片卡片",
+              "搜索与目录结果并列"
+            ],
+            "seo_title": "FANUC 工业网站设计：参数筛选与机器人型号卡片",
+            "seo_description": "工业机器人首屏下方的目录展示搜索、控制器系列、负载、轴数与臂展筛选，以及型号卡片。截图记录初始结果及可见控件，不验证筛选结果或工程适用性。",
+            "seo_keywords": "FANUC,工业网站设计,B2B UX,参数筛选与机器人型号卡片"
+          }
+        }
+      },
+      "module": {
+        "id": "fanuc-robot-filter-catalog",
+        "site_id": "fanuc",
+        "title": "Robot discovery with specification filters and model cards",
+        "category": "Navigation",
+        "type": "Product filtering",
+        "url": "https://www.fanucamerica.com/products/robot",
+        "summary": "Below the industrial robots hero, the visible catalogue combines a search field, controller series, payload, axes and reach filters with model cards. The screenshot shows initial results and available controls, not tested filter results or engineering suitability.",
+        "lesson": "Make technical filters explicit and place results beside the controls; separate category discovery from confirmed model suitability.",
+        "crop_px": [
+          0,
+          145,
+          1580,
+          990
+        ],
+        "source_locale": "en",
+        "translations": {
+          "zh": {
+            "title": "参数筛选与机器人型号卡片",
+            "summary": "工业机器人首屏下方的目录展示搜索、控制器系列、负载、轴数与臂展筛选，以及型号卡片。截图记录初始结果及可见控件，不验证筛选结果或工程适用性。",
+            "lesson": "明确展示技术筛选条件，并在控件旁呈现结果；将类别发现与已确认型号适用性区分。"
+          }
+        }
+      }
+    }
+  ]
+}
