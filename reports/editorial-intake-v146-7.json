@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-editorial-intake-v146-7",
+  "checked_at": "2026-12-09",
+  "scope": "Aerospace and advanced manufacturing brand design; review only",
+  "candidates": [
+    {
+      "id": "hadrian",
+      "name": "Hadrian",
+      "sector": "Advanced Manufacturing",
+      "url": "https://www.hadrian.co/",
+      "existing_site": "hadrian",
+      "pages": [
+        {
+          "url": "https://www.hadrian.co/",
+          "task": "Study factory imagery, manufacturing service hierarchy and brand positioning; preserve existing cover.",
+          "task_zh": "研究工厂图像、制造服务层级及品牌定位；保留原封面。",
+          "type": "Homepage"
+        },
+        {
+          "url": "https://www.hadrian.co/blog/series-c",
+          "task": "Study editorial storytelling about factory expansion and manufacturing services; distinguish company statements from independent evidence.",
+          "task_zh": "研究工厂扩张与制造服务的编辑式叙事，区分企业陈述与独立证据。",
+          "type": "Editorial story"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public source retrieved 2026-12-09; real browser capture and visual review pending. Current catalog duplicate review required."
+    },
+    {
+      "id": "rocket-lab",
+      "name": "Rocket Lab",
+      "sector": "Aerospace",
+      "url": "https://rocketlabcorp.com/",
+      "pages": [
+        {
+          "url": "https://rocketlabcorp.com/",
+          "task": "Review corporate visual hierarchy and entry points to spacecraft services.",
+          "task_zh": "研究企业视觉层级及航天器服务入口。",
+          "type": "Homepage"
+        },
+        {
+          "url": "https://rocketlabcorp.com/space-systems/spacecraft/",
+          "task": "Review spacecraft family presentation, commercial mission stories and product imagery without analyzing technical implementation.",
+          "task_zh": "研究航天器系列展示、商业任务案例及产品图像，不分析技术实现。",
+          "type": "Product family"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public source retrieved 2026-12-09; real browser capture and visual review pending. Current catalog duplicate review required."
+    },
+    {
+      "id": "varda",
+      "name": "Varda Space Industries",
+      "sector": "Advanced Manufacturing",
+      "url": "https://www.varda.com/",
+      "pages": [
+        {
+          "url": "https://www.varda.com/platform",
+          "task": "Review visual explanation of orbital manufacturing platform and research service positioning.",
+          "task_zh": "研究轨道制造平台的视觉解释及研发服务定位。",
+          "type": "Platform page"
+        },
+        {
+          "url": "https://www.varda.com/microgravity",
+          "task": "Review how scientific concepts are translated into accessible application categories and research entry points.",
+          "task_zh": "研究科学概念如何转化为可理解的应用分类与研究入口。",
+          "type": "Application page"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public source retrieved 2026-12-09; real browser capture and visual review pending. Current catalog duplicate review required."
+    }
+  ]
+}
