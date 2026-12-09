@@ -87,6 +87,27 @@ class TopicLandingV69(unittest.TestCase):
         self.catalog["sites"].pop("asml")
         self.assertEqual(self.get("topics/semiconductor")[0],404)
 
+    def test_new_industry_topics_require_real_public_evidence(self):
+        for topic,site,module in (
+            ("engineering-software","ptc","ptc-creo-cad-hero"),
+            ("energy-technology","ess","ess-solutions-portfolio-intro"),
+        ):
+            with self.subTest(topic=topic):
+                self.assertEqual(self.get("topics/"+topic)[0],404)
+                self.catalog["sites"][site]={"name":site,"summary":"Reviewed website"}
+                self.catalog["modules"][module]={"title":"Reviewed section","summary":"Visual observation"}
+                aid=seo_topics.TOPICS[topic]["article"]
+                self.catalog["articles"][aid]={"title":"Industry study","industry_topic":topic,"references":[["website",site],["module",module]]}
+                status,body,headers=self.get("topics/"+topic)
+                self.assertEqual(status,200)
+                self.assertIn('href="/websites/'+site+'"',body)
+                self.assertIn('href="/sections/'+module+'"',body)
+                self.assertIn("/topics/"+topic,[p for p,_ in seo_topics.sitemap_entries(self.catalog)])
+                self.catalog["sites"].pop(site)
+                self.assertEqual(self.get("topics/"+topic)[0],404)
+                self.catalog["articles"].pop(aid)
+                self.catalog["modules"].pop(module)
+
     def test_only_flagship_study_and_real_public_refs_create_a_topic(self):
         self.catalog["articles"].pop("industry-manufacturing-web-experience")
         self.catalog["sites"].pop("skydio")
