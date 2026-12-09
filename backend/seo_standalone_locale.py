@@ -73,7 +73,21 @@ LABELS={
   "技术首屏是否清楚解释设备所属领域？": "Does the hero clearly identify the technology context?",
   "产品组合能否支持已知型号和探索式查找？": "Does the portfolio support known-model lookup and exploration?",
   "技术视觉与可核验工程资料是否明确区分？": "Are technical visuals distinguished from verifiable engineering documentation?",
-  "通过有公开案例和引用依据的行业研究专题，探索网站信息架构、技术视觉、信任证据和转化路径。": "Explore information architecture, technical imagery, trust evidence and conversion paths through source-backed industry research topics."
+  "通过有公开案例和引用依据的行业研究专题，探索网站信息架构、技术视觉、信任证据和转化路径。": "Explore information architecture, technical imagery, trust evidence and conversion paths through source-backed industry research topics.",
+  "工业工程软件": "Engineering software",
+  "工业工程软件网站设计与软件评估体验": "Engineering Software Website Design and Evaluation UX",
+  "以 PTC Creo 的真实案例为基础，研究工程软件首屏、试用与购买入口、版本资料和评估路径。": "A focused PTC Creo case study on engineering software heroes, trial and purchase paths, edition information and evaluation UX.",
+  "工程软件不是单纯展示功能的消费品。设计需要让工程师理解软件用途、评估方式和实施条件，也要让采购人员找到商业信息。": "Engineering software websites should help engineers understand the tool and its evaluation requirements, while helping buyers locate commercial information.",
+  "首屏是否明确软件适用的工程任务？": "Does the hero identify the engineering task?",
+  "试用和购买是否具有清晰的独立路径？": "Are trial and purchase paths distinct?",
+  "评估条件、版本资料和支持资源是否容易查找？": "Can visitors find evaluation requirements, edition information and support?",
+  "新能源技术": "Energy technology",
+  "新能源与储能网站设计研究": "Energy and Storage Website Design Research",
+  "以 ESS 储能解决方案页为真实案例，研究设备摄影、方案介绍、应用信息与专家咨询入口。": "A focused ESS storage solution case study on equipment photography, solution introductions, application information and expert consultation.",
+  "储能等新能源技术网站需要连接可见设备、业务场景和后续技术核对。品牌表达应帮助访客理解方案范围，而不是用视觉代替性能证据。": "Energy technology websites need to connect visible equipment, business contexts and further technical evaluation. Brand storytelling should explain the scope of a solution without substituting imagery for performance evidence.",
+  "设备摄影是否说明方案所属的技术语境？": "Does equipment imagery establish the solution context?",
+  "方案介绍能否帮助访客定位需要核对的信息？": "Does the introduction help visitors identify information to verify?",
+  "咨询入口是否区分一般了解和技术评估？": "Does the inquiry path distinguish general discovery from technical evaluation?"
 }
 KINDS={"websites":"Website studies","sections":"Interface sections","patterns":"Design patterns","insights":"Research articles"}
 TOPIC_EN={
@@ -120,7 +134,29 @@ TOPIC_EN={
         "Does the portfolio support known-model lookup and exploration?",
         "Are technical visuals distinguished from verifiable engineering documentation?"
     ]
-}
+},
+  "engineering-software": {
+    "name": "Engineering software",
+    "title": "Engineering Software Website Design and Evaluation UX",
+    "description": "A focused PTC Creo case study on engineering software heroes, trial and purchase paths, edition information and evaluation UX.",
+    "lead": "Engineering software websites should help engineers understand the tool and its evaluation requirements, while helping buyers locate commercial information.",
+    "questions": [
+      "Does the hero identify the engineering task?",
+      "Are trial and purchase paths distinct?",
+      "Can visitors find evaluation requirements, edition information and support?"
+    ]
+  },
+  "energy-technology": {
+    "name": "Energy technology",
+    "title": "Energy and Storage Website Design Research",
+    "description": "A focused ESS storage solution case study on equipment photography, solution introductions, application information and expert consultation.",
+    "lead": "Energy technology websites need to connect visible equipment, business contexts and further technical evaluation. Brand storytelling should explain the scope of a solution without substituting imagery for performance evidence.",
+    "questions": [
+      "Does equipment imagery establish the solution context?",
+      "Does the introduction help visitors identify information to verify?",
+      "Does the inquiry path distinguish general discovery from technical evaluation?"
+    ]
+  }
 }
 def record_en(record,collection):
     out=dict(record)
@@ -140,7 +176,7 @@ def record_en(record,collection):
         for k in ("title","description"):
             out[k]=LABELS.get(record[k],record[k])
     if record.get("topic"):
-        out["keywords"]={"manufacturing":"manufacturing website design examples, manufacturing websites, RFQ, process capabilities","robotics":"robotics website design examples, product demonstrations, capability evidence, robotics websites","automation":"industrial automation website design, equipment selection, system architecture, system integration","semiconductor":"semiconductor equipment website design, semiconductor website examples, technical imagery, product portfolio"}[record["topic"]]
+        out["keywords"]={"manufacturing":"manufacturing website design examples, manufacturing websites, RFQ, process capabilities","robotics":"robotics website design examples, product demonstrations, capability evidence, robotics websites","automation":"industrial automation website design, equipment selection, system architecture, system integration","semiconductor":"semiconductor equipment website design, semiconductor website examples, technical imagery, product portfolio","engineering-software":"engineering software website design, CAD website, software trial UX, B2B software evaluation","energy-technology":"energy technology website design, energy storage website, equipment photography, solution UX"}[record["topic"]]
     return out
 def body_en(body):
     # Translate the exact known editorial shell labels. All resource titles and
