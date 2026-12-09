@@ -39,6 +39,8 @@ const dict={
   "搜索 ↗": "Search ↗",
   "热门探索": "Popular searches",
   "工业制造": "Manufacturing",
+  "半导体设备": "Semiconductor equipment",
+  "研究技术首屏、设备产品组合与工程信息架构": "Technology heroes, equipment portfolios and engineering information architecture",
   "机器人与自动化": "Robotics & automation",
   "航天科技": "Aerospace",
   "新能源": "Clean energy",
