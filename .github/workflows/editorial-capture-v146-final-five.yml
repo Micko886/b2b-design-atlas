@@ -1,0 +1,118 @@
+name: V146.8-12 parallel vertical capture
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'reports/editorial-intake-v146-final-five.json'
+      - '.github/workflows/editorial-capture-v146-final-five.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - candidate: form-energy
+            page: 1
+          - candidate: form-energy
+            page: 2
+          - candidate: bloom-energy
+            page: 1
+          - candidate: bloom-energy
+            page: 2
+          - candidate: ess
+            page: 1
+          - candidate: ess
+            page: 2
+          - candidate: zeiss
+            page: 1
+          - candidate: zeiss
+            page: 2
+          - candidate: renishaw
+            page: 1
+          - candidate: renishaw
+            page: 2
+          - candidate: mitutoyo
+            page: 1
+          - candidate: mitutoyo
+            page: 2
+          - candidate: grundfos
+            page: 1
+          - candidate: grundfos
+            page: 2
+          - candidate: skf
+            page: 1
+          - candidate: skf
+            page: 2
+          - candidate: parker
+            page: 1
+          - candidate: parker
+            page: 2
+          - candidate: eos
+            page: 1
+          - candidate: eos
+            page: 2
+          - candidate: formlabs
+            page: 1
+          - candidate: formlabs
+            page: 2
+          - candidate: markforged
+            page: 1
+          - candidate: markforged
+            page: 2
+          - candidate: sandvik
+            page: 1
+          - candidate: sandvik
+            page: 2
+          - candidate: kennametal
+            page: 1
+          - candidate: kennametal
+            page: 2
+          - candidate: hexcel
+            page: 1
+          - candidate: hexcel
+            page: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install capture dependencies
+        run: python3 -m pip install 'selenium>=4.20,<5' 'Pillow>=11,<13'
+      - name: Capture official public page using existing native-pixel contract
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+          PAGE_INDEX: ${{ matrix.page }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ATLAS_CHROME_BINARY="$(command -v google-chrome)"
+          if command -v chromedriver >/dev/null; then
+            export ATLAS_CHROMEDRIVER="$(command -v chromedriver)"
+          elif [ -n "${CHROMEWEBDRIVER:-}" ] && [ -x "$CHROMEWEBDRIVER/chromedriver" ]; then
+            export ATLAS_CHROMEDRIVER="$CHROMEWEBDRIVER/chromedriver"
+          else
+            echo "Compatible chromedriver is unavailable" >&2
+            exit 1
+          fi
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts import capture_intake as capture
+          capture.INTAKE = capture.ROOT / "reports/editorial-intake-v146-final-five.json"
+          capture.capture(os.environ["CANDIDATE"], int(os.environ["PAGE_INDEX"]),
+                          Path(os.environ["RUNNER_TEMP"]) / "atlas-review")
+          PY
+      - name: Save candidate capture and provenance for visual review only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v146-final-review-${{ matrix.candidate }}-${{ matrix.page }}
+          path: ${{ runner.temp }}/atlas-review/
+          if-no-files-found: error
+          retention-days: 7
