@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-editorial-intake-v146-4",
+  "checked_at": "2026-12-09",
+  "scope": "Semiconductor manufacturing equipment, review only",
+  "candidates": [
+    {
+      "id": "asml",
+      "name": "ASML",
+      "sector": "Semiconductor Equipment",
+      "url": "https://www.asml.com/en/products",
+      "pages": [
+        {
+          "url": "https://www.asml.com/en/products",
+          "task": "Review portfolio hierarchy across lithography, metrology and software, and product-category entry points.",
+          "task_zh": "研究光刻、量测与软件的产品组合层级及分类入口。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://www.asml.com/en/products/euv-lithography-systems",
+          "task": "Review how a complex technical product family is explained with equipment imagery, model differentiation and links.",
+          "task_zh": "研究设备图像、型号区分及复杂技术说明的组织。",
+          "type": "Product family"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public page search retrieved 2026-12-09; text source verified, visual review and browser capture pending. Historical V80 source inventory did not list these domains; current CMS deduplication still required."
+    },
+    {
+      "id": "lam-research",
+      "name": "Lam Research",
+      "sector": "Semiconductor Equipment",
+      "url": "https://www.lamresearch.com/products/our-products/",
+      "pages": [
+        {
+          "url": "https://www.lamresearch.com/products/our-products/",
+          "task": "Review equipment portfolio organization by process and product family.",
+          "task_zh": "研究按工艺与产品系列组织的设备目录。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://www.lamresearch.com/products/our-processes/etch/",
+          "task": "Review process explanation and the relationship between technical context and product families.",
+          "task_zh": "研究刻蚀工艺说明与对应产品系列的关联。",
+          "type": "Technical product page"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public page search retrieved 2026-12-09; text source verified, visual review and browser capture pending. Historical V80 source inventory did not list these domains; current CMS deduplication still required."
+    },
+    {
+      "id": "applied-materials",
+      "name": "Applied Materials",
+      "sector": "Semiconductor Equipment",
+      "url": "https://www.appliedmaterials.com/us/en/semiconductor/products.html",
+      "pages": [
+        {
+          "url": "https://www.appliedmaterials.com/us/en/semiconductor/products.html",
+          "task": "Review semiconductor product matrix, process categories and equipment discovery.",
+          "task_zh": "研究半导体设备产品矩阵、工艺分类与查找路径。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://www.appliedmaterials.com/us/en/product-library.html",
+          "task": "Review search, filters and taxonomy of the public product library; do not accept empty loading state.",
+          "task_zh": "研究产品库搜索、筛选及分类，拒绝空白加载状态。",
+          "type": "Product filtering"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public page search retrieved 2026-12-09; text source verified, visual review and browser capture pending. Historical V80 source inventory did not list these domains; current CMS deduplication still required."
+    }
+  ]
+}
