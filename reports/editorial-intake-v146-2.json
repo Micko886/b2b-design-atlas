@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-editorial-intake-v146-2",
+  "checked_at": "2026-12-09",
+  "scope": "Precision manufacturing and CNC machine tools; review only",
+  "candidates": [
+    {
+      "id": "trumpf",
+      "name": "TRUMPF",
+      "sector": "Machine Tools",
+      "url": "https://www.trumpf.com/en_US/products/machines-systems/",
+      "pages": [
+        {
+          "url": "https://www.trumpf.com/en_US/products/machines-systems/",
+          "task": "Review machine-family entry points and hierarchy for sheet and tube processing.",
+          "task_zh": "研究钣金与管材加工设备系列的入口与层级。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://www.trumpf.com/en_US/products/machines-systems/2d-laser-cutting-machines/",
+          "task": "Review laser machine family presentation, selection guidance and automation context.",
+          "task_zh": "研究激光切割机系列展示、选型指引与自动化配套。",
+          "type": "Product family"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public source indexed and retrieved on 2026-12-09; browser and visual review pending. Not present in V80 source inventory by domain; current catalog deduplication required."
+    },
+    {
+      "id": "dmg-mori",
+      "name": "DMG MORI",
+      "sector": "Machine Tools",
+      "url": "https://us.dmgmori.com/products/machines",
+      "pages": [
+        {
+          "url": "https://us.dmgmori.com/products/machines",
+          "task": "Review the product taxonomy across turning, milling and integrated processes.",
+          "task_zh": "研究车削、铣削与复合工艺的产品分类。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://us.dmgmori.com/products/machines/turning/turn-mill/ntx/ntx-2500",
+          "task": "Review machine model identification, capabilities, application evidence and inquiry entry; no performance validation.",
+          "task_zh": "研究具体机型标识、能力说明、应用证据及询价入口，不验证设备性能。",
+          "type": "Product detail"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public source indexed and retrieved on 2026-12-09; browser and visual review pending. Not present in V80 source inventory by domain; current catalog deduplication required."
+    },
+    {
+      "id": "mazak",
+      "name": "Mazak",
+      "sector": "Machine Tools",
+      "url": "https://www.mazak.com/us-en/products/",
+      "pages": [
+        {
+          "url": "https://www.mazak.com/us-en/products/",
+          "task": "Review machine families grouped by machining process and product platform.",
+          "task_zh": "研究按加工工艺与产品平台组织的设备系列。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://www.mazak.com/us-en/products/job-shop/",
+          "task": "Review application-led discovery for job shops, relevant machines and commercial contact paths.",
+          "task_zh": "研究按加工场景查找适用机床与商业联系路径。",
+          "type": "Application page"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public source indexed and retrieved on 2026-12-09; browser and visual review pending. Not present in V80 source inventory by domain; current catalog deduplication required."
+    }
+  ]
+}
