@@ -41,7 +41,31 @@ TOPICS={
         "产品组合能否支持已知型号和探索式查找？",
         "技术视觉与可核验工程资料是否明确区分？"
     ]
-}
+},
+    "engineering-software": {
+        "article": "industry-engineering-software-web-experience",
+        "name": "工业工程软件",
+        "title": "工业工程软件网站设计与软件评估体验",
+        "description": "以 PTC Creo 的真实案例为基础，研究工程软件首屏、试用与购买入口、版本资料和评估路径。",
+        "lead": "工程软件不是单纯展示功能的消费品。设计需要让工程师理解软件用途、评估方式和实施条件，也要让采购人员找到商业信息。",
+        "questions": [
+            "首屏是否明确软件适用的工程任务？",
+            "试用和购买是否具有清晰的独立路径？",
+            "评估条件、版本资料和支持资源是否容易查找？"
+        ]
+    },
+    "energy-technology": {
+        "article": "industry-energy-technology-web-experience",
+        "name": "新能源技术",
+        "title": "新能源与储能网站设计研究",
+        "description": "以 ESS 储能解决方案页为真实案例，研究设备摄影、方案介绍、应用信息与专家咨询入口。",
+        "lead": "储能等新能源技术网站需要连接可见设备、业务场景和后续技术核对。品牌表达应帮助访客理解方案范围，而不是用视觉代替性能证据。",
+        "questions": [
+            "设备摄影是否说明方案所属的技术语境？",
+            "方案介绍能否帮助访客定位需要核对的信息？",
+            "咨询入口是否区分一般了解和技术评估？"
+        ]
+    }
 }
 # V83: individually selected supporting studies; not keyword-generated pages.
 SUPPORTING_STUDIES={
@@ -142,7 +166,7 @@ def record(parts,collection):
     info=TOPICS[slug]
     return {"title":info["title"],"description":info["description"],
             "path":"/topics/"+slug,"indexed":True,"kind":"topic",
-            "keywords":{"manufacturing":"制造业网站设计案例, 制造业官网, RFQ询价, 加工能力","robotics":"机器人网站设计案例, 产品演示, 能力边界, 机器人官网","automation":"工业自动化网站设计, 设备选型, 系统架构, 系统集成","semiconductor":"半导体设备网站设计, 半导体官网, 技术视觉, 产品组合"}[slug],
+            "keywords":{"manufacturing":"制造业网站设计案例, 制造业官网, RFQ询价, 加工能力","robotics":"机器人网站设计案例, 产品演示, 能力边界, 机器人官网","automation":"工业自动化网站设计, 设备选型, 系统架构, 系统集成","semiconductor":"半导体设备网站设计, 半导体官网, 技术视觉, 产品组合","engineering-software":"工业工程软件网站设计, CAD 官网, 软件试用 UX, B2B 软件评估","energy-technology":"新能源网站设计, 储能官网设计, 工业设备摄影, 解决方案 UX"}[slug],
             "topic":slug}
 
 
