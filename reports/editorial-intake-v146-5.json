@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-editorial-intake-v146-5",
+  "checked_at": "2026-12-09",
+  "scope": "Electronic components and engineering product discovery; review only",
+  "candidates": [
+    {
+      "id": "te-connectivity",
+      "name": "TE Connectivity",
+      "sector": "Electronic Components",
+      "url": "https://www.te.com/en/products/connectors.html",
+      "pages": [
+        {
+          "url": "https://www.te.com/en/products/connectors.html",
+          "task": "Study connector category imagery, product family hierarchy and paths into engineering selection.",
+          "task_zh": "研究连接器分类图像、产品系列层级与工程选型入口。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://www.te.com/en/utilities/configurators.html",
+          "task": "Study how selectors and configurators are grouped and described, without submitting real configuration requests.",
+          "task_zh": "研究选型工具与配置器的组织方式，不提交真实配置请求。",
+          "type": "Tool directory"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public search results retrieved 2026-12-09; text reviewed, native browser capture and visual review pending. Current CMS deduplication required."
+    },
+    {
+      "id": "tdk",
+      "name": "TDK",
+      "sector": "Electronic Components",
+      "url": "https://product.tdk.com/en/products/search/selectionguide.html",
+      "pages": [
+        {
+          "url": "https://product.tdk.com/en/products/search/selectionguide.html",
+          "task": "Review distinct lookup routes including part number, characteristics, selection guides and cross reference.",
+          "task_zh": "研究料号、参数、选型指南及交叉参考等不同查找入口。",
+          "type": "Product selection"
+        },
+        {
+          "url": "https://product.tdk.com/en/products/selectionguide/capacitor.html",
+          "task": "Review capacitance-voltage product map and its visual relationship to capacitor families; no engineering selection validation.",
+          "task_zh": "研究电容值与额定电压产品地图及系列关联，不验证工程选型。",
+          "type": "Technical guide"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public search results retrieved 2026-12-09; text reviewed, native browser capture and visual review pending. Current CMS deduplication required."
+    },
+    {
+      "id": "amphenol-cs",
+      "name": "Amphenol Communications Solutions",
+      "sector": "Electronic Components",
+      "url": "https://www.amphenol-cs.com/connectors/power.html",
+      "pages": [
+        {
+          "url": "https://www.amphenol-cs.com/connectors/power.html",
+          "task": "Review power connector product families, photography, specifications and product links.",
+          "task_zh": "研究电源连接器系列、产品摄影、参数及详情入口。",
+          "type": "Product family"
+        },
+        {
+          "url": "https://www.amphenol-cs.com/digital-catalog",
+          "task": "Review customizable catalog selection, filters and empty states; do not submit personal details.",
+          "task_zh": "研究自定义产品目录、筛选与空状态，不提交个人资料。",
+          "type": "Product filtering"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public search results retrieved 2026-12-09; text reviewed, native browser capture and visual review pending. Current CMS deduplication required."
+    }
+  ]
+}
