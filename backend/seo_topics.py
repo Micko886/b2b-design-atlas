@@ -65,6 +65,54 @@ TOPICS={
             "方案介绍能否帮助访客定位需要核对的信息？",
             "咨询入口是否区分一般了解和技术评估？"
         ]
+    },
+    "additive-manufacturing": {
+        "article": "industry-additive-manufacturing-web-experience",
+        "name": "工业3D打印",
+        "title": "工业3D打印网站设计案例与设备选择研究",
+        "description": "以 Formlabs 专业打印机目录为真实案例，研究设备卡片、型号查找和购买与详情的双路径。",
+        "lead": "增材制造设备目录应帮助访客先理解产品系列，再核对材料、工艺、适用范围与采购条件。",
+        "questions": [
+            "设备卡片能否清楚识别型号？",
+            "购买与了解详情是否有独立入口？",
+            "材料、工艺和设备适用条件是否容易核对？"
+        ]
+    },
+    "metrology": {
+        "article": "industry-metrology-web-experience",
+        "name": "工业检测与测量",
+        "title": "工业检测与测量网站设计及产品导航研究",
+        "description": "以 Mitutoyo 的产品与解决方案页为真实案例，研究实测场景、设备分类和测量资料查找。",
+        "lead": "精密测量网站需要将测量任务、设备系列与可核对的技术条件连接起来，而不是仅展示仪器外观。",
+        "questions": [
+            "场景摄影能否说明测量任务？",
+            "产品分组能否帮助不同用户定位设备？",
+            "精度、量程及适用条件是否有正式依据？"
+        ]
+    },
+    "industrial-materials-components": {
+        "article": "industry-industrial-materials-components-web-experience",
+        "name": "工业材料与元器件",
+        "title": "工业材料与元器件网站设计案例研究",
+        "description": "对照 Hexcel 的碳纤维材质首屏与 Parker 的元器件分类目录，研究材料叙事与结构化产品查找。",
+        "lead": "材料产品往往需要解释抽象的物理形态，而元器件采购通常需要清晰的分类、料号和技术资料。两类信息任务需要不同的视觉策略。",
+        "questions": [
+            "材质视觉是否清楚传递产品身份？",
+            "料号搜索与分类入口是否容易定位？",
+            "可见设计与产品性能是否明确区分？"
+        ]
+    },
+    "aerospace-advanced-manufacturing": {
+        "article": "industry-aerospace-advanced-manufacturing-web-experience",
+        "name": "航空航天与先进制造",
+        "title": "航空航天与先进制造网站设计研究",
+        "description": "以 Varda 的先进制造平台页面为真实案例，研究陌生技术的分屏叙事、视觉语境与进一步探索路径。",
+        "lead": "先进制造网站需要解释陌生的技术概念、业务对象和应用语境，让视觉叙事与可核验资料之间形成清晰连接。",
+        "questions": [
+            "首屏能否让访客识别平台的业务对象？",
+            "概念图像与真实业务说明是否有明确关系？",
+            "访客能否进一步了解应用和资料来源？"
+        ]
     }
 }
 # V83: individually selected supporting studies; not keyword-generated pages.
@@ -166,7 +214,7 @@ def record(parts,collection):
     info=TOPICS[slug]
     return {"title":info["title"],"description":info["description"],
             "path":"/topics/"+slug,"indexed":True,"kind":"topic",
-            "keywords":{"manufacturing":"制造业网站设计案例, 制造业官网, RFQ询价, 加工能力","robotics":"机器人网站设计案例, 产品演示, 能力边界, 机器人官网","automation":"工业自动化网站设计, 设备选型, 系统架构, 系统集成","semiconductor":"半导体设备网站设计, 半导体官网, 技术视觉, 产品组合","engineering-software":"工业工程软件网站设计, CAD 官网, 软件试用 UX, B2B 软件评估","energy-technology":"新能源网站设计, 储能官网设计, 工业设备摄影, 解决方案 UX"}[slug],
+            "keywords":{"manufacturing":"制造业网站设计案例, 制造业官网, RFQ询价, 加工能力","robotics":"机器人网站设计案例, 产品演示, 能力边界, 机器人官网","automation":"工业自动化网站设计, 设备选型, 系统架构, 系统集成","semiconductor":"半导体设备网站设计, 半导体官网, 技术视觉, 产品组合","engineering-software":"工业工程软件网站设计, CAD 官网, 软件试用 UX, B2B 软件评估","energy-technology":"新能源网站设计, 储能官网设计, 工业设备摄影, 解决方案 UX","additive-manufacturing":"工业3D打印网站设计, 增材制造官网, 产品卡片, 设备选型","metrology":"工业测量网站设计, 精密测量设备官网, 产品导航, 检测设备 UX","industrial-materials-components":"工业材料网站设计, 元器件官网设计, 碳纤维, 料号搜索, B2B 产品目录","aerospace-advanced-manufacturing":"航空航天网站设计, 先进制造官网, 技术品牌叙事, 工业平台 UX"}[slug],
             "topic":slug}
 
 
