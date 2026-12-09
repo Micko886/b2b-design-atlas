@@ -65,7 +65,15 @@ LABELS={
   "仅正式发布的内容进入公开检索页面与资源索引。个人收藏、账户资料、待审核草稿和内部审核记录不属于公开研究内容。": "Only published content enters public search and resource indexes. Personal collections, account information, pending drafts and internal review records are not public research content.",
   "继续研究": "Continue researching",
   "查看研究文章": "View research articles",
-  "查看全部公开资源目录": "View the full public resource directory"
+  "查看全部公开资源目录": "View the full public resource directory",
+  "半导体设备": "Semiconductor equipment",
+  "半导体设备网站设计案例与技术信息研究": "Semiconductor Equipment Website Design Examples",
+  "通过 ASML 和 Lam Research 的真实案例，研究技术首屏、设备产品组合及工程信息的组织方式。": "Study real ASML and Lam Research website examples, technology heroes, equipment portfolios and engineering information architecture.",
+  "半导体设备官网需要在技术视觉与专业信息之间建立连接。访客既需要理解设备属于哪个技术领域，也需要找到可进一步核对的产品和技术资料。": "Semiconductor equipment websites must connect technical imagery with specialist information. Visitors need to identify the technology context and find products and documentation for further evaluation.",
+  "技术首屏是否清楚解释设备所属领域？": "Does the hero clearly identify the technology context?",
+  "产品组合能否支持已知型号和探索式查找？": "Does the portfolio support known-model lookup and exploration?",
+  "技术视觉与可核验工程资料是否明确区分？": "Are technical visuals distinguished from verifiable engineering documentation?",
+  "通过有公开案例和引用依据的行业研究专题，探索网站信息架构、技术视觉、信任证据和转化路径。": "Explore information architecture, technical imagery, trust evidence and conversion paths through source-backed industry research topics."
 }
 KINDS={"websites":"Website studies","sections":"Interface sections","patterns":"Design patterns","insights":"Research articles"}
 TOPIC_EN={
@@ -101,7 +109,18 @@ TOPIC_EN={
       "Can specifications, compatibility and integration steps be cross-referenced?",
       "Do solution explanations identify sources and applicability boundaries?"
     ]
-  }
+  },
+  "semiconductor": {
+    "name": "Semiconductor equipment",
+    "title": "Semiconductor Equipment Website Design Examples",
+    "description": "Study real ASML and Lam Research website examples, technology heroes, equipment portfolios and engineering information architecture.",
+    "lead": "Semiconductor equipment websites must connect technical imagery with specialist information. Visitors need to identify the technology context and find products and documentation for further evaluation.",
+    "questions": [
+        "Does the hero clearly identify the technology context?",
+        "Does the portfolio support known-model lookup and exploration?",
+        "Are technical visuals distinguished from verifiable engineering documentation?"
+    ]
+}
 }
 def record_en(record,collection):
     out=dict(record)
@@ -121,7 +140,7 @@ def record_en(record,collection):
         for k in ("title","description"):
             out[k]=LABELS.get(record[k],record[k])
     if record.get("topic"):
-        out["keywords"]={"manufacturing":"manufacturing website design examples, manufacturing websites, RFQ, process capabilities","robotics":"robotics website design examples, product demonstrations, capability evidence, robotics websites","automation":"industrial automation website design, equipment selection, system architecture, system integration"}[record["topic"]]
+        out["keywords"]={"manufacturing":"manufacturing website design examples, manufacturing websites, RFQ, process capabilities","robotics":"robotics website design examples, product demonstrations, capability evidence, robotics websites","automation":"industrial automation website design, equipment selection, system architecture, system integration","semiconductor":"semiconductor equipment website design, semiconductor website examples, technical imagery, product portfolio"}[record["topic"]]
     return out
 def body_en(body):
     # Translate the exact known editorial shell labels. All resource titles and
