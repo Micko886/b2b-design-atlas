@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-editorial-intake-v146-6",
+  "checked_at": "2026-12-09",
+  "scope": "Industrial CAD, simulation and metrology software; review only",
+  "candidates": [
+    {
+      "id": "ptc",
+      "name": "PTC",
+      "sector": "Industrial Software",
+      "url": "https://www.ptc.com/en/products/creo",
+      "existing_site": "ptc",
+      "pages": [
+        {
+          "url": "https://www.ptc.com/en/products/creo",
+          "task": "Study engineering software product storytelling and CAD imagery.",
+          "task_zh": "研究工程软件产品叙事及 CAD 图像。",
+          "type": "Software product page"
+        },
+        {
+          "url": "https://www.ptc.com/en/products/creo/packages",
+          "task": "Study package differentiation, feature comparisons and evaluation paths.",
+          "task_zh": "研究软件版本套餐、功能比较及评估路径。",
+          "type": "Package comparison"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public search results reviewed 2026-12-09; browser capture and visual review pending. Existing PTC/Hexagon covers preserved; check Siemens domain duplicates at import."
+    },
+    {
+      "id": "siemens-altair",
+      "name": "Siemens / Altair",
+      "sector": "Industrial Software",
+      "url": "https://www.siemens.com/en-us/products/simcenter/digital-engineering/altair-one/",
+      "pages": [
+        {
+          "url": "https://www.siemens.com/en-us/products/simcenter/digital-engineering/altair-one/",
+          "task": "Study platform presentation, unified licensing and engineering cloud workflow communication.",
+          "task_zh": "研究平台展示、统一授权及工程云工作流表达。",
+          "type": "Platform product page"
+        },
+        {
+          "url": "https://www.siemens.com/en-us/products/simcenter/simulation-modeling-visualization/hypermesh/",
+          "task": "Study simulation software visuals, mesh modeling and workflow information hierarchy.",
+          "task_zh": "研究仿真软件图像、网格建模及工作流信息层级。",
+          "type": "Software product page"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public search results reviewed 2026-12-09; browser capture and visual review pending. Existing PTC/Hexagon covers preserved; check Siemens domain duplicates at import."
+    },
+    {
+      "id": "hexagon",
+      "name": "Hexagon",
+      "sector": "Industrial Software",
+      "url": "https://hexagon.com/products/metrology-software",
+      "existing_site": "hexagon",
+      "pages": [
+        {
+          "url": "https://hexagon.com/products/metrology-software",
+          "task": "Study measurement software portfolio taxonomy and product discovery.",
+          "task_zh": "研究测量软件组合分类与产品查找。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://hexagon.com/products/pc-dmis",
+          "task": "Study how inspection software explains workflows and connects software to measuring equipment.",
+          "task_zh": "研究检测软件工作流说明及与测量设备的关联。",
+          "type": "Software product page"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official public search results reviewed 2026-12-09; browser capture and visual review pending. Existing PTC/Hexagon covers preserved; check Siemens domain duplicates at import."
+    }
+  ]
+}
