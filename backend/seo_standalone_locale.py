@@ -87,7 +87,35 @@ LABELS={
   "储能等新能源技术网站需要连接可见设备、业务场景和后续技术核对。品牌表达应帮助访客理解方案范围，而不是用视觉代替性能证据。": "Energy technology websites need to connect visible equipment, business contexts and further technical evaluation. Brand storytelling should explain the scope of a solution without substituting imagery for performance evidence.",
   "设备摄影是否说明方案所属的技术语境？": "Does equipment imagery establish the solution context?",
   "方案介绍能否帮助访客定位需要核对的信息？": "Does the introduction help visitors identify information to verify?",
-  "咨询入口是否区分一般了解和技术评估？": "Does the inquiry path distinguish general discovery from technical evaluation?"
+  "咨询入口是否区分一般了解和技术评估？": "Does the inquiry path distinguish general discovery from technical evaluation?",
+  "工业3D打印": "Additive manufacturing",
+  "工业3D打印网站设计案例与设备选择研究": "Additive Manufacturing Website Design and Printer Discovery",
+  "以 Formlabs 专业打印机目录为真实案例，研究设备卡片、型号查找和购买与详情的双路径。": "Study Formlabs professional printer cards, model discovery and distinct purchase and product-detail paths.",
+  "增材制造设备目录应帮助访客先理解产品系列，再核对材料、工艺、适用范围与采购条件。": "Additive manufacturing catalogues should help visitors understand printer families before checking materials, processes, applicability and purchasing requirements.",
+  "设备卡片能否清楚识别型号？": "Can visitors identify models from the cards?",
+  "购买与了解详情是否有独立入口？": "Are purchase and detail exploration distinct?",
+  "材料、工艺和设备适用条件是否容易核对？": "Can material, process and equipment requirements be verified?",
+  "工业检测与测量": "Industrial metrology",
+  "工业检测与测量网站设计及产品导航研究": "Industrial Metrology Website Design and Product Navigation",
+  "以 Mitutoyo 的产品与解决方案页为真实案例，研究实测场景、设备分类和测量资料查找。": "Study Mitutoyo's product portfolio, measurement-in-use imagery, equipment discovery and technical information paths.",
+  "精密测量网站需要将测量任务、设备系列与可核对的技术条件连接起来，而不是仅展示仪器外观。": "Precision measurement websites should connect measurement tasks, instrument families and verifiable technical conditions, not merely show equipment appearance.",
+  "场景摄影能否说明测量任务？": "Does in-use photography establish the measurement task?",
+  "产品分组能否帮助不同用户定位设备？": "Can different visitors find the right instrument family?",
+  "精度、量程及适用条件是否有正式依据？": "Are accuracy, range and applicability traceable to formal sources?",
+  "工业材料与元器件": "Industrial materials and components",
+  "工业材料与元器件网站设计案例研究": "Industrial Materials and Components Website Design Examples",
+  "对照 Hexcel 的碳纤维材质首屏与 Parker 的元器件分类目录，研究材料叙事与结构化产品查找。": "Compare Hexcel's carbon-fiber material hero with Parker's instrumentation category grid to study material storytelling and structured product discovery.",
+  "材料产品往往需要解释抽象的物理形态，而元器件采购通常需要清晰的分类、料号和技术资料。两类信息任务需要不同的视觉策略。": "Materials often need explanation of an abstract physical form, while component discovery relies on categories, part numbers and technical documentation. These tasks call for different visual strategies.",
+  "材质视觉是否清楚传递产品身份？": "Does material imagery establish the product identity?",
+  "料号搜索与分类入口是否容易定位？": "Are part-number search and category entry easy to locate?",
+  "可见设计与产品性能是否明确区分？": "Is visible design distinguished from product performance?",
+  "航空航天与先进制造": "Aerospace and advanced manufacturing",
+  "航空航天与先进制造网站设计研究": "Aerospace and Advanced Manufacturing Website Design Research",
+  "以 Varda 的先进制造平台页面为真实案例，研究陌生技术的分屏叙事、视觉语境与进一步探索路径。": "Study Varda's reviewed platform page, split-screen storytelling, visual context and further exploration paths for unfamiliar technology.",
+  "先进制造网站需要解释陌生的技术概念、业务对象和应用语境，让视觉叙事与可核验资料之间形成清晰连接。": "Advanced manufacturing websites need to explain unfamiliar technology, business offerings and application context, connecting visual storytelling with verifiable information.",
+  "首屏能否让访客识别平台的业务对象？": "Can visitors identify the platform's offering from the hero?",
+  "概念图像与真实业务说明是否有明确关系？": "Do conceptual visuals connect clearly to business explanations?",
+  "访客能否进一步了解应用和资料来源？": "Can visitors explore applications and information sources?"
 }
 KINDS={"websites":"Website studies","sections":"Interface sections","patterns":"Design patterns","insights":"Research articles"}
 TOPIC_EN={
@@ -156,6 +184,50 @@ TOPIC_EN={
       "Does the introduction help visitors identify information to verify?",
       "Does the inquiry path distinguish general discovery from technical evaluation?"
     ]
+  },
+  "additive-manufacturing": {
+    "name": "Additive manufacturing",
+    "title": "Additive Manufacturing Website Design and Printer Discovery",
+    "description": "Study Formlabs professional printer cards, model discovery and distinct purchase and product-detail paths.",
+    "lead": "Additive manufacturing catalogues should help visitors understand printer families before checking materials, processes, applicability and purchasing requirements.",
+    "questions": [
+      "Can visitors identify models from the cards?",
+      "Are purchase and detail exploration distinct?",
+      "Can material, process and equipment requirements be verified?"
+    ]
+  },
+  "metrology": {
+    "name": "Industrial metrology",
+    "title": "Industrial Metrology Website Design and Product Navigation",
+    "description": "Study Mitutoyo's product portfolio, measurement-in-use imagery, equipment discovery and technical information paths.",
+    "lead": "Precision measurement websites should connect measurement tasks, instrument families and verifiable technical conditions, not merely show equipment appearance.",
+    "questions": [
+      "Does in-use photography establish the measurement task?",
+      "Can different visitors find the right instrument family?",
+      "Are accuracy, range and applicability traceable to formal sources?"
+    ]
+  },
+  "industrial-materials-components": {
+    "name": "Industrial materials and components",
+    "title": "Industrial Materials and Components Website Design Examples",
+    "description": "Compare Hexcel's carbon-fiber material hero with Parker's instrumentation category grid to study material storytelling and structured product discovery.",
+    "lead": "Materials often need explanation of an abstract physical form, while component discovery relies on categories, part numbers and technical documentation. These tasks call for different visual strategies.",
+    "questions": [
+      "Does material imagery establish the product identity?",
+      "Are part-number search and category entry easy to locate?",
+      "Is visible design distinguished from product performance?"
+    ]
+  },
+  "aerospace-advanced-manufacturing": {
+    "name": "Aerospace and advanced manufacturing",
+    "title": "Aerospace and Advanced Manufacturing Website Design Research",
+    "description": "Study Varda's reviewed platform page, split-screen storytelling, visual context and further exploration paths for unfamiliar technology.",
+    "lead": "Advanced manufacturing websites need to explain unfamiliar technology, business offerings and application context, connecting visual storytelling with verifiable information.",
+    "questions": [
+      "Can visitors identify the platform's offering from the hero?",
+      "Do conceptual visuals connect clearly to business explanations?",
+      "Can visitors explore applications and information sources?"
+    ]
   }
 }
 def record_en(record,collection):
@@ -176,7 +248,7 @@ def record_en(record,collection):
         for k in ("title","description"):
             out[k]=LABELS.get(record[k],record[k])
     if record.get("topic"):
-        out["keywords"]={"manufacturing":"manufacturing website design examples, manufacturing websites, RFQ, process capabilities","robotics":"robotics website design examples, product demonstrations, capability evidence, robotics websites","automation":"industrial automation website design, equipment selection, system architecture, system integration","semiconductor":"semiconductor equipment website design, semiconductor website examples, technical imagery, product portfolio","engineering-software":"engineering software website design, CAD website, software trial UX, B2B software evaluation","energy-technology":"energy technology website design, energy storage website, equipment photography, solution UX"}[record["topic"]]
+        out["keywords"]={"manufacturing":"manufacturing website design examples, manufacturing websites, RFQ, process capabilities","robotics":"robotics website design examples, product demonstrations, capability evidence, robotics websites","automation":"industrial automation website design, equipment selection, system architecture, system integration","semiconductor":"semiconductor equipment website design, semiconductor website examples, technical imagery, product portfolio","engineering-software":"engineering software website design, CAD website, software trial UX, B2B software evaluation","energy-technology":"energy technology website design, energy storage website, equipment photography, solution UX","additive-manufacturing":"additive manufacturing website design, 3D printer website, product cards, equipment discovery","metrology":"metrology website design, precision measurement equipment website, instrument navigation, industrial UX","industrial-materials-components":"industrial materials website design, components website, carbon fiber, part number search, B2B catalogue","aerospace-advanced-manufacturing":"aerospace website design, advanced manufacturing website, technology storytelling, industrial platform UX"}[record["topic"]]
     return out
 def body_en(body):
     # Translate the exact known editorial shell labels. All resource titles and
