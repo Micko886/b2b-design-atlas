@@ -51,7 +51,7 @@ class TopicLandingV69(unittest.TestCase):
         self.assertEqual(status,200)
         self.assertEqual(headers["X-Robots-Tag"],"index, follow")
         self.assertNotIn('src="/assets/app.js',body)
-        for slug in seo_topics.TOPICS:
+        for slug in ("manufacturing","robotics","automation"):
             self.assertIn('href="/topics/'+slug+'"',body)
             status,page,headers=self.get("topics/"+slug)
             self.assertEqual(status,200)
@@ -71,8 +71,21 @@ class TopicLandingV69(unittest.TestCase):
         ai=seo_routes.llms_document(self.catalog)
         self.assertIn(seo_routes.ORIGIN+"/topics",ai)
         self.assertIn(seo_routes.ORIGIN+"/topics/robotics",ai)
-        for slug in seo_topics.TOPICS:
+        for slug in ("manufacturing","robotics","automation"):
             self.assertIn('href="/topics/'+slug+'"',self.get("topics")[1])
+
+    def test_semiconductor_topic_requires_published_evidence(self):
+        self.assertEqual(self.get("topics/semiconductor")[0],404)
+        self.catalog["sites"]["asml"]={"name":"ASML","summary":"Reviewed technology hero"}
+        self.catalog["modules"]["asml-euv-technology-hero"]={"title":"Technology hero","summary":"Reviewed interface"}
+        self.catalog["articles"]["industry-semiconductor-web-experience"]={"title":"Semiconductor study","industry_topic":"semiconductor","references":[["website","asml"],["module","asml-euv-technology-hero"]],"takeaways":["Distinguish visual observation from performance."]}
+        status,body,headers=self.get("topics/semiconductor")
+        self.assertEqual(status,200)
+        self.assertIn('href="/websites/asml"',body)
+        self.assertIn('href="/sections/asml-euv-technology-hero"',body)
+        self.assertIn("/topics/semiconductor",[p for p,_ in seo_topics.sitemap_entries(self.catalog)])
+        self.catalog["sites"].pop("asml")
+        self.assertEqual(self.get("topics/semiconductor")[0],404)
 
     def test_only_flagship_study_and_real_public_refs_create_a_topic(self):
         self.catalog["articles"].pop("industry-manufacturing-web-experience")
