@@ -1,0 +1,57 @@
+name: V146 second reviewed asset import
+on:
+  push:
+    branches: [editorial/v146-reviewed-import-2]
+    paths:
+      - '.github/workflows/v146-import-once.yml'
+permissions:
+  contents: read
+
+jobs:
+  import:
+    if: github.repository == 'Micko886/b2b-design-atlas' && github.ref == 'refs/heads/editorial/v146-reviewed-import-2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Copy only reviewed, hash-pinned public screenshot artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, json, re, subprocess, zipfile
+          from pathlib import Path
+          manifest=json.loads(Path("reports/reviewed-captures-v146.json").read_text())
+          assert manifest["status"]=="visually_reviewed"
+          expected={16244190498,16243995461,16244011790,16243988881}
+          selected=[row for row in manifest['captures'] if row['artifact_id'] in expected]
+          assert {row["artifact_id"] for row in selected}==expected
+          paths=[]
+          for row in selected:
+              assert re.fullmatch(r"screenshots/research/[a-z0-9-]+-v146-reviewed\.webp",row["source_file"])
+              payload=subprocess.check_output(["gh","api","repos/Micko886/b2b-design-atlas/actions/artifacts/"+str(row["artifact_id"])+"/zip"])
+              with zipfile.ZipFile(io.BytesIO(payload)) as z:
+                  info=z.getinfo(row["artifact_file"])
+                  assert info.file_size<=2_000_000
+                  data=z.read(info)
+              assert hashlib.sha256(data).hexdigest()==row["sha256"]
+              assert data[:4]==b"RIFF" and data[8:12]==b"WEBP"
+              path=Path(row["source_file"])
+              assert not path.exists()
+              path.parent.mkdir(parents=True,exist_ok=True)
+              path.write_bytes(data)
+              paths.append(str(path))
+          subprocess.run(["git","add","--",*paths],check=True)
+          staged=subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
+          assert set(staged)==set(paths)
+          print("Verified and staged",len(paths),"reviewed screenshot assets")
+          PY
+      - name: Commit reviewed images to editorial branch only
+        run: |
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Editorial V146: import four hash-verified native captures"
+          git push origin HEAD:refs/heads/editorial/v146-reviewed-import-2
