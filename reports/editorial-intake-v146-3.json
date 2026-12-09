@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-editorial-intake-v146-3",
+  "checked_at": "2026-12-09",
+  "scope": "Industrial robotics; review only",
+  "candidates": [
+    {
+      "id": "abb-robotics",
+      "name": "ABB Robotics",
+      "sector": "Industrial Robotics",
+      "url": "https://www.abb.com/global/en/areas/robotics",
+      "pages": [
+        {
+          "url": "https://www.abb.com/global/en/areas/robotics",
+          "task": "Review portfolio navigation across robots, controllers, software and services; identify product discovery paths.",
+          "task_zh": "研究机器人、控制器、软件及服务的组合导航与产品入口。",
+          "type": "Product navigation"
+        },
+        {
+          "url": "https://www.abb.com/global/en/areas/robotics/products/robots/articulated-robots/medium-robots/irb-1700",
+          "task": "Review model-specific capability communication, configuration links and product evidence; do not validate performance claims.",
+          "task_zh": "研究型号能力说明、配置入口和产品证据；不验证厂商性能声明。",
+          "type": "Product detail"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official page indexed and text reviewed on 2026-12-09. Browser capture and visual review pending; current CMS deduplication required."
+    },
+    {
+      "id": "kuka",
+      "name": "KUKA",
+      "sector": "Industrial Robotics",
+      "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-quantec",
+      "existing_site": "kuka",
+      "pages": [
+        {
+          "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-quantec",
+          "task": "Study series-level variant information, specification and technical-documentation access; preserve existing cover.",
+          "task_zh": "研究系列变体、技术参数及资料入口；保留原有封面。",
+          "type": "Product family"
+        },
+        {
+          "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-quantec-pa",
+          "task": "Study how a specialized palletizing series communicates application constraints and supporting materials.",
+          "task_zh": "研究码垛机器人系列如何呈现应用范围及配套资料。",
+          "type": "Application product"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official page indexed and text reviewed on 2026-12-09. Browser capture and visual review pending; current CMS deduplication required."
+    },
+    {
+      "id": "fanuc",
+      "name": "FANUC",
+      "sector": "Industrial Robotics",
+      "url": "https://www.fanucamerica.com/products/robot",
+      "pages": [
+        {
+          "url": "https://www.fanucamerica.com/products/robot",
+          "task": "Study multi-dimensional robot discovery by type, payload, reach and application; capture meaningful results rather than loading state.",
+          "task_zh": "研究类型、负载、臂展及应用场景的多维选型；排除加载占位。",
+          "type": "Product selection"
+        },
+        {
+          "url": "https://www.fanucamerica.com/products/robot/series",
+          "task": "Study series hierarchy, recognizable product silhouettes and links to model details.",
+          "task_zh": "研究机器人系列层级、产品轮廓和型号详情入口。",
+          "type": "Product navigation"
+        }
+      ],
+      "status": "official_source_reviewed_capture_pending",
+      "screenshot": null,
+      "source_check": "Official page indexed and text reviewed on 2026-12-09. Browser capture and visual review pending; current CMS deduplication required."
+    }
+  ]
+}
