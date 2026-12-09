@@ -5050,6 +5050,466 @@
           "author": "B2BVisly Editorial"
         }
       }
+    },
+    {
+      "id": "industry-engineering-software-web-experience",
+      "title": "工业工程软件网站设计：从产品认知到试用评估",
+      "subtitle": "以 PTC Creo 的真实案例为基础，研究工程软件首屏、试用与购买入口、版本资料和评估路径。",
+      "seo_title": "工业工程软件网站设计与软件评估体验",
+      "seo_description": "以 PTC Creo 的真实案例为基础，研究工程软件首屏、试用与购买入口、版本资料和评估路径。 本篇提供可执行的设计评审任务，区分可见界面与未经核验的工程性能。",
+      "seo_keywords": "工业工程软件网站设计, CAD 官网, 软件试用 UX, B2B 软件评估",
+      "industry_topic": "engineering-software",
+      "category": "cases",
+      "cover_site": "ptc",
+      "tags": [
+        "工程软件",
+        "CAD",
+        "软件评估",
+        "行业研究"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 5,
+      "takeaways": [
+        "首屏应明确软件任务语境。",
+        "试用与购买对应不同的访问意图。",
+        "版本资料和评估条件应容易查找。",
+        "软件表现需要独立任务测试验证。"
+      ],
+      "sections": [
+        {
+          "title": "一、真实案例：首屏如何解释软件用途",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "已审核的 PTC Creo 产品页以深色工程视觉配合简洁产品定位，首屏可见试用与购买两个行动入口。本研究只记录2026年12月9日采集的界面，不代表验证了实际软件性能或试用流程。对工程软件，首屏的首要任务是让访客辨认工具解决什么工作问题；产品界面、工程模型或工作场景可以提供语境，但不应替代清楚的用途说明。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方来源 · PTC Creo",
+              "url": "https://www.ptc.com/en/products/creo"
+            }
+          ]
+        },
+        {
+          "title": "二、让试用与购买对应不同意图",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "试用与购买入口并列，是本案例可直接观察的设计选择。建议进一步检查每个入口前后是否说明授权范围、试用条件、所需系统和后续步骤。处于早期评估的工程师可能需要了解示例工作流，而已有采购意向的访客更需要版本、价格咨询及授权渠道。不能仅凭两个按钮推断转化率或试用完成率。"
+            }
+          ]
+        },
+        {
+          "title": "三、软件能力需要任务导向的信息结构",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "建议把软件内容拆分为工作任务、工具功能、版本或模块、支持与评估条件。任务入口应帮助不熟悉软件术语的人定位内容；专业人员则应能直接查找已知功能或版本。下面的表格是编辑提出的设计评估框架，而不是对 Creo 所有功能或授权方式的确认。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "访问意图",
+                  "建议内容入口"
+                ],
+                [
+                  "理解用途",
+                  "工作任务与产品介绍"
+                ],
+                [
+                  "技术评估",
+                  "功能、文档、试用条件"
+                ],
+                [
+                  "采购评估",
+                  "版本、授权与商业咨询"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "四、工程证据与商业表达的边界",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "软件官网常用精美模型或效果图说明工作成果，但这些图像不能证明计算精度、兼容性或节省工时。建议在功能说明附近链接正式文档、适用版本和更新时间；如果试用条件或价格需要联系销售，应明确标注，而不是制造即时可用的暗示。对软件采用的研究应由实际任务测试和工程团队核验支持。"
+            }
+          ]
+        },
+        {
+          "title": "五、工程软件网站评审任务",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "选择一个具体的工程任务，让使用者从首屏找到产品能力说明、评估入口与所需资料，再请采购人员找到商业咨询路径。记录信息缺失而非假设所有按钮都能正常工作。该方法可用于后续案例对照，但本篇目前仅以一张已审核的 Creo 模块作为直接视觉证据。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "首屏是否明确软件适用的工程任务？",
+                "试用和购买是否具有清晰的独立路径？",
+                "评估条件、版本资料和支持资源是否容易查找？"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "ptc"
+        ],
+        [
+          "module",
+          "ptc-creo-cad-hero"
+        ],
+        [
+          "article",
+          "technical-spec-content-architecture"
+        ],
+        [
+          "article",
+          "industrial-product-model-comparison"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Engineering Software Website Design: From Product Discovery to Evaluation",
+          "subtitle": "A focused PTC Creo case study on engineering software heroes, trial and purchase paths, edition information and evaluation UX.",
+          "seo_title": "Engineering Software Website Design and Evaluation UX",
+          "seo_description": "A focused PTC Creo case study on engineering software heroes, trial and purchase paths, edition information and evaluation UX.",
+          "seo_keywords": "engineering software website design, CAD website, software trial UX, B2B software evaluation",
+          "tags": [
+            "Engineering software",
+            "CAD",
+            "Software evaluation",
+            "Industry research"
+          ],
+          "takeaways": [
+            "Establish the engineering task in the hero.",
+            "Trial and purchase serve different visitor intentions.",
+            "Make edition and evaluation information discoverable.",
+            "Validate software performance through independent task testing."
+          ],
+          "sections": [
+            {
+              "title": "1. Case observation: communicate the software's purpose",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The reviewed PTC Creo page combines a dark engineering visual with a concise product proposition and visible trial and purchase actions. The capture documents the interface observed on 9 December 2026, not verified software performance or trial behavior. An engineering software hero should establish the work problem the tool addresses; interface imagery, engineering models and work scenes can provide context, but should not replace a clear description."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official source · PTC Creo",
+                  "url": "https://www.ptc.com/en/products/creo"
+                }
+              ]
+            },
+            {
+              "title": "2. Match evaluation and purchase to different intentions",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The parallel trial and purchase entry points are visible design choices. Review whether each route explains licensing scope, evaluation prerequisites, system needs and the next step. An engineer early in evaluation may need a sample workflow; a buyer ready to act may need edition details, pricing inquiries and licensing channels. Two buttons alone do not establish conversion or trial completion rates."
+                }
+              ]
+            },
+            {
+              "title": "3. Organize software capabilities around work tasks",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A proposed content structure separates work tasks, tool capabilities, editions or modules, and support and evaluation requirements. Task-led entry points help visitors unfamiliar with terminology; specialists should be able to find known features or editions directly. The table is an editorial review framework, not a confirmation of all Creo features or licensing arrangements."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Visitor intent",
+                      "Recommended content route"
+                    ],
+                    [
+                      "Understand the tool",
+                      "Work tasks and product introduction"
+                    ],
+                    [
+                      "Technical evaluation",
+                      "Capabilities, documentation and trial requirements"
+                    ],
+                    [
+                      "Purchase evaluation",
+                      "Editions, licensing and commercial contact"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "4. Separate engineering evidence from commercial messaging",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Engineering software sites often use polished models or output images to illustrate work. Those visuals do not establish computational accuracy, compatibility or time savings. Link formal documentation, applicable versions and dates near feature explanations. Where trials or pricing require sales contact, say so rather than implying immediate availability. Adoption research needs actual task testing and engineering verification."
+                }
+              ]
+            },
+            {
+              "title": "5. Engineering software website review tasks",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Choose a concrete engineering task and ask a visitor to find the capability explanation, evaluation route and required information. Ask a buyer to find a commercial contact path. Record missing information rather than assuming every control works. This method can guide future comparisons; the present study uses one reviewed Creo section as direct visual evidence."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Does the hero identify the engineering task?",
+                    "Are trial and purchase paths distinct?",
+                    "Can visitors find evaluation requirements, edition information and support?"
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
+    },
+    {
+      "id": "industry-energy-technology-web-experience",
+      "title": "新能源技术网站设计：从设备摄影到方案咨询",
+      "subtitle": "以 ESS 储能解决方案页为真实案例，研究设备摄影、方案介绍、应用信息与专家咨询入口。",
+      "seo_title": "新能源与储能网站设计研究",
+      "seo_description": "以 ESS 储能解决方案页为真实案例，研究设备摄影、方案介绍、应用信息与专家咨询入口。 本篇提供可执行的设计评审任务，区分可见界面与未经核验的工程性能。",
+      "seo_keywords": "新能源网站设计, 储能官网设计, 工业设备摄影, 解决方案 UX",
+      "industry_topic": "energy-technology",
+      "category": "cases",
+      "cover_site": "ess",
+      "tags": [
+        "新能源",
+        "储能",
+        "解决方案",
+        "行业研究"
+      ],
+      "published_at": "2026-12-09",
+      "author": "B2BVisly 编辑部",
+      "featured": false,
+      "reading_minutes": 5,
+      "takeaways": [
+        "设备摄影应服务于技术语境。",
+        "方案介绍需要承接可查找的技术资料。",
+        "不同角色需要不同信息深度。",
+        "技术性能和商业结果不能由截图推断。"
+      ],
+      "sections": [
+        {
+          "title": "一、真实案例：设备照片为方案建立语境",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "已审核的 ESS 解决方案页使用宽幅圆角设备摄影，随后通过双栏介绍和可见专家联系入口组织内容。该截图于2026年12月9日采集，仅证明当时可见的设计表达。对于陌生的储能技术，真实设备照片可以帮助访客形成形态与应用语境，但不能证明设备的容量、安全性或运营结果。"
+            },
+            {
+              "type": "link",
+              "text": "已审核官方来源 · ESS",
+              "url": "https://essinc.com/solutions/"
+            }
+          ]
+        },
+        {
+          "title": "二、把方案介绍和设备信息连接起来",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "方案页不应仅是品牌故事或产品宣传。建议使用清晰的标题、简洁的应用说明和进一步了解入口，让初次访问者先理解业务范围，再定位需要核对的技术资料。ESS 的截图体现摄影与编辑式介绍相结合的方式；后续具体产品与应用信息是否充分，需要沿官方资料进一步检查。"
+            }
+          ]
+        },
+        {
+          "title": "三、不同角色需要不同层次的内容",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "工程人员可能需要核对设备规格、集成条件与适用边界；项目负责人需要明确方案与目标场景之间的联系；采购人员关心咨询步骤、交付信息和商业条件。下列对照表是设计建议，并非已验证的 ESS 服务或产品能力。可将这些任务对应到产品资料、应用场景与专家咨询等可预测的入口。"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "访问角色",
+                  "建议内容"
+                ],
+                [
+                  "工程人员",
+                  "规格、集成条件、技术文档"
+                ],
+                [
+                  "项目负责人",
+                  "应用范围、方案组成、待确认条件"
+                ],
+                [
+                  "采购人员",
+                  "咨询步骤、商业联系、交付信息"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "四、避免用设备图像暗示技术保证",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "能源技术网站的信任感不应只依赖设备外观或宏大的环境画面。有关性能、成本、运行条件或环境影响的声明应有明确来源和适用范围；未经核验的参数不能从图片、编辑观察或同类产品推断。专家联系入口可用于需要进一步确认的事项，并提前解释访客需要准备哪些基本问题。"
+            }
+          ]
+        },
+        {
+          "title": "五、能源技术网站评审清单",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "评审时先选取一种实际应用任务，检查首屏能否解释方案类型，产品资料能否进一步支持技术核对，咨询入口是否清晰。区分可见页面表达与尚未验证的业务表现。本专题目前以 ESS 已审核的解决方案模块为直接视觉证据，其他品牌待取得完整真实截图后再扩展对比。"
+            },
+            {
+              "type": "list",
+              "items": [
+                "设备摄影是否说明方案所属的技术语境？",
+                "方案介绍能否帮助访客定位需要核对的信息？",
+                "咨询入口是否区分一般了解和技术评估？"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        [
+          "website",
+          "ess"
+        ],
+        [
+          "module",
+          "ess-solutions-portfolio-intro"
+        ],
+        [
+          "article",
+          "industrial-rfq-journey"
+        ],
+        [
+          "article",
+          "b2b-trust-signals"
+        ]
+      ],
+      "source_locale": "zh",
+      "translations": {
+        "en": {
+          "title": "Energy Technology Website Design: From Equipment Imagery to Solution Inquiries",
+          "subtitle": "A focused ESS storage solution case study on equipment photography, solution introductions, application information and expert consultation.",
+          "seo_title": "Energy and Storage Website Design Research",
+          "seo_description": "A focused ESS storage solution case study on equipment photography, solution introductions, application information and expert consultation.",
+          "seo_keywords": "energy technology website design, energy storage website, equipment photography, solution UX",
+          "tags": [
+            "Energy technology",
+            "Energy storage",
+            "Solutions",
+            "Industry research"
+          ],
+          "takeaways": [
+            "Equipment photography should establish technology context.",
+            "Connect solution introductions to discoverable technical resources.",
+            "Support different information depths for different roles.",
+            "Do not infer technical performance or business outcomes from screenshots."
+          ],
+          "sections": [
+            {
+              "title": "1. Case observation: equipment imagery establishes context",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "The reviewed ESS solutions page uses wide, rounded equipment photography, followed by a two-column introduction and visible expert contact entry points. The capture from 9 December 2026 documents the visible design. For unfamiliar storage technologies, equipment photography can establish a sense of form and context, but cannot establish capacity, safety or operational outcomes."
+                },
+                {
+                  "type": "link",
+                  "text": "Reviewed official source · ESS",
+                  "url": "https://essinc.com/solutions/"
+                }
+              ]
+            },
+            {
+              "title": "2. Connect the solution introduction to equipment information",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "A solution page should be more than brand storytelling or product promotion. Use clear headings, concise application context and routes into further information so first-time visitors can understand the offering before locating technical documents. The ESS capture illustrates photography paired with editorial introduction; the completeness of downstream product and application information requires further official-source review."
+                }
+              ]
+            },
+            {
+              "title": "3. Provide information layers for different visitor roles",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Engineers may need specifications, integration requirements and applicability boundaries; project managers need to understand the relation between a solution and the intended scenario; buyers need inquiry steps, delivery information and commercial conditions. The table proposes a design framework, not verified ESS product or service capabilities. Map these tasks to predictable routes into product documents, applications and expert consultation."
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "Visitor role",
+                      "Recommended content"
+                    ],
+                    [
+                      "Engineer",
+                      "Specifications, integration requirements, technical documents"
+                    ],
+                    [
+                      "Project manager",
+                      "Application scope, system composition, open conditions"
+                    ],
+                    [
+                      "Buyer",
+                      "Inquiry steps, commercial contact, delivery information"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "4. Avoid implying guarantees through equipment imagery",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Trust should not depend solely on equipment appearance or dramatic environmental imagery. Performance, cost, operating conditions and environmental claims require explicit sources and scope. Unverified parameters must not be inferred from photographs, editorial observations or similar products. Expert contact routes can support questions requiring confirmation, with guidance on the information visitors should prepare."
+                }
+              ]
+            },
+            {
+              "title": "5. Energy technology website review checklist",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Start with a realistic application task. Check whether the hero explains the solution type, whether product resources support further technical evaluation, and whether the inquiry path is clear. Distinguish visible presentation from unverified business performance. This study currently uses the reviewed ESS solution section as direct visual evidence; further brands require complete, reviewed captures before comparative claims."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Does equipment imagery establish the solution context?",
+                    "Does the introduction help visitors identify information to verify?",
+                    "Does the inquiry path distinguish general discovery from technical evaluation?"
+                  ]
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly Editorial"
+        }
+      }
     }
   ]
 }
