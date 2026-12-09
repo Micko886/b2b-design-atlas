@@ -1705,6 +1705,10 @@
                   "点击 CTA 才发现需要准备的资料"
                 ]
               ]
+            },
+            {
+              "type": "paragraph",
+              "text": "**新增案例对照（2026 年 12 月 9 日）：** DMG MORI 的 NTX 页面在规格区域上方保留同系列机型缩略图，并提供可见的单位切换；Mazak 用设备类别照片帮助识别产品入口；TRUMPF 以加工场景图承接产品系列介绍。Varda 则以分屏图文呈现陌生的先进制造平台。四个案例分别对应已知型号、设备分类、工艺语境和新技术理解四类信息任务。它们并非同一种采购流程；截图仅证明当时可见的页面表达，不能证明选型准确性或实际转化率。"
             }
           ]
         },
@@ -1811,6 +1815,38 @@
         [
           "article",
           "industry-automation-web-experience"
+        ],
+        [
+          "website",
+          "dmg-mori"
+        ],
+        [
+          "module",
+          "dmg-mori-ntx-series-specs"
+        ],
+        [
+          "website",
+          "mazak"
+        ],
+        [
+          "module",
+          "mazak-machine-category-grid"
+        ],
+        [
+          "website",
+          "trumpf"
+        ],
+        [
+          "module",
+          "trumpf-laser-process-hero"
+        ],
+        [
+          "website",
+          "varda"
+        ],
+        [
+          "module",
+          "varda-platform-split-story"
         ]
       ],
       "source_locale": "zh",
@@ -1902,6 +1938,10 @@
                       "Revealing prerequisites only after clicking a CTA"
                     ]
                   ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Additional case comparison (9 December 2026):** DMG MORI retains model-family thumbnails above the NTX specification area and shows a unit selector. Mazak uses recognizable machine-category photographs to orient discovery; TRUMPF pairs process imagery with a product-family introduction. Varda uses a split-screen story to introduce an unfamiliar manufacturing platform. These examples address known-model lookup, category exploration, process context and understanding emerging technology respectively. The captured interfaces do not establish selection accuracy or conversion performance."
                 }
               ]
             },
@@ -1982,7 +2022,8 @@
           ],
           "author": "B2BVisly Editorial"
         }
-      }
+      },
+      "updated_at": "2026-12-09"
     },
     {
       "id": "industry-robotics-web-experience",
@@ -2111,6 +2152,10 @@
                 "案例区：任务背景、环境条件、展示与已知限制",
                 "技术资料：可核验的规格、发布日期及文档链接"
               ]
+            },
+            {
+              "type": "paragraph",
+              "text": "**新增工业机器人案例对照：** KUKA 的 KR QUANTEC 系列页用设备场景图与系列标题建立产品语境；FANUC 的机器人目录则展示筛选入口与型号卡片。前者适合进入产品族，后者更接近多型号查找任务。设计时可将系列叙事与结构化型号目录连接，但要保留载荷、工作范围、安装条件等技术资料的正式核对路径。截图不能证明筛选功能准确或设备适用性。"
             }
           ]
         },
@@ -2195,6 +2240,22 @@
         [
           "article",
           "industry-automation-web-experience"
+        ],
+        [
+          "website",
+          "kuka"
+        ],
+        [
+          "module",
+          "kuka-kr-quantec-family-hero"
+        ],
+        [
+          "website",
+          "fanuc"
+        ],
+        [
+          "module",
+          "fanuc-robot-filter-catalog"
         ]
       ],
       "source_locale": "zh",
@@ -2318,6 +2379,10 @@
                     "Cases: task context, environment, demonstration and known constraints",
                     "Technical resources: verifiable specifications, publication dates and links"
                   ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Additional industrial robot comparison:** KUKA's KR QUANTEC page establishes family context with an in-context equipment image and a family heading. FANUC's robot catalogue exposes filters and model cards. The first supports family exploration; the second addresses discovery across multiple models. Connect family storytelling with structured model navigation while preserving access to authoritative payload, reach and installation documentation. A screenshot does not validate filter accuracy or application fit."
                 }
               ]
             },
@@ -2376,7 +2441,8 @@
           ],
           "author": "B2BVisly Editorial"
         }
-      }
+      },
+      "updated_at": "2026-12-09"
     },
     {
       "id": "industry-automation-web-experience",
@@ -2506,6 +2572,10 @@
               "type": "link",
               "text": "官方依据 · Vention 方案应用与实施服务",
               "url": "https://vention.com/applications"
+            },
+            {
+              "type": "paragraph",
+              "text": "**新增软硬件入口对照：** PTC Creo 产品首屏用工程场景视觉解释软件定位，提供试用与购买的不同入口；FANUC 目录提供面向机器人型号查找的筛选和卡片。软件评估与硬件选型不应强行使用同一转化路径：前者可明确试用条件与版本信息，后者应优先支持参数核对、系列关系和适配资料。本段为可见界面观察，未执行购买、试用或选型验证。"
             }
           ]
         },
@@ -2589,9 +2659,25 @@
         [
           "article",
           "industrial-technical-download-center"
+        ],
+        [
+          "website",
+          "ptc"
+        ],
+        [
+          "module",
+          "ptc-creo-cad-hero"
+        ],
+        [
+          "website",
+          "fanuc"
+        ],
+        [
+          "module",
+          "fanuc-robot-filter-catalog"
         ]
       ],
-      "updated_at": "2026-11-29",
+      "updated_at": "2026-12-09",
       "source_locale": "zh",
       "translations": {
         "en": {
@@ -2714,6 +2800,10 @@
                   "type": "link",
                   "text": "Official source · Vention applications and implementation services",
                   "url": "https://vention.com/applications"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "**Additional software and hardware entry comparison:** PTC Creo introduces engineering software with a domain-specific hero and distinct trial and purchase paths. FANUC exposes filters and cards for robot discovery. Software evaluation and hardware selection should not be forced into the same conversion flow: the former can clarify trial conditions and editions, while the latter should prioritize specification checks, family relationships and applicability documentation. These are visible-interface observations; no purchase, trial or engineering selection was tested."
                 }
               ]
             },
