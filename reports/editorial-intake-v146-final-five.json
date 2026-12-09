@@ -1,0 +1,397 @@
+{
+  "schema": "atlas-editorial-intake-v146-final-five",
+  "checked_at": "2026-12-09",
+  "scope": "Five remaining vertical sectors, 15 brands, 30 public pages. Review only. Historical matches do not establish live CMS uniqueness.",
+  "candidates": [
+    {
+      "id": "form-energy",
+      "name": "Form Energy",
+      "sector": "Energy Storage",
+      "batch": "V146.8",
+      "url": "https://formenergy.com/technology/",
+      "pages": [
+        {
+          "url": "https://formenergy.com/technology/",
+          "type": "Technical storytelling",
+          "task": "Study technical storytelling information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "技术原理的图文表达",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://formenergy.com/form-factory-1/",
+          "type": "Factory storytelling",
+          "task": "Study factory storytelling information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "工厂实拍和制造能力叙事",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "bloom-energy",
+      "name": "Bloom Energy",
+      "sector": "Energy Technology",
+      "batch": "V146.8",
+      "url": "https://www.bloomenergy.com/platform/",
+      "pages": [
+        {
+          "url": "https://www.bloomenergy.com/platform/",
+          "type": "Platform overview",
+          "task": "Study platform overview information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "平台技术的内容层级",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://www.bloomenergy.com/power-generation-system/",
+          "type": "System presentation",
+          "task": "Study system presentation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "能源设备系统的商业表达",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "ess",
+      "name": "ESS",
+      "sector": "Energy Storage",
+      "batch": "V146.8",
+      "url": "https://essinc.com/solutions/",
+      "pages": [
+        {
+          "url": "https://essinc.com/solutions/",
+          "type": "Solution navigation",
+          "task": "Study solution navigation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "储能方案分类",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://essinc.com/solutions/horizon/",
+          "type": "Product detail",
+          "task": "Study product detail information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "设备产品与应用场景",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "zeiss",
+      "name": "ZEISS",
+      "sector": "Metrology",
+      "batch": "V146.9",
+      "url": "https://www.zeiss.com/metrology/us/systems.html",
+      "pages": [
+        {
+          "url": "https://www.zeiss.com/metrology/us/systems.html",
+          "type": "Product navigation",
+          "task": "Study product navigation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "测量系统分类",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://www.zeiss.com/metrology/us/systems/cmms.html",
+          "type": "Product family",
+          "task": "Study product family information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "三坐标设备系列",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "renishaw",
+      "name": "Renishaw",
+      "sector": "Metrology",
+      "batch": "V146.9",
+      "url": "https://www.renishaw.com/en/--32083",
+      "pages": [
+        {
+          "url": "https://www.renishaw.com/en/--32083",
+          "type": "Product navigation",
+          "task": "Study product navigation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "测量产品组合",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://www.renishaw.com/en/cmm-probes-software-and-retrofits--6329",
+          "type": "Solution overview",
+          "task": "Study solution overview information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "设备与探头软件组合",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "mitutoyo",
+      "name": "Mitutoyo",
+      "sector": "Metrology",
+      "batch": "V146.9",
+      "url": "https://www.mitutoyo.com/products/coordinate-measuring-machines/",
+      "pages": [
+        {
+          "url": "https://www.mitutoyo.com/products/coordinate-measuring-machines/",
+          "type": "Product family",
+          "task": "Study product family information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "三坐标设备展示",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://www.mitutoyo.com/products-and-solutions/",
+          "type": "Product navigation",
+          "task": "Study product navigation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "产品分类与方案入口",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "grundfos",
+      "name": "Grundfos",
+      "sector": "Fluid Systems",
+      "batch": "V146.10",
+      "url": "https://www.grundfos.com/solutions/industry-portfolio-catalogue",
+      "pages": [
+        {
+          "url": "https://www.grundfos.com/solutions/industry-portfolio-catalogue",
+          "type": "Industry navigation",
+          "task": "Study industry navigation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "行业解决方案入口",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://www.grundfos.com/solutions",
+          "type": "Solution overview",
+          "task": "Study solution overview information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "泵系统与服务体系",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "skf",
+      "name": "SKF",
+      "sector": "Industrial Components",
+      "batch": "V146.10",
+      "url": "https://www.skf.com/us/products/rolling-bearings",
+      "pages": [
+        {
+          "url": "https://www.skf.com/us/products/rolling-bearings",
+          "type": "Product navigation",
+          "task": "Study product navigation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "轴承分类",
+          "source_check": "official URL retrieved without readable body; browser verification required"
+        },
+        {
+          "url": "https://www.skf.com/us/products/super-precision-bearings/principles/bearing-selection-process/bearing-type-and-arrangement/selection-criteria",
+          "type": "Technical guide",
+          "task": "Study technical guide information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "选型指南的知识层级",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "parker",
+      "name": "Parker Hannifin",
+      "sector": "Fluid Systems",
+      "batch": "V146.10",
+      "url": "https://ipd.parker.com/category/all-categories",
+      "pages": [
+        {
+          "url": "https://ipd.parker.com/category/all-categories",
+          "type": "Product navigation",
+          "task": "Study product navigation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "仪表元器件分类",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://ipd.parker.com/category/fittings-v2",
+          "type": "Product family",
+          "task": "Study product family information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "接头系列查找",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "eos",
+      "name": "EOS",
+      "sector": "Additive Manufacturing",
+      "batch": "V146.11",
+      "url": "https://www.eos.info/about-us/what-we-do/industrial-3d-printer",
+      "pages": [
+        {
+          "url": "https://www.eos.info/about-us/what-we-do/industrial-3d-printer",
+          "type": "Technology overview",
+          "task": "Study technology overview information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "增材制造技术介绍",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://www.eos.info/metal-solutions/metal-printers",
+          "type": "Product family",
+          "task": "Study product family information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "金属打印设备系列",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "formlabs",
+      "name": "Formlabs",
+      "sector": "Additive Manufacturing",
+      "batch": "V146.11",
+      "url": "https://formlabs.com/3d-printers/professional/",
+      "pages": [
+        {
+          "url": "https://formlabs.com/3d-printers/professional/",
+          "type": "Product navigation",
+          "task": "Study product navigation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "专业打印机分类",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://formlabs.com/3d-printers/fuse-1/tech-specs/",
+          "type": "Specification comparison",
+          "task": "Study specification comparison information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "型号参数对比",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "markforged",
+      "name": "Markforged",
+      "sector": "Additive Manufacturing",
+      "batch": "V146.11",
+      "url": "https://support.markforged.com/portal/s/article/Material-Compatibility-Matrix",
+      "pages": [
+        {
+          "url": "https://support.markforged.com/portal/s/article/Material-Compatibility-Matrix",
+          "type": "Compatibility guide",
+          "task": "Study compatibility guide information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "材料与设备适用性表格",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://support.markforged.com/portal/s/article/Offline-Eiger-Release-Notes",
+          "type": "Support documentation",
+          "task": "Study support documentation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "软件版本资料",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "sandvik",
+      "name": "Sandvik",
+      "sector": "Industrial Materials and Tooling",
+      "batch": "V146.12",
+      "url": "https://www.home.sandvik/en/offerings/products-and-services/",
+      "pages": [
+        {
+          "url": "https://www.home.sandvik/en/offerings/products-and-services/",
+          "type": "Portfolio navigation",
+          "task": "Study portfolio navigation information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "工业业务与产品组合",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://www.home.sandvik/en/about-us/business-areas/machining/",
+          "type": "Capability overview",
+          "task": "Study capability overview information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "加工能力与刀具品牌",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "kennametal",
+      "name": "Kennametal",
+      "sector": "Industrial Materials and Tooling",
+      "batch": "V146.12",
+      "url": "https://www.kennametal.com/us/en/products/fam.beyond-evolution-kgme-c-zoll.100050538.html",
+      "pages": [
+        {
+          "url": "https://www.kennametal.com/us/en/products/fam.beyond-evolution-kgme-c-zoll.100050538.html",
+          "type": "Product family",
+          "task": "Study product family information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "刀具系列与型号资料",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://www.kennametal.com/us/en/products/metalworking-tools/turning/coating-technologies/kengold.html",
+          "type": "Technology overview",
+          "task": "Study technology overview information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "涂层技术的可视化表达",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    },
+    {
+      "id": "hexcel",
+      "name": "Hexcel",
+      "sector": "Industrial Materials",
+      "batch": "V146.12",
+      "url": "https://www.hexcel.com/products/carbon-fiber/",
+      "pages": [
+        {
+          "url": "https://www.hexcel.com/products/carbon-fiber/",
+          "type": "Product family",
+          "task": "Study product family information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "碳纤维产品系列",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        },
+        {
+          "url": "https://www.hexcel.com/resources/",
+          "type": "Resource library",
+          "task": "Study resource library information hierarchy and visual design. Capture public content only; no forms, authentication or engineering validation.",
+          "task_zh": "技术资料与选型指南",
+          "source_check": "official public search result or official linked page; visual verification pending"
+        }
+      ],
+      "status": "capture_pending",
+      "screenshot": null,
+      "historical_matches": []
+    }
+  ]
+}
