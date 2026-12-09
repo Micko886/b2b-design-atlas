@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-09",
   "editorial_notice": "本栏目收录 B2BVisly 原创设计研究与方法文章，非实时新闻；案例分析属于编辑观察，商业表现和技术指标仅以可核实来源为准。",
   "categories": [
     {
@@ -4190,6 +4190,522 @@
             }
           ],
           "author": "B2BVisly Editorial"
+        }
+      }
+    },
+    {
+      "id": "industrial-distributor-locator-design",
+      "category": "conversion",
+      "cover_site": "molex",
+      "reading_minutes": 5,
+      "featured": false,
+      "source_locale": "en",
+      "references": [
+        [
+          "website",
+          "molex"
+        ],
+        [
+          "website",
+          "thk"
+        ],
+        [
+          "module",
+          "molex-industrial-solution-hero"
+        ],
+        [
+          "article",
+          "industrial-product-model-comparison"
+        ],
+        [
+          "article",
+          "industrial-quote-price-transparency"
+        ]
+      ],
+      "title": "Industrial Website Design: Distributor Locators and Where-to-Buy UX",
+      "subtitle": "How component manufacturers can route buyers from a known part number or an engineering question to the right purchasing channel.",
+      "seo_title": "Industrial Distributor Locator & Where-to-Buy UX Design",
+      "seo_description": "Study Molex and THK purchasing routes, distributor listings and stock messaging. A practical design checklist for industrial component websites.",
+      "seo_keywords": "industrial distributor locator design, where to buy UX, industrial website design, B2B product page",
+      "tags": [
+        "Distributor network",
+        "Product discovery",
+        "Procurement UX"
+      ],
+      "takeaways": [
+        "Separate stock enquiries from engineering consultation",
+        "Keep part identity and region visible during channel selection",
+        "Treat unavailable stock data differently from confirmed zero stock"
+      ],
+      "sections": [
+        {
+          "title": "Two buying routes that should not collapse into a contact form",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A buyer with a part number may need availability, a distributor and a regional purchasing route. A buyer still specifying an assembly needs technical assistance. Molex's contact page directs price and availability enquiries toward distribution partners and explains where to find distributor inventory on a product page. THK's North American site maintains separate distributor and worldwide sales contact listings. These are examples of channel architecture, not evidence of delivery performance."
+            },
+            {
+              "type": "link",
+              "text": "Molex — contact and purchasing guidance",
+              "url": "https://www.molex.com/en-us/contact"
+            },
+            {
+              "type": "link",
+              "text": "THK — distributor listing",
+              "url": "https://www.thk.com/us/en/company/distributor/"
+            },
+            {
+              "type": "link",
+              "text": "THK — worldwide sales contacts",
+              "url": "https://www.thk.com/us/en/company/overseas_base/"
+            }
+          ]
+        },
+        {
+          "title": "Place the buying action next to the part identity",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On a product detail page, keep the manufacturer part number, variant and selected market adjacent to the buying action. If a partner link opens a separate site, explain that price, lead time and order terms are confirmed there. For a family page without a selected variant, route the user to part selection before offering a specific purchase link."
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Buyer state",
+                  "Primary action",
+                  "Context to preserve"
+                ],
+                [
+                  "Known part number",
+                  "Check distributor availability",
+                  "Part number and market"
+                ],
+                [
+                  "Variant undecided",
+                  "Compare or select model",
+                  "Product family and requirements"
+                ],
+                [
+                  "Special application",
+                  "Contact technical sales",
+                  "Application and unresolved constraints"
+                ],
+                [
+                  "Repeat order",
+                  "Find existing purchasing channel",
+                  "Part identity and region"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Design for missing stock information",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The public Molex page for part 639123100 illustrates a message for stock not reported by distribution partners and suggests direct contact. A design should distinguish missing reports, confirmed unavailability and information that is not applicable. Avoid inventing live stock counts or promising supply when a distributor feed is missing."
+            },
+            {
+              "type": "link",
+              "text": "Molex — example product detail",
+              "url": "https://www.molex.com/en-us/products/part-detail/639123100"
+            }
+          ]
+        },
+        {
+          "title": "A practical acceptance checklist",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "From a part detail page, locate the buying channel without losing the part number.",
+                "From a distributor page, identify the intended region and whether the partner handles the relevant product family.",
+                "Find an alternative path when no inventory information is returned.",
+                "Distinguish commercial availability from engineering suitability.",
+                "Make external purchasing links and ownership of commercial terms clear."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Research scope: public documentation reviewed on 9 December 2026. We did not complete purchases, query private stock feeds or verify sales response times. The article uses an existing Molex catalog cover, not a new screenshot of the distributor page."
+            }
+          ]
+        }
+      ],
+      "published_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "author": "B2BVisly Editorial",
+      "translations": {
+        "zh": {
+          "title": "工业零部件网站设计：经销商查询与购买路径 UX",
+          "subtitle": "从已知型号、库存查询到工程咨询，让工业买方找到适合的采购渠道。",
+          "seo_title": "工业网站经销商查询与购买路径 UX 设计",
+          "seo_description": "通过 Molex 与 THK 的公开购买指引、经销商列表和库存提示，研究工业零部件官网的采购渠道设计与验收清单。",
+          "seo_keywords": "工业网站设计,经销商查询,购买路径,零部件产品页,B2B采购体验",
+          "tags": [
+            "经销商网络",
+            "产品查找",
+            "采购体验"
+          ],
+          "takeaways": [
+            "区分库存咨询和工程咨询",
+            "渠道切换时保留型号与地区",
+            "区分缺少库存数据与确认无库存"
+          ],
+          "sections": [
+            {
+              "title": "一、不要把两类买方都推向联系表单",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "已知零件型号的买方通常需要查询供货渠道、库存与区域信息；仍在选型的买方则需要工程协助。Molex 的联系页面将价格与供货问题引向分销合作伙伴，并说明如何在产品页查找分销库存。THK 北美站分别提供经销商列表及全球销售联系方式。这些是公开渠道结构，不代表已验证交付能力。"
+                },
+                {
+                  "type": "link",
+                  "text": "Molex · 联系与采购指引",
+                  "url": "https://www.molex.com/en-us/contact"
+                },
+                {
+                  "type": "link",
+                  "text": "THK · 经销商列表",
+                  "url": "https://www.thk.com/us/en/company/distributor/"
+                },
+                {
+                  "type": "link",
+                  "text": "THK · 全球销售联系",
+                  "url": "https://www.thk.com/us/en/company/overseas_base/"
+                }
+              ]
+            },
+            {
+              "title": "二、让采购动作紧邻型号",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "建议将制造商料号、产品变体和地区选择与购买动作并列。跳转外部经销商时明确价格、交期和订单条款由对方确认。尚未选择具体型号的访客，应先进入选型路径。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "买方状态",
+                      "主要动作",
+                      "保留信息"
+                    ],
+                    [
+                      "已知料号",
+                      "查询经销商供货",
+                      "料号与市场"
+                    ],
+                    [
+                      "型号待定",
+                      "比较或选型",
+                      "产品系列与需求"
+                    ],
+                    [
+                      "特殊应用",
+                      "联系技术销售",
+                      "应用与待确认条件"
+                    ],
+                    [
+                      "重复采购",
+                      "查找采购渠道",
+                      "型号与地区"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "三、设计库存信息缺失的状态",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Molex 的 639123100 产品页展示了分销伙伴未报告库存时的提示，并建议直接咨询。应区分缺少报告、确认无货与不适用，不应凭空展示实时库存或承诺交付。"
+                },
+                {
+                  "type": "link",
+                  "text": "Molex · 产品详情示例",
+                  "url": "https://www.molex.com/en-us/products/part-detail/639123100"
+                }
+              ]
+            },
+            {
+              "title": "四、页面验收清单",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "从产品页找到采购渠道时不丢失料号。",
+                    "从经销商页识别服务地区及适用产品系列。",
+                    "缺少库存信息时找到替代咨询路径。",
+                    "区分商业供货与工程适用性。",
+                    "明确外链及商业条款责任方。"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "研究范围：2026年12月9日核查公开页面资料，未完成真实采购、查询私有库存或验证销售响应。封面复用站内 Molex 案例图，不是本次新拍的经销商页面。"
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly 编辑部"
+        }
+      }
+    },
+    {
+      "id": "industrial-spare-parts-support-ux",
+      "category": "content",
+      "cover_site": "festo",
+      "reading_minutes": 5,
+      "featured": false,
+      "source_locale": "en",
+      "references": [
+        [
+          "website",
+          "festo"
+        ],
+        [
+          "website",
+          "robotiq"
+        ],
+        [
+          "module",
+          "festo-product-family-entry"
+        ],
+        [
+          "article",
+          "industrial-technical-download-center"
+        ],
+        [
+          "article",
+          "industrial-configurator-cad-handoff"
+        ]
+      ],
+      "title": "Industrial Website Design: Spare Parts Search and Technical Support UX",
+      "subtitle": "Design service journeys for installed equipment, from product identification to the right documentation and support channel.",
+      "seo_title": "Industrial Spare Parts Search & Technical Support UX",
+      "seo_description": "A design study of Festo spare parts search and Robotiq support documentation, with lifecycle navigation and maintenance UX acceptance tasks.",
+      "seo_keywords": "industrial spare parts website design, technical support UX, maintenance portal design, B2B website",
+      "tags": [
+        "Spare parts",
+        "Technical support",
+        "Product lifecycle"
+      ],
+      "takeaways": [
+        "Offer an installed-equipment journey distinct from new sales",
+        "Help users locate identification codes before filtering",
+        "Make document and product revision compatibility explicit"
+      ],
+      "sections": [
+        {
+          "title": "The buyer journey continues after installation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "An equipment operator trying to identify a replacement component has a different task from an engineer evaluating a new machine. Festo's public spare-parts catalogue describes searching with several product identifiers and provides guidance for locating a serial number. Robotiq provides a support entrance and public guidance on finding product documents, 3D models and software. Neither source establishes that a particular replacement is safe or compatible."
+            },
+            {
+              "type": "link",
+              "text": "Festo — spare parts catalogue example",
+              "url": "https://www.festo.com/spc/en_ie/SparePartsCatalogue/?search=573497"
+            },
+            {
+              "type": "link",
+              "text": "Robotiq — support",
+              "url": "https://robotiq.com/support"
+            },
+            {
+              "type": "link",
+              "text": "Robotiq — finding CAD files and documentation",
+              "url": "https://blog.robotiq.com/knowledge/finding-robotiq-cad-files-manuals-and-certificates"
+            }
+          ]
+        },
+        {
+          "title": "Design an identification-first workflow",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Start with the identifier the visitor actually has: product code, model, serial number or a known component number. Label each input precisely and explain where it appears on the equipment. Preserve entered information when switching between spare parts, documentation and assistance. When a search is ambiguous, show the candidate models and the additional identifier needed rather than silently selecting a product."
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Stage",
+                  "Interface requirement"
+                ],
+                [
+                  "Identify",
+                  "Explain accepted codes and where to find them"
+                ],
+                [
+                  "Disambiguate",
+                  "Show model and revision distinctions"
+                ],
+                [
+                  "Retrieve",
+                  "Group parts, manuals and software by confirmed identity"
+                ],
+                [
+                  "Escalate",
+                  "Offer support for unknown codes or uncertain compatibility"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Keep service information version-aware",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "As an editorial design recommendation, show model applicability, document revision, language and update date when known. Do not equate a recent upload with a recent engineering revision. If a superseded part or older model is involved, distinguish the historical reference from a confirmed replacement. A support site must not infer compatibility from a similar-looking product photo."
+            },
+            {
+              "type": "paragraph",
+              "text": "For repair or safety-related work, link users to the manufacturer-approved documentation and qualified support rather than offering generic repair instructions as a substitute."
+            }
+          ]
+        },
+        {
+          "title": "Service UX acceptance tasks",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Find a known product using its identifier.",
+                "Recover from an unknown or ambiguous code without losing the entered information.",
+                "Locate the correct manual or software for a confirmed model and revision.",
+                "Find an escalation route when compatibility is not established.",
+                "Return to the product context from a support or document page."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Research scope: public pages reviewed on 9 December 2026. No private service cases, repairs, software installations or spare-parts orders were performed. The cover is an existing Festo case image; no new support-interface capture is claimed."
+            }
+          ]
+        }
+      ],
+      "published_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "author": "B2BVisly Editorial",
+      "translations": {
+        "zh": {
+          "title": "工业网站设计：备件查找与技术支持 UX",
+          "subtitle": "围绕已安装设备，从型号识别到匹配资料与售后服务，设计完整的生命周期体验。",
+          "seo_title": "工业备件查询与技术支持页面 UX 设计",
+          "seo_description": "以 Festo 备件目录及 Robotiq 技术支持资料为公开参考，研究设备生命周期导航、型号识别与维护服务体验。",
+          "seo_keywords": "工业备件网站设计,技术支持UX,售后服务页面,设备维护,B2B网站",
+          "tags": [
+            "备件查询",
+            "技术支持",
+            "产品生命周期"
+          ],
+          "takeaways": [
+            "区分在用设备服务与新产品销售",
+            "帮助用户找到设备识别信息",
+            "明确文档和产品版本适用范围"
+          ],
+          "sections": [
+            {
+              "title": "一、安装不是用户旅程的终点",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "寻找替换零件的设备操作人员，与评估新设备的工程师有不同任务。Festo 公开备件目录说明了多种产品识别信息的搜索方式，并介绍如何寻找序列号。Robotiq 提供支持入口及查找产品文档、三维模型和软件的公开指引。它们不能证明某一替换件的实际兼容性或安全性。"
+                },
+                {
+                  "type": "link",
+                  "text": "Festo · 备件目录示例",
+                  "url": "https://www.festo.com/spc/en_ie/SparePartsCatalogue/?search=573497"
+                },
+                {
+                  "type": "link",
+                  "text": "Robotiq · 技术支持",
+                  "url": "https://robotiq.com/support"
+                },
+                {
+                  "type": "link",
+                  "text": "Robotiq · CAD 与文档查找指引",
+                  "url": "https://blog.robotiq.com/knowledge/finding-robotiq-cad-files-manuals-and-certificates"
+                }
+              ]
+            },
+            {
+              "title": "二、先识别设备，再组织服务",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "从用户持有的信息出发：产品编码、型号、序列号或零件编号。明确输入含义及识别信息所在位置。在备件、资料和咨询之间切换时保留已输入信息。遇到多个可能型号时展示候选项及待确认信息，不要自动认定具体型号。"
+                },
+                {
+                  "type": "table",
+                  "rows": [
+                    [
+                      "阶段",
+                      "界面要求"
+                    ],
+                    [
+                      "识别",
+                      "说明支持的编码与寻找位置"
+                    ],
+                    [
+                      "消歧",
+                      "呈现型号和版本差异"
+                    ],
+                    [
+                      "查找",
+                      "按确认的型号组织备件、手册及软件"
+                    ],
+                    [
+                      "咨询",
+                      "为未知编码或兼容性疑问提供支持入口"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "三、建立版本意识",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "建议在信息明确时展示型号适用范围、文档版本、语言和更新时间。文件上传时间不等于工程版本更新时间。涉及停产件或旧型号时，应将历史资料与已确认的替换关系分开，不能凭产品图片相似推断兼容性。"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "涉及维修或安全相关工作，应引导至厂商批准的文档及合格技术支持，不以通用维修说明替代专业确认。"
+                }
+              ]
+            },
+            {
+              "title": "四、售后体验验收任务",
+              "blocks": [
+                {
+                  "type": "list",
+                  "items": [
+                    "用已知标识定位产品。",
+                    "遇到不明或歧义编码时保留输入并恢复查找。",
+                    "根据已确认型号与版本找到对应文档或软件。",
+                    "兼容性未明确时找到技术支持入口。",
+                    "从服务页或资料页返回相关产品。"
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "研究范围：2026年12月9日核查公开页面，未执行真实服务工单、维修、软件安装或备件订单。封面复用站内 Festo 案例图，不声称已新增售后界面截图。"
+                }
+              ]
+            }
+          ],
+          "author": "B2BVisly 编辑部"
         }
       }
     }
