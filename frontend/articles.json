@@ -5055,7 +5055,7 @@
       "id": "industry-engineering-software-web-experience",
       "title": "工业工程软件网站设计：从产品认知到试用评估",
       "subtitle": "以 PTC Creo 的真实案例为基础，研究工程软件首屏、试用与购买入口、版本资料和评估路径。",
-      "seo_title": "工业工程软件网站设计与软件评估体验",
+      "seo_title": "PTC Creo 网站设计分析：工程软件首屏与试用购买路径",
       "seo_description": "以 PTC Creo 的真实案例为基础，研究工程软件首屏、试用与购买入口、版本资料和评估路径。 本篇提供可执行的设计评审任务，区分可见界面与未经核验的工程性能。",
       "seo_keywords": "工业工程软件网站设计, CAD 官网, 软件试用 UX, B2B 软件评估",
       "industry_topic": "engineering-software",
@@ -5181,8 +5181,8 @@
         "en": {
           "title": "Engineering Software Website Design: From Product Discovery to Evaluation",
           "subtitle": "A focused PTC Creo case study on engineering software heroes, trial and purchase paths, edition information and evaluation UX.",
-          "seo_title": "Engineering Software Website Design and Evaluation UX",
-          "seo_description": "A focused PTC Creo case study on engineering software heroes, trial and purchase paths, edition information and evaluation UX.",
+          "seo_title": "PTC Creo Website Design Study: Software Trial and Purchase Paths",
+          "seo_description": "An annotated PTC Creo interface study with a role-based evaluation checklist, covering software positioning, distinct commercial actions and evidence boundaries.",
           "seo_keywords": "engineering software website design, CAD website, software trial UX, B2B software evaluation",
           "tags": [
             "Engineering software",
@@ -5285,7 +5285,7 @@
       "id": "industry-energy-technology-web-experience",
       "title": "新能源技术网站设计：从设备摄影到方案咨询",
       "subtitle": "以 ESS 储能解决方案页为真实案例，研究设备摄影、方案介绍、应用信息与专家咨询入口。",
-      "seo_title": "新能源与储能网站设计研究",
+      "seo_title": "ESS 储能官网设计分析：设备视觉与方案咨询路径",
       "seo_description": "以 ESS 储能解决方案页为真实案例，研究设备摄影、方案介绍、应用信息与专家咨询入口。 本篇提供可执行的设计评审任务，区分可见界面与未经核验的工程性能。",
       "seo_keywords": "新能源网站设计, 储能官网设计, 工业设备摄影, 解决方案 UX",
       "industry_topic": "energy-technology",
@@ -5411,8 +5411,8 @@
         "en": {
           "title": "Energy Technology Website Design: From Equipment Imagery to Solution Inquiries",
           "subtitle": "A focused ESS storage solution case study on equipment photography, solution introductions, application information and expert consultation.",
-          "seo_title": "Energy and Storage Website Design Research",
-          "seo_description": "A focused ESS storage solution case study on equipment photography, solution introductions, application information and expert consultation.",
+          "seo_title": "ESS Energy Storage Website Design Study: Imagery and Consultation",
+          "seo_description": "An annotated ESS solutions-page study on equipment imagery and role-based information needs, with practical review tasks and clear limits on technical claims.",
           "seo_keywords": "energy technology website design, energy storage website, equipment photography, solution UX",
           "tags": [
             "Energy technology",
