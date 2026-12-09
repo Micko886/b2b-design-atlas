@@ -51,7 +51,7 @@ class TopicLandingV69(unittest.TestCase):
         self.assertEqual(status,200)
         self.assertEqual(headers["X-Robots-Tag"],"index, follow")
         self.assertNotIn('src="/assets/app.js',body)
-        for slug in seo_topics.TOPICS:
+        for slug in ("manufacturing","robotics","automation"):
             self.assertIn('href="/topics/'+slug+'"',body)
             status,page,headers=self.get("topics/"+slug)
             self.assertEqual(status,200)
@@ -71,8 +71,46 @@ class TopicLandingV69(unittest.TestCase):
         ai=seo_routes.llms_document(self.catalog)
         self.assertIn(seo_routes.ORIGIN+"/topics",ai)
         self.assertIn(seo_routes.ORIGIN+"/topics/robotics",ai)
-        for slug in seo_topics.TOPICS:
+        for slug in ("manufacturing","robotics","automation"):
             self.assertIn('href="/topics/'+slug+'"',self.get("topics")[1])
+
+    def test_semiconductor_topic_requires_published_evidence(self):
+        self.assertEqual(self.get("topics/semiconductor")[0],404)
+        self.catalog["sites"]["asml"]={"name":"ASML","summary":"Reviewed technology hero"}
+        self.catalog["modules"]["asml-euv-technology-hero"]={"title":"Technology hero","summary":"Reviewed interface"}
+        self.catalog["articles"]["industry-semiconductor-web-experience"]={"title":"Semiconductor study","industry_topic":"semiconductor","references":[["website","asml"],["module","asml-euv-technology-hero"]],"takeaways":["Distinguish visual observation from performance."]}
+        status,body,headers=self.get("topics/semiconductor")
+        self.assertEqual(status,200)
+        self.assertIn('href="/websites/asml"',body)
+        self.assertIn('href="/sections/asml-euv-technology-hero"',body)
+        self.assertIn("/topics/semiconductor",[p for p,_ in seo_topics.sitemap_entries(self.catalog)])
+        self.catalog["sites"].pop("asml")
+        self.assertEqual(self.get("topics/semiconductor")[0],404)
+
+    def test_new_industry_topics_require_real_public_evidence(self):
+        for topic,site,module in (
+            ("engineering-software","ptc","ptc-creo-cad-hero"),
+            ("energy-technology","ess","ess-solutions-portfolio-intro"),
+            ("additive-manufacturing","formlabs","formlabs-professional-printer-cards"),
+            ("metrology","mitutoyo","mitutoyo-measurement-portfolio-hero"),
+            ("industrial-materials-components","hexcel","hexcel-carbon-fiber-material-hero"),
+            ("aerospace-advanced-manufacturing","varda","varda-platform-split-story"),
+        ):
+            with self.subTest(topic=topic):
+                self.assertEqual(self.get("topics/"+topic)[0],404)
+                self.catalog["sites"][site]={"name":site,"summary":"Reviewed website"}
+                self.catalog["modules"][module]={"title":"Reviewed section","summary":"Visual observation"}
+                aid=seo_topics.TOPICS[topic]["article"]
+                self.catalog["articles"][aid]={"title":"Industry study","industry_topic":topic,"references":[["website",site],["module",module]]}
+                status,body,headers=self.get("topics/"+topic)
+                self.assertEqual(status,200)
+                self.assertIn('href="/websites/'+site+'"',body)
+                self.assertIn('href="/sections/'+module+'"',body)
+                self.assertIn("/topics/"+topic,[p for p,_ in seo_topics.sitemap_entries(self.catalog)])
+                self.catalog["sites"].pop(site)
+                self.assertEqual(self.get("topics/"+topic)[0],404)
+                self.catalog["articles"].pop(aid)
+                self.catalog["modules"].pop(module)
 
     def test_only_flagship_study_and_real_public_refs_create_a_topic(self):
         self.catalog["articles"].pop("industry-manufacturing-web-experience")

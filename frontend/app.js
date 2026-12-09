@@ -328,7 +328,14 @@ function homeView(){
 const INDUSTRY_TOPICS=[
  {id:'manufacturing',label:'工业制造',en:'MANUFACTURING',summary:'从工艺能力到技术资料、信任证据和 RFQ 询价',related:['industry-manufacturing-web-experience','industrial-rfq-journey','technical-spec-content-architecture','b2b-trust-signals','industrial-technical-download-center']},
  {id:'robotics',label:'机器人',en:'ROBOTICS',summary:'让产品演示、真实任务、能力边界和部署证据互相支撑',related:['industry-robotics-web-experience','industrial-photography-and-3d','vast-cinematic-engineering','sections-as-research-unit']},
- {id:'automation',label:'工业自动化',en:'AUTOMATION',summary:'按设备选型、系统组成与实施阶段组织复杂信息',related:['industry-automation-web-experience','product-navigation-families','technical-spec-content-architecture','website-to-pattern-workflow','industrial-technical-download-center','industrial-product-model-comparison']}
+ {id:'automation',label:'工业自动化',en:'AUTOMATION',summary:'按设备选型、系统组成与实施阶段组织复杂信息',related:['industry-automation-web-experience','product-navigation-families','technical-spec-content-architecture','website-to-pattern-workflow','industrial-technical-download-center','industrial-product-model-comparison']},
+ {id:'semiconductor',label:'半导体设备',en:'SEMICONDUCTOR',summary:'研究技术首屏、设备产品组合与工程信息架构',related:['industry-semiconductor-web-experience','technical-spec-content-architecture','product-navigation-families']},
+ {"id":"engineering-software","label":"工业工程软件","en":"ENGINEERING SOFTWARE","summary":"研究软件产品首屏、评估与商业行动路径","related":["industry-engineering-software-web-experience","technical-spec-content-architecture","industrial-product-model-comparison"]},
+ {"id":"energy-technology","label":"新能源技术","en":"ENERGY TECHNOLOGY","summary":"研究储能设备摄影、解决方案与咨询路径","related":["industry-energy-technology-web-experience","industrial-rfq-journey","b2b-trust-signals"]},
+ {"id":"additive-manufacturing","label":"工业3D打印","en":"ADDITIVE MANUFACTURING","summary":"研究打印机卡片、型号查找与采购入口","related":["industry-additive-manufacturing-web-experience","industrial-product-model-comparison","product-navigation-families"]},
+ {"id":"metrology","label":"工业检测与测量","en":"METROLOGY","summary":"研究实测场景、设备分类与技术资料路径","related":["industry-metrology-web-experience","technical-spec-content-architecture","industrial-product-model-comparison"]},
+ {"id":"industrial-materials-components","label":"工业材料与元器件","en":"MATERIALS & COMPONENTS","summary":"研究材质视觉、元器件分类与料号查找","related":["industry-industrial-materials-components-web-experience","product-navigation-families","technical-spec-content-architecture"]},
+ {"id":"aerospace-advanced-manufacturing","label":"航空航天与先进制造","en":"ADVANCED MANUFACTURING","summary":"研究陌生技术的视觉叙事与业务解释","related":["industry-aerospace-advanced-manufacturing-web-experience","industrial-photography-and-3d","b2b-homepage-value-proposition"]}
 ];
 function researchTopic(topic){return INDUSTRY_TOPICS.find(x=>x.id===topic)}
 function topicLinks(){

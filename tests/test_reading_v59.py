@@ -5,7 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
-from app import seo_routes
+from app import seo_routes,seo_topics
 
 STATIC=Path(__file__).resolve().parents[1]/"static"
 
@@ -46,7 +46,8 @@ class ReadingContractsV59(unittest.TestCase):
         self.assertIn("if(type==='table')return renderResearchTable(block)",self.js)
         self.assertIn(".insight-block-table-scroll:focus-visible",self.css)
         self.assertIn("overscroll-behavior-inline:contain",self.css)
-        self.assertEqual(len(self.topics),3)
+        self.assertCountEqual([a["industry_topic"] for a in self.topics], seo_topics.TOPICS)
+        self.assertTrue({"manufacturing","robotics","automation"}.issubset(seo_topics.TOPICS))
         self.assertTrue(all(any(block.get("type")=="table"
             for sec in article["sections"] for block in sec["blocks"])
             for article in self.topics))
